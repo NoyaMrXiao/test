@@ -1,13 +1,13 @@
 import { PropsWithChildren, useState } from 'react'
 import { useLaunch, useDidShow, useLoad, useDidHide } from '@tarojs/taro'
-import { generateAppSession, trackAppLaunch, trackAppShow, trackAppHide, trackButtonClick } from './actions/api'
+import { generateAppSession, trackAppLaunch, trackAppShow, trackAppHide } from './actions/api'
 import './app.css'
 import { setCache } from './actions/device'
 import Taro from '@tarojs/taro'
 import { routes } from './data/route'
 import { request } from './actions/api'
 import { createUserBehaviorEvent } from './actions/api'
-import { UserInfo, ApiResponse, RequestMethod } from './types'
+import { UserInfo, RequestMethod } from './types'
 
 // 微信登录响应接口
 interface WechatLoginResponse {
@@ -44,8 +44,6 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useLaunch(async () => {
 		console.log('App launched.')
-
-
 
 		// 加载字体
 		Taro.loadFontFace({

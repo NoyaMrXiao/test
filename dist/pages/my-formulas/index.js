@@ -314,21 +314,6 @@ function MyFormulas() {
     backgroundColor: "#f8f9fa",
     className: "h-screen flex flex-col",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-      className: "fixed top-0 left-0 right-0 h-32 bg-gradient-to-b from-emerald-50 to-transparent animate-fade-in",
-      style: {
-        animationDelay: '0.05s'
-      }
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-      className: "fixed top-8 right-8 w-16 h-16 bg-emerald-100s30 rounded-full animate-pulse animate-fade-in-scale",
-      style: {
-        animationDelay: '0.2s'
-      }
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-      className: "fixed top-16 left-8 w-12 h-12 bg-cyan-100s40 rounded-full animate-float animate-fade-in-scale",
-      style: {
-        animationDelay: '0.3s'
-      }
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
       className: "fixed top-0 left-0 right-0 z-50 animate-fade-in-down",
       style: {
         paddingTop: statusBarHeight + 'px',
@@ -341,7 +326,7 @@ function MyFormulas() {
           height: "".concat(navBarHeight, "px")
         },
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "flex-1 mr-3",
+          className: "flex-1 mr-2",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.SearchBox, {
             icon: _assets__WEBPACK_IMPORTED_MODULE_6__.search,
             value: searchValue,
@@ -349,10 +334,10 @@ function MyFormulas() {
             placeholder: "\u641C\u7D22\u914D\u65B9\u540D\u79F0\u6216\u9999\u8C03..."
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 ".concat(isRefreshing ? 'bg-emerald-100' : 'bg-white shadow-md hovercshadow-lg activecscale-95'),
+          className: "w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ".concat(isRefreshing ? 'bg-emerald-100' : 'bg-white shadow-sm hovercshadow-md activecscale-95'),
           onClick: handleRefresh,
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-            className: "w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full ".concat(isRefreshing ? 'animate-spin' : '')
+            className: "w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full ".concat(isRefreshing ? 'animate-spin' : '')
           })
         })]
       })
@@ -360,7 +345,7 @@ function MyFormulas() {
       style: {
         paddingTop: totalHeight + 'px'
       },
-      className: "flex gap-3 overflow-x-auto my-2 px-4 animate-fade-in-up",
+      className: "flex gap-2 overflow-x-auto my-1 px-4 animate-fade-in-up",
       children: categories.map(function (category, index) {
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
           onClick: function onClick() {
@@ -373,15 +358,15 @@ function MyFormulas() {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Badge, {
             variant: selectedCategory === category.id ? category.variant : 'secondary',
             size: "md",
-            className: "transition-all duration-200 ".concat(selectedCategory === category.id ? 'shadow-md transform scale-105' : 'opacity-60 hovercopacity-80'),
+            className: "transition-all duration-200 ".concat(selectedCategory === category.id ? 'shadow-sm' : 'opacity-80'),
             children: category.name
           })
         }, category.id);
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.ScrollView, {
-      className: "pb-20",
+      className: "pb-16",
       style: {
-        height: "calc(100vh - ".concat(totalHeight + 80, "px)")
+        height: "calc(100vh - ".concat(totalHeight + 64, "px)")
       },
       scrollY: true,
       scrollWithAnimation: true,
@@ -399,40 +384,40 @@ function MyFormulas() {
           animationDelay: '0.2s'
         },
         children: [showRefreshHint && !isRefreshing && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "flex items-center justify-center py-3 mb-2 bg-emerald-50 rounded-lg border border-emerald-200",
+          className: "flex items-center justify-center py-2 mb-2 bg-emerald-50 rounded-lg border border-emerald-200",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
             className: "flex items-center space-x-2",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-              className: "w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"
+              className: "w-3d5 h-3d5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-              className: "text-sm text-emerald-600",
+              className: "text-xs text-emerald-600",
               children: "\u4E0B\u62C9\u5237\u65B0\u914D\u65B9\u5217\u8868"
             })]
           })
         }), isRefreshing && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "flex items-center justify-center py-4 mb-4",
+          className: "flex items-center justify-center py-2 mb-3",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
             className: "flex items-center space-x-2",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-              className: "w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"
+              className: "w-3d5 h-3d5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-              className: "text-sm text-emerald-600",
-              children: "\u6B63\u5728\u5237\u65B0\u914D\u65B9\u5217\u8868..."
+              className: "text-xs text-emerald-600",
+              children: "\u6B63\u5728\u5237\u65B0..."
             })]
           })
         }), showRefreshSuccess && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "flex items-center justify-center py-3 mb-4 bg-green-50 rounded-lg border border-green-200 animate-fade-in",
+          className: "flex items-center justify-center py-2 mb-3 bg-green-50 rounded border border-green-200 animate-fade-in",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
             className: "flex items-center space-x-2",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-              className: "w-4 h-4 bg-green-500 rounded-full flex items-center justify-center",
+              className: "w-3d5 h-3d5 bg-green-500 rounded-full flex items-center justify-center",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                className: "text-white text-xs",
+                className: "text-white text-_10px_",
                 children: "\u2713"
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-              className: "text-sm text-green-600",
-              children: ["\u914D\u65B9\u5217\u8868\u5DF2\u66F4\u65B0 (", (recipes === null || recipes === void 0 ? void 0 : recipes.length) || 0, " \u4E2A\u914D\u65B9)"]
+              className: "text-xs text-green-600",
+              children: ["\u5DF2\u66F4\u65B0 (", (recipes === null || recipes === void 0 ? void 0 : recipes.length) || 0, ")"]
             })]
           })
         }), timelineGroups.map(function (group, groupIndex) {
@@ -442,19 +427,19 @@ function MyFormulas() {
               animationDelay: "".concat(0.25 + groupIndex * 0.05, "s")
             },
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-              className: "flex flex-row items-center mb-6 mt-6",
+              className: "flex flex-row items-center mb-4 mt-4",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                 className: "flex flex-row items-center",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                  className: "w-4 h-4 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full mr-3 shadow-lg"
+                  className: "w-3d5 h-3d5 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full mr-2d5 shadow"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                  className: "text-lg font-bold text-gray-800",
+                  className: "text-base font-bold text-gray-800",
                   children: group.displayDate
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                className: "flex-1 h-px bg-gradient-to-r from-emerald-200 to-transparent ml-4"
+                className: "flex-1 h-px bg-gradient-to-r from-emerald-200 to-transparent ml-3"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                className: "text-xs text-gray-400 ml-4",
+                className: "text-_10px_ text-gray-400 ml-3",
                 children: [group.dayGroups.reduce(function (total, dayGroup) {
                   return total + dayGroup.formulas.length;
                 }, 0), " \u4E2A\u914D\u65B9"]
@@ -462,26 +447,26 @@ function MyFormulas() {
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
               className: "relative",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                className: "absolute left-6 top-0 bottom-0 w-0d5 bg-gradient-to-b from-emerald-300 via-cyan-300 to-emerald-300 opacity-30"
+                className: "absolute left-6 top-0 bottom-0 w-0d5 bg-gradient-to-b from-emerald-300 via-cyan-300 to-emerald-300 opacity-20"
               }), group.dayGroups.map(function (dayGroup, dayIndex) {
                 return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                    className: "relative mb-4",
+                    className: "relative mb-3",
                     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                      className: "absolute left-4 top-1s2 w-8 h-0d5 bg-gradient-to-r from-emerald-300 to-emerald-200 transform -translate-y-1s2"
+                      className: "absolute left-4 top-1s2 w-7 h-0d5 bg-gradient-to-r from-emerald-300 to-emerald-200 transform -translate-y-1s2"
                     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                       className: "ml-12 flex flex-row items-center",
                       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                        className: "flex flex-row items-center bg-gradient-to-r from-emerald-50 to-cyan-50 px-3 py-2 rounded-lg shadow-sm relative",
+                        className: "flex flex-row items-center bg-gradient-to-r from-emerald-50 to-cyan-50 px-2d5 py-1d5 rounded-lg shadow-sm relative",
                         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                          className: "absolute -left-1 top-1s2 w-2 h-2 bg-emerald-400 rounded-full transform -translate-y-1s2 border-2 border-white shadow-sm"
+                          className: "absolute -left-1 top-1s2 w-1d5 h-1d5 bg-emerald-400 rounded-full transform -translate-y-1s2 border-2 border-white shadow-sm"
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                           className: "flex flex-col ml-1",
                           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                            className: "text-sm font-bold text-emerald-700",
+                            className: "text-xs font-bold text-emerald-700",
                             children: dayGroup.dayDisplay
                           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                            className: "text-xs font-medium text-emerald-600 mt-0d5",
+                            className: "text-_10px_ font-medium text-emerald-600 mt-0d5",
                             children: [dayGroup.formulas.length, " \u4E2A\u914D\u65B9"]
                           })]
                         })]
@@ -494,16 +479,16 @@ function MyFormulas() {
                         animationDelay: "".concat(0.3 + groupIndex * 0.05 + dayIndex * 0.02 + formulaIndex * 0.01, "s")
                       },
                       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                        className: "absolute left-4 top-6 w-6 h-6 text-white text-xs font-bold rounded-full shadow-lg z-10 flex items-center justify-center ".concat(getFragranceTypeColor(formula)),
+                        className: "absolute left-4 top-6 w-5 h-5 text-white text-_10px_ font-bold rounded-full shadow z-10 flex items-center justify-center ".concat(getFragranceTypeColor(formula)),
                         children: formula.dayIndex
                       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                        className: "ml-12 mb-2 flex flex-row items-center justify-between",
+                        className: "ml-12 mb-1d5 flex flex-row items-center justify-between",
                         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                           className: "flex flex-row items-center"
                         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
                           className: "flex flex-row items-center",
                           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                            className: "text-xs text-gray-400 mr-2",
+                            className: "text-_10px_ text-gray-400 mr-2",
                             children: getStatusText(formula)
                           })
                         })]
@@ -512,25 +497,25 @@ function MyFormulas() {
                         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components_business_FormulaCard__WEBPACK_IMPORTED_MODULE_4__.FormulaCard, {
                           formula: formula,
                           onExperience: handleExperience,
-                          className: "w-full shadow-md hovercshadow-lg transition-shadow border border-gray-100",
+                          className: "w-full shadow-sm hovercshadow-md transition-shadow border border-gray-100",
                           showExperienceButton: shouldShowExperienceButton(formula),
                           experienceButtonText: getExperienceButtonText(formula)
                         })
                       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                        className: "absolute left-7 top-0 w-5 h-6 border-l-2 border-b-2 border-emerald-200 border-dashed opacity-40"
+                        className: "absolute left-7 top-0 w-4 h-5 border-l-2 border-b-2 border-emerald-200 border-dashed opacity-30"
                       })]
                     }, formula.id);
                   })]
                 }, dayGroup.dayKey);
               })]
             }), groupIndex < timelineGroups.length - 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-              className: "flex items-center justify-center my-8",
+              className: "flex items-center justify-center my-6",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                className: "w-8 h-0d5 bg-gradient-to-r from-transparent via-gray-300 to-transparent"
+                className: "w-6 h-0d5 bg-gradient-to-r from-transparent via-gray-300 to-transparent"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                className: "w-2 h-2 bg-gray-300 rounded-full mx-3"
+                className: "w-1d5 h-1d5 bg-gray-300 rounded-full mx-2d5"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                className: "w-8 h-0d5 bg-gradient-to-r from-transparent via-gray-300 to-transparent"
+                className: "w-6 h-0d5 bg-gradient-to-r from-transparent via-gray-300 to-transparent"
               })]
             })]
           }, group.date);
@@ -545,14 +530,8 @@ function MyFormulas() {
             url: '/packageA/ai-chat/index'
           });
         }
-      }), timelineGroups.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-        className: "flex flex-col items-center py-8",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-          className: "w-6 h-6 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-full mb-2 shadow-lg animate-pulse"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-          className: "text-xs text-gray-400",
-          children: "\u9999\u6C1B\u65F6\u5149\u8F74\u7684\u8D77\u70B9"
-        })]
+      }), timelineGroups.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+        className: "h-8"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
         className: "h-20"
       })]

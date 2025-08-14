@@ -6,7 +6,7 @@ export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result
 
 export default function Dev() {
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('result-loading')
+	const [currentStep, setCurrentStep] = useState<StepType>('test-entry')
 	const [testData, setTestData] = useState<any>(null)
 	const [resultData, setResultData] = useState<any>(null)
 

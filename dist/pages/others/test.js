@@ -291,6 +291,66 @@ function Test() {
 
 /***/ }),
 
+/***/ "./src/components/ui/FixedNav.tsx":
+/*!****************************************!*\
+  !*** ./src/components/ui/FixedNav.tsx ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export default */
+/* harmony import */ var _assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/assets */ "./src/assets/index.ts");
+/* harmony import */ var _usehooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/usehooks */ "./src/usehooks/index.ts");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+
+function FixedNav() {
+  var _useNavBarInfo = (0,_usehooks__WEBPACK_IMPORTED_MODULE_1__.useNavBarInfo)(),
+    statusBarHeight = _useNavBarInfo.statusBarHeight,
+    navBarHeight = _useNavBarInfo.navBarHeight,
+    totalHeight = _useNavBarInfo.totalHeight;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+    className: "fixed top-0 left-0 right-0 z-50 animate-fade-in-down",
+    style: {
+      paddingTop: statusBarHeight + 'px',
+      height: totalHeight + 'px',
+      animationDelay: '0.2s'
+    },
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+      className: "flex items-center justify-start",
+      style: {
+        height: "".concat(navBarHeight, "px")
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+        className: "absolute left-4 z-10 flex items-center",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Image, {
+          onClick: function onClick() {
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateBack();
+          },
+          src: _assets__WEBPACK_IMPORTED_MODULE_0__.chevronLeft,
+          className: "w-5 h-5 mr-2"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Image, {
+          onClick: function onClick() {
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().switchTab({
+              url: '/pages/index/index'
+            });
+          },
+          src: _assets__WEBPACK_IMPORTED_MODULE_0__.navHome,
+          className: "w-5 h-5"
+        })]
+      })
+    })
+  });
+}
+
+/***/ }),
+
 /***/ "./src/components/ui/index.ts":
 /*!************************************!*\
   !*** ./src/components/ui/index.ts ***!

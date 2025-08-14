@@ -23,11 +23,18 @@
     "miniprogram": {
       "list": [
         {
+          "name": "packageB/dev/index",
+          "pathName": "packageB/dev/index",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
           "name": "packageB/buyPerfume/buyPerfume",
           "pathName": "packageB/buyPerfume/buyPerfume",
           "query": "recipeId=cmdobsy3c00012vu7ovb8hdq2",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

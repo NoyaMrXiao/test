@@ -6,9 +6,50 @@ interface AddressSelectorProps {
     onSelect: () => void
     onManage?: () => void
     onAdd?: () => void
+    variant?: 'default' | 'compact'
 }
 
-export default function AddressSelector({ selectedAddress, onSelect, onManage, onAdd }: AddressSelectorProps) {
+export default function AddressSelector({ selectedAddress, onSelect, onManage, onAdd, variant = 'default' }: AddressSelectorProps) {
+    const isCompact = variant === 'compact'
+    if (isCompact) {
+        return (
+            <View className="w-full">
+                <View
+                    className="rounded-2xl p-4 bg-white border border-gray-200 active:bg-gray-50"
+                    onClick={selectedAddress ? onSelect : (onAdd || onSelect)}
+                >
+                    {selectedAddress ? (
+                        <View className="flex items-start justify-between">
+                            <View className="flex-1">
+                                <View className="flex items-center gap-2 mb-1">
+                                    <Text className="font-semibold text-gray-900 text-base">{selectedAddress.receiverName}</Text>
+                                    <Text className="text-gray-700 text-sm">{selectedAddress.receiverPhone}</Text>
+                                    {selectedAddress.isDefault && (
+                                        <View className="px-2 py-0.5 bg-red-50 rounded-full border border-red-200">
+                                            <Text className="text-xs text-red-600">默认</Text>
+                                        </View>
+                                    )}
+                                </View>
+                                <Text className="text-gray-600 text-sm leading-relaxed">
+                                    {selectedAddress.province} {selectedAddress.city} {selectedAddress.district} {selectedAddress.detailAddress}
+                                </Text>
+                            </View>
+                            <Text className="text-gray-400 text-xl">›</Text>
+                        </View>
+                    ) : (
+                        <View className="flex items-center justify-between">
+                            <View>
+                                <Text className="block text-gray-400 text-sm">暂未获取到收货地址</Text>
+                                <Text className="block text-gray-900 font-semibold mt-1">请新建收货地址</Text>
+                            </View>
+                            <Text className="text-gray-400 text-xl">›</Text>
+                        </View>
+                    )}
+                </View>
+            </View>
+        )
+    }
+
     return (
         <View className="w-full">
             <View className="flex items-center justify-between mb-3">
@@ -86,4 +127,4 @@ export default function AddressSelector({ selectedAddress, onSelect, onManage, o
             )}
         </View>
     )
-} 
+}

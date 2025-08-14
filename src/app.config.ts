@@ -35,7 +35,9 @@ export default defineAppConfig({
         'address/addressList',
         'address/addAddress',
         'address/editAddress',
-        'dev/index'
+        'dev/index',
+        'buyPerfume/confimeOrder',
+        'buyPerfume/payFailed'
       ]
     }
   ],

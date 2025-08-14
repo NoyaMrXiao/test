@@ -1,0 +1,132 @@
+import { View, ViewProps } from '@tarojs/components'
+import { ReactNode } from 'react'
+import { Card } from './Card'
+import { Typography } from './Typography'
+import { Button } from './Button'
+
+interface ModalProps extends ViewProps {
+  visible: boolean
+  title?: string
+  onClose?: () => void
+  onConfirm?: () => void
+  onCancel?: () => void
+  confirmText?: string
+  cancelText?: string
+  variant?: 'default' | 'glass' | 'premium'
+  size?: 'sm' | 'md' | 'lg'
+  showCloseButton?: boolean
+  maskClosable?: boolean
+  children?: ReactNode
+}
+
+export function Modal({
+  visible,
+  title,
+  onClose,
+  onConfirm,
+  onCancel,
+  confirmText = '确认',
+  cancelText = '取消',
+  variant = 'glass',
+  size = 'md',
+  showCloseButton = true,
+  maskClosable = true,
+  children,
+  className = '',
+  ...props
+}: ModalProps) {
+  if (!visible) return null
+
+  const sizeClasses = {
+    sm: 'max-w-xs',
+    md: 'max-w-sm',
+    lg: 'max-w-md'
+  }
+
+  const handleMaskClick = () => {
+    if (maskClosable && onClose) {
+      onClose()
+    }
+  }
+
+  const handleModalClick = (e: any) => {
+    e.stopPropagation()
+  }
+
+  const handleCancel = () => {
+    onCancel?.()
+    onClose?.()
+  }
+
+  const handleConfirm = () => {
+    onConfirm?.()
+    onClose?.()
+  }
+
+  return (
+    <View 
+      className="fixed inset-0 z-highest flex items-center justify-center p-5 bg-black/80 backdrop-blur-sm"
+      onClick={handleMaskClick}
+      {...props}
+    >
+      <View 
+        className={`w-full ${sizeClasses[size]} transform transition-all duration-300 ${className}`}
+        onClick={handleModalClick}
+      >
+        <Card variant={variant} padding="lg" className="relative">
+          {/* 关闭按钮 */}
+          {showCloseButton && (
+            <View 
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-glass-bg hover:bg-glass-bg-light cursor-pointer transition-colors duration-200"
+              onClick={onClose}
+            >
+              <Typography variant="body1" color="secondary">✕</Typography>
+            </View>
+          )}
+
+          {/* 标题 */}
+          {title && (
+            <View className="mb-6">
+              <Typography variant="h3" color="neon" glow className="text-center">
+                {title}
+              </Typography>
+            </View>
+          )}
+
+          {/* 内容 */}
+          {children && (
+            <View className="mb-6">
+              {children}
+            </View>
+          )}
+
+          {/* 操作按钮 */}
+          {(onConfirm || onCancel) && (
+            <View className="flex gap-3">
+              {onCancel && (
+                <Button
+                  variant="outline"
+                  size="md"
+                  fullWidth
+                  onClick={handleCancel}
+                >
+                  {cancelText}
+                </Button>
+              )}
+              {onConfirm && (
+                <Button
+                  variant="primary"
+                  size="md"
+                  fullWidth
+                  onClick={handleConfirm}
+                >
+                  {confirmText}
+                </Button>
+              )}
+            </View>
+          )}
+        </Card>
+      </View>
+    </View>
+  )
+} 

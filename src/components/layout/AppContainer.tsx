@@ -62,7 +62,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
   
   return (
     <View 
-      className={cn('min-h-screen', className)}
+      className={cn('min-h-screen bg-gray-100', className)}
     >
       {/* 自定义导航栏 */}
       {showNavigation && (

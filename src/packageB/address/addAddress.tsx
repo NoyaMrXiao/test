@@ -11,8 +11,21 @@ import { areaData } from "@/data/areaData"
 import { RequestMethod, UserAddressInfo } from "@/types"
 
 
+async function getReadableAddress() {
+    // 1. 获取经纬度（gcj02 适配国内地图）
+    const res = await Taro.getLocation({
+        type: 'wgs84',
+    })
+
+    console.log('获取经纬度成功', res)
+    const { latitude, longitude, speed, accuracy } = res
+    return { latitude, longitude, speed, accuracy }
+}
+
+
 export default function AddAddress() {
-    const [formData, setFormData] = useState<UserAddressInfo>({
+    // 获取本地地址
+    const [formData, setFormData] = useState<Partial<UserAddressInfo>>({
         receiverName: '',
         receiverPhone: '',
         province: '',
@@ -33,7 +46,7 @@ export default function AddAddress() {
 
     // 表单验证
     const validateForm = () => {
-        if (!formData.receiverName.trim()) {
+        if (!formData.receiverName?.trim()) {
             Taro.showToast({
                 title: '请输入收货人姓名',
                 icon: 'none',
@@ -41,7 +54,7 @@ export default function AddAddress() {
             return false
         }
 
-        if (!formData.receiverPhone.trim()) {
+        if (!formData.receiverPhone?.trim()) {
             Taro.showToast({
                 title: '请输入手机号码',
                 icon: 'none',
@@ -51,7 +64,7 @@ export default function AddAddress() {
 
         // 简单的手机号验证
         const phoneRegex = /^1[3-9]\d{9}$/
-        if (!phoneRegex.test(formData.receiverPhone)) {
+        if (!phoneRegex.test(formData.receiverPhone || '')) {
             Taro.showToast({
                 title: '请输入正确的手机号码',
                 icon: 'none',
@@ -83,7 +96,7 @@ export default function AddAddress() {
             return false
         }
 
-        if (!formData.detailAddress.trim()) {
+        if (!formData.detailAddress?.trim()) {
             Taro.showToast({
                 title: '请输入详细地址',
                 icon: 'none',
@@ -176,6 +189,9 @@ export default function AddAddress() {
         return '请选择省市区'
     }
 
+    const address = getReadableAddress()
+    console.log('地址信息', address)
+
     return (
         <AppContainer
             showNavigation={true}
@@ -195,30 +211,30 @@ export default function AddAddress() {
                         {/* 收货人信息 */}
                         <View className="p-4 border-b border-gray-50">
                             <View className="space-y-3">
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
+                                <View className="flex items-center justify-between">
+                                    <Text className="text-sm font-medium text-gray-700">
                                         收货人 <Text className="text-red-500">*</Text>
                                     </Text>
                                     <Input
-                                        value={formData.receiverName}
+                                        value={formData.receiverName || ''}
                                         placeholder="请输入收货人姓名"
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('receiverName', e.detail.value)}
                                         maxlength={20}
                                     />
                                 </View>
 
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
+                                <View className="flex items-center justify-between">
+                                    <Text className="text-sm font-medium text-gray-700">
                                         手机号码 <Text className="text-red-500">*</Text>
                                     </Text>
                                     <Input
-                                        value={formData.receiverPhone}
+                                        value={formData.receiverPhone || ''}
                                         placeholder="请输入手机号码"
                                         type="number"
                                         maxlength={11}
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('receiverPhone', e.detail.value)}
                                     />
@@ -229,8 +245,8 @@ export default function AddAddress() {
                         {/* 地址信息 */}
                         <View className="p-4 border-b border-gray-50">
                             <View className="space-y-3">
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
+                                <View className="flex items-center justify-between">
+                                    <Text className="text-sm font-medium text-gray-700">
                                         所在地区 <Text className="text-red-500">*</Text>
                                     </Text>
                                     <Picker
@@ -239,24 +255,23 @@ export default function AddAddress() {
                                         value={selectedAreaIndex}
                                         onChange={handleAreaChange}
                                         onColumnChange={handleAreaColumnChange}
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg flex items-center justify-between"
                                     >
-                                        <View className="w-full px-3 py-2.5 bg-gray-50 rounded-lg flex items-center justify-between">
-                                            <Text className={`text-base ${formData.province ? 'text-gray-800' : 'text-gray-400'}`}>
-                                                {getSelectedAreaText()}
-                                            </Text>
-                                            <Text className="text-gray-400">›</Text>
-                                        </View>
+                                        <Text className={`text-base flex-1 ${formData.province ? 'text-gray-800' : 'text-gray-400'}`}>
+                                            {getSelectedAreaText()}
+                                        </Text>
+                                        <Text className="text-gray-400 ml-2">›</Text>
                                     </Picker>
                                 </View>
 
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
+                                <View className="flex items-center justify-between">
+                                    <Text className="text-sm flex-shrink-0 font-medium text-gray-700">
                                         详细地址 <Text className="text-red-500">*</Text>
                                     </Text>
                                     <Input
-                                        value={formData.detailAddress}
+                                        value={formData.detailAddress || ''}
                                         placeholder="请输入详细地址，如街道、门牌号等"
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('detailAddress', e.detail.value)}
                                         maxlength={100}

@@ -13,9 +13,9 @@
 /* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
 /* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
 /* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
+/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var _components_layout__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/components/layout */ "./src/components/layout/index.ts");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
@@ -43,7 +43,36 @@
 
 
 
+function getReadableAddress() {
+  return _getReadableAddress.apply(this, arguments);
+}
+function _getReadableAddress() {
+  _getReadableAddress = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_8__["default"])(/*#__PURE__*/(0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().m(function _callee2() {
+    var res, latitude, longitude, speed, accuracy;
+    return (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().w(function (_context2) {
+      while (1) switch (_context2.n) {
+        case 0:
+          _context2.n = 1;
+          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().getLocation({
+            type: 'wgs84'
+          });
+        case 1:
+          res = _context2.v;
+          console.log('获取经纬度成功', res);
+          latitude = res.latitude, longitude = res.longitude, speed = res.speed, accuracy = res.accuracy;
+          return _context2.a(2, {
+            latitude: latitude,
+            longitude: longitude,
+            speed: speed,
+            accuracy: accuracy
+          });
+      }
+    }, _callee2);
+  }));
+  return _getReadableAddress.apply(this, arguments);
+}
 function AddAddress() {
+  // 获取本地地址
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
       receiverName: '',
       receiverPhone: '',
@@ -52,11 +81,11 @@ function AddAddress() {
       detailAddress: '',
       isDefault: false
     }),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState, 2),
+    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_10__["default"])(_useState, 2),
     formData = _useState2[0],
     setFormData = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([0, 0, 0]),
-    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_10__["default"])(_useState3, 2),
     selectedAreaIndex = _useState4[0],
     setSelectedAreaIndex = _useState4[1];
 
@@ -75,14 +104,15 @@ function AddAddress() {
 
   // 表单验证
   var validateForm = function validateForm() {
-    if (!formData.receiverName.trim()) {
+    var _formData$receiverNam, _formData$receiverPho, _formData$detailAddre;
+    if (!((_formData$receiverNam = formData.receiverName) !== null && _formData$receiverNam !== void 0 && _formData$receiverNam.trim())) {
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
         title: '请输入收货人姓名',
         icon: 'none'
       });
       return false;
     }
-    if (!formData.receiverPhone.trim()) {
+    if (!((_formData$receiverPho = formData.receiverPhone) !== null && _formData$receiverPho !== void 0 && _formData$receiverPho.trim())) {
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
         title: '请输入手机号码',
         icon: 'none'
@@ -92,7 +122,7 @@ function AddAddress() {
 
     // 简单的手机号验证
     var phoneRegex = /^1[3-9]\d{9}$/;
-    if (!phoneRegex.test(formData.receiverPhone)) {
+    if (!phoneRegex.test(formData.receiverPhone || '')) {
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
         title: '请输入正确的手机号码',
         icon: 'none'
@@ -120,7 +150,7 @@ function AddAddress() {
       });
       return false;
     }
-    if (!formData.detailAddress.trim()) {
+    if (!((_formData$detailAddre = formData.detailAddress) !== null && _formData$detailAddre !== void 0 && _formData$detailAddre.trim())) {
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
         title: '请输入详细地址',
         icon: 'none'
@@ -132,9 +162,9 @@ function AddAddress() {
 
   // 提交表单
   var handleSubmit = /*#__PURE__*/function () {
-    var _ref = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee() {
+    var _ref = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_8__["default"])(/*#__PURE__*/(0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().m(function _callee() {
       var res, _t;
-      return (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context) {
+      return (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
             if (validateForm()) {
@@ -237,6 +267,8 @@ function AddAddress() {
     }
     return '请选择省市区';
   };
+  var address = getReadableAddress();
+  console.log('地址信息', address);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
     showNavigation: true,
     showTabBar: false,
@@ -258,16 +290,17 @@ function AddAddress() {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
               className: "space-y-3",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+                className: "flex items-center justify-between",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                  className: "text-sm font-medium text-gray-700 mb-2 block",
+                  className: "text-sm font-medium text-gray-700",
                   children: ["\u6536\u8D27\u4EBA ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
                     className: "text-red-500",
                     children: "*"
                   })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Input, {
-                  value: formData.receiverName,
+                  value: formData.receiverName || '',
                   placeholder: "\u8BF7\u8F93\u5165\u6536\u8D27\u4EBA\u59D3\u540D",
-                  className: "w-full px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },
@@ -277,18 +310,19 @@ function AddAddress() {
                   maxlength: 20
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+                className: "flex items-center justify-between",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                  className: "text-sm font-medium text-gray-700 mb-2 block",
+                  className: "text-sm font-medium text-gray-700",
                   children: ["\u624B\u673A\u53F7\u7801 ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
                     className: "text-red-500",
                     children: "*"
                   })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Input, {
-                  value: formData.receiverPhone,
+                  value: formData.receiverPhone || '',
                   placeholder: "\u8BF7\u8F93\u5165\u624B\u673A\u53F7\u7801",
                   type: "number",
                   maxlength: 11,
-                  className: "w-full px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },
@@ -303,40 +337,40 @@ function AddAddress() {
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
               className: "space-y-3",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+                className: "flex items-center justify-between",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                  className: "text-sm font-medium text-gray-700 mb-2 block",
+                  className: "text-sm font-medium text-gray-700",
                   children: ["\u6240\u5728\u5730\u533A ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
                     className: "text-red-500",
                     children: "*"
                   })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Picker, {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Picker, {
                   mode: "multiSelector",
                   range: getMultiSelectorData(),
                   value: selectedAreaIndex,
                   onChange: handleAreaChange,
                   onColumnChange: handleAreaColumnChange,
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
-                    className: "w-full px-3 py-2d5 bg-gray-50 rounded-lg flex items-center justify-between",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                      className: "text-base ".concat(formData.province ? 'text-gray-800' : 'text-gray-400'),
-                      children: getSelectedAreaText()
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                      className: "text-gray-400",
-                      children: "\u203A"
-                    })]
-                  })
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg flex items-center justify-between",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
+                    className: "text-base flex-1 ".concat(formData.province ? 'text-gray-800' : 'text-gray-400'),
+                    children: getSelectedAreaText()
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
+                    className: "text-gray-400 ml-2",
+                    children: "\u203A"
+                  })]
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+                className: "flex items-center justify-between",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                  className: "text-sm font-medium text-gray-700 mb-2 block",
+                  className: "text-sm flex-shrink-0 font-medium text-gray-700",
                   children: ["\u8BE6\u7EC6\u5730\u5740 ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
                     className: "text-red-500",
                     children: "*"
                   })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Input, {
-                  value: formData.detailAddress,
+                  value: formData.detailAddress || '',
                   placeholder: "\u8BF7\u8F93\u5165\u8BE6\u7EC6\u5730\u5740\uFF0C\u5982\u8857\u9053\u3001\u95E8\u724C\u53F7\u7B49",
-                  className: "w-full px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },

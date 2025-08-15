@@ -1,38 +1,18 @@
 {
-  "libVersion": "3.9.1",
-  "projectname": "ode",
-  "setting": {
-    "urlCheck": true,
-    "coverView": false,
-    "lazyloadPlaceholderEnable": false,
-    "skylineRenderEnable": false,
-    "preloadBackgroundData": false,
-    "autoAudits": false,
-    "useApiHook": true,
-    "useApiHostProcess": true,
-    "showShadowRootInWxmlPanel": false,
-    "useStaticServer": false,
-    "useLanDebug": false,
-    "showES6CompileOption": false,
-    "compileHotReLoad": true,
-    "checkInvalidKey": true,
-    "ignoreDevUnusedFiles": true,
-    "bigPackageSizeSupport": false
-  },
   "condition": {
     "miniprogram": {
       "list": [
         {
-          "name": "packageB/dev/index",
-          "pathName": "packageB/dev/index",
+          "name": "packageB/address/addAddress",
+          "pathName": "packageB/address/addAddress",
           "query": "",
           "scene": null,
           "launchMode": "default"
         },
         {
-          "name": "packageB/buyPerfume/buyPerfume",
-          "pathName": "packageB/buyPerfume/buyPerfume",
-          "query": "recipeId=cmdobsy3c00012vu7ovb8hdq2",
+          "name": "packageB/address/addressList",
+          "pathName": "packageB/address/addressList",
+          "query": "",
           "launchMode": "default",
           "scene": null
         }

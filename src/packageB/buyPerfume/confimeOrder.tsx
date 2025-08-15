@@ -9,6 +9,7 @@ import { routes } from "@/data/route"
 import { request } from "@/actions/api"
 import { IOrderResponse } from "@/packageA/formula-detail"
 import AddressSelector from "@/components/buyPerfume/AddressSelector"
+import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
 
 // 订单信息接口
 interface OrderInfo {
@@ -29,6 +30,7 @@ export default function ConfimeOrder() {
     const [isProcessing, setIsProcessing] = useState(false);
     const [orderInfo, setOrderInfo] = useState<OrderInfo | null>(null);
     const [quantity, setQuantity] = useState<number>(1);
+    const [showAddressModal, setShowAddressModal] = useState(false);
 
     // 获取用户地址列表
     const { data: addressList } = usePageData<UserAddressInfo[]>({
@@ -71,9 +73,7 @@ export default function ConfimeOrder() {
 
     // 选择地址
     const selectAddress = () => {
-        Taro.navigateTo({
-            url: '/packageB/address/addressList?mode=select'
-        })
+        setShowAddressModal(true)
     }
 
     // 管理地址
@@ -88,6 +88,12 @@ export default function ConfimeOrder() {
         Taro.navigateTo({
             url: '/packageB/address/addAddress'
         })
+    }
+
+    // 处理地址选择
+    const handleAddressSelect = (address: UserAddressInfo) => {
+        setSelectedAddress(address)
+        setShowAddressModal(false)
     }
 
     // 数量加减（1-10）
@@ -259,6 +265,21 @@ export default function ConfimeOrder() {
         return getUnitPrice() * quantity
     }
 
+    // 处理编辑地址
+    const handleEditAddress = (address: UserAddressInfo) => {
+        Taro.navigateTo({
+            url: `/packageB/address/editAddress?id=${address.id}`
+        })
+    }
+
+    // 处理获取微信地址
+    const handleGetWechatAddress = () => {
+        Taro.showToast({
+            title: '获取微信地址功能开发中',
+            icon: 'none'
+        })
+    }
+
     if (!orderInfo) {
         return (
             <AppContainer
@@ -290,25 +311,42 @@ export default function ConfimeOrder() {
         >
 			<ScrollView scrollY className="h-full pb-20">
 				<View className="px-3 py-3 space-y-3">
-					{/* 分组标题：收货信息 */}
-					<View className="px-1">
-						<Text className="text-xs text-gray-400 tracking-wide">收货信息</Text>
-					</View>
 					{/* 收货地址选择 */}
                     <View className="bg-white rounded-2xl shadow-sm p-3 mb-3">
-                        <AddressSelector
-                            selectedAddress={selectedAddress}
-                            onSelect={selectAddress}
-                            onManage={manageAddress}
-                            onAdd={addAddress}
-                            variant="compact"
-                        />
+                        <View
+                            className="rounded-xl p-4 bg-white border border-gray-200 active:bg-gray-50"
+                            onClick={selectedAddress ? selectAddress : addAddress}
+                        >
+                            {selectedAddress ? (
+                                <View className="flex items-start justify-between">
+                                    <View className="flex-1">
+                                        <View className="flex items-center gap-2 mb-1">
+                                            <Text className="font-semibold text-gray-900 text-base">{selectedAddress.receiverName}</Text>
+                                            <Text className="text-gray-700 text-sm">{selectedAddress.receiverPhone}</Text>
+                                            {selectedAddress.isDefault && (
+                                                <View className="px-2 py-0.5 bg-red-50 rounded-full border border-red-200">
+                                                    <Text className="text-xs text-red-600">默认</Text>
+                                                </View>
+                                            )}
+                                        </View>
+                                        <Text className="text-gray-600 text-sm leading-relaxed">
+                                            {selectedAddress.province} {selectedAddress.city} {selectedAddress.district} {selectedAddress.detailAddress}
+                                        </Text>
+                                    </View>
+                                    <Text className="text-gray-400 text-xl">›</Text>
+                                </View>
+                            ) : (
+                                <View className="flex items-center justify-between">
+                                    <View>
+                                        <Text className="block text-gray-400 text-sm">暂未获取到收货地址</Text>
+                                        <Text className="block text-gray-900 font-semibold mt-1">请新建收货地址</Text>
+                                    </View>
+                                    <Text className="text-gray-400 text-xl">›</Text>
+                                </View>
+                            )}
+                        </View>
                     </View>
 
-					{/* 分组标题：商品信息 */}
-					<View className="px-1">
-						<Text className="text-xs text-gray-400 tracking-wide">商品信息</Text>
-					</View>
 					{/* 商品信息 */}
                     <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
                         <View className="flex items-center gap-3">
@@ -328,10 +366,6 @@ export default function ConfimeOrder() {
                         </View>
                     </View>
 
-					{/* 分组标题：费用信息 */}
-					<View className="px-1">
-						<Text className="text-xs text-gray-400 tracking-wide">费用信息</Text>
-					</View>
 					{/* 订单金额 */}
                     <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
 						<View className="flex text-sm items-center justify-between mb-3">
@@ -346,10 +380,6 @@ export default function ConfimeOrder() {
                         </View>
                     </View>
 
-					{/* 分组标题：备注信息 */}
-					<View className="px-1">
-						<Text className="text-xs text-gray-400 tracking-wide">备注信息</Text>
-					</View>
 					{/* 备注输入 */}
                     <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
                         <View className="flex items-center justify-between mb-3">
@@ -393,6 +423,18 @@ export default function ConfimeOrder() {
                     </View>
                 </View>
             </View>
+
+            {/* 地址选择弹窗 */}
+            <AddressSelectModal
+                visible={showAddressModal}
+                addresses={addressList || []}
+                selectedAddressId={selectedAddress?.id}
+                onSelect={handleAddressSelect}
+                onClose={() => setShowAddressModal(false)}
+                onAddAddress={addAddress}
+                onEditAddress={handleEditAddress}
+                onGetWechatAddress={handleGetWechatAddress}
+            />
         </AppContainer>
     )
 }   

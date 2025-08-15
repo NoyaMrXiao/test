@@ -52,7 +52,7 @@ export default function Dev() {
 				return (
 					<ResultDisplay
 						resultData={resultData}
-						onRestart={() => handleStepChange('test-entry')}
+						// onRestart={() => handleStepChange('scan-loading')}
 						onComplete={handleTestComplete}
 					/>
 				)

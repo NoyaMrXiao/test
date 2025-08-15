@@ -23,7 +23,7 @@
 /* harmony import */ var _usehooks__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/usehooks */ "./src/usehooks/index.ts");
 /* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/data/route */ "./src/data/route.ts");
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
-/* harmony import */ var _components_buyPerfume_AddressSelector__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/components/buyPerfume/AddressSelector */ "./src/components/buyPerfume/AddressSelector.tsx");
+/* harmony import */ var _components_ui_AddressSelectModal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/components/ui/AddressSelectModal */ "./src/components/ui/AddressSelectModal.tsx");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
 
@@ -62,6 +62,10 @@ function ConfimeOrder() {
     _useState0 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_9__["default"])(_useState9, 2),
     quantity = _useState0[0],
     setQuantity = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState10 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_9__["default"])(_useState1, 2),
+    showAddressModal = _useState10[0],
+    setShowAddressModal = _useState10[1];
 
   // 获取用户地址列表
   var _usePageData = (0,_usehooks__WEBPACK_IMPORTED_MODULE_4__.usePageData)({
@@ -107,9 +111,7 @@ function ConfimeOrder() {
 
   // 选择地址
   var selectAddress = function selectAddress() {
-    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-      url: '/packageB/address/addressList?mode=select'
-    });
+    setShowAddressModal(true);
   };
 
   // 管理地址
@@ -124,6 +126,12 @@ function ConfimeOrder() {
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
       url: '/packageB/address/addAddress'
     });
+  };
+
+  // 处理地址选择
+  var handleAddressSelect = function handleAddressSelect(address) {
+    setSelectedAddress(address);
+    setShowAddressModal(false);
   };
 
   // 数量加减（1-10）
@@ -340,6 +348,21 @@ function ConfimeOrder() {
   var getTotalPrice = function getTotalPrice() {
     return getUnitPrice() * quantity;
   };
+
+  // 处理编辑地址
+  var handleEditAddress = function handleEditAddress(address) {
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
+      url: "/packageB/address/editAddress?id=".concat(address.id)
+    });
+  };
+
+  // 处理获取微信地址
+  var handleGetWechatAddress = function handleGetWechatAddress() {
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().showToast({
+      title: '获取微信地址功能开发中',
+      icon: 'none'
+    });
+  };
   if (!orderInfo) {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
       navigationConfig: {
@@ -373,25 +396,52 @@ function ConfimeOrder() {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
         className: "px-3 py-3 space-y-3",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
-          className: "px-1",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
-            className: "text-xs text-gray-400 tracking-wide",
-            children: "\u6536\u8D27\u4FE1\u606F"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
           className: "bg-white rounded-2xl shadow-sm p-3 mb-3",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_buyPerfume_AddressSelector__WEBPACK_IMPORTED_MODULE_7__["default"], {
-            selectedAddress: selectedAddress,
-            onSelect: selectAddress,
-            onManage: manageAddress,
-            onAdd: addAddress,
-            variant: "compact"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
-          className: "px-1",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
-            className: "text-xs text-gray-400 tracking-wide",
-            children: "\u5546\u54C1\u4FE1\u606F"
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+            className: "rounded-xl p-4 bg-white border border-gray-200 activecbg-gray-50",
+            onClick: selectedAddress ? selectAddress : addAddress,
+            children: selectedAddress ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+              className: "flex items-start justify-between",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+                className: "flex-1",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+                  className: "flex items-center gap-2 mb-1",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                    className: "font-semibold text-gray-900 text-base",
+                    children: selectedAddress.receiverName
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                    className: "text-gray-700 text-sm",
+                    children: selectedAddress.receiverPhone
+                  }), selectedAddress.isDefault && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+                    className: "px-2 py-0d5 bg-red-50 rounded-full border border-red-200",
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                      className: "text-xs text-red-600",
+                      children: "\u9ED8\u8BA4"
+                    })
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                  className: "text-gray-600 text-sm leading-relaxed",
+                  children: [selectedAddress.province, " ", selectedAddress.city, " ", selectedAddress.district, " ", selectedAddress.detailAddress]
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                className: "text-gray-400 text-xl",
+                children: "\u203A"
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+              className: "flex items-center justify-between",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                  className: "block text-gray-400 text-sm",
+                  children: "\u6682\u672A\u83B7\u53D6\u5230\u6536\u8D27\u5730\u5740"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                  className: "block text-gray-900 font-semibold mt-1",
+                  children: "\u8BF7\u65B0\u5EFA\u6536\u8D27\u5730\u5740"
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
+                className: "text-gray-400 text-xl",
+                children: "\u203A"
+              })]
+            })
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
           className: "bg-white rounded-2xl shadow-sm p-4 mb-3",
@@ -418,12 +468,6 @@ function ConfimeOrder() {
               })]
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
-          className: "px-1",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
-            className: "text-xs text-gray-400 tracking-wide",
-            children: "\u8D39\u7528\u4FE1\u606F"
-          })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
           className: "bg-white rounded-2xl shadow-sm p-4 mb-3",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
@@ -448,12 +492,6 @@ function ConfimeOrder() {
               })]
             })
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
-          className: "px-1",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
-            className: "text-xs text-gray-400 tracking-wide",
-            children: "\u5907\u6CE8\u4FE1\u606F"
-          })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
           className: "bg-white rounded-2xl shadow-sm p-4 mb-3",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
@@ -510,6 +548,17 @@ function ConfimeOrder() {
           }) : null]
         })]
       })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components_ui_AddressSelectModal__WEBPACK_IMPORTED_MODULE_7__.AddressSelectModal, {
+      visible: showAddressModal,
+      addresses: addressList || [],
+      selectedAddressId: selectedAddress === null || selectedAddress === void 0 ? void 0 : selectedAddress.id,
+      onSelect: handleAddressSelect,
+      onClose: function onClose() {
+        return setShowAddressModal(false);
+      },
+      onAddAddress: addAddress,
+      onEditAddress: handleEditAddress,
+      onGetWechatAddress: handleGetWechatAddress
     })]
   });
 }

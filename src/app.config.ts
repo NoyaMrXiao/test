@@ -64,5 +64,13 @@ export default defineAppConfig({
         text: '我的配方',
       }
     ]
+  },
+  permission: {
+    'scope.userLocation': {
+      desc: '用于获取当前位置以生成地址'
+    },
+    // 'scope.userLocationBackground': {
+    //   desc: '用于获取当前位置以生成地址'
+    // }
   }
 })

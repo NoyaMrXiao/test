@@ -2924,9 +2924,7 @@ function UserProfileCard(_ref) {
   \*******************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": function() { return /* binding */ AddressSelector; }
-/* harmony export */ });
+/* unused harmony export default */
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
@@ -3237,23 +3235,24 @@ function PaySuccess(_ref) {
 /* harmony export */   "Badge": function() { return /* reexport safe */ _ui_Badge__WEBPACK_IMPORTED_MODULE_3__.Badge; },
 /* harmony export */   "Button": function() { return /* reexport safe */ _ui_Button__WEBPACK_IMPORTED_MODULE_0__.Button; },
 /* harmony export */   "ChatInput": function() { return /* reexport safe */ _ui_ChatInput__WEBPACK_IMPORTED_MODULE_18__.ChatInput; },
-/* harmony export */   "EmptyState": function() { return /* reexport safe */ _ui_EmptyState__WEBPACK_IMPORTED_MODULE_20__.EmptyState; },
-/* harmony export */   "FormulaComposition": function() { return /* reexport safe */ _business_FormulaComposition__WEBPACK_IMPORTED_MODULE_32__.FormulaComposition; },
-/* harmony export */   "FormulaHeader": function() { return /* reexport safe */ _business_FormulaHeader__WEBPACK_IMPORTED_MODULE_30__.FormulaHeader; },
+/* harmony export */   "DropdownModal": function() { return /* reexport safe */ _ui_DropdownModal__WEBPACK_IMPORTED_MODULE_21__.DropdownModal; },
+/* harmony export */   "EmptyState": function() { return /* reexport safe */ _ui_EmptyState__WEBPACK_IMPORTED_MODULE_22__.EmptyState; },
+/* harmony export */   "FormulaComposition": function() { return /* reexport safe */ _business_FormulaComposition__WEBPACK_IMPORTED_MODULE_34__.FormulaComposition; },
+/* harmony export */   "FormulaHeader": function() { return /* reexport safe */ _business_FormulaHeader__WEBPACK_IMPORTED_MODULE_32__.FormulaHeader; },
 /* harmony export */   "Input": function() { return /* reexport safe */ _ui_Input__WEBPACK_IMPORTED_MODULE_5__.Input; },
 /* harmony export */   "MessageItem": function() { return /* reexport safe */ _ui_MessageItem__WEBPACK_IMPORTED_MODULE_17__.MessageItem; },
 /* harmony export */   "MessageOptions": function() { return /* reexport safe */ _ui_MessageItem__WEBPACK_IMPORTED_MODULE_17__.MessageOptions; },
-/* harmony export */   "OnboardingOverlay": function() { return /* reexport safe */ _ui_OnboardingOverlay__WEBPACK_IMPORTED_MODULE_21__["default"]; },
-/* harmony export */   "OrderEmptyState": function() { return /* reexport safe */ _business_OrderEmptyState__WEBPACK_IMPORTED_MODULE_35__.OrderEmptyState; },
-/* harmony export */   "OrderItem": function() { return /* reexport safe */ _business_OrderItem__WEBPACK_IMPORTED_MODULE_34__.OrderItem; },
-/* harmony export */   "OrderSummaryCard": function() { return /* reexport safe */ _business_OrderSummaryCard__WEBPACK_IMPORTED_MODULE_37__.OrderSummaryCard; },
-/* harmony export */   "PerfumeLoadingOverlay": function() { return /* reexport safe */ _ui_PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_22__["default"]; },
-/* harmony export */   "PurchaseModal": function() { return /* reexport safe */ _business_PurchaseModal__WEBPACK_IMPORTED_MODULE_38__.PurchaseModal; },
-/* harmony export */   "PurchaseSection": function() { return /* reexport safe */ _business_PurchaseSection__WEBPACK_IMPORTED_MODULE_33__.PurchaseSection; },
-/* harmony export */   "RecommendedFormulas": function() { return /* reexport safe */ _business_RecommendedFormulas__WEBPACK_IMPORTED_MODULE_27__.RecommendedFormulas; },
+/* harmony export */   "OnboardingOverlay": function() { return /* reexport safe */ _ui_OnboardingOverlay__WEBPACK_IMPORTED_MODULE_23__["default"]; },
+/* harmony export */   "OrderEmptyState": function() { return /* reexport safe */ _business_OrderEmptyState__WEBPACK_IMPORTED_MODULE_37__.OrderEmptyState; },
+/* harmony export */   "OrderItem": function() { return /* reexport safe */ _business_OrderItem__WEBPACK_IMPORTED_MODULE_36__.OrderItem; },
+/* harmony export */   "OrderSummaryCard": function() { return /* reexport safe */ _business_OrderSummaryCard__WEBPACK_IMPORTED_MODULE_39__.OrderSummaryCard; },
+/* harmony export */   "PerfumeLoadingOverlay": function() { return /* reexport safe */ _ui_PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_24__["default"]; },
+/* harmony export */   "PurchaseModal": function() { return /* reexport safe */ _business_PurchaseModal__WEBPACK_IMPORTED_MODULE_40__.PurchaseModal; },
+/* harmony export */   "PurchaseSection": function() { return /* reexport safe */ _business_PurchaseSection__WEBPACK_IMPORTED_MODULE_35__.PurchaseSection; },
+/* harmony export */   "RecommendedFormulas": function() { return /* reexport safe */ _business_RecommendedFormulas__WEBPACK_IMPORTED_MODULE_29__.RecommendedFormulas; },
 /* harmony export */   "SearchBox": function() { return /* reexport safe */ _ui_SearchBox__WEBPACK_IMPORTED_MODULE_15__.SearchBox; },
-/* harmony export */   "ShareModal": function() { return /* reexport safe */ _business_ShareModal__WEBPACK_IMPORTED_MODULE_39__.ShareModal; },
-/* harmony export */   "UserProfileCard": function() { return /* reexport safe */ _business_UserProfileCard__WEBPACK_IMPORTED_MODULE_36__.UserProfileCard; }
+/* harmony export */   "ShareModal": function() { return /* reexport safe */ _business_ShareModal__WEBPACK_IMPORTED_MODULE_41__.ShareModal; },
+/* harmony export */   "UserProfileCard": function() { return /* reexport safe */ _business_UserProfileCard__WEBPACK_IMPORTED_MODULE_38__.UserProfileCard; }
 /* harmony export */ });
 /* harmony import */ var _ui_Button__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ui/Button */ "./src/components/ui/Button.tsx");
 /* harmony import */ var _ui_Card__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ui/Card */ "./src/components/ui/Card.tsx");
@@ -3275,29 +3274,33 @@ function PaySuccess(_ref) {
 /* harmony import */ var _ui_MessageItem__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./ui/MessageItem */ "./src/components/ui/MessageItem.tsx");
 /* harmony import */ var _ui_ChatInput__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./ui/ChatInput */ "./src/components/ui/ChatInput.tsx");
 /* harmony import */ var _ui_BackButton__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./ui/BackButton */ "./src/components/ui/BackButton.tsx");
-/* harmony import */ var _ui_EmptyState__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./ui/EmptyState */ "./src/components/ui/EmptyState.tsx");
-/* harmony import */ var _ui_OnboardingOverlay__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./ui/OnboardingOverlay */ "./src/components/ui/OnboardingOverlay.tsx");
-/* harmony import */ var _ui_PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./ui/PerfumeLoadingOverlay */ "./src/components/ui/PerfumeLoadingOverlay.tsx");
-/* harmony import */ var _CustomCheckbox__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./CustomCheckbox */ "./src/components/CustomCheckbox.tsx");
-/* harmony import */ var _layout_Container__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./layout/Container */ "./src/components/layout/Container.tsx");
-/* harmony import */ var _business_PerfumeCard__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./business/PerfumeCard */ "./src/components/business/PerfumeCard.tsx");
-/* harmony import */ var _business_DeviceCard__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./business/DeviceCard */ "./src/components/business/DeviceCard.tsx");
-/* harmony import */ var _business_RecommendedFormulas__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./business/RecommendedFormulas */ "./src/components/business/RecommendedFormulas.tsx");
-/* harmony import */ var _business_FormulaCard__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./business/FormulaCard */ "./src/components/business/FormulaCard.tsx");
-/* harmony import */ var _business_FragranceFeature__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./business/FragranceFeature */ "./src/components/business/FragranceFeature.tsx");
-/* harmony import */ var _business_FormulaHeader__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./business/FormulaHeader */ "./src/components/business/FormulaHeader.tsx");
-/* harmony import */ var _business_ActionButtons__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./business/ActionButtons */ "./src/components/business/ActionButtons.tsx");
-/* harmony import */ var _business_FormulaComposition__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./business/FormulaComposition */ "./src/components/business/FormulaComposition.tsx");
-/* harmony import */ var _business_PurchaseSection__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./business/PurchaseSection */ "./src/components/business/PurchaseSection.tsx");
-/* harmony import */ var _business_OrderItem__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./business/OrderItem */ "./src/components/business/OrderItem.tsx");
-/* harmony import */ var _business_OrderEmptyState__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./business/OrderEmptyState */ "./src/components/business/OrderEmptyState.tsx");
-/* harmony import */ var _business_UserProfileCard__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./business/UserProfileCard */ "./src/components/business/UserProfileCard.tsx");
-/* harmony import */ var _business_OrderSummaryCard__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./business/OrderSummaryCard */ "./src/components/business/OrderSummaryCard.tsx");
-/* harmony import */ var _business_PurchaseModal__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./business/PurchaseModal */ "./src/components/business/PurchaseModal.tsx");
-/* harmony import */ var _business_ShareModal__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./business/ShareModal */ "./src/components/business/ShareModal.tsx");
-/* harmony import */ var _buyPerfume_AddressSelector__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./buyPerfume/AddressSelector */ "./src/components/buyPerfume/AddressSelector.tsx");
-/* harmony import */ var _buyPerfume_paySuccess__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./buyPerfume/paySuccess */ "./src/components/buyPerfume/paySuccess.tsx");
+/* harmony import */ var _ui_Dropdown__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./ui/Dropdown */ "./src/components/ui/Dropdown.tsx");
+/* harmony import */ var _ui_DropdownModal__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./ui/DropdownModal */ "./src/components/ui/DropdownModal.tsx");
+/* harmony import */ var _ui_EmptyState__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./ui/EmptyState */ "./src/components/ui/EmptyState.tsx");
+/* harmony import */ var _ui_OnboardingOverlay__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./ui/OnboardingOverlay */ "./src/components/ui/OnboardingOverlay.tsx");
+/* harmony import */ var _ui_PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./ui/PerfumeLoadingOverlay */ "./src/components/ui/PerfumeLoadingOverlay.tsx");
+/* harmony import */ var _CustomCheckbox__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./CustomCheckbox */ "./src/components/CustomCheckbox.tsx");
+/* harmony import */ var _layout_Container__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./layout/Container */ "./src/components/layout/Container.tsx");
+/* harmony import */ var _business_PerfumeCard__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./business/PerfumeCard */ "./src/components/business/PerfumeCard.tsx");
+/* harmony import */ var _business_DeviceCard__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./business/DeviceCard */ "./src/components/business/DeviceCard.tsx");
+/* harmony import */ var _business_RecommendedFormulas__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./business/RecommendedFormulas */ "./src/components/business/RecommendedFormulas.tsx");
+/* harmony import */ var _business_FormulaCard__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./business/FormulaCard */ "./src/components/business/FormulaCard.tsx");
+/* harmony import */ var _business_FragranceFeature__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ./business/FragranceFeature */ "./src/components/business/FragranceFeature.tsx");
+/* harmony import */ var _business_FormulaHeader__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ./business/FormulaHeader */ "./src/components/business/FormulaHeader.tsx");
+/* harmony import */ var _business_ActionButtons__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./business/ActionButtons */ "./src/components/business/ActionButtons.tsx");
+/* harmony import */ var _business_FormulaComposition__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./business/FormulaComposition */ "./src/components/business/FormulaComposition.tsx");
+/* harmony import */ var _business_PurchaseSection__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./business/PurchaseSection */ "./src/components/business/PurchaseSection.tsx");
+/* harmony import */ var _business_OrderItem__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./business/OrderItem */ "./src/components/business/OrderItem.tsx");
+/* harmony import */ var _business_OrderEmptyState__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./business/OrderEmptyState */ "./src/components/business/OrderEmptyState.tsx");
+/* harmony import */ var _business_UserProfileCard__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./business/UserProfileCard */ "./src/components/business/UserProfileCard.tsx");
+/* harmony import */ var _business_OrderSummaryCard__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./business/OrderSummaryCard */ "./src/components/business/OrderSummaryCard.tsx");
+/* harmony import */ var _business_PurchaseModal__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./business/PurchaseModal */ "./src/components/business/PurchaseModal.tsx");
+/* harmony import */ var _business_ShareModal__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./business/ShareModal */ "./src/components/business/ShareModal.tsx");
+/* harmony import */ var _buyPerfume_AddressSelector__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./buyPerfume/AddressSelector */ "./src/components/buyPerfume/AddressSelector.tsx");
+/* harmony import */ var _buyPerfume_paySuccess__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./buyPerfume/paySuccess */ "./src/components/buyPerfume/paySuccess.tsx");
 // UI基础组件
+
+
 
 
 
@@ -3403,7 +3406,7 @@ var AppContainer = function AppContainer(_ref) {
   };
   var finalNavigationConfig = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_6__["default"])((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_6__["default"])({}, defaultNavigationConfig), navigationConfig);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.View, {
-    className: (0,_actions_util__WEBPACK_IMPORTED_MODULE_4__.cn)('min-h-screen', className),
+    className: (0,_actions_util__WEBPACK_IMPORTED_MODULE_4__.cn)('min-h-screen bg-gray-100', className),
     children: [showNavigation && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CustomNavigationBar__WEBPACK_IMPORTED_MODULE_2__["default"], {
       title: finalNavigationConfig.title,
       showBack: finalNavigationConfig.showBack,
@@ -3838,6 +3841,172 @@ function CustomTitleBar(_ref) {
 
 
 
+
+/***/ }),
+
+/***/ "./src/components/ui/AddressSelectModal.tsx":
+/*!**************************************************!*\
+  !*** ./src/components/ui/AddressSelectModal.tsx ***!
+  \**************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "AddressSelectModal": function() { return /* binding */ AddressSelectModal; }
+/* harmony export */ });
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _BottomSheet__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BottomSheet */ "./src/components/ui/BottomSheet.tsx");
+/* harmony import */ var _Button__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Button */ "./src/components/ui/Button.tsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+
+
+
+
+function AddressSelectModal(_ref) {
+  var visible = _ref.visible,
+    addresses = _ref.addresses,
+    selectedAddressId = _ref.selectedAddressId,
+    onSelect = _ref.onSelect,
+    onClose = _ref.onClose,
+    onAddAddress = _ref.onAddAddress,
+    onEditAddress = _ref.onEditAddress,
+    onGetWechatAddress = _ref.onGetWechatAddress;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_BottomSheet__WEBPACK_IMPORTED_MODULE_0__.CommonBottomSheet, {
+    visible: visible,
+    onClose: onClose,
+    maskClosable: true,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      onClick: function onClick(e) {
+        return e.stopPropagation();
+      },
+      onTouchMove: function onTouchMove(e) {
+        return e.stopPropagation();
+      },
+      onTouchStart: function onTouchStart(e) {
+        return e.stopPropagation();
+      },
+      onTouchEnd: function onTouchEnd(e) {
+        return e.stopPropagation();
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "flex items-center justify-between mb-6 px-4",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+          className: "text-xl font-bold text-gray-900",
+          children: "\u9009\u62E9\u6536\u8D27\u5730\u5740"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 activecbg-gray-200",
+          onClick: function onClick(e) {
+            e.stopPropagation();
+            onClose();
+          },
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "text-gray-600 text-lg",
+            children: "\xD7"
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "mb-4 px-4",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "flex items-center justify-between p-4 bg-white border border-gray-200 rounded-xl activecbg-gray-50",
+          onClick: function onClick(e) {
+            e.stopPropagation();
+            onGetWechatAddress();
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "flex items-center gap-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+              className: "w-6 h-6 bg-green-500 rounded-full flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                className: "text-white text-sm",
+                children: "\u5FAE"
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              className: "text-base font-medium text-gray-900",
+              children: "\u83B7\u53D6\u5FAE\u4FE1\u6536\u8D27\u5730\u5740"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "text-gray-400 text-xl",
+            children: "\u203A"
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "mb-6 px-4",
+        children: addresses.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "space-y-3",
+          children: addresses.map(function (address) {
+            var isSelected = selectedAddressId === address.id;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+              className: "p-4 border rounded-xl transition-all duration-200 ".concat(isSelected ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white'),
+              onClick: function onClick(e) {
+                e.stopPropagation();
+                onSelect(address);
+              },
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                className: "flex items-start justify-between",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                  className: "flex items-start gap-3 flex-1",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                    className: "w-5 h-5 rounded-full border-2 flex items-center justify-center mt-1 ".concat(isSelected ? 'border-green-500 bg-green-500' : 'border-gray-300'),
+                    children: isSelected && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                      className: "text-white text-xs",
+                      children: "\u2713"
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                    className: "flex-1",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                      className: "text-base font-medium text-gray-900 mb-1",
+                      children: [address.province, " ", address.city, " ", address.district, " ", address.detailAddress]
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                      className: "flex items-center gap-2",
+                      children: [address.isDefault && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                        className: "px-2 py-0d5 bg-green-100 rounded-full",
+                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                          className: "text-xs text-green-600",
+                          children: "\u9ED8\u8BA4"
+                        })
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                        className: "text-sm text-gray-600",
+                        children: [address.receiverName, " ", address.receiverPhone]
+                      })]
+                    })]
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+                  className: "w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 activecbg-gray-200",
+                  onClick: function onClick(e) {
+                    e.stopPropagation();
+                    onEditAddress(address);
+                  },
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                    className: "text-gray-600 text-sm",
+                    children: "\u270F"
+                  })
+                })]
+              })
+            }, address.id);
+          })
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "text-center py-8",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "text-gray-500",
+            children: "\u6682\u65E0\u6536\u8D27\u5730\u5740"
+          })
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "pb-4 px-4",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_1__.Button, {
+          onClick: function onClick(e) {
+            e.stopPropagation();
+            onAddAddress();
+          },
+          variant: "primary",
+          size: "lg",
+          className: "w-full bg-green-500 hovercbg-green-600 text-white font-semibold text-base py-3 rounded-xl",
+          children: "\u65B0\u589E\u5730\u5740"
+        })
+      })]
+    })
+  });
+}
 
 /***/ }),
 
@@ -4644,6 +4813,402 @@ function Divider(_ref) {
       className: lineClasses
     })]
   }));
+}
+
+/***/ }),
+
+/***/ "./src/components/ui/Dropdown.tsx":
+/*!****************************************!*\
+  !*** ./src/components/ui/Dropdown.tsx ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export Dropdown */
+/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+
+function Dropdown(_ref) {
+  var options = _ref.options,
+    selectedId = _ref.selectedId,
+    onSelect = _ref.onSelect,
+    _ref$placeholder = _ref.placeholder,
+    placeholder = _ref$placeholder === void 0 ? '请选择' : _ref$placeholder,
+    title = _ref.title,
+    subtitle = _ref.subtitle,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$showPrice = _ref.showPrice,
+    showPrice = _ref$showPrice === void 0 ? false : _ref$showPrice,
+    _ref$formatPrice = _ref.formatPrice,
+    formatPrice = _ref$formatPrice === void 0 ? function (price) {
+      return "\xA5".concat(price);
+    } : _ref$formatPrice;
+  var selectedOption = options.find(function (option) {
+    return option.id === selectedId;
+  });
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    isOpen = _useState2[0],
+    setIsOpen = _useState2[1];
+  var handleToggle = function handleToggle() {
+    if (!disabled) {
+      setIsOpen(!isOpen);
+    }
+  };
+  var handleSelect = function handleSelect(option) {
+    if (!option.disabled) {
+      onSelect(option);
+      setIsOpen(false);
+    }
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+    className: "relative ".concat(className),
+    children: [(title || subtitle) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "flex items-center justify-between mb-3",
+      children: [title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        className: "text-base font-semibold text-gray-900",
+        children: title
+      }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        className: "text-xs text-gray-500",
+        children: subtitle
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "flex items-center justify-between p-4 border border-gray-200 rounded-lg bg-white transition-colors ".concat(disabled ? 'bg-gray-50 cursor-not-allowed' : 'cursor-pointer hovercborder-gray-300 activecbg-gray-50'),
+      onClick: handleToggle,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "flex items-center gap-3",
+        children: selectedOption ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "text-base font-semibold text-gray-900",
+            children: selectedOption.label
+          }), showPrice && selectedOption.price && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "text-sm text-gray-500",
+            children: formatPrice(selectedOption.price)
+          }), selectedOption.recommended && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "px-2 py-1 bg-blue-50 rounded-full",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              className: "text-blue-600 text-xs font-medium",
+              children: "\u63A8\u8350"
+            })
+          })]
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+          className: "text-gray-500",
+          children: placeholder
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "w-5 h-5 border-r-2 border-b-2 border-gray-400 transform transition-transform ".concat(isOpen ? 'rotate-45' : '-rotate-45')
+      })]
+    }), isOpen && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto",
+      children: options.map(function (option) {
+        var isSelected = selectedId === option.id;
+        var isDisabled = option.disabled || disabled;
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "flex items-center justify-between p-4 border-b border-gray-100 lastcborder-b-0 transition-colors ".concat(isDisabled ? 'bg-gray-50 cursor-not-allowed' : 'cursor-pointer hovercbg-gray-50 activecbg-gray-100', " ").concat(isSelected ? 'bg-red-50 border-r-4 border-r-red-500' : ''),
+          onClick: function onClick() {
+            return handleSelect(option);
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "flex items-center gap-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              className: "font-semibold ".concat(isSelected ? 'text-red-700' : isDisabled ? 'text-gray-400' : 'text-gray-900'),
+              children: option.label
+            }), option.recommended && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+              className: "px-2 py-1 bg-blue-50 rounded-full",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                className: "text-blue-600 text-xs font-medium",
+                children: "\u63A8\u8350"
+              })
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "flex items-center gap-2",
+            children: [showPrice && option.price && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+              className: "font-semibold ".concat(isSelected ? 'text-red-600' : isDisabled ? 'text-gray-400' : 'text-gray-600'),
+              children: formatPrice(option.price)
+            }), isSelected && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+              className: "w-5 h-5 bg-red-500 rounded-full flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+                className: "text-white text-xs",
+                children: "\u2713"
+              })
+            })]
+          })]
+        }, option.id);
+      })
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./src/components/ui/DropdownModal.tsx":
+/*!*********************************************!*\
+  !*** ./src/components/ui/DropdownModal.tsx ***!
+  \*********************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "DropdownModal": function() { return /* binding */ DropdownModal; }
+/* harmony export */ });
+/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _BottomSheet__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BottomSheet */ "./src/components/ui/BottomSheet.tsx");
+/* harmony import */ var _Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Button */ "./src/components/ui/Button.tsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+
+
+function DropdownModal(_ref) {
+  var visible = _ref.visible,
+    _ref$title = _ref.title,
+    title = _ref$title === void 0 ? '选择' : _ref$title,
+    subtitle = _ref.subtitle,
+    options = _ref.options,
+    selectedId = _ref.selectedId,
+    onSelect = _ref.onSelect,
+    onClose = _ref.onClose,
+    _ref$showQuantity = _ref.showQuantity,
+    showQuantity = _ref$showQuantity === void 0 ? false : _ref$showQuantity,
+    _ref$showBlessing = _ref.showBlessing,
+    showBlessing = _ref$showBlessing === void 0 ? false : _ref$showBlessing,
+    _ref$placeholder = _ref.placeholder,
+    placeholder = _ref$placeholder === void 0 ? '请选择' : _ref$placeholder,
+    _ref$formatPrice = _ref.formatPrice,
+    formatPrice = _ref$formatPrice === void 0 ? function (price) {
+      return "\xA5".concat(price);
+    } : _ref$formatPrice,
+    productImage = _ref.productImage;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
+    quantity = _useState2[0],
+    setQuantity = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState3, 2),
+    blessing = _useState4[0],
+    setBlessing = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState6 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState5, 2),
+    selectedOption = _useState6[0],
+    setSelectedOption = _useState6[1];
+  var selectedOptionData = options.find(function (option) {
+    return option.id === selectedId;
+  });
+  var handleOptionSelect = function handleOptionSelect(option) {
+    setSelectedOption(option);
+    // 更新selectedId以便正确显示选中状态
+    // 不立即调用onSelect，让用户确认后再调用
+  };
+  var handleConfirm = function handleConfirm() {
+    if (selectedOption) {
+      onSelect(selectedOption, quantity, blessing);
+    }
+    onClose();
+  };
+
+  // 自定义关闭处理，只在点击遮罩层时关闭
+  var handleCustomClose = function handleCustomClose() {
+    // 只在点击遮罩层时关闭，不处理内部元素的点击
+    onClose();
+  };
+  var increaseQuantity = function increaseQuantity() {
+    if (quantity < 50) {
+      setQuantity(function (prev) {
+        return prev + 1;
+      });
+    }
+  };
+  var decreaseQuantity = function decreaseQuantity() {
+    if (quantity > 1) {
+      setQuantity(function (prev) {
+        return prev - 1;
+      });
+    }
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_BottomSheet__WEBPACK_IMPORTED_MODULE_1__.CommonBottomSheet, {
+    visible: visible,
+    onClose: handleCustomClose,
+    maskClosable: true,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      onClick: function onClick(e) {
+        return e.stopPropagation();
+      },
+      onTouchMove: function onTouchMove(e) {
+        return e.stopPropagation();
+      },
+      onTouchStart: function onTouchStart(e) {
+        return e.stopPropagation();
+      },
+      onTouchEnd: function onTouchEnd(e) {
+        return e.stopPropagation();
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "flex items-center justify-between mb-6 px-4",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex items-center gap-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "relative",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "w-12 h-12 rounded-xl overflow-hidden shadow-md border border-gray-100",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Image, {
+                src: productImage || (selectedOptionData === null || selectedOptionData === void 0 ? void 0 : selectedOptionData.imageUrl) || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/perfume-bottle.jpg',
+                className: "w-full h-full object-cover",
+                mode: "aspectFill"
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute -top-0d5 -right-0d5 w-4 h-4 bg-gray-800 rounded-full flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-white text-xs",
+                children: "\u2922"
+              })
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "flex flex-col",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+              className: "text-2xl font-bold text-green-600",
+              children: selectedOptionData !== null && selectedOptionData !== void 0 && selectedOptionData.price ? formatPrice(selectedOptionData.price) : '¥498'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+              className: "text-xs text-gray-500",
+              children: subtitle || '请选择规格'
+            })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 activecbg-gray-200",
+          onClick: function onClick(e) {
+            e.stopPropagation();
+            onClose();
+          },
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            className: "text-gray-600 text-lg",
+            children: "\xD7"
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "mb-6 px-4",
+        onClick: function onClick(e) {
+          return e.stopPropagation();
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          className: "text-base font-semibold text-gray-900 mb-3",
+          children: "\u9999\u578B"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex flex-wrap gap-2",
+          children: options.map(function (option) {
+            var isSelected = selectedId === option.id;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "px-4 py-2 rounded-lg transition-all duration-200 ".concat(isSelected ? 'bg-green-50' : 'bg-gray-50 activecbg-gray-100'),
+              onClick: function onClick(e) {
+                e.stopPropagation();
+                handleOptionSelect(option);
+              },
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "font-semibold text-sm ".concat(isSelected ? 'text-green-700' : 'text-gray-900'),
+                children: option.label
+              })
+            }, option.id);
+          })
+        })]
+      }), showQuantity && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "mb-6 px-4",
+        onClick: function onClick(e) {
+          return e.stopPropagation();
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex items-center justify-between mb-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            className: "text-base font-semibold text-gray-900",
+            children: "\u6570\u91CF"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "flex items-center justify-center",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "flex items-center bg-gray-50 rounded-lg overflow-hidden border border-gray-200",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+                className: "w-8 h-8 flex items-center justify-center transition-colors ".concat(quantity > 1 ? 'bg-white text-gray-700 activecbg-gray-100' : 'bg-gray-100 text-gray-400'),
+                onClick: function onClick(e) {
+                  e.stopPropagation();
+                  if (quantity > 1) {
+                    decreaseQuantity();
+                  }
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                  className: "text-base font-bold",
+                  children: "\u2212"
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+                className: "w-12 h-8 flex items-center justify-center bg-white border-l border-r border-gray-200",
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                  className: "text-base font-bold text-gray-900",
+                  children: quantity
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+                className: "w-8 h-8 flex items-center justify-center transition-colors ".concat(quantity < 50 ? 'bg-white text-gray-700 activecbg-gray-100' : 'bg-gray-100 text-gray-400'),
+                onClick: function onClick(e) {
+                  e.stopPropagation();
+                  if (quantity < 50) {
+                    increaseQuantity();
+                  }
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                  className: "text-base font-bold",
+                  children: "+"
+                })
+              })]
+            })
+          })]
+        })
+      }), showBlessing && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "mb-6 px-4",
+        onClick: function onClick(e) {
+          return e.stopPropagation();
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex items-center justify-between mb-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            className: "text-base font-semibold text-gray-900",
+            children: "@\u795D\u798F\u8BED"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            className: "text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded",
+            children: "\u8BF7\u586B\u5199\u7559\u8A00"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Input, {
+          className: "w-full text-sm px-4 py-3 border border-gray-200 rounded-lg bg-white focuscborder-green-500 transition-colors",
+          placeholder: "\u8BF7\u8F93\u5165\u795D\u798F\u8BED\uFF08\u53EF\u9009\uFF09",
+          value: blessing,
+          onInput: function onInput(e) {
+            return setBlessing(e.detail.value);
+          },
+          maxlength: 50,
+          onClick: function onClick(e) {
+            return e.stopPropagation();
+          }
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "pb-4 px-4",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_2__.Button, {
+          onClick: handleConfirm,
+          variant: "primary",
+          size: "lg",
+          className: "w-full bg-green-500 hovercbg-green-600 text-white font-semibold text-base py-3 rounded-xl",
+          disabled: !selectedOption && !selectedId,
+          children: "\u4E0B\u4E00\u6B65"
+        })
+      })]
+    })
+  });
 }
 
 /***/ }),

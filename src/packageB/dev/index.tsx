@@ -1,14 +1,15 @@
 import { View } from '@tarojs/components'
 import { useState } from 'react'
-import { ScanLoading, TestEntry, TestChapters, ResultLoading, ResultDisplay } from './components'
+import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName, ResultDisplay } from './components'
 
-export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'result-display'
+export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
 
 export default function Dev() {
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('test-entry')
+	const [currentStep, setCurrentStep] = useState<StepType>('custom-name')
 	const [testData, setTestData] = useState<any>(null)
 	const [resultData, setResultData] = useState<any>(null)
+	const [customName, setCustomName] = useState<string>('')
 
 	const handleTestComplete = () => {
 		console.log('测试流程完成')
@@ -17,10 +18,12 @@ export default function Dev() {
 
 	const handleStepChange = (step: StepType, data?: any) => {
 		setCurrentStep(step)
-		
+
 		if (data) {
 			if (step === 'test-chapters') {
 				setTestData(data)
+			} else if (step === 'custom-name') {
+				setCustomName(data)
 			} else if (step === 'result-display') {
 				setResultData(data)
 			}
@@ -38,7 +41,7 @@ export default function Dev() {
 				return (
 					<TestChapters
 						testData={testData}
-						onComplete={(data) => handleStepChange('result-loading', data)}
+						onComplete={(data) => handleStepChange('custom-name', data)}
 					/>
 				)
 			case 'result-loading':
@@ -48,10 +51,17 @@ export default function Dev() {
 						onComplete={(data) => handleStepChange('result-display', data)}
 					/>
 				)
+			case 'custom-name':
+				return (
+					<CustomName
+						onComplete={(name) => handleStepChange('result-loading', name)}
+					/>
+				)
 			case 'result-display':
 				return (
 					<ResultDisplay
 						resultData={resultData}
+						customName={customName}
 						// onRestart={() => handleStepChange('scan-loading')}
 						onComplete={handleTestComplete}
 					/>
@@ -62,11 +72,9 @@ export default function Dev() {
 	}
 
 	return (
-		<View className="dev-page min-h-screen relative">
+		<View className="dev-page min-h-screen relative bg-white">
 			{/* 主要内容区域 */}
-			<View className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
-				{renderCurrentStep()}
-			</View>
+			{renderCurrentStep()}
 		</View>
 	)
 }

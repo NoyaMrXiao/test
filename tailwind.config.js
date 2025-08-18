@@ -231,7 +231,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        'sans': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Microsoft YaHei', 'sans-serif'],
+        'sans': ['HYQiHei'],
       },
       spacing: {
         '18': '4.5rem',

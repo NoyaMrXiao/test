@@ -10,7 +10,7 @@
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Test; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/components/ui */ "./src/components/ui/index.ts");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
@@ -36,7 +36,7 @@
 
 function Test() {
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState, 2),
     isLoggedIn = _useState2[0],
     setIsLoggedIn = _useState2[1];
   var handleLogin = function handleLogin() {
@@ -377,18 +377,16 @@ function FixedNav() {
 /* harmony import */ var _Indicator__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./Indicator */ "./src/components/ui/Indicator.tsx");
 /* harmony import */ var _Input__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./Input */ "./src/components/ui/Input.tsx");
 /* harmony import */ var _Loading__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./Loading */ "./src/components/ui/Loading.tsx");
-/* harmony import */ var _MessageItem__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./MessageItem */ "./src/components/ui/MessageItem.tsx");
-/* harmony import */ var _Modal__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./Modal */ "./src/components/ui/Modal.tsx");
-/* harmony import */ var _NavigationBar__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./NavigationBar */ "./src/components/ui/NavigationBar.tsx");
-/* harmony import */ var _OnboardingOverlay__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./OnboardingOverlay */ "./src/components/ui/OnboardingOverlay.tsx");
-/* harmony import */ var _PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./PerfumeLoadingOverlay */ "./src/components/ui/PerfumeLoadingOverlay.tsx");
-/* harmony import */ var _Progress__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./Progress */ "./src/components/ui/Progress.tsx");
-/* harmony import */ var _SearchBox__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./SearchBox */ "./src/components/ui/SearchBox.tsx");
-/* harmony import */ var _StepProgress__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./StepProgress */ "./src/components/ui/StepProgress.tsx");
-/* harmony import */ var _Switch__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./Switch */ "./src/components/ui/Switch.tsx");
-/* harmony import */ var _TabBar__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./TabBar */ "./src/components/ui/TabBar.tsx");
-/* harmony import */ var _Typography__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./Typography */ "./src/components/ui/Typography.tsx");
-
+/* harmony import */ var _Modal__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./Modal */ "./src/components/ui/Modal.tsx");
+/* harmony import */ var _NavigationBar__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./NavigationBar */ "./src/components/ui/NavigationBar.tsx");
+/* harmony import */ var _OnboardingOverlay__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./OnboardingOverlay */ "./src/components/ui/OnboardingOverlay.tsx");
+/* harmony import */ var _PerfumeLoadingOverlay__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./PerfumeLoadingOverlay */ "./src/components/ui/PerfumeLoadingOverlay.tsx");
+/* harmony import */ var _Progress__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./Progress */ "./src/components/ui/Progress.tsx");
+/* harmony import */ var _SearchBox__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./SearchBox */ "./src/components/ui/SearchBox.tsx");
+/* harmony import */ var _StepProgress__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./StepProgress */ "./src/components/ui/StepProgress.tsx");
+/* harmony import */ var _Switch__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./Switch */ "./src/components/ui/Switch.tsx");
+/* harmony import */ var _TabBar__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./TabBar */ "./src/components/ui/TabBar.tsx");
+/* harmony import */ var _Typography__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./Typography */ "./src/components/ui/Typography.tsx");
 
 
 

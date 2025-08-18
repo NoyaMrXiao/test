@@ -1,19 +1,40 @@
-import { View, Text, Button } from '@tarojs/components'
+import { View, Text, Button, Image } from '@tarojs/components'
 import { useState } from 'react'
+import { chapter1Img } from '@/data/imgUrl'
 
 interface Chapter1Props {
 	onComplete: (data: any) => void
-	onBack?: () => void
 	data?: any
 }
 
 const question = {
 	id: 1,
-	title: '您更喜欢哪种类型的香氛？',
-	options: ['清新淡雅', '浓郁持久', '甜美可爱', '成熟稳重']
+	title: '今天的心情更像哪个季节?',
+	options: [
+		{
+			name: '春',
+			description: '万物复苏,唤醒感官',
+			image: chapter1Img.chun
+		},
+		{
+			name: '夏',
+			description: '明亮热烈,阳光洒落肌肤',
+			image: chapter1Img.xia
+		},
+		{
+			name: '秋',
+			description: '风吹落叶般静谧温柔',
+			image: chapter1Img.qiu
+		},
+		{
+			name: '冬',
+			description: '初雪覆盖天地',
+			image: chapter1Img.dong
+		}
+	]
 }
 
-export default function Chapter1({ onComplete, onBack, data }: Chapter1Props) {
+export default function Chapter1({ onComplete, data }: Chapter1Props) {
 	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
 
 	const handleAnswer = (optionIndex: number) => {
@@ -23,49 +44,52 @@ export default function Chapter1({ onComplete, onBack, data }: Chapter1Props) {
 	}
 
 	return (
-		<View className="space-y-8">
+		<View className="space-y-8 ">
 			{/* 问题头部 */}
-			<View className="space-y-4">
-				<Text className="text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto">
-					问题 1 / 1
+			<View className="space-y-4 flex flex-col items-start">
+				<Text className="text-center text-sm font-medium text-black">
+					1/5
 				</Text>
-				<Text className="text-center text-xl font-bold text-gray-800 leading-relaxed">
+				<Text className="text-center text-2xl font-bold text-black leading-relaxed">
 					{question.title}
 				</Text>
 			</View>
 
-			{/* 选项列表 */}
-			<View className="space-y-4">
+			{/* 季节选项卡片网格 */}
+			<View className="grid grid-cols-2 gap-4">
 				{question.options.map((option, index) => (
-					<Button
+					<View
 						key={index}
-						className={`w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ${
-							selectedAnswer === index
-								? 'border-purple-500 bg-purple-50 shadow-lg'
-								: 'border-gray-200 bg-white hover:border-purple-300 hover:shadow-md'
-						}`}
+						className={`relative h-48 rounded-t-full overflow-hidden transition-all duration-300`}
 						onClick={() => handleAnswer(index)}
 					>
-						<Text className={`text-lg font-medium ${
-							selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'
-						}`}>
-							{option}
-						</Text>
-					</Button>
+						{/* 背景图片 */}
+						<Image
+							src={option.image}
+							className="absolute inset-0 w-full h-full object-cover blur-sm"
+							mode="aspectFill"
+						/>
+
+						{/* 遮罩层 */}
+						<View className="absolute inset-0 bg-black bg-opacity-30" />
+
+						{/* 内容容器 */}
+						<View className="absolute inset-0 flex flex-col justify-between p-2">
+							{/* 季节名称 - 居中 */}
+							<View className="flex-1 flex items-center justify-center">
+								<Text className="text-4xl font-bold text-white">
+									{option.name}
+								</Text>
+							</View>
+							
+							{/* 描述文本 - 底部 */}
+							<Text className="text-xs text-center text-white leading-relaxed">
+								{option.description}
+							</Text>
+						</View>
+					</View>
 				))}
 			</View>
-
-			{/* 返回按钮 */}
-			{onBack && (
-				<View className="flex justify-center pt-4">
-					<Button 
-						className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
-						onClick={onBack}
-					>
-						返回
-					</Button>
-				</View>
-			)}
 		</View>
 	)
 }

@@ -4,7 +4,7 @@ import Taro, { navigateTo } from '@tarojs/taro'
 import { trackButtonClick } from '../../actions/api'
 import { AppContainer } from '../../components/layout'
 import { RecommendedFormulas } from '../../components'
-import { ipIcon, userIcon, send } from '@/assets'
+import { userIcon, send } from '@/assets'
 import { RequestMethod, usePageData } from '@/usehooks/usePageData'
 import { routes } from '@/data/route'
 import { RecipeSummary } from '@/types'
@@ -115,7 +115,7 @@ export default function Index() {
           <View className="flex flex-row items-center justify-center gap-3">
             {/* AI 角色图片 */}
             <View className={`h-64 flex items-center justify-center animate-fade-in-left`} style={{ animationDelay: '0.4s' }}>
-              <Image mode='heightFix' src={ipIcon} className="w-full h-full object-contain drop-shadow-xl animate-float" />
+              {/* <Image mode='heightFix' src={} className="w-full h-full object-contain drop-shadow-xl animate-float" /> */}
             </View>
 
             {/* 右侧对话框和用户头像 */}

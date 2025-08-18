@@ -1,10 +1,6 @@
 import { View, Text } from '@tarojs/components'
 import { useState } from 'react'
-import Chapter1 from './chapters/Chapter1'
-import Chapter2 from './chapters/Chapter2'
-import Chapter3 from './chapters/Chapter3'
-import Chapter4 from './chapters/Chapter4'
-import Chapter5 from './chapters/Chapter5'
+import { Chapter1, Chapter2, Chapter3, Chapter4, Chapter5 } from './chapters'
 
 interface TestChaptersProps {
 	testData?: any
@@ -20,21 +16,13 @@ export interface ChapterData {
 }
 
 export default function TestChapters({ testData, onComplete }: TestChaptersProps) {
-	const [currentChapter, setCurrentChapter] = useState(1)
+	const [currentChapter, setCurrentChapter] = useState(5)
 	const [chapterData, setChapterData] = useState<ChapterData>(testData || {})
-	// 动画相关状态
+	// 动画相关状态 
 	const [isTransitioning, setIsTransitioning] = useState(false)
 	const [transitionDirection, setTransitionDirection] = useState<'up' | 'down'>('up')
 	const [nextChapter, setNextChapter] = useState<number | null>(null)
 	const [enterActive, setEnterActive] = useState(false)
-
-	const chapterNames = [
-		'个人偏好',
-		'使用场景', 
-		'香调喜好',
-		'强度偏好',
-		'个性特征'
-	]
 
 	const startTransition = (direction: 'up' | 'down', target: number) => {
 		if (isTransitioning) return
@@ -93,69 +81,24 @@ export default function TestChapters({ testData, onComplete }: TestChaptersProps
 		}
 	}
 
-	const renderPanelByIndex = (index: number) => {
-		return (
-			<View className="h-screen flex flex-col">
-				{/* 章节头部 */}
-				<View className="bg-white shadow-sm px-6 py-4">
-					<View className="max-w-md mx-auto space-y-3">
-						<View className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-							<View 
-								className="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500 ease-out rounded-full" 
-								style={{ width: `${(index / 5) * 100}%` }}
-							/>
-						</View>
-						<Text className="text-center text-sm font-medium text-gray-600">
-							{index} / 5
-						</Text>
-					</View>
-				</View>
-
-				{/* 章节标题 */}
-				<View className="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-6">
-					<View className="max-w-md mx-auto">
-						<Text className="text-center text-xl font-bold text-white">
-							第{index}章：{chapterNames[index - 1]}
-						</Text>
-					</View>
-				</View>
-
-				{/* 章节内容 */}
-				<View className="flex-1 px-6 py-6">
-					<View className="max-w-md mx-auto h-full">
-						{renderChapterByIndex(index)}
-					</View>
-				</View>
-			</View>
-		)
-	}
-
 	return (
 		<View className="relative h-screen overflow-hidden">
-			{/* 当前面板（包含进度、标题与内容），整屏切换 */}
-			<View
-				className={
-					`h-screen w-full transition-transform duration-300 ease-out transform ${
-						isTransitioning
-							? (transitionDirection === 'up' ? '-translate-y-full' : 'translate-y-full')
-							: 'translate-y-0'
-					}`
-				}
-			>
-				{renderPanelByIndex(currentChapter)}
+			{/* 当前章节面板 */}
+			<View className="h-screen w-full">
+				{renderChapterByIndex(currentChapter)}
 			</View>
+
 			{/* 即将进入的面板 */}
 			{isTransitioning && nextChapter !== null && (
 				<View
 					className={
-						`absolute inset-0 h-screen w-full transition-transform duration-300 ease-out transform ${
-							enterActive
-								? 'translate-y-0'
-								: (transitionDirection === 'up' ? 'translate-y-full' : '-translate-y-full')
+						`absolute inset-0 h-screen w-full transition-transform duration-300 ease-out transform ${enterActive
+							? 'translate-y-0'
+							: (transitionDirection === 'up' ? 'translate-y-full' : '-translate-y-full')
 						}`
 					}
 				>
-					{renderPanelByIndex(nextChapter)}
+					{renderChapterByIndex(nextChapter)}
 				</View>
 			)}
 		</View>

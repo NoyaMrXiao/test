@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 interface ResultDisplayProps {
 	resultData: any
+	customName?: string
 	onComplete?: () => void
 }
 
@@ -21,9 +22,9 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 	}
 
 	return (
-		<View className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+		<View className="h-screen bg-gradient-to-b from-gray-50 to-white flex flex-col">
 			{/* 页面顶部：名称与故事 */}
-			<View className="py-20 px-6 flex flex-col items-center text-center bg-gradient-to-b from-white to-gray-50 rounded-b-3xl">
+			<View className="py-20 px-6 flex flex-col items-center text-center bg-gradient-to-b from-white to-gray-50 rounded-b-3xl flex-shrink-0">
 				<Text className="text-5xl font-light text-gray-900 mb-6 tracking-wider">
 					{formula?.name || '破曉之森'}
 				</Text>
@@ -33,7 +34,7 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 			</View>
 
 			{/* 滑动指示器 */}
-			<View className="flex justify-center items-center py-4">
+			<View className="flex justify-center items-center py-4 flex-shrink-0">
 				<View className="flex space-x-2">
 					{[0, 1, 2].map((index) => (
 						<View
@@ -47,16 +48,18 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 			</View>
 
 			{/* 滑动内容区域 */}
-			<View className="flex-1 px-4">
+			<View className="flex-1 px-4 overflow-hidden">
 				<Swiper
 					className="h-full"
 					indicatorDots={false}
 					autoplay={false}
+					circular={true}
 					onChange={handleSlideChange}
+					style={{ height: '100%' }}
 				>
 					{/* 第一页：香水特质 */}
 					<SwiperItem>
-						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full">
+						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto">
 							<Text className="text-2xl text-gray-900 pb-3 mb-6 border-b border-gray-200 font-semibold">
 								你的香水特质
 							</Text>
@@ -80,7 +83,7 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 
 					{/* 第二页：配方详情 */}
 					<SwiperItem>
-						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full">
+						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto">
 							<Text className="text-2xl text-gray-900 pb-3 mb-6 border-b border-gray-200 font-semibold">
 								你的专属配方
 							</Text>
@@ -122,7 +125,7 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 
 					{/* 第三页：成分与特点 */}
 					<SwiperItem>
-						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full">
+						<View className="py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto">
 							<View className="space-y-8">
 								{/* 配方成分 */}
 								{formula?.ingredients && (
@@ -185,7 +188,7 @@ export default function ResultDisplay({ resultData, onComplete }: ResultDisplayP
 			</View>
 
 			{/* 底部操作 */}
-			<View className="py-8 px-6">
+			<View className="py-8 px-6 flex-shrink-0">
 				<Button 
 					className="w-full py-5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl shadow-lg font-semibold tracking-wider text-lg"
 					onClick={handleComplete}

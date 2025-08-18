@@ -2,7 +2,6 @@ export default defineAppConfig({
   pages: [
     'pages/index/index',
     'pages/onboarding/index',
-    'pages/ai-chat/index',
     'pages/login/index',
     'pages/my-formulas/index',
     'pages/others/privacy-policy',

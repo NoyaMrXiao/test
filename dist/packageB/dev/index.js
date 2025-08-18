@@ -10,7 +10,7 @@
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Dev; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -24,18 +24,22 @@
 
 function Dev() {
   // 状态管理
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('test-entry'),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('custom-name'),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
     currentStep = _useState2[0],
     setCurrentStep = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
     testData = _useState4[0],
     setTestData = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState6 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
     resultData = _useState6[0],
     setResultData = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState7, 2),
+    customName = _useState8[0],
+    setCustomName = _useState8[1];
   var handleTestComplete = function handleTestComplete() {
     console.log('测试流程完成');
     // 这里可以添加完成后的逻辑，比如跳转到其他页面
@@ -45,6 +49,8 @@ function Dev() {
     if (data) {
       if (step === 'test-chapters') {
         setTestData(data);
+      } else if (step === 'custom-name') {
+        setCustomName(data);
       } else if (step === 'result-display') {
         setResultData(data);
       }
@@ -68,7 +74,7 @@ function Dev() {
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.TestChapters, {
           testData: testData,
           onComplete: function onComplete(data) {
-            return handleStepChange('result-loading', data);
+            return handleStepChange('custom-name', data);
           }
         });
       case 'result-loading':
@@ -78,9 +84,16 @@ function Dev() {
             return handleStepChange('result-display', data);
           }
         });
+      case 'custom-name':
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.CustomName, {
+          onComplete: function onComplete(name) {
+            return handleStepChange('result-loading', name);
+          }
+        });
       case 'result-display':
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ResultDisplay, {
-          resultData: resultData
+          resultData: resultData,
+          customName: customName
           // onRestart={() => handleStepChange('scan-loading')}
           ,
           onComplete: handleTestComplete
@@ -94,11 +107,203 @@ function Dev() {
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "dev-page min-h-screen relative",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "min-h-screen bg-gradient-to-br from-purple-50 to-pink-50",
-      children: renderCurrentStep()
-    })
+    className: "dev-page min-h-screen relative bg-white",
+    children: renderCurrentStep()
+  });
+}
+
+/***/ }),
+
+/***/ "./src/components/CloudShape.tsx":
+/*!***************************************!*\
+  !*** ./src/components/CloudShape.tsx ***!
+  \***************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ CloudShape; }
+/* harmony export */ });
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function CloudShape(_ref) {
+  var _ref$width = _ref.width,
+    width = _ref$width === void 0 ? 95 : _ref$width,
+    _ref$height = _ref.height,
+    height = _ref$height === void 0 ? 96 : _ref$height,
+    _ref$color = _ref.color,
+    color = _ref$color === void 0 ? '#F9B7FF' : _ref$color,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    children = _ref.children,
+    _ref$textColor = _ref.textColor,
+    textColor = _ref$textColor === void 0 ? '#000000' : _ref$textColor;
+  // 根据容器尺寸计算圆形大小，优先使用宽度
+  var isFullWidth = className.includes('w-full');
+  var isFullHeight = className.includes('h-full');
+  var circleSize = isFullWidth ? '50%' : "".concat(width * 0.5, "px");
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.View, {
+    className: "relative ".concat(className),
+    style: {
+      width: className.includes('w-full') ? '100%' : "".concat(width, "px"),
+      height: className.includes('h-full') ? '100%' : "".concat(height, "px"),
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    },
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.View, {
+      className: "absolute rounded-full",
+      style: {
+        width: circleSize,
+        height: circleSize,
+        backgroundColor: color,
+        top: '0px',
+        left: '50%',
+        transform: 'translateX(-50%)'
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.View, {
+      className: "absolute rounded-full",
+      style: {
+        width: circleSize,
+        height: circleSize,
+        backgroundColor: color,
+        top: '50%',
+        right: '0px',
+        transform: 'translateY(-50%)'
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.View, {
+      className: "absolute rounded-full",
+      style: {
+        width: circleSize,
+        height: circleSize,
+        backgroundColor: color,
+        bottom: '0px',
+        left: '50%',
+        transform: 'translateX(-50%)'
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.View, {
+      className: "absolute rounded-full",
+      style: {
+        width: circleSize,
+        height: circleSize,
+        backgroundColor: color,
+        top: '50%',
+        left: '0px',
+        transform: 'translateY(-50%)'
+      }
+    }), children && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_1__.Text, {
+      className: "text-sm font-medium relative z-10",
+      style: {
+        color: textColor
+      },
+      children: children
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./src/packageB/dev/components/CustomName.tsx":
+/*!****************************************************!*\
+  !*** ./src/packageB/dev/components/CustomName.tsx ***!
+  \****************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ CustomName; }
+/* harmony export */ });
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/components */ "./src/components/index.ts");
+/* harmony import */ var _assets__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/assets */ "./src/assets/index.ts");
+/* harmony import */ var _chapters_ChapterContain__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./chapters/ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+
+
+function CustomName(_ref) {
+  var onComplete = _ref.onComplete;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_5__["default"])(_useState, 2),
+    name = _useState2[0],
+    setName = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_5__["default"])(_useState3, 2),
+    isVisible = _useState4[0],
+    setIsVisible = _useState4[1];
+
+  // 组件挂载后触发动画
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    setTimeout(function () {
+      setIsVisible(true);
+    }, 100);
+  }, []);
+
+  // 调试：监听name变化
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    console.log('Name changed:', name, 'Trimmed:', name.trim(), 'Length:', name.trim().length);
+  }, [name]);
+  var onNameChange = function onNameChange(e) {
+    console.log(e);
+    setName(e.detail.value);
+  };
+  var handleSubmit = function handleSubmit() {
+    if (name.trim()) {
+      onComplete(name.trim());
+    }
+  };
+  var isNameValid = name.trim().length > 0;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_chapters_ChapterContain__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    className: "flex flex-col items-center px-6",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "flex w-full flex-col items-start transition-all duration-1000 ease-out ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'),
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+        className: "text-3xl font-bold text-black",
+        children: "\u544A\u8BC9\u6211"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+        className: "text-5xl text-black mb-8 leading-relaxed",
+        children: "\u4F60\u7684\u540D\u5B57"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "w-full max-w-xs mb-8 transition-all duration-1000 ease-out delay-300 ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'),
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+        className: "relative",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+          className: "absolute inset-0 bg-whites10 backdrop-blur-md rounded-3xl border border-whites20 shadow-2xl"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+          className: "absolute inset-0 bg-gradient-to-r from-purple-400s30 via-pink-400s30 to-purple-400s30 rounded-3xl blur-sm"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Input, {
+          className: "relative w-full px-4 py-2 text-sm bg-transparent border-0 rounded-3xl text-gray-800 placeholder-gray-500 focuscoutline-none z-10",
+          placeholder: "\u8F93\u5165\u4F60\u7684\u540D\u5B57...",
+          value: name,
+          onInput: onNameChange,
+          maxlength: 20,
+          style: {
+            textShadow: '0 1px 2px rgba(0,0,0,0.1)'
+          }
+        })]
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "w-full max-w-sm mb-8 flex justify-center transition-all duration-1000 ease-out delay-600 ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'),
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+        className: "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 ".concat(isNameValid ? 'bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hovercshadow-xl transform hovercscale-105' : 'bg-gray-300 cursor-not-allowed'),
+        onClick: handleSubmit,
+        disabled: !isNameValid,
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Image, {
+          src: isNameValid ? _assets__WEBPACK_IMPORTED_MODULE_2__.arrowRightWhite : _assets__WEBPACK_IMPORTED_MODULE_2__.arrowRightGray,
+          className: "w-14 h-14"
+        })
+      })
+    })]
   });
 }
 
@@ -113,7 +318,7 @@ function Dev() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ ResultDisplay; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -129,7 +334,7 @@ function ResultDisplay(_ref) {
   var _ref2 = resultData || {},
     formula = _ref2.formula;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
     currentSlide = _useState2[0],
     setCurrentSlide = _useState2[1];
   var handleComplete = function handleComplete() {
@@ -141,9 +346,9 @@ function ResultDisplay(_ref) {
     setCurrentSlide(e.detail.current);
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-    className: "min-h-screen bg-gradient-to-b from-gray-50 to-white",
+    className: "h-screen bg-gradient-to-b from-gray-50 to-white flex flex-col",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-      className: "py-20 px-6 flex flex-col items-center text-center bg-gradient-to-b from-white to-gray-50 rounded-b-3xl",
+      className: "py-20 px-6 flex flex-col items-center text-center bg-gradient-to-b from-white to-gray-50 rounded-b-3xl flex-shrink-0",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
         className: "text-5xl font-light text-gray-900 mb-6 tracking-wider",
         children: (formula === null || formula === void 0 ? void 0 : formula.name) || '破曉之森'
@@ -154,7 +359,7 @@ function ResultDisplay(_ref) {
         })
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-      className: "flex justify-center items-center py-4",
+      className: "flex justify-center items-center py-4 flex-shrink-0",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
         className: "flex space-x-2",
         children: [0, 1, 2].map(function (index) {
@@ -164,15 +369,19 @@ function ResultDisplay(_ref) {
         })
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-      className: "flex-1 px-4",
+      className: "flex-1 px-4 overflow-hidden",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Swiper, {
         className: "h-full",
         indicatorDots: false,
         autoplay: false,
+        circular: true,
         onChange: handleSlideChange,
+        style: {
+          height: '100%'
+        },
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.SwiperItem, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full",
+            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
               className: "text-2xl text-gray-900 pb-3 mb-6 border-b border-gray-200 font-semibold",
               children: "\u4F60\u7684\u9999\u6C34\u7279\u8D28"
@@ -208,7 +417,7 @@ function ResultDisplay(_ref) {
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.SwiperItem, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full",
+            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
               className: "text-2xl text-gray-900 pb-3 mb-6 border-b border-gray-200 font-semibold",
               children: "\u4F60\u7684\u4E13\u5C5E\u914D\u65B9"
@@ -271,7 +480,7 @@ function ResultDisplay(_ref) {
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.SwiperItem, {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full",
+            className: "py-8 px-6 bg-white rounded-2xl shadow-sm h-full overflow-y-auto",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
               className: "space-y-8",
               children: [(formula === null || formula === void 0 ? void 0 : formula.ingredients) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
@@ -339,7 +548,7 @@ function ResultDisplay(_ref) {
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
-      className: "py-8 px-6",
+      className: "py-8 px-6 flex-shrink-0",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
         className: "w-full py-5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl shadow-lg font-semibold tracking-wider text-lg",
         onClick: handleComplete,
@@ -360,7 +569,7 @@ function ResultDisplay(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ ResultLoading; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -374,15 +583,15 @@ function ResultLoading(_ref) {
   var testData = _ref.testData,
     onComplete = _ref.onComplete;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
     visibleSteps = _useState2[0],
     setVisibleSteps = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState3, 2),
     showPersonalInfo = _useState4[0],
     setShowPersonalInfo = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState6 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState5, 2),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState5, 2),
     showMBTI = _useState6[0],
     setShowMBTI = _useState6[1];
   var analysisSteps = ['你停下脚步，气味在你身边停留。', '你触碰旧信，记忆从纸页升起。', '你会等人，也更容易让人想念。', '你不想听见什么，你只想「听见静」。', '你还愿意再读一遍，就像香气从未走远。'];
@@ -544,7 +753,7 @@ function ResultLoading(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ ScanLoading; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -558,11 +767,11 @@ function ScanLoading(_ref) {
   var _phases$currentPhase, _phases$currentPhase2, _phases$currentPhase3;
   var onComplete = _ref.onComplete;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
     progress = _useState2[0],
     setProgress = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState3, 2),
     currentPhase = _useState4[0],
     setCurrentPhase = _useState4[1];
 
@@ -671,22 +880,14 @@ function ScanLoading(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ TestChapters; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _chapters_Chapter1__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./chapters/Chapter1 */ "./src/packageB/dev/components/chapters/Chapter1.tsx");
-/* harmony import */ var _chapters_Chapter2__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./chapters/Chapter2 */ "./src/packageB/dev/components/chapters/Chapter2.tsx");
-/* harmony import */ var _chapters_Chapter3__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./chapters/Chapter3 */ "./src/packageB/dev/components/chapters/Chapter3.tsx");
-/* harmony import */ var _chapters_Chapter4__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./chapters/Chapter4 */ "./src/packageB/dev/components/chapters/Chapter4.tsx");
-/* harmony import */ var _chapters_Chapter5__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./chapters/Chapter5 */ "./src/packageB/dev/components/chapters/Chapter5.tsx");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
-
-
-
-
+/* harmony import */ var _chapters__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./chapters */ "./src/packageB/dev/components/chapters/index.ts");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
 
 
 
@@ -696,32 +897,31 @@ function ScanLoading(_ref) {
 function TestChapters(_ref) {
   var testData = _ref.testData,
     onComplete = _ref.onComplete;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState, 2),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(5),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
     currentChapter = _useState2[0],
     setCurrentChapter = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(testData || {}),
-    _useState4 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
     chapterData = _useState4[0],
     setChapterData = _useState4[1];
-  // 动画相关状态
+  // 动画相关状态 
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState6 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState5, 2),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
     isTransitioning = _useState6[0],
     setIsTransitioning = _useState6[1];
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('up'),
-    _useState8 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState7, 2),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState7, 2),
     transitionDirection = _useState8[0],
     setTransitionDirection = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState0 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState9, 2),
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState9, 2),
     nextChapter = _useState0[0],
     setNextChapter = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState10 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState1, 2),
+    _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState1, 2),
     enterActive = _useState10[0],
     setEnterActive = _useState10[1];
-  var chapterNames = ['个人偏好', '使用场景', '香调喜好', '强度偏好', '个性特征'];
   var startTransition = function startTransition(direction, target) {
     if (isTransitioning) return;
     setTransitionDirection(direction);
@@ -740,7 +940,7 @@ function TestChapters(_ref) {
     }, 320);
   };
   var handleChapterComplete = function handleChapterComplete(chapterNumber, data) {
-    var newData = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, chapterData);
+    var newData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, chapterData);
     newData["chapter".concat(chapterNumber)] = data;
     setChapterData(newData);
     if (chapterNumber < 5) {
@@ -765,65 +965,27 @@ function TestChapters(_ref) {
     };
     switch (index) {
       case 1:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter1__WEBPACK_IMPORTED_MODULE_1__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
       case 2:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter2__WEBPACK_IMPORTED_MODULE_2__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter2, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
       case 3:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter3__WEBPACK_IMPORTED_MODULE_3__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter3, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
       case 4:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter4__WEBPACK_IMPORTED_MODULE_4__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter4, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
       case 5:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter5__WEBPACK_IMPORTED_MODULE_5__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter5, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
       default:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_chapters_Chapter1__WEBPACK_IMPORTED_MODULE_1__["default"], (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_8__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
     }
   };
-  var renderPanelByIndex = function renderPanelByIndex(index) {
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-      className: "h-screen flex flex-col",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-        className: "bg-white shadow-sm px-6 py-4",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-          className: "max-w-md mx-auto space-y-3",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-            className: "w-full bg-gray-200 rounded-full h-2 overflow-hidden",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-              className: "h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500 ease-out rounded-full",
-              style: {
-                width: "".concat(index / 5 * 100, "%")
-              }
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Text, {
-            className: "text-center text-sm font-medium text-gray-600",
-            children: [index, " / 5"]
-          })]
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-        className: "bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-6",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-          className: "max-w-md mx-auto",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Text, {
-            className: "text-center text-xl font-bold text-white",
-            children: ["\u7B2C", index, "\u7AE0\uFF1A", chapterNames[index - 1]]
-          })
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-        className: "flex-1 px-6 py-6",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-          className: "max-w-md mx-auto h-full",
-          children: renderChapterByIndex(index)
-        })
-      })]
-    });
-  };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
     className: "relative h-screen overflow-hidden",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
-      className: "h-screen w-full transition-transform duration-300 ease-out transform ".concat(isTransitioning ? transitionDirection === 'up' ? '-translate-y-full' : 'translate-y-full' : 'translate-y-0'),
-      children: renderPanelByIndex(currentChapter)
-    }), isTransitioning && nextChapter !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "h-screen w-full",
+      children: renderChapterByIndex(currentChapter)
+    }), isTransitioning && nextChapter !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
       className: "absolute inset-0 h-screen w-full transition-transform duration-300 ease-out transform ".concat(enterActive ? 'translate-y-0' : transitionDirection === 'up' ? 'translate-y-full' : '-translate-y-full'),
-      children: renderPanelByIndex(nextChapter)
+      children: renderChapterByIndex(nextChapter)
     })]
   });
 }
@@ -839,105 +1001,73 @@ function TestChapters(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ TestEntry; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/components */ "./src/components/index.ts");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/components */ "./src/components/index.ts");
+/* harmony import */ var _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/data/imgUrl */ "./src/data/imgUrl.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
 
 
 
 
-
 function TestEntry(_ref) {
   var onStart = _ref.onStart;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
-    isStarting = _useState2[0],
-    setIsStarting = _useState2[1];
   var handleStart = function handleStart() {
-    setIsStarting(true);
-    setTimeout(function () {
-      onStart();
-    }, 300);
+    onStart();
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "h-screen relative overflow-hidden",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "absolute inset-0",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-400 via-pink-400 to-rose-400 rounded-full blur-3xl opacity-30 animate-pulse"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "absolute top-1s4 right-0 w-80 h-80 bg-gradient-to-bl from-blue-400 via-cyan-400 to-teal-400 rounded-full blur-3xl opacity-30 animate-pulse",
-        style: {
-          animationDelay: '1s'
-        }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "absolute bottom-1s4 left-1s3 w-72 h-72 bg-gradient-to-tr from-yellow-400 via-orange-400 to-red-400 rounded-full blur-3xl opacity-30 animate-pulse",
-        style: {
-          animationDelay: '2s'
-        }
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "relative z-10 flex-1 px-6 py-16",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "max-w-md mx-auto w-full",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "mb-16",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "block text-6xl font-black tracking-tighter text-gray-900 mb-2 transform -rotate-2",
-            children: "\u5B9A\u5236"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "block text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 mb-2 transform rotate-1",
-            children: "\u6211\u7684\u4E13\u5C5E"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "block text-7xl font-black tracking-tighter text-gray-900 transform -rotate-1",
-            children: "\u9999\u6C1B"
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+    className: "h-screen text-white bg-_h623E9C_ flex flex-col relative overflow-hidden",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "absolute  mt-40 inset-0",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Image, {
+        src: _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__.imgUrl.quizBg,
+        mode: "widthFix",
+        className: "absolute top-0 left-0 w-full"
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "flex-1 flex flex-col justify-between relative z-10",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "flex-col flex items-start px-6 py-16 gap-4",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "max-w-md mx-auto w-full",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "block text-5xl font-bold tracking-tighter text-white mb-2 transform -rotate-2",
+            children: "\u4E0D\u505A\u5927\u4F17\u5473"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "block text-xl font-medium tracking-tighter text-white mb-2 transform -rotate-2",
+            children: "\u53EA\u8981\u4F60\u7684\u4E13\u5C5E\u6C14\u606F"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-          className: "block text-xl text-gray-600 mb-12 leading-relaxed transform rotate-1 font-medium",
-          children: "AI \u5B9A\u5236\u4F60\u7684\u4E13\u5C5E\u9999\u6C34"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "space-y-4 mb-16",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "flex items-center space-x-3 bg-whites80 rounded-2xl px-6 py-4 border border-whites40  transform rotate-1",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-2xl",
-              children: "\u26A1"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-lg font-semibold text-gray-800",
-              children: "30s\u5FEB\u901F\u6D4B\u8BD5"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "flex items-center space-x-3 bg-whites80 rounded-2xl px-6 py-4 border border-whites40  transform -rotate-1 ml-8",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-2xl",
-              children: "\uD83C\uDFAF"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-lg font-semibold text-gray-800",
-              children: "\u7EBF\u4E0B\u5FEB\u901F\u4F53\u9A8C\u55B7\u9999"
-            })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "max-w-md flex flex-col gap-1 mx-auto w-full",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "block text-base font-medium tracking-tighter text-white",
+            children: "\xB7 \u51E0\u4E2A\u76F4\u89C9\u95EE\u9898"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "block text-base font-medium tracking-tighter text-white",
+            children: "\xB7 AI\u8BFB\u51FA\u4F60\u7684\u9999\u6C34\u5BC6\u7801"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+            className: "block text-base font-medium tracking-tighter text-white ",
+            children: "\xB7 \u4E2A\u6027\u9999\u8C03\uFF0C\u5373\u53EF\u751F\u6210"
           })]
         })]
-      })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "relative z-10 px-6 py-10 bg-whites60 backdrop-blur-md border-t border-whites30",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "max-w-md mx-auto w-full",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "relative",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
-            className: "relative w-full h-16 rounded-3xl font-black text-xl tracking-wide transition-all duration-500 shadow-2xl transform hovercscale-105 activecscale-95 border-2 border-whites20 ".concat(isStarting ? 'bg-gray-300 text-gray-700 shadow-none border-gray-300' : 'bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 text-white shadow-_0_10px_30px_rgbay168b85b247b0d3y_ hovercshadow-_0_15px_40px_rgbay168b85b247b0d5y_ hovercfrom-purple-500 hovercvia-pink-500 hovercto-rose-500 activecfrom-purple-700 activecvia-pink-700 activecto-rose-700'),
-            onClick: handleStart,
-            disabled: isStarting,
-            children: isStarting ? '启动中…' : '🚀 开始定制'
-          }), !isStarting && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "absolute -bottom-2 left-1s2 transform -translate-x-1s2 w-16 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full animate-pulse opacity-70"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "px-6 py-10",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+          className: "max-w-md mx-auto w-full",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "relative",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_components__WEBPACK_IMPORTED_MODULE_0__.Button, {
+              size: "lg",
+              className: "bg-white text-_h623E9C_ rounded-full",
+              onClick: handleStart,
+              children: "\u6D4B\u51FA\u6211\u7684\u9999\u8C03"
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+            className: "text-center text-sm text-white mt-4",
+            children: "30\u79D2\uFF0C\u627E\u5230\u4F60\u7684\u72EC\u4E00\u65E0\u4E8C"
           })]
         })
-      })
+      })]
     })]
   });
 }
@@ -953,13 +1083,15 @@ function TestEntry(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter1; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/data/imgUrl */ "./src/data/imgUrl.ts");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+
 
 
 
@@ -967,53 +1099,76 @@ function TestEntry(_ref) {
 
 var question = {
   id: 1,
-  title: '您更喜欢哪种类型的香氛？',
-  options: ['清新淡雅', '浓郁持久', '甜美可爱', '成熟稳重']
+  title: '今天的心情更像哪个季节?',
+  options: [{
+    name: '春',
+    description: '万物复苏,唤醒感官',
+    image: _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__.chapter1Img.chun
+  }, {
+    name: '夏',
+    description: '明亮热烈,阳光洒落肌肤',
+    image: _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__.chapter1Img.xia
+  }, {
+    name: '秋',
+    description: '风吹落叶般静谧温柔',
+    image: _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__.chapter1Img.qiu
+  }, {
+    name: '冬',
+    description: '初雪覆盖天地',
+    image: _data_imgUrl__WEBPACK_IMPORTED_MODULE_1__.chapter1Img.dong
+  }]
 };
 function Chapter1(_ref) {
   var onComplete = _ref.onComplete,
-    onBack = _ref.onBack,
     data = _ref.data;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
     selectedAnswer = _useState2[0],
     setSelectedAnswer = _useState2[1];
   var handleAnswer = function handleAnswer(optionIndex) {
     setSelectedAnswer(optionIndex);
     // 直接完成章节
-    onComplete((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__["default"])({}, question.id, optionIndex));
+    onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, question.id, optionIndex));
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "space-y-8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto",
-        children: "\u95EE\u9898 1 / 1"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-xl font-bold text-gray-800 leading-relaxed",
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+    className: "space-y-8 ",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "space-y-4 flex flex-col items-start",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        className: "text-center text-sm font-medium text-black",
+        children: "1/5"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        className: "text-center text-2xl font-bold text-black leading-relaxed",
         children: question.title
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "grid grid-cols-2 gap-4",
       children: question.options.map(function (option, index) {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          className: "w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ".concat(selectedAnswer === index ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-200 bg-white hovercborder-purple-300 hovercshadow-md'),
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "relative h-48 rounded-t-full overflow-hidden transition-all duration-300",
           onClick: function onClick() {
             return handleAnswer(index);
           },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-lg font-medium ".concat(selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'),
-            children: option
-          })
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Image, {
+            src: option.image,
+            className: "absolute inset-0 w-full h-full object-cover blur-sm",
+            mode: "aspectFill"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute inset-0 bg-black bg-opacity-30"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute inset-0 flex flex-col justify-between p-2",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "flex-1 flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-4xl font-bold text-white",
+                children: option.name
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+              className: "text-xs text-center text-white leading-relaxed",
+              children: option.description
+            })]
+          })]
         }, index);
-      })
-    }), onBack && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex justify-center pt-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-        className: "px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hovercbg-gray-200 transition-colors",
-        onClick: onBack,
-        children: "\u8FD4\u56DE"
       })
     })]
   });
@@ -1030,68 +1185,266 @@ function Chapter1(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter2; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ChapterContain__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+
 
 
 
 
 
 var question = {
-  id: 1,
-  title: '您最常使用香氛的场景是？',
-  options: ['办公室工作', '约会社交', '运动健身', '居家休闲']
+  id: 2,
+  title: '你理想中的香气更偏向：',
+  options: {
+    left: '内敛柔和',
+    right: '浓烈张扬'
+  }
 };
 function Chapter2(_ref) {
   var onComplete = _ref.onComplete,
-    onBack = _ref.onBack,
     data = _ref.data;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
-    selectedAnswer = _useState2[0],
-    setSelectedAnswer = _useState2[1];
-  var handleAnswer = function handleAnswer(optionIndex) {
-    setSelectedAnswer(optionIndex);
-    // 直接完成章节
-    onComplete((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__["default"])({}, question.id, optionIndex));
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || 0),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
+    sliderValue = _useState2[0],
+    setSliderValue = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
+    isDragging = _useState4[0],
+    setIsDragging = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
+    swipeStartY = _useState6[0],
+    setSwipeStartY = _useState6[1];
+
+  // 根据滑块值计算背景颜色 - 更鲜明的颜色变化
+  var getBackgroundColor = function getBackgroundColor() {
+    var leftColor = {
+      r: 59,
+      g: 130,
+      b: 246
+    }; // 更深的蓝色
+    var rightColor = {
+      r: 236,
+      g: 72,
+      b: 153
+    }; // 更鲜艳的粉色
+
+    var r = Math.round(leftColor.r + (rightColor.r - leftColor.r) * (sliderValue / 100));
+    var g = Math.round(leftColor.g + (rightColor.g - leftColor.g) * (sliderValue / 100));
+    var b = Math.round(leftColor.b + (rightColor.b - leftColor.b) * (sliderValue / 100));
+    return "rgba(".concat(r, ", ").concat(g, ", ").concat(b, ", 0.25)");
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "space-y-8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto",
-        children: "\u95EE\u9898 1 / 1"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-xl font-bold text-gray-800 leading-relaxed",
+  var getBorderColor = function getBorderColor() {
+    var leftColor = {
+      r: 59,
+      g: 130,
+      b: 246
+    }; // 更深的蓝色
+    var rightColor = {
+      r: 236,
+      g: 72,
+      b: 153
+    }; // 更鲜艳的粉色
+
+    var r = Math.round(leftColor.r + (rightColor.r - leftColor.r) * (sliderValue / 100));
+    var g = Math.round(leftColor.g + (rightColor.g - leftColor.g) * (sliderValue / 100));
+    var b = Math.round(leftColor.b + (rightColor.b - leftColor.b) * (sliderValue / 100));
+    return "rgba(".concat(r, ", ").concat(g, ", ").concat(b, ", 0.6)");
+  };
+  var handleSliderChange = function handleSliderChange(value) {
+    setSliderValue(value);
+  };
+  var handleTouchStart = function handleTouchStart(e) {
+    setIsDragging(true);
+    updateSliderValue(e);
+  };
+  var handleTouchMove = function handleTouchMove(e) {
+    if (isDragging) {
+      updateSliderValue(e);
+    }
+  };
+  var handleTouchEnd = function handleTouchEnd() {
+    setIsDragging(false);
+  };
+  var handleSwipeStart = function handleSwipeStart(e) {
+    var _e$touches;
+    var touch = ((_e$touches = e.touches) === null || _e$touches === void 0 ? void 0 : _e$touches[0]) || e.detail;
+    if (touch) {
+      setSwipeStartY(touch.clientY || touch.y);
+    }
+  };
+  var handleSwipeMove = function handleSwipeMove(e) {
+    if (swipeStartY !== null) {
+      var _e$touches2;
+      var touch = ((_e$touches2 = e.touches) === null || _e$touches2 === void 0 ? void 0 : _e$touches2[0]) || e.detail;
+      if (touch) {
+        var currentY = touch.clientY || touch.y;
+        var deltaY = currentY - swipeStartY;
+
+        // 向上滑动超过50px时触发下一题
+        if (deltaY < -50) {
+          handleNextQuestion();
+        }
+      }
+    }
+  };
+  var handleSwipeEnd = function handleSwipeEnd() {
+    setSwipeStartY(null);
+  };
+  var handleNextQuestion = function handleNextQuestion() {
+    // 完成当前章节并进入下一题
+    onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, question.id, sliderValue));
+  };
+  var updateSliderValue = function updateSliderValue(e) {
+    var _e$touches3;
+    var touch = ((_e$touches3 = e.touches) === null || _e$touches3 === void 0 ? void 0 : _e$touches3[0]) || e.detail;
+    if (touch) {
+      var _e$currentTarget$getB, _e$currentTarget;
+      var rect = ((_e$currentTarget$getB = (_e$currentTarget = e.currentTarget).getBoundingClientRect) === null || _e$currentTarget$getB === void 0 ? void 0 : _e$currentTarget$getB.call(_e$currentTarget)) || {
+        left: 0,
+        width: 300
+      };
+      var clickX = (touch.clientX || touch.x) - rect.left;
+      // 考虑手柄半径，调整计算范围
+      var handleRadius = 7; // 手柄半径（w-14 = 56px，半径 = 28px，但这里用7px作为计算偏移）
+      var adjustedWidth = rect.width - handleRadius * 2;
+      var adjustedClickX = Math.max(handleRadius, Math.min(rect.width - handleRadius, clickX));
+      var percentage = (adjustedClickX - handleRadius) / adjustedWidth * 100;
+      var newValue = Math.max(0, Math.min(100, percentage));
+      handleSliderChange(newValue);
+    }
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_ChapterContain__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    className: "relative overflow-hidden",
+    onTouchStart: handleSwipeStart,
+    onTouchMove: handleSwipeMove,
+    onTouchEnd: handleSwipeEnd,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "absolute inset-0 pointer-events-none",
+      style: {
+        zIndex: 0
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute -top-20 -right-20 w-80 h-80 rounded-full blur-xl",
+        style: {
+          background: getBackgroundColor(),
+          border: "1px solid ".concat(getBorderColor()),
+          backdropFilter: 'blur(20px)'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute top-1s3 -left-16 w-48 h-48 rounded-full blur-lg",
+        style: {
+          background: getBackgroundColor(),
+          border: "1px solid ".concat(getBorderColor()),
+          backdropFilter: 'blur(15px)'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute bottom-1s4 right-1s4 w-32 h-32 rounded-full blur-md",
+        style: {
+          background: getBackgroundColor(),
+          border: "1px solid ".concat(getBorderColor()),
+          backdropFilter: 'blur(10px)'
+        }
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "space-y-4 flex flex-col items-start relative",
+      style: {
+        zIndex: 1
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        className: "text-center text-sm font-medium text-black",
+        children: "2/5"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        className: "text-center text-3xl font-bold text-black leading-relaxed",
         children: question.title
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: question.options.map(function (option, index) {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          className: "w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ".concat(selectedAnswer === index ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-200 bg-white hovercborder-purple-300 hovercshadow-md'),
-          onClick: function onClick() {
-            return handleAnswer(index);
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "flex-1 flex flex-col justify-center items-center px-4 relative",
+      style: {
+        zIndex: 1
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "relative w-full max-w-xs",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "w-full h-16 opacity-80 border-2 shadow-xl border-white border-solid rounded-full relative overflow-hidden",
+          style: {
+            background: "linear-gradient(135deg, ".concat(getBackgroundColor(), " 0%, rgba(196, 181, 253, 0.4) 50%, ").concat(getBackgroundColor(), " 100%)"),
+            backdropFilter: 'blur(20px)',
+            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
           },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-lg font-medium ".concat(selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'),
-            children: option
-          })
-        }, index);
-      })
-    }), onBack && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex justify-center pt-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-        className: "px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hovercbg-gray-200 transition-colors",
-        onClick: onBack,
-        children: "\u8FD4\u56DE"
-      })
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute inset-0 opacity-30",
+            style: {
+              background: 'radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%)'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute top-0 left-0 w-full h-1s2 rounded-t-full opacity-20",
+            style: {
+              background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent)'
+            }
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "absolute top-1s2 transform -translate-y-1s2 w-14 h-14 rounded-full",
+          style: {
+            left: "calc(".concat(sliderValue / 100 * 100, "% - 7px)"),
+            transform: 'translateY(-50%)',
+            background: isDragging ? 'linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.95) 100%)' : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%)',
+            backdropFilter: 'blur(15px)',
+            border: '3px solid rgba(255, 255, 255, 0.5)',
+            boxShadow: isDragging ? '0 8px 30px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.3)' : '0 6px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 15px rgba(255, 255, 255, 0.2)'
+          },
+          onTouchStart: handleTouchStart,
+          onTouchMove: handleTouchMove,
+          onTouchEnd: handleTouchEnd,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute top-2 left-2 w-4 h-4 rounded-full opacity-70",
+            style: {
+              background: 'radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%)'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute top-1s2 left-1s2 transform -translate-x-1s2 -translate-y-1s2 w-6 h-6 rounded-full opacity-30",
+            style: {
+              background: "radial-gradient(circle, ".concat(getBorderColor(), " 0%, transparent 70%)")
+            }
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "absolute inset-0",
+          onTouchStart: handleTouchStart,
+          onTouchMove: handleTouchMove,
+          onTouchEnd: handleTouchEnd
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "flex justify-between w-full max-w-xs mt-2 px-2",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          className: "text-lg text-black font-medium",
+          children: question.options.left
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          className: "text-lg text-black font-medium",
+          children: question.options.right
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "flex flex-col items-center pb-8 relative",
+      style: {
+        zIndex: 1
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+        className: "text-base text-black",
+        children: "\u5411\u4E0A\u6ED1\u52A8\u7EE7\u7EED"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "flex flex-col items-center space-y-1 animate-bounce",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          className: "text-2xl text-black",
+          children: "\u2191"
+        })
+      })]
     })]
   });
 }
@@ -1107,67 +1460,103 @@ function Chapter2(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter3; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ChapterContain__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
+/* harmony import */ var _data_imgUrl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/data/imgUrl */ "./src/data/imgUrl.ts");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
 
 
 
 
 
 var question = {
-  id: 1,
-  title: '您最喜欢哪种香调？',
-  options: ['花香调', '果香调', '木质调', '海洋调']
+  id: 3,
+  title: '来到了湖边,你看到一只天鹅你认为它:',
+  options: ['孤独', '自由']
 };
 function Chapter3(_ref) {
   var onComplete = _ref.onComplete,
-    onBack = _ref.onBack,
     data = _ref.data;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
     selectedAnswer = _useState2[0],
     setSelectedAnswer = _useState2[1];
   var handleAnswer = function handleAnswer(optionIndex) {
     setSelectedAnswer(optionIndex);
     // 直接完成章节
-    onComplete((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__["default"])({}, question.id, optionIndex));
+    onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, question.id, optionIndex));
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "space-y-8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto",
-        children: "\u95EE\u9898 1 / 1"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-xl font-bold text-gray-800 leading-relaxed",
-        children: question.title
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_ChapterContain__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    className: "relative overflow-hidden",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "absolute inset-0",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Image, {
+        src: _data_imgUrl__WEBPACK_IMPORTED_MODULE_2__.chapter1Img.chapter3,
+        className: "w-full h-full object-cover",
+        mode: "aspectFill"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+        className: "absolute inset-0 bg-black bg-opacity-40"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: question.options.map(function (option, index) {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          className: "w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ".concat(selectedAnswer === index ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-200 bg-white hovercborder-purple-300 hovercshadow-md'),
-          onClick: function onClick() {
-            return handleAnswer(index);
-          },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-lg font-medium ".concat(selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'),
-            children: option
-          })
-        }, index);
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "relative z-10 pt-8 pl-6",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+        className: "text-sm font-medium text-white",
+        children: "3/5"
       })
-    }), onBack && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex justify-center pt-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-        className: "px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hovercbg-gray-200 transition-colors",
-        onClick: onBack,
-        children: "\u8FD4\u56DE"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "flex flex-col justify-center relative z-10 px-6",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+        className: "text-center mb-16",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+          className: "text-white text-3xl font-light leading-relaxed",
+          children: "\u6765\u5230\u4E86\u6E56\u8FB9"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+          className: "text-white text-3xl font-light leading-relaxed block mt-3",
+          children: "\u4F60\u770B\u5230\u4E00\u53EA\u5929\u9E45"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+          className: "text-white text-2xl font-medium leading-relaxed block mt-6",
+          children: "\u4F60\u8BA4\u4E3A\u5B83..."
+        })]
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "relative mt-auto z-10 px-6 pb-16",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+        className: "flex gap-4",
+        children: question.options.map(function (option, index) {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Button, {
+            className: "w-full py-4 rounded-2xl transition-all duration-300 text-center relative overflow-hidden",
+            style: {
+              background: selectedAnswer === index ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.18)',
+              border: '1px solid rgba(255, 255, 255, 0.4)',
+              backdropFilter: 'blur(15px)',
+              boxShadow: selectedAnswer === index ? '0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5)' : '0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
+            },
+            onClick: function onClick() {
+              return handleAnswer(index);
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+              className: "absolute top-0 left-0 w-full h-1s2 rounded-t-2xl opacity-40",
+              style: {
+                background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent)'
+              }
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
+              className: "text-xl font-semibold relative z-10 ".concat(selectedAnswer === index ? 'text-white' : 'text-white'),
+              children: option
+            })]
+          }, index);
+        })
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "flex justify-center pb-4 relative z-10",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+        className: "w-8 h-1 bg-white bg-opacity-60 rounded-full"
       })
     })]
   });
@@ -1184,67 +1573,171 @@ function Chapter3(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter4; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _ChapterContain__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
+/* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/components */ "./src/components/index.ts");
+/* harmony import */ var _components_CloudShape__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/components/CloudShape */ "./src/components/CloudShape.tsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
 
 
 
 
 
 var question = {
-  id: 1,
-  title: '您希望香氛的强度如何？',
-  options: ['清淡自然', '适中舒适', '明显持久', '浓郁强烈']
+  id: 4,
+  title: '凭直觉，选三个词',
+  subtitle: '让我为你写一首诗',
+  words: ['花园', '街灯', '夏日', '星空', '丝绒', '钟楼', '旷野', '荧幕', '群鸟', '雪原', '晨雾', '草原', '海洋', '云端', '锦缎', '白马', '战鼓', '极光']
 };
+
+// 为每个词汇定义不同的颜色
+var wordColors = [
+// 第一行：4个 - 温暖色调
+'#FFB3BA', '#FFDFBA', '#FFFFBA', '#BAFFC9',
+// 第二行：3个 - 柔和色调
+'#BAE1FF', '#FFB3D9', '#E8BAFF',
+// 第三行：4个 - 清新色调
+'#B3FFB3', '#FFE4B3', '#B3E6FF', '#F0B3FF',
+// 第四行：3个 - 深沉色调
+'#D4B3FF', '#B3D4FF', '#FFB3B3'];
 function Chapter4(_ref) {
   var onComplete = _ref.onComplete,
-    onBack = _ref.onBack,
     data = _ref.data;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
-    selectedAnswer = _useState2[0],
-    setSelectedAnswer = _useState2[1];
-  var handleAnswer = function handleAnswer(optionIndex) {
-    setSelectedAnswer(optionIndex);
-    // 直接完成章节
-    onComplete((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__["default"])({}, question.id, optionIndex));
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || []),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_5__["default"])(_useState, 2),
+    selectedWords = _useState2[0],
+    setSelectedWords = _useState2[1];
+  var handleWordSelect = function handleWordSelect(word) {
+    if (selectedWords.includes(word)) {
+      // 如果已选中，则取消选择
+      setSelectedWords(selectedWords.filter(function (w) {
+        return w !== word;
+      }));
+    } else if (selectedWords.length < 3) {
+      // 如果未选中且未满3个，则添加
+      setSelectedWords([].concat((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(selectedWords), [word]));
+    }
+    // 如果已满3个且点击的是新词，则忽略
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "space-y-8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto",
-        children: "\u95EE\u9898 1 / 1"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-xl font-bold text-gray-800 leading-relaxed",
+  var handleComplete = function handleComplete() {
+    if (selectedWords.length === 3) {
+      onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, question.id, selectedWords));
+    }
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_ChapterContain__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    className: "bg-white",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+      className: "flex flex-col items-start relative",
+      style: {
+        zIndex: 1
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        className: "text-center text-sm font-medium text-black",
+        children: "4/5"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        className: "text-4xl font-bold text-black leading-relaxed",
         children: question.title
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+        className: "text-base text-gray-600 block mt-2",
+        children: question.subtitle
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: question.options.map(function (option, index) {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          className: "w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ".concat(selectedAnswer === index ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-200 bg-white hovercborder-purple-300 hovercshadow-md'),
-          onClick: function onClick() {
-            return handleAnswer(index);
-          },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-lg font-medium ".concat(selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'),
-            children: option
-          })
-        }, index);
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+      className: "flex-1 px-4",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+        className: "flex flex-col gap-2",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "flex flex-col gap-1 mt-10",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex justify-center gap-2",
+            children: question.words.slice(0, 4).map(function (word, index) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "transition-all duration-300 text-center relative cursor-pointer w-20 h-20",
+                onClick: function onClick() {
+                  return handleWordSelect(word);
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_CloudShape__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                  width: 80,
+                  height: 80,
+                  textColor: selectedWords.includes(word) ? '#7C3AED' : '#374151',
+                  color: selectedWords.includes(word) ? wordColors[index] : '#E2E8F0',
+                  className: "w-full h-full",
+                  children: word
+                })
+              }, index);
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex justify-center gap-2",
+            children: question.words.slice(4, 7).map(function (word, index) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "transition-all duration-300 text-center relative cursor-pointer w-20 h-20",
+                onClick: function onClick() {
+                  return handleWordSelect(word);
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_CloudShape__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                  width: 80,
+                  height: 80,
+                  textColor: selectedWords.includes(word) ? '#7C3AED' : '#374151',
+                  color: selectedWords.includes(word) ? wordColors[index + 4] : '#E2E8F0',
+                  className: "w-full h-full",
+                  children: word
+                })
+              }, index + 4);
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex justify-center gap-2",
+            children: question.words.slice(7, 11).map(function (word, index) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "transition-all duration-300 text-center relative cursor-pointer w-20 h-20",
+                onClick: function onClick() {
+                  return handleWordSelect(word);
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_CloudShape__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                  width: 80,
+                  height: 80,
+                  textColor: selectedWords.includes(word) ? '#7C3AED' : '#374151',
+                  color: selectedWords.includes(word) ? wordColors[index + 7] : '#E2E8F0',
+                  className: "w-full h-full",
+                  children: word
+                })
+              }, index + 7);
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex justify-center gap-2",
+            children: question.words.slice(11, 14).map(function (word, index) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "transition-all duration-300 text-center relative cursor-pointer w-20 h-20",
+                onClick: function onClick() {
+                  return handleWordSelect(word);
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_components_CloudShape__WEBPACK_IMPORTED_MODULE_3__["default"], {
+                  width: 80,
+                  height: 80,
+                  textColor: selectedWords.includes(word) ? '#7C3AED' : '#374151',
+                  color: selectedWords.includes(word) ? wordColors[index + 11] : '#E2E8F0',
+                  className: "w-full h-full",
+                  children: word
+                })
+              }, index + 11);
+            })
+          })]
+        })
       })
-    }), onBack && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex justify-center pt-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-        className: "px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hovercbg-gray-200 transition-colors",
-        onClick: onBack,
-        children: "\u8FD4\u56DE"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+      className: "px-4 pb-6",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+        onClick: handleComplete,
+        disabled: selectedWords.length !== 3,
+        children: ["\u9009\u597D\u4E86 (", selectedWords.length, "/3)"]
       })
     })]
   });
@@ -1261,71 +1754,373 @@ function Chapter4(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter5; }
 /* harmony export */ });
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _ChapterContain__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+
+
+
+// 音频波形组件
+var AudioWaveform = function AudioWaveform(_ref) {
+  var isPlaying = _ref.isPlaying,
+    onClick = _ref.onClick;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
+    bars = _useState2[0],
+    setBars = _useState2[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (isPlaying) {
+      // 生成随机波形数据
+      var generateBars = function generateBars() {
+        var newBars = Array.from({
+          length: 20
+        }, function () {
+          return Math.random() * 0.8 + 0.2;
+        });
+        setBars(newBars);
+      };
+      generateBars();
+      var interval = setInterval(generateBars, 200);
+      return function () {
+        return clearInterval(interval);
+      };
+    } else {
+      // 停止时显示静态波形
+      setBars(Array.from({
+        length: 20
+      }, function () {
+        return 0.3;
+      }));
+    }
+  }, [isPlaying]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+    className: "flex items-center justify-center space-x-1 cursor-pointer hovercopacity-80 transition-opacity duration-300",
+    onClick: onClick,
+    children: bars.map(function (height, index) {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "bg-gray-400 rounded-full transition-all duration-200 ".concat(isPlaying ? 'animate-pulse' : ''),
+        style: {
+          width: '3px',
+          height: "".concat(height * 40, "px"),
+          opacity: isPlaying ? 0.8 : 0.4
+        }
+      }, index);
+    })
+  });
+};
+var question = {
+  id: 1,
+  title: '选择你感受到的画面',
+  subtitle: '闭上眼睛，感受音乐带来的画面',
+  options: [{
+    text: '清晨的乡间小路',
+    image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/options/img1.png'
+  }, {
+    text: '夏日湖畔的午后',
+    image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/options/img2.png'
+  }, {
+    text: '傍晚的街角小店',
+    image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/options/img3.png'
+  }]
+};
+function Chapter5(_ref2) {
+  var onComplete = _ref2.onComplete,
+    data = _ref2.data;
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState3, 2),
+    selectedAnswer = _useState4[0],
+    setSelectedAnswer = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState5, 2),
+    isPlaying = _useState6[0],
+    setIsPlaying = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState7, 2),
+    audioContext = _useState8[0],
+    setAudioContext = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState9, 2),
+    isSubmitting = _useState0[0],
+    setIsSubmitting = _useState0[1];
+
+  // 初始化音频上下文并自动播放
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    // 使用Taro的音频API
+    var audio = _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().createInnerAudioContext();
+
+    // 确保使用HTTPS协议
+    var audioUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/audio/%E4%B9%85%E7%9F%B3%E8%AD%B2%20-%20Summer.mp3';
+    audio.src = audioUrl;
+    audio.loop = true;
+    audio.volume = 0.7;
+
+    // 添加加载状态监听
+    audio.onCanplay(function () {
+      console.log('音频加载完成，开始播放');
+      // 自动播放音乐
+      audio.play();
+      setIsPlaying(true);
+    });
+    audio.onPlay(function () {
+      console.log('音频开始播放');
+      setIsPlaying(true);
+    });
+    audio.onPause(function () {
+      console.log('音频暂停');
+      setIsPlaying(false);
+    });
+    audio.onStop(function () {
+      console.log('音频停止');
+      setIsPlaying(false);
+    });
+    audio.onError(function (res) {
+      console.error('音频播放错误:', res);
+      console.error('错误详情:', res.errMsg);
+      setIsPlaying(false);
+
+      // 尝试使用备用音频源
+      if (res.errMsg && res.errMsg.includes('404')) {
+        console.log('尝试使用备用音频源...');
+        // 这里可以添加备用音频URL
+      }
+    });
+
+    // 添加加载进度监听
+    audio.onWaiting(function () {
+      console.log('音频加载中...');
+    });
+    setAudioContext(audio);
+
+    // 清理函数
+    return function () {
+      if (audio) {
+        audio.destroy();
+      }
+    };
+  }, []);
+  var handlePlayMusic = function handlePlayMusic() {
+    if (audioContext) {
+      if (isPlaying) {
+        audioContext.pause();
+      } else {
+        audioContext.play();
+      }
+    }
+  };
+  var handleAnswer = function handleAnswer(optionIndex) {
+    // 防止重复点击
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setSelectedAnswer(optionIndex);
+
+    // 停止音乐播放
+    if (audioContext && isPlaying) {
+      audioContext.pause();
+    }
+
+    // 延迟跳转，让用户看到选中效果
+    setTimeout(function () {
+      onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_6__["default"])({}, question.id, optionIndex));
+    }, 800);
+  };
+
+  // 组件卸载时清理音频
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    return function () {
+      if (audioContext) {
+        audioContext.destroy();
+      }
+    };
+  }, [audioContext]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ChapterContain__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    className: "bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "max-w-md mx-auto space-y-8",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "space-y-4 flex flex-col items-start relative",
+        style: {
+          zIndex: 1
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "w-full flex justify-between items-center",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            className: "text-center text-sm font-medium text-black",
+            children: "5/5"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "flex items-center space-x-3",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "w-24 h-8 flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(AudioWaveform, {
+                isPlaying: isPlaying,
+                onClick: handlePlayMusic
+              })
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+          className: "text-center text-3xl font-bold text-black leading-relaxed",
+          children: question.title
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "flex flex-col items-center space-y-8",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex justify-center",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "relative w-32 h-32 rounded-full overflow-hidden transition-all duration-700 transform cursor-pointer ".concat(isSubmitting && selectedAnswer === 0 ? 'ring-4 ring-purple-500 ring-opacity-70 shadow-2xl scale-125 animate-pulse' : selectedAnswer === 0 ? 'ring-4 ring-purple-500 ring-opacity-50 shadow-2xl scale-110' : 'ring-2 ring-gray-200 hovercring-purple-300 hovercshadow-xl hovercscale-110', " ").concat(isSubmitting && selectedAnswer !== 0 ? 'opacity-50 scale-95' : ''),
+            onClick: function onClick() {
+              return handleAnswer(0);
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Image, {
+              src: question.options[0].image,
+              className: "absolute inset-0 w-full h-full object-cover",
+              mode: "aspectFill"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-t from-blacks70 via-blacks20 to-transparent"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 flex flex-col justify-end p-4",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-center text-sm font-bold text-white leading-tight",
+                children: question.options[0].text
+              })
+            }), selectedAnswer === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute top-2 right-2 w-6 h-6 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg border border-white transition-all duration-500 ".concat(isSubmitting ? 'scale-125 animate-bounce' : ''),
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-white text-xs font-bold",
+                children: "\u2713"
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-r from-purple-500s20 to-blue-500s20 opacity-0 hovercopacity-100 transition-all duration-300"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex justify-center space-x-12",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "relative w-32 h-32 rounded-full overflow-hidden transition-all duration-700 transform cursor-pointer ".concat(isSubmitting && selectedAnswer === 1 ? 'ring-4 ring-purple-500 ring-opacity-70 shadow-2xl scale-125 animate-pulse' : selectedAnswer === 1 ? 'ring-4 ring-purple-500 ring-opacity-50 shadow-2xl scale-110' : 'ring-2 ring-gray-200 hovercring-purple-300 hovercshadow-xl hovercscale-110', " ").concat(isSubmitting && selectedAnswer !== 1 ? 'opacity-50 scale-95' : ''),
+            onClick: function onClick() {
+              return handleAnswer(1);
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Image, {
+              src: question.options[1].image,
+              className: "absolute inset-0 w-full h-full object-cover",
+              mode: "aspectFill"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-t from-blacks70 via-blacks20 to-transparent"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 flex flex-col justify-end p-4",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-center text-sm font-bold text-white leading-tight",
+                children: question.options[1].text
+              })
+            }), selectedAnswer === 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute top-2 right-2 w-6 h-6 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg border border-white transition-all duration-500 ".concat(isSubmitting ? 'scale-125 animate-bounce' : ''),
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-white text-xs font-bold",
+                children: "\u2713"
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-r from-purple-500s20 to-blue-500s20 opacity-0 hovercopacity-100 transition-all duration-300"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "relative w-32 h-32 rounded-full overflow-hidden transition-all duration-700 transform cursor-pointer ".concat(isSubmitting && selectedAnswer === 2 ? 'ring-4 ring-purple-500 ring-opacity-70 shadow-2xl scale-125 animate-pulse' : selectedAnswer === 2 ? 'ring-4 ring-purple-500 ring-opacity-50 shadow-2xl scale-110' : 'ring-2 ring-gray-200 hovercring-purple-300 hovercshadow-xl hovercscale-110', " ").concat(isSubmitting && selectedAnswer !== 2 ? 'opacity-50 scale-95' : ''),
+            onClick: function onClick() {
+              return handleAnswer(2);
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Image, {
+              src: question.options[2].image,
+              className: "absolute inset-0 w-full h-full object-cover",
+              mode: "aspectFill"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-t from-blacks70 via-blacks20 to-transparent"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 flex flex-col justify-end p-4",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-center text-sm font-bold text-white leading-tight",
+                children: question.options[2].text
+              })
+            }), selectedAnswer === 2 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute top-2 right-2 w-6 h-6 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg border border-white transition-all duration-500 ".concat(isSubmitting ? 'scale-125 animate-bounce' : ''),
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+                className: "text-white text-xs font-bold",
+                children: "\u2713"
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+              className: "absolute inset-0 bg-gradient-to-r from-purple-500s20 to-blue-500s20 opacity-0 hovercopacity-100 transition-all duration-300"
+            })]
+          })]
+        })]
+      })]
+    })
+  });
+}
+
+/***/ }),
+
+/***/ "./src/packageB/dev/components/chapters/ChapterContain.tsx":
+/*!*****************************************************************!*\
+  !*** ./src/packageB/dev/components/chapters/ChapterContain.tsx ***!
+  \*****************************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ ChapterContain; }
+/* harmony export */ });
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _actions_util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/actions/util */ "./src/actions/util.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
 
 
 
-
-
-var question = {
-  id: 1,
-  title: '您认为自己的性格更偏向？',
-  options: ['内向安静', '外向活泼', '理性冷静', '感性浪漫']
-};
-function Chapter5(_ref) {
-  var onComplete = _ref.onComplete,
-    onBack = _ref.onBack,
-    data = _ref.data;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(data || null),
-    _useState2 = (0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
-    selectedAnswer = _useState2[0],
-    setSelectedAnswer = _useState2[1];
-  var handleAnswer = function handleAnswer(optionIndex) {
-    setSelectedAnswer(optionIndex);
-    // 直接完成章节
-    onComplete((0,_Users_mac_Desktop_test_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_3__["default"])({}, question.id, optionIndex));
-  };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-    className: "space-y-8",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto",
-        children: "\u95EE\u9898 1 / 1"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-        className: "text-center text-xl font-bold text-gray-800 leading-relaxed",
-        children: question.title
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "space-y-4",
-      children: question.options.map(function (option, index) {
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-          className: "w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ".concat(selectedAnswer === index ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-200 bg-white hovercborder-purple-300 hovercshadow-md'),
-          onClick: function onClick() {
-            return handleAnswer(index);
-          },
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-lg font-medium ".concat(selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'),
-            children: option
-          })
-        }, index);
-      })
-    }), onBack && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex justify-center pt-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-        className: "px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hovercbg-gray-200 transition-colors",
-        onClick: onBack,
-        children: "\u8FD4\u56DE"
-      })
-    })]
+function ChapterContain(_ref) {
+  var children = _ref.children,
+    className = _ref.className,
+    onTouchStart = _ref.onTouchStart,
+    onTouchMove = _ref.onTouchMove,
+    onTouchEnd = _ref.onTouchEnd;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_2__.View, {
+    className: (0,_actions_util__WEBPACK_IMPORTED_MODULE_0__.cn)("h-screen px-6 pt-40 flex flex-col", className),
+    onTouchStart: onTouchStart,
+    onTouchMove: onTouchMove,
+    onTouchEnd: onTouchEnd,
+    children: children
   });
 }
+
+/***/ }),
+
+/***/ "./src/packageB/dev/components/chapters/index.ts":
+/*!*******************************************************!*\
+  !*** ./src/packageB/dev/components/chapters/index.ts ***!
+  \*******************************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Chapter1": function() { return /* reexport safe */ _Chapter1__WEBPACK_IMPORTED_MODULE_0__["default"]; },
+/* harmony export */   "Chapter2": function() { return /* reexport safe */ _Chapter2__WEBPACK_IMPORTED_MODULE_1__["default"]; },
+/* harmony export */   "Chapter3": function() { return /* reexport safe */ _Chapter3__WEBPACK_IMPORTED_MODULE_2__["default"]; },
+/* harmony export */   "Chapter4": function() { return /* reexport safe */ _Chapter4__WEBPACK_IMPORTED_MODULE_3__["default"]; },
+/* harmony export */   "Chapter5": function() { return /* reexport safe */ _Chapter5__WEBPACK_IMPORTED_MODULE_4__["default"]; }
+/* harmony export */ });
+/* harmony import */ var _Chapter1__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Chapter1 */ "./src/packageB/dev/components/chapters/Chapter1.tsx");
+/* harmony import */ var _Chapter2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Chapter2 */ "./src/packageB/dev/components/chapters/Chapter2.tsx");
+/* harmony import */ var _Chapter3__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Chapter3 */ "./src/packageB/dev/components/chapters/Chapter3.tsx");
+/* harmony import */ var _Chapter4__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Chapter4 */ "./src/packageB/dev/components/chapters/Chapter4.tsx");
+/* harmony import */ var _Chapter5__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Chapter5 */ "./src/packageB/dev/components/chapters/Chapter5.tsx");
+
+
+
+
+
 
 /***/ }),
 
@@ -1336,7 +2131,8 @@ function Chapter5(_ref) {
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "ResultDisplay": function() { return /* reexport safe */ _ResultDisplay__WEBPACK_IMPORTED_MODULE_4__["default"]; },
+/* harmony export */   "CustomName": function() { return /* reexport safe */ _CustomName__WEBPACK_IMPORTED_MODULE_4__["default"]; },
+/* harmony export */   "ResultDisplay": function() { return /* reexport safe */ _ResultDisplay__WEBPACK_IMPORTED_MODULE_5__["default"]; },
 /* harmony export */   "ResultLoading": function() { return /* reexport safe */ _ResultLoading__WEBPACK_IMPORTED_MODULE_3__["default"]; },
 /* harmony export */   "ScanLoading": function() { return /* reexport safe */ _ScanLoading__WEBPACK_IMPORTED_MODULE_0__["default"]; },
 /* harmony export */   "TestChapters": function() { return /* reexport safe */ _TestChapters__WEBPACK_IMPORTED_MODULE_2__["default"]; },
@@ -1346,12 +2142,14 @@ function Chapter5(_ref) {
 /* harmony import */ var _TestEntry__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./TestEntry */ "./src/packageB/dev/components/TestEntry.tsx");
 /* harmony import */ var _TestChapters__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./TestChapters */ "./src/packageB/dev/components/TestChapters.tsx");
 /* harmony import */ var _ResultLoading__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ResultLoading */ "./src/packageB/dev/components/ResultLoading.tsx");
-/* harmony import */ var _ResultDisplay__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ResultDisplay */ "./src/packageB/dev/components/ResultDisplay.tsx");
-/* harmony import */ var _chapters_Chapter1__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./chapters/Chapter1 */ "./src/packageB/dev/components/chapters/Chapter1.tsx");
-/* harmony import */ var _chapters_Chapter2__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./chapters/Chapter2 */ "./src/packageB/dev/components/chapters/Chapter2.tsx");
-/* harmony import */ var _chapters_Chapter3__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./chapters/Chapter3 */ "./src/packageB/dev/components/chapters/Chapter3.tsx");
-/* harmony import */ var _chapters_Chapter4__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./chapters/Chapter4 */ "./src/packageB/dev/components/chapters/Chapter4.tsx");
-/* harmony import */ var _chapters_Chapter5__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./chapters/Chapter5 */ "./src/packageB/dev/components/chapters/Chapter5.tsx");
+/* harmony import */ var _CustomName__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CustomName */ "./src/packageB/dev/components/CustomName.tsx");
+/* harmony import */ var _ResultDisplay__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ResultDisplay */ "./src/packageB/dev/components/ResultDisplay.tsx");
+/* harmony import */ var _chapters_Chapter1__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./chapters/Chapter1 */ "./src/packageB/dev/components/chapters/Chapter1.tsx");
+/* harmony import */ var _chapters_Chapter2__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./chapters/Chapter2 */ "./src/packageB/dev/components/chapters/Chapter2.tsx");
+/* harmony import */ var _chapters_Chapter3__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./chapters/Chapter3 */ "./src/packageB/dev/components/chapters/Chapter3.tsx");
+/* harmony import */ var _chapters_Chapter4__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./chapters/Chapter4 */ "./src/packageB/dev/components/chapters/Chapter4.tsx");
+/* harmony import */ var _chapters_Chapter5__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./chapters/Chapter5 */ "./src/packageB/dev/components/chapters/Chapter5.tsx");
+
 
 
 

@@ -1,20 +1,16 @@
 {
+  "setting": {
+    "urlCheck": false
+  },
   "condition": {
     "miniprogram": {
       "list": [
         {
-          "name": "packageB/address/addAddress",
-          "pathName": "packageB/address/addAddress",
+          "name": "packageB/dev/index",
+          "pathName": "packageB/dev/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
-        },
-        {
-          "name": "packageB/address/addressList",
-          "pathName": "packageB/address/addressList",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
         }
       ]
     }

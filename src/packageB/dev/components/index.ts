@@ -2,6 +2,7 @@ export { default as ScanLoading } from './ScanLoading'
 export { default as TestEntry } from './TestEntry'
 export { default as TestChapters } from './TestChapters'
 export { default as ResultLoading } from './ResultLoading'
+export { default as CustomName } from './CustomName'
 export { default as ResultDisplay } from './ResultDisplay'
 
 // 章节组件

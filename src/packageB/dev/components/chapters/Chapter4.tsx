@@ -1,71 +1,176 @@
-import { View, Text, Button } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import { useState } from 'react'
+import ChapterContain from './ChapterContain'
+import { Button } from '@/components'
+import CloudShape from '@/components/CloudShape'
 
 interface Chapter4Props {
 	onComplete: (data: any) => void
-	onBack?: () => void
 	data?: any
 }
 
 const question = {
-	id: 1,
-	title: '您希望香氛的强度如何？',
-	options: ['清淡自然', '适中舒适', '明显持久', '浓郁强烈']
+	id: 4,
+	title: '凭直觉，选三个词',
+	subtitle: '让我为你写一首诗',
+	words: [
+		'花园', '街灯', '夏日', '星空',
+		'丝绒', '钟楼', '旷野',
+		'荧幕', '群鸟', '雪原', '晨雾',
+		'草原', '海洋', '云端',
+		'锦缎', '白马', '战鼓', '极光'
+	]
 }
 
-export default function Chapter4({ onComplete, onBack, data }: Chapter4Props) {
-	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
+// 为每个词汇定义不同的颜色
+const wordColors = [
+	// 第一行：4个 - 温暖色调
+	'#FFB3BA', '#FFDFBA', '#FFFFBA', '#BAFFC9',
+	// 第二行：3个 - 柔和色调
+	'#BAE1FF', '#FFB3D9', '#E8BAFF',
+	// 第三行：4个 - 清新色调
+	'#B3FFB3', '#FFE4B3', '#B3E6FF', '#F0B3FF',
+	// 第四行：3个 - 深沉色调
+	'#D4B3FF', '#B3D4FF', '#FFB3B3'
+]
 
-	const handleAnswer = (optionIndex: number) => {
-		setSelectedAnswer(optionIndex)
-		// 直接完成章节
-		onComplete({ [question.id]: optionIndex })
+export default function Chapter4({ onComplete, data }: Chapter4Props) {
+	const [selectedWords, setSelectedWords] = useState<string[]>(data || [])
+
+	const handleWordSelect = (word: string) => {
+		if (selectedWords.includes(word)) {
+			// 如果已选中，则取消选择
+			setSelectedWords(selectedWords.filter(w => w !== word))
+		} else if (selectedWords.length < 3) {
+			// 如果未选中且未满3个，则添加
+			setSelectedWords([...selectedWords, word])
+		}
+		// 如果已满3个且点击的是新词，则忽略
+	}
+
+	const handleComplete = () => {
+		if (selectedWords.length === 3) {
+			onComplete({ [question.id]: selectedWords })
+		}
 	}
 
 	return (
-		<View className="space-y-8">
-			{/* 问题头部 */}
-			<View className="space-y-4">
-				<Text className="text-center text-sm font-medium text-purple-600 bg-purple-50 px-4 py-2 rounded-full inline-block mx-auto">
-					问题 1 / 1
+		<ChapterContain className="bg-white">
+			{/* 进度指示器 */}
+			<View className="flex flex-col items-start relative" style={{ zIndex: 1 }}>
+				<Text className="text-center text-sm font-medium text-black">
+					4/5
 				</Text>
-				<Text className="text-center text-xl font-bold text-gray-800 leading-relaxed">
+				<Text className="text-4xl font-bold text-black leading-relaxed">
 					{question.title}
 				</Text>
+				<Text className="text-base text-gray-600 block mt-2">
+					{question.subtitle}
+				</Text>
 			</View>
+			
 
-			{/* 选项列表 */}
-			<View className="space-y-4">
-				{question.options.map((option, index) => (
-					<Button
-						key={index}
-						className={`w-full p-4 rounded-2xl border-2 transition-all duration-300 text-left ${
-							selectedAnswer === index
-								? 'border-purple-500 bg-purple-50 shadow-lg'
-								: 'border-gray-200 bg-white hover:border-purple-300 hover:shadow-md'
-						}`}
-						onClick={() => handleAnswer(index)}
-					>
-						<Text className={`text-lg font-medium ${
-							selectedAnswer === index ? 'text-purple-700' : 'text-gray-700'
-						}`}>
-							{option}
-						</Text>
-					</Button>
-				))}
-			</View>
-
-			{/* 返回按钮 */}
-			{onBack && (
-				<View className="flex justify-center pt-4">
-					<Button 
-						className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
-						onClick={onBack}
-					>
-						返回
-					</Button>
+			{/* 词汇选择区域 */}
+			<View className="flex-1 px-4">
+				<View className="flex flex-col gap-2">
+					<View className="flex flex-col gap-1 mt-10">
+						{/* 第一行：4个 */}
+						<View className="flex justify-center gap-2">
+							{question.words.slice(0, 4).map((word, index) => (
+								<View
+									key={index}
+									className={`transition-all duration-300 text-center relative cursor-pointer w-20 h-20`}
+									onClick={() => handleWordSelect(word)}
+								>
+									<CloudShape 
+										width={80}
+										height={80}
+										textColor={selectedWords.includes(word) ? '#7C3AED' : '#374151'}
+										color={selectedWords.includes(word) ? wordColors[index] : '#E2E8F0'}
+										className="w-full h-full"
+									>
+										{word}
+									</CloudShape>
+								</View>
+							))}
+						</View>
+						
+						{/* 第二行：3个 */}
+						<View className="flex justify-center gap-2">
+							{question.words.slice(4, 7).map((word, index) => (
+								<View
+									key={index + 4}
+									className={`transition-all duration-300 text-center relative cursor-pointer w-20 h-20`}
+									onClick={() => handleWordSelect(word)}
+								>
+									<CloudShape 
+										width={80}
+										height={80}
+										textColor={selectedWords.includes(word) ? '#7C3AED' : '#374151'}
+										color={selectedWords.includes(word) ? wordColors[index + 4] : '#E2E8F0'}
+										className="w-full h-full"
+									>
+										{word}
+									</CloudShape>
+								</View>
+							))}
+						</View>
+						
+						{/* 第三行：4个 */}
+						<View className="flex justify-center gap-2">
+							{question.words.slice(7, 11).map((word, index) => (
+								<View
+									key={index + 7}
+									className={`transition-all duration-300 text-center relative cursor-pointer w-20 h-20`}
+									onClick={() => handleWordSelect(word)}
+								>
+									<CloudShape 
+										width={80}
+										height={80}
+										textColor={selectedWords.includes(word) ? '#7C3AED' : '#374151'}
+										color={selectedWords.includes(word) ? wordColors[index + 7] : '#E2E8F0'}
+										className="w-full h-full"
+									>
+										{word}
+									</CloudShape>
+								</View>
+							))}
+						</View>
+						
+						{/* 第四行：3个 */}
+						<View className="flex justify-center gap-2">
+							{question.words.slice(11, 14).map((word, index) => (
+								<View
+									key={index + 11}
+									className={`transition-all duration-300 text-center relative cursor-pointer w-20 h-20`}
+									onClick={() => handleWordSelect(word)}
+								>
+									<CloudShape 
+										width={80}
+										height={80}
+										textColor={selectedWords.includes(word) ? '#7C3AED' : '#374151'}
+										color={selectedWords.includes(word) ? wordColors[index + 11] : '#E2E8F0'}
+										className="w-full h-full"
+									>
+										{word}
+									</CloudShape>
+								</View>
+							))}
+						</View>
+					</View>
 				</View>
-			)}
-		</View>
+			</View>
+
+
+			{/* 确认按钮 */}
+			<View className="px-4 pb-6">
+				<Button
+					onClick={handleComplete}
+					disabled={selectedWords.length !== 3}
+				>
+					选好了 ({selectedWords.length}/3)
+				</Button>
+			</View>
+		</ChapterContain>
 	)
 }

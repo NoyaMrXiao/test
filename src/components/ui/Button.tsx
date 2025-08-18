@@ -37,9 +37,9 @@ export function Button({
   }
   
   const sizeClasses = {
-    sm: 'px-4 py-2 text-xs h-8 rounded-lg',
-    md: 'px-6 py-2.5 text-sm h-10 rounded-lg',
-    lg: 'px-8 py-3 text-base h-12 rounded-lg'
+    sm: 'px-4 py-2 text-xs h-8 rounded-full',
+    md: 'px-6 py-2.5 text-sm h-10 rounded-full',
+    lg: 'px-8 py-3 text-base h-12 rounded-full'
   }
   
   const disabledClasses = 'opacity-50 cursor-not-allowed bg-gray-300 text-gray-500 hover:bg-gray-300 active:scale-100 shadow-none'

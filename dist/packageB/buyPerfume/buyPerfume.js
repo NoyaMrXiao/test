@@ -119,11 +119,6 @@ function BuyPerfume() {
     });
   }, [bottleSizes]);
 
-  // 处理规格选择
-  var handleSizeSelect = function handleSizeSelect(option) {
-    setSelectedSize(option.id);
-  };
-
   // 格式化价格显示
   var formatPrice = function formatPrice(price) {
     return price.toString().includes('.') ? price.toFixed(2) : price.toString();
@@ -204,29 +199,6 @@ function BuyPerfume() {
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
       url: '/packageB/buyPerfume/confimeOrder'
     });
-  };
-
-  // 增加数量
-  var increaseQuantity = function increaseQuantity() {
-    if (quantity < 10) {
-      setQuantity(function (prev) {
-        return prev + 1;
-      });
-    } else {
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().showToast({
-        title: '最多可购买10件',
-        icon: 'none'
-      });
-    }
-  };
-
-  // 减少数量
-  var decreaseQuantity = function decreaseQuantity() {
-    if (quantity > 1) {
-      setQuantity(function (prev) {
-        return prev - 1;
-      });
-    }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
     navigationConfig: {
@@ -385,8 +357,7 @@ function BuyPerfume() {
           className: "flex flex-col items-end",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
             variant: "primary",
-            size: "lg",
-            className: "h-12 px-6 rounded-xl font-semibold text-base ".concat(!selectedSize ? 'bg-gray-300 text-gray-500' : 'bg-red-500 hovercbg-red-600 text-white'),
+            size: "md",
             onClick: handleBuyNow,
             disabled: !selectedSize,
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {

@@ -11,6 +11,27 @@
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageB/buyPerfume/buyPerfume",
+          "pathName": "packageB/buyPerfume/buyPerfume",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageB/buyPerfume/buyPerfume",
+          "pathName": "packageB/buyPerfume/buyPerfume",
+          "query": "recipeId=cmdobsy3c00012vu7ovb8hdq2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageB/buyPerfume/buyPerfume",
+          "pathName": "packageB/buyPerfume/buyPerfume",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

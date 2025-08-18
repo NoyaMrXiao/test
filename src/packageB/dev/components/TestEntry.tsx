@@ -1,6 +1,7 @@
 import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components'
 import { imgUrl } from '@/data/imgUrl'
+import './TestEntry.css'
 
 interface TestEntryProps {
 	onStart: () => void
@@ -15,14 +16,23 @@ export default function TestEntry({ onStart }: TestEntryProps) {
 		<View className="h-screen text-white bg-[#623E9C] flex flex-col relative overflow-hidden">
 			{/* 背景 */}
 			<View className="absolute  mt-40 inset-0">
-				<Image src={imgUrl.quizBg} mode="widthFix" className="absolute top-0 left-0 w-full" />
+				<Image 
+					src={imgUrl.quizBg} 
+					mode="widthFix" 
+					className="absolute top-0 left-0 w-full bg-fade-in" 
+					style={{
+						animationDelay: '0.1s'
+					}}
+				/>
 			</View>
 
 			{/* 主要内容区域 */}
 			<View className="flex-1 flex flex-col justify-between relative z-10">
 				{/* 标题区域 */}
 				<View className="flex-col flex items-start px-6 py-16 gap-4">
-					<View className="max-w-md mx-auto w-full">
+					<View className="max-w-md mx-auto w-full fade-in-up" style={{
+						animationDelay: '0s'
+					}}>
 						<Text className="block text-5xl font-bold tracking-tighter text-white mb-2 transform -rotate-2">
 							不做大众味
 						</Text>
@@ -31,7 +41,9 @@ export default function TestEntry({ onStart }: TestEntryProps) {
 						</Text>
 					</View>
 					{/* 补充说明区域 */}
-					<View className="max-w-md flex flex-col gap-1 mx-auto w-full">
+					<View className="max-w-md flex flex-col gap-1 mx-auto w-full fade-in-up" style={{
+						animationDelay: '0.3s'
+					}}>
 						<Text className="block text-base font-medium tracking-tighter text-white">
 							· 几个直觉问题
 						</Text>
@@ -44,13 +56,13 @@ export default function TestEntry({ onStart }: TestEntryProps) {
 					</View>
 				</View>
 
-
-
 				{/* 底部按钮区域 */}
 				<View className="px-6 py-10">
 					<View className="max-w-md mx-auto w-full">
 						{/* 按钮容器 */}
-						<View className="relative">
+						<View className="relative fade-in-up" style={{
+							animationDelay: '0.6s'
+						}}>
 							{/* 主按钮 */}
 							<Button
 								size="lg"
@@ -61,7 +73,9 @@ export default function TestEntry({ onStart }: TestEntryProps) {
 							</Button>
 						</View>
 						{/* 按钮下方文字 */}
-						<View className="text-center text-sm text-white mt-4">
+						<View className="text-center text-sm text-white mt-4 fade-in" style={{
+							animationDelay: '0.9s'
+						}}>
 							30秒，找到你的独一无二
 						</View>
 					</View>

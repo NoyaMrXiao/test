@@ -1,10 +1,12 @@
 import { View, Text, Button, Image } from '@tarojs/components'
 import { useState } from 'react'
 import { chapter1Img } from '@/data/imgUrl'
+import ChapterContain from './ChapterContain'
 
 interface Chapter1Props {
 	onComplete: (data: any) => void
 	data?: any
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 const question = {
@@ -34,17 +36,29 @@ const question = {
 	]
 }
 
-export default function Chapter1({ onComplete, data }: Chapter1Props) {
+export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1Props) {
 	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
 
 	const handleAnswer = (optionIndex: number) => {
 		setSelectedAnswer(optionIndex)
+		
+		// 记录答题结果
+		if (onAnswerRecord) {
+			const selectedOption = question.options[optionIndex]
+			onAnswerRecord(
+				`chapter1_${question.id}`,
+				question.title,
+				selectedOption.name,
+				selectedOption.description
+			)
+		}
+		
 		// 直接完成章节
 		onComplete({ [question.id]: optionIndex })
 	}
 
 	return (
-		<View className="space-y-8 ">
+		<ChapterContain className="">
 			{/* 问题头部 */}
 			<View className="space-y-4 flex flex-col items-start">
 				<Text className="text-center text-sm font-medium text-black">
@@ -90,6 +104,6 @@ export default function Chapter1({ onComplete, data }: Chapter1Props) {
 					</View>
 				))}
 			</View>
-		</View>
+		</ChapterContain>
 	)
 }

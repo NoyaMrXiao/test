@@ -161,6 +161,7 @@ export function CommonBottomSheet({
 	}
 
 	const handleContentClick = (e: any) => {
+		// 只在点击内容区域时阻止事件冒泡，避免关闭弹窗
 		e.stopPropagation()
 	}
 

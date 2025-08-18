@@ -6,6 +6,7 @@ import { chapter1Img } from '@/data/imgUrl'
 interface Chapter3Props {
 	onComplete: (data: any) => void
 	data?: any
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 const question = {
@@ -14,11 +15,23 @@ const question = {
 	options: ['孤独', '自由']
 }
 
-export default function Chapter3({ onComplete, data }: Chapter3Props) {
+export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3Props) {
 	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
 
 	const handleAnswer = (optionIndex: number) => {
 		setSelectedAnswer(optionIndex)
+		
+		// 记录答题结果
+		if (onAnswerRecord) {
+			const selectedOption = question.options[optionIndex]
+			onAnswerRecord(
+				`chapter3_${question.id}`,
+				question.title,
+				selectedOption,
+				selectedOption
+			)
+		}
+		
 		// 直接完成章节
 		onComplete({ [question.id]: optionIndex })
 	}

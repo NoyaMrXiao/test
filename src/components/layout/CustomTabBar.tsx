@@ -18,7 +18,7 @@ export default function BottomTabBar() {
   return (
     <View
       id="bottomTabBar"
-      className="fixed rounded-t-3xl px-3 bottom-0 left-0 w-full bg-bg-secondary"
+      className="fixed rounded-t-3xl z-50 px-3 bottom-0 left-0 w-full bg-white"
     >
       <View className="grid grid-cols-3">
         <Navigator

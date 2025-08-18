@@ -6,6 +6,7 @@ import { sliderDown } from '@/assets'
 interface Chapter2Props {
 	onComplete: (data: any) => void
 	data?: any
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 const question = {
@@ -17,7 +18,7 @@ const question = {
 	}
 }
 
-export default function Chapter2({ onComplete, data }: Chapter2Props) {
+export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2Props) {
 	const [sliderValue, setSliderValue] = useState<number>(data || 0)
 	const [isDragging, setIsDragging] = useState(false)
 	const [swipeStartY, setSwipeStartY] = useState<number | null>(null)
@@ -91,6 +92,18 @@ export default function Chapter2({ onComplete, data }: Chapter2Props) {
 	}
 
 	const handleNextQuestion = () => {
+		// 记录答题结果
+		if (onAnswerRecord) {
+			const answer = sliderValue <= 50 ? question.options.left : question.options.right
+			const selectedOption = `滑块值: ${sliderValue}%`
+			onAnswerRecord(
+				`chapter2_${question.id}`,
+				question.title,
+				answer,
+				selectedOption
+			)
+		}
+		
 		// 完成当前章节并进入下一题
 		onComplete({ [question.id]: sliderValue })
 	}

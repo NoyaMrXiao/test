@@ -6,6 +6,7 @@ import Taro from '@tarojs/taro'
 interface Chapter5Props {
 	onComplete: (data: any) => void
 	data?: any
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 // 音频波形组件
@@ -55,7 +56,7 @@ const AudioWaveform = ({ isPlaying, onClick }: { isPlaying: boolean; onClick: ()
 }
 
 const question = {
-	id: 1,
+	id: 5,
 	title: '选择你感受到的画面',
 	subtitle: '闭上眼睛，感受音乐带来的画面',
 	options: [
@@ -74,7 +75,7 @@ const question = {
 	]
 }
 
-export default function Chapter5({ onComplete, data }: Chapter5Props) {
+export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5Props) {
 	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
 	const [isPlaying, setIsPlaying] = useState(false)
 	const [audioContext, setAudioContext] = useState<Taro.InnerAudioContext | null>(null)
@@ -157,6 +158,17 @@ export default function Chapter5({ onComplete, data }: Chapter5Props) {
 		
 		setIsSubmitting(true)
 		setSelectedAnswer(optionIndex)
+		
+		// 记录答题结果
+		if (onAnswerRecord) {
+			const selectedOption = question.options[optionIndex]
+			onAnswerRecord(
+				`chapter5_${question.id}`,
+				question.title,
+				selectedOption.text,
+				selectedOption.text
+			)
+		}
 		
 		// 停止音乐播放
 		if (audioContext && isPlaying) {

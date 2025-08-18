@@ -5,6 +5,7 @@ import { Chapter1, Chapter2, Chapter3, Chapter4, Chapter5 } from './chapters'
 interface TestChaptersProps {
 	testData?: any
 	onComplete: (data: any) => void
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 export interface ChapterData {
@@ -15,8 +16,8 @@ export interface ChapterData {
 	chapter5?: any
 }
 
-export default function TestChapters({ testData, onComplete }: TestChaptersProps) {
-	const [currentChapter, setCurrentChapter] = useState(5)
+export default function TestChapters({ testData, onComplete, onAnswerRecord }: TestChaptersProps) {
+	const [currentChapter, setCurrentChapter] = useState(1)
 	const [chapterData, setChapterData] = useState<ChapterData>(testData || {})
 	// 动画相关状态 
 	const [isTransitioning, setIsTransitioning] = useState(false)
@@ -63,7 +64,8 @@ export default function TestChapters({ testData, onComplete }: TestChaptersProps
 		const commonProps = {
 			onComplete: (data: any) => handleChapterComplete(index, data),
 			onBack: index > 1 ? handleChapterBack : undefined,
-			data: chapterData[`chapter${index}` as keyof ChapterData]
+			data: chapterData[`chapter${index}` as keyof ChapterData],
+			onAnswerRecord
 		}
 		switch (index) {
 			case 1:

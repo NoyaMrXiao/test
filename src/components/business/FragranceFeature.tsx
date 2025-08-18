@@ -1,6 +1,5 @@
-import React from 'react'
+
 import { View, Text } from '@tarojs/components'
-import { Card } from '../ui/Card'
 
 interface UserPreferences {
 	season: string
@@ -14,7 +13,7 @@ interface FragranceFeatureProps {
 	userPreferences: UserPreferences
 }
 
-export function FragranceFeature({ formulaName, userPreferences }: FragranceFeatureProps) {
+export function FragranceFeature({ userPreferences }: FragranceFeatureProps) {
 	const getElegantDescription = () => {
 		return `专为${userPreferences.personality}的您量身定制，融合${userPreferences.flowerType}与${userPreferences.season}的美好，诠释${userPreferences.style}的独特魅力。`
 	}

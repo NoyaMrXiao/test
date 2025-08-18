@@ -7,6 +7,7 @@ import CloudShape from '@/components/CloudShape'
 interface Chapter4Props {
 	onComplete: (data: any) => void
 	data?: any
+	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
 const question = {
@@ -34,7 +35,7 @@ const wordColors = [
 	'#D4B3FF', '#B3D4FF', '#FFB3B3'
 ]
 
-export default function Chapter4({ onComplete, data }: Chapter4Props) {
+export default function Chapter4({ onComplete, data, onAnswerRecord }: Chapter4Props) {
 	const [selectedWords, setSelectedWords] = useState<string[]>(data || [])
 
 	const handleWordSelect = (word: string) => {
@@ -50,6 +51,16 @@ export default function Chapter4({ onComplete, data }: Chapter4Props) {
 
 	const handleComplete = () => {
 		if (selectedWords.length === 3) {
+			// 记录答题结果
+			if (onAnswerRecord) {
+				onAnswerRecord(
+					`chapter4_${question.id}`,
+					question.title,
+					selectedWords.join(', '),
+					`选择了3个词汇: ${selectedWords.join(', ')}`
+				)
+			}
+			
 			onComplete({ [question.id]: selectedWords })
 		}
 	}

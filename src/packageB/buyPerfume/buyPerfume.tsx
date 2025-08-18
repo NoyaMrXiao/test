@@ -78,11 +78,6 @@ export default function BuyPerfume() {
         }))
     }, [bottleSizes])
 
-    // 处理规格选择
-    const handleSizeSelect = (option: DropdownModalOption) => {
-        setSelectedSize(option.id)
-    }
-
     // 格式化价格显示
     const formatPrice = (price: number) => {
         return price.toString().includes('.') ? price.toFixed(2) : price.toString()
@@ -164,25 +159,6 @@ export default function BuyPerfume() {
         Taro.navigateTo({
             url: '/packageB/buyPerfume/confimeOrder'
         })
-    }
-
-    // 增加数量
-    const increaseQuantity = () => {
-        if (quantity < 10) {
-            setQuantity(prev => prev + 1)
-        } else {
-            Taro.showToast({
-                title: '最多可购买10件',
-                icon: 'none',
-            })
-        }
-    }
-
-    // 减少数量
-    const decreaseQuantity = () => {
-        if (quantity > 1) {
-            setQuantity(prev => prev - 1)
-        }
     }
 
     return (
@@ -317,11 +293,7 @@ export default function BuyPerfume() {
                     <View className="flex flex-col items-end">
                         <Button
                             variant="primary"
-                            size="lg"
-                            className={`h-12 px-6 rounded-xl font-semibold text-base ${!selectedSize
-                                ? 'bg-gray-300 text-gray-500'
-                                : 'bg-red-500 hover:bg-red-600 text-white'
-                                }`}
+                            size="md"
                             onClick={handleBuyNow}
                             disabled={!selectedSize}
                         >

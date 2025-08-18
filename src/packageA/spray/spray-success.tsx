@@ -2,11 +2,10 @@ import { View, Text, Image } from '@tarojs/components'
 import { useLoad, navigateTo, showToast, useRouter } from '@tarojs/taro'
 import { useEffect, useState } from 'react'
 import { AppContainer } from '../../components/layout'
-import { trackPageView, trackButtonClick, trackFormSubmit } from '../../actions/api'
+import { trackPageView, trackButtonClick } from '../../actions/api'
 import Taro from '@tarojs/taro'
 import { Button, PurchaseModal, ShareModal } from '@/components'
 import { TopIcon } from '@/assets'
-import { imgUrl } from '@/data'
 import { BuyBottleCard } from '@/components/business/PurchaseSection'
 
 interface SprayInfo {

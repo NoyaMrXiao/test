@@ -180,8 +180,9 @@ function MyFormulas() {
 
     // 过滤配方
     var filteredFormulas = recipes.filter(function (formula) {
-      var _formula$notes, _formula$notes2, _formula$notes3;
-      var matchesSearch = formula.name.toLowerCase().includes(searchValue.toLowerCase()) || ((_formula$notes = formula.notes) === null || _formula$notes === void 0 || (_formula$notes = _formula$notes.top) === null || _formula$notes === void 0 ? void 0 : _formula$notes.toLowerCase().includes(searchValue.toLowerCase())) || ((_formula$notes2 = formula.notes) === null || _formula$notes2 === void 0 || (_formula$notes2 = _formula$notes2.middle) === null || _formula$notes2 === void 0 ? void 0 : _formula$notes2.toLowerCase().includes(searchValue.toLowerCase())) || ((_formula$notes3 = formula.notes) === null || _formula$notes3 === void 0 || (_formula$notes3 = _formula$notes3.base) === null || _formula$notes3 === void 0 ? void 0 : _formula$notes3.toLowerCase().includes(searchValue.toLowerCase()));
+      var _formula$name, _formula$notes, _formula$notes2, _formula$notes3;
+      var searchLower = (searchValue || '').toLowerCase();
+      var matchesSearch = (((_formula$name = formula.name) === null || _formula$name === void 0 ? void 0 : _formula$name.toLowerCase()) || '').includes(searchLower) || (((_formula$notes = formula.notes) === null || _formula$notes === void 0 || (_formula$notes = _formula$notes.top) === null || _formula$notes === void 0 ? void 0 : _formula$notes.toLowerCase()) || '').includes(searchLower) || (((_formula$notes2 = formula.notes) === null || _formula$notes2 === void 0 || (_formula$notes2 = _formula$notes2.middle) === null || _formula$notes2 === void 0 ? void 0 : _formula$notes2.toLowerCase()) || '').includes(searchLower) || (((_formula$notes3 = formula.notes) === null || _formula$notes3 === void 0 || (_formula$notes3 = _formula$notes3.base) === null || _formula$notes3 === void 0 ? void 0 : _formula$notes3.toLowerCase()) || '').includes(searchLower);
 
       // 简化状态判断
       var matchesCategory = selectedCategory === 'all' || selectedCategory === 'used' && formula.usageCount > 0 || selectedCategory === 'purchased' && formula.usageCount === 0 && !formula.isRecommended || selectedCategory === 'trial' && formula.isRecommended;
@@ -272,11 +273,11 @@ function MyFormulas() {
   // 根据香调类型获取序号颜色
   var getFragranceTypeColor = function getFragranceTypeColor(formula) {
     var type = formula.type || '';
-    if (type.includes('花香')) return 'bg-pink-500';
-    if (type.includes('木质')) return 'bg-amber-500';
-    if (type.includes('海洋')) return 'bg-cyan-500';
-    if (type.includes('果香')) return 'bg-purple-500';
-    if (type.includes('草本')) return 'bg-emerald-500';
+    if (type && type.includes('花香')) return 'bg-pink-500';
+    if (type && type.includes('木质')) return 'bg-amber-500';
+    if (type && type.includes('海洋')) return 'bg-cyan-500';
+    if (type && type.includes('果香')) return 'bg-purple-500';
+    if (type && type.includes('草本')) return 'bg-emerald-500';
     return 'bg-emerald-500'; // 默认颜色
   };
 

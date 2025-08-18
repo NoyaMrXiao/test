@@ -1,190 +1,219 @@
-import React, { useState, useCallback } from 'react'
-import { View, Text, Image, Textarea } from '@tarojs/components'
-import Taro, { navigateTo } from '@tarojs/taro'
+import React, { useCallback, memo, useState } from 'react'
+import { View, Text, Image, ScrollView } from '@tarojs/components'
+import Taro from '@tarojs/taro'
 import { trackButtonClick } from '../../actions/api'
 import { AppContainer } from '../../components/layout'
-import { RecommendedFormulas } from '../../components'
-import { userIcon, send } from '@/assets'
-import { RequestMethod, usePageData } from '@/usehooks/usePageData'
-import { routes } from '@/data/route'
-import { RecipeSummary } from '@/types'
+import { bottle, logo } from '@/assets'
+import { Button } from '@/components'
 
-export default function Index() {
-  const [inputValue, setInputValue] = useState('')
-  const { data, error } = usePageData<
-    RecipeSummary[]
-  >({
-    url: routes.launched.recommend.path,
-    method: routes.launched.recommend.method as RequestMethod,
-  })
+// 使用memo优化组件渲染
+const BrandLogo = memo(() => (
+  <View className='flex flex-col items-center justify-center mb-40'>
+    <Image src={logo} className='w-20 h-20 object-contain' />
+    <Text className='text-lg text-white font-medium mt-3'>ODE</Text>
+    <Text className='text-sm text-white/80 mt-1'>AI个性化香水定制</Text>
+  </View>
+))
 
-  console.log('加载的数据', data)
+const CoreValue = memo(() => (
+  <View className='flex-1 flex flex-col justify-center items-center'>
+    <Text className='text-2xl font-bold text-white mb-4 text-center'>
+      AI精准匹配 · 立即体验
+    </Text>
+    
+    <Text className='text-white/90 text-center text-base leading-relaxed mb-8 px-4'>
+      智能算法分析喜好，<Text className='font-semibold'>2分钟</Text>生成专属配方
+    </Text>
+  </View>
+))
 
+const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => (
+  <View className='flex flex-col items-center'>
+    <View className='pb-12 w-full flex justify-center'>
+      <Button
+        className='w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-lg flex items-center justify-center'
+        onClick={onStartTest}
+      >
+        <Text className='text-white text-sm font-bold text-center'>
+          开始定制
+        </Text>
+      </Button>
+    </View>
+  </View>
+))
 
-  // 打字机效果的提示文本
-  const placeholderTexts = [
-    '告诉我您今天的心情...',
-    '描述您喜欢的香调偏好...',
-    '想要营造什么样的氛围？',
-    '说说您的个性和喜好...',
-    '您偏爱清新还是浓郁的香氛？',
-    '分享一下您今天的状态...',
-    '想要什么场景的香氛体验？'
-  ]
+// 错误状态组件
+const ErrorState = memo(({ onRefresh }: { onRefresh: () => void }) => (
+  <View className='flex flex-col items-center justify-center py-16'>
+    <View className='w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4'>
+      <Text className='text-2xl'>⚠️</Text>
+    </View>
+    <Text className='text-gray-600 text-lg mb-2'>加载失败</Text>
+    <Text className='text-gray-400 text-sm mb-4'>请检查网络连接后重试</Text>
+    <Button
+      variant='primary'
+      size='sm'
+      onClick={onRefresh}
+      className='px-4 py-2'
+    >
+      重新加载
+    </Button>
+  </View>
+))
 
-  // const placeholderText = useTypewriter({
-  //   texts: placeholderTexts,
-  //   speed: 40,
-  //   deleteSpeed: 20,
-  //   pauseTime: 1000,
-  //   loop: true
-  // })
+const Index = () => {
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [showRefreshHint, setShowRefreshHint] = useState(false)
+  const [showRefreshSuccess, setShowRefreshSuccess] = useState(false)
+  const [hasError, setHasError] = useState(false)
 
-  // useLoad(async () => {
-  //   console.log('首页加载')
-
-  //   // 📊 追踪页面访问
-  //   try {
-  //     await trackPageView('/pages/index/index', { user_name: userName })
-  //   } catch (error) {
-  //     console.error('页面访问追踪失败:', error)
-  //   }
-
-  //   // 🔍 打印当前会话信息（开发调试用）
-  //   const sessionInfo = getCurrentSessionInfo()
-  //   console.log('当前会话信息:', sessionInfo)
-
-  //   request({
-  //     url: '/wxApi/user/get_user_info',
-  //     options: {
-  //       method: 'GET',
-  //       tracking: {
-  //         page_name: 'index',
-  //         event_type: '点击按钮',
-  //       }
-  //     },
-  //     isAuthRequired: false,
-  //   }).then(res => {
-  //     console.log(res)
-  //   })
-  // })
-
-  const handleInputChange = useCallback((e) => {
-    setInputValue(e.detail.value)
-  }, [])
-
-  const handleInputConfirm = useCallback(async () => {
-    // 先提供震动反馈，无论是否有内容
+  const handleStartTest = useCallback(async () => {
+    // 提供震动反馈
     Taro.vibrateShort()
 
-    if (inputValue.trim()) {
-      // 📊 追踪AI聊天按钮点击
-      try { 
-        await trackButtonClick('ai_chat_input', '发送消息', '/pages/index/index', {
-          input_value: inputValue.trim(),
-          input_length: inputValue.trim().length
-        })
-      } catch (error) {
-        console.error('AI聊天输入追踪失败:', error)
-      }
-
-      Taro.navigateTo({
-        url: `/pages/ai-chat/index?message=${encodeURIComponent(inputValue)}`
+    // 📊 追踪开始测试按钮点击
+    try {
+      await trackButtonClick('start_test', '开始测试', '/pages/index/index', {
+        page_source: 'homepage'
       })
+    } catch (error) {
+      console.error('开始测试追踪失败:', error)
     }
-  }, [inputValue])
 
+    // 跳转到测试页面
+    Taro.navigateTo({
+      url: '/packageA/test-questions/test'
+    })
+  }, [])
+
+  // 下拉刷新处理函数
+  const handleRefresh = useCallback(async () => {
+    if (isRefreshing) return
+    
+    setIsRefreshing(true)
+    setHasError(false)
+    
+    try {
+      // 模拟刷新操作，这里可以添加实际的数据刷新逻辑
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      setShowRefreshSuccess(true)
+      setTimeout(() => {
+        setShowRefreshSuccess(false)
+      }, 2000)
+      
+      Taro.showToast({
+        title: '刷新成功',
+        icon: 'success',
+        duration: 1500
+      })
+    } catch (error) {
+      console.error('刷新失败:', error)
+      setHasError(true)
+      Taro.showToast({
+        title: '刷新失败',
+        icon: 'error',
+        duration: 1500
+      })
+    } finally {
+      setIsRefreshing(false)
+    }
+  }, [isRefreshing])
+
+  // 下拉刷新开始
+  const handleRefresherPulling = useCallback(() => {
+    setShowRefreshHint(true)
+  }, [])
+
+  // 下拉刷新结束
+  const handleRefresherRestore = useCallback(() => {
+    setShowRefreshHint(false)
+  }, [])
+
+  // 手动刷新
+  const handleManualRefresh = useCallback(() => {
+    handleRefresh()
+  }, [handleRefresh])
 
   return (
     <AppContainer
       showTabBar={true}
       backgroundColor="#f8f9fa"
-      className='h-screen bg-bg-primary flex flex-col'
+      className='h-screen flex flex-col'
     >
-      {/* 顶部渐变装饰 */}
-      <View className={`fixed top-0 left-0 right-0 h-32 bg-gradient-to-b from-emerald-50 to-transparent animate-fade-in`} style={{ animationDelay: '0.1s' }} />
-
-      {/* 顶部装饰圆圈 */}
-      <View className={`fixed top-8 right-8 w-16 h-16 bg-emerald-100/30 rounded-full animate-pulse animate-fade-in-scale`} style={{ animationDelay: '0.8s' }} />
-      <View className={`fixed top-16 left-8 w-12 h-12 bg-cyan-100/40 rounded-full animate-float animate-fade-in-scale`} style={{ animationDelay: '1s' }} />
-
-      <View className="flex flex-col justify-between h-full pt-20 relative">
-
-        {/* AI角色展示区域 */}
-        <View className={`px-4 mt-auto pt-4 pb-6 animate-fade-in-up`} style={{ animationDelay: '0.2s' }}>
-          <View className="flex flex-row items-center justify-center gap-3">
-            {/* AI 角色图片 */}
-            <View className={`h-64 flex items-center justify-center animate-fade-in-left`} style={{ animationDelay: '0.4s' }}>
-              {/* <Image mode='heightFix' src={} className="w-full h-full object-contain drop-shadow-xl animate-float" /> */}
-            </View>
-
-            {/* 右侧对话框和用户头像 */}
-            <View className={`flex gap-6 flex-col justify-between items-end animate-fade-in-right`} style={{ animationDelay: '0.6s' }}>
-              {/* 对话框 */}
-              <View className={`flex p-3 border bg-white rounded-2xl rounded-bl-none flex-col items-start justify-center animate-fade-in-scale`} style={{ animationDelay: '0.8s' }}>
-                <Text className="font-bold text-lg">晚上好，<Text onClick={() => {
-                  Taro.vibrateShort()
-                  navigateTo({
-                    url: '/packageA/my/index'
-                  })
-                }} className="text-accent-blue active:opacity-70 transition-opacity duration-200">@DIODE</Text>！</Text>
-                <Text className="text-sm text-gray-500">我是时光，您的专属香氛顾问</Text>
-              </View>
-
-              {/* 用户头像 */}
-              <View
-                onClick={() => {
-                  Taro.vibrateShort()
-                  navigateTo({
-                    url: '/packageA/my/index'
-                  })
-                }}
-                className={`w-12 h-12 bg-bg-secondary rounded-full flex items-center justify-center active:scale-95 transition-transform duration-200 animate-fade-in-scale`}
-                style={{ animationDelay: '1s' }}
-              >
-                <Image src={userIcon} className='w-8 h-8' />
+      <ScrollView
+        className="flex-1"
+        scrollY
+        scrollWithAnimation
+        refresherEnabled={true}
+        refresherTriggered={isRefreshing}
+        onRefresherRefresh={handleRefresh}
+        onRefresherPulling={handleRefresherPulling}
+        onRefresherRestore={handleRefresherRestore}
+        refresherBackground="#f8f9fa"
+        refresherDefaultStyle="black"
+        refresherThreshold={80}
+      >
+        <View className='h-screen pt-10 flex flex-col relative'>
+          {/* 背景图片 */}
+          <Image 
+            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/bg.gif' 
+            className='w-full h-full object-cover absolute top-0 left-0 z-0' 
+            mode='aspectFill'
+          />
+          
+          {/* 背景遮罩 */}
+          <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-10' />
+          
+          {/* 下拉刷新提示 */}
+          {showRefreshHint && !isRefreshing && (
+            <View className="flex items-center justify-center py-2 mb-2 bg-emerald-50 rounded-lg border border-emerald-200 mx-4 mt-4">
+              <View className="flex items-center space-x-2">
+                <View className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></View>
+                <Text className="text-xs text-emerald-600">下拉刷新页面</Text>
               </View>
             </View>
-          </View>
-
-          {/* AI 聊天输入框 */}
-          <View className={`bg-white border border-black rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 animate-fade-in-up`} style={{ animationDelay: '1.2s' }}>
-            <View className="p-4 flex flex-row items-center gap-3">
-              <Textarea
-                value={inputValue}
-                onInput={handleInputChange}
-                onConfirm={handleInputConfirm}
-                placeholder={placeholderTexts[0]}
-                placeholderClass="text-slate-400"
-                className="flex-1 bg-transparent outline-none text-slate-800 text-base leading-relaxed resize-none"
-                maxlength={200}
-                autoHeight={false}
-                style={{
-                  height: '48px',
-                  lineHeight: '24px'
-                }}
-                confirmType="send"
-              />
-              <View
-                className={`w-10 h-10 bg-accent-blue rounded-full flex items-center justify-center transition-all duration-200 active:scale-95 active:bg-blue-600 animate-fade-in-scale`}
-                onClick={handleInputConfirm}
-                style={{ animationDelay: '1.4s' }}
-              >
-                <Image
-                  src={send}
-                  className="w-8 h-8"
-                />
+          )}
+          
+          {/* 刷新状态指示器 */}
+          {isRefreshing && (
+            <View className="flex items-center justify-center py-2 mb-3 mx-4 mt-4">
+              <View className="flex items-center space-x-2">
+                <View className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></View>
+                <Text className="text-xs text-emerald-600">正在刷新...</Text>
               </View>
             </View>
+          )}
+          
+          {/* 刷新成功提示 */}
+          {showRefreshSuccess && (
+            <View className="flex items-center justify-center py-2 mb-3 bg-green-50 rounded border border-green-200 animate-fade-in mx-4 mt-4">
+              <View className="flex items-center space-x-2">
+                <View className="w-3.5 h-3.5 bg-green-500 rounded-full flex items-center justify-center">
+                  <Text className="text-white text-[10px]">✓</Text>
+                </View>
+                <Text className="text-xs text-green-600">刷新成功</Text>
+              </View>
+            </View>
+          )}
+          
+          {/* 主要内容区域 */}
+          <View className='flex-1 flex justify-between flex-col px-6 py-8 relative z-20'>
+            {hasError ? (
+              <ErrorState onRefresh={handleManualRefresh} />
+            ) : (
+              <>
+                <BrandLogo />
+                <CoreValue />
+                <BottomSection onStartTest={handleStartTest} />
+              </>
+            )}
           </View>
         </View>
-
-        {/* 推荐配方组件 */}
-        <View className={`min-h-0 mb-8 animate-fade-in-up`} style={{ animationDelay: '1.6s' }}>
-          {data && <RecommendedFormulas data={data} />}
-        </View>
-      </View>
+      </ScrollView>
     </AppContainer>
   )
 }
+
+export default memo(Index)
 

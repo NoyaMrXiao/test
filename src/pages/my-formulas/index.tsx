@@ -102,10 +102,11 @@ export default function MyFormulas() {
 
     // 过滤配方
     const filteredFormulas = recipes.filter(formula => {
-      const matchesSearch = formula.name.toLowerCase().includes(searchValue.toLowerCase()) ||
-        (formula.notes?.top?.toLowerCase().includes(searchValue.toLowerCase()) ||
-          formula.notes?.middle?.toLowerCase().includes(searchValue.toLowerCase()) ||
-          formula.notes?.base?.toLowerCase().includes(searchValue.toLowerCase()))
+      const searchLower = (searchValue || '').toLowerCase()
+      const matchesSearch = (formula.name?.toLowerCase() || '').includes(searchLower) ||
+        ((formula.notes?.top?.toLowerCase() || '').includes(searchLower) ||
+          (formula.notes?.middle?.toLowerCase() || '').includes(searchLower) ||
+          (formula.notes?.base?.toLowerCase() || '').includes(searchLower))
 
       // 简化状态判断
       const matchesCategory = selectedCategory === 'all' ||
@@ -193,11 +194,11 @@ export default function MyFormulas() {
   // 根据香调类型获取序号颜色
   const getFragranceTypeColor = (formula: RecipeSummary) => {
     const type = formula.type || ''
-    if (type.includes('花香')) return 'bg-pink-500'
-    if (type.includes('木质')) return 'bg-amber-500'
-    if (type.includes('海洋')) return 'bg-cyan-500'
-    if (type.includes('果香')) return 'bg-purple-500'
-    if (type.includes('草本')) return 'bg-emerald-500'
+    if (type && type.includes('花香')) return 'bg-pink-500'
+    if (type && type.includes('木质')) return 'bg-amber-500'
+    if (type && type.includes('海洋')) return 'bg-cyan-500'
+    if (type && type.includes('果香')) return 'bg-purple-500'
+    if (type && type.includes('草本')) return 'bg-emerald-500'
     return 'bg-emerald-500' // 默认颜色
   }
 

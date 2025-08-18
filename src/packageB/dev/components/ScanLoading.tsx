@@ -1,5 +1,6 @@
-import { View } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import { useEffect, useState } from 'react'
+import './ScanLoading.css'
 
 interface ScanLoadingProps {
 	onComplete: () => void
@@ -7,92 +8,67 @@ interface ScanLoadingProps {
 
 export default function ScanLoading({ onComplete }: ScanLoadingProps) {
 	const [progress, setProgress] = useState(0)
-	const [currentPhase, setCurrentPhase] = useState(0)
 	
-	// 极简阶段配置
-	const phases = [
-		{ duration: 2000, color: '#3b82f6' }, // 蓝色
-		{ duration: 2000, color: '#10b981' }, // 绿色
-		{ duration: 2000, color: '#f59e0b' }, // 橙色
-		{ duration: 1000, color: '#8b5cf6' }  // 紫色
-	]
-
 	useEffect(() => {
-		let progressTimer: NodeJS.Timeout
+		const totalDuration = 1800 // 1.8秒总时长
+		const interval = 50 // 每50ms更新一次
+		const steps = totalDuration / interval
+		const progressIncrement = 100 / steps
 		
-		const startPhase = (phaseIndex: number) => {
-			if (phaseIndex >= phases.length) {
+		let currentStep = 0
+		const timer = setInterval(() => {
+			currentStep++
+			const newProgress = Math.min(currentStep * progressIncrement, 100)
+			setProgress(newProgress)
+			
+			if (newProgress >= 100) {
+				clearInterval(timer)
 				setTimeout(() => {
 					onComplete()
-				}, 500)
-				return
+				}, 200) // 200ms延迟后完成
 			}
-			
-			setCurrentPhase(phaseIndex)
-			
-			// 阶段进度动画
-			const phaseProgress = setInterval(() => {
-				setProgress(prev => {
-					const targetProgress = ((phaseIndex + 1) / phases.length) * 100
-					const increment = (targetProgress - prev) / 20
-					
-					if (prev >= targetProgress) {
-						clearInterval(phaseProgress)
-						setTimeout(() => startPhase(phaseIndex + 1), 200)
-						return targetProgress
-					}
-					
-					return Math.min(prev + increment, targetProgress)
-				})
-			}, 100)
-			
-			progressTimer = phaseProgress
-		}
-		
-		// 开始第一个阶段
-		startPhase(0)
+		}, interval)
 		
 		return () => {
-			clearInterval(progressTimer)
+			clearInterval(timer)
 		}
 	}, [onComplete])
 
 	return (
-		<View className="min-h-screen bg-white flex items-center justify-center">
-			<View className="w-32 space-y-8">
-				{/* 中心圆环 */}
-				<View className="relative w-32 h-32">
-					{/* 背景圆环 */}
-					<View className="absolute inset-0 border-2 border-gray-100 rounded-full" />
-					
-					{/* 进度圆环 */}
-					<View 
-						className="absolute inset-0 border-2 border-transparent rounded-full"
-						style={{
-							borderTopColor: phases[currentPhase]?.color,
-							transform: `rotate(${(progress / 100) * 360 - 90}deg)`,
-							transition: 'transform 0.3s ease-out'
-						}}
-					/>
-					
-					{/* 中心点 */}
-					<View className="absolute inset-0 flex items-center justify-center">
-						<View 
-							className="w-3 h-3 rounded-full"
-							style={{ backgroundColor: phases[currentPhase]?.color }}
-						/>
+		<View className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center relative overflow-hidden">
+			{/* 背景装饰 */}
+			<View className="absolute inset-0">
+				<View className="floating-bubble bubble-1" />
+				<View className="floating-bubble bubble-2" />
+				<View className="floating-bubble bubble-3" />
+				<View className="floating-bubble bubble-4" />
+			</View>
+			
+			{/* 主要内容 */}
+			<View className="relative z-10 flex flex-col items-center space-y-8">
+				{/* 香水瓶形状的加载器 */}
+				<View className="perfume-bottle-loader">
+					<View className="bottle-neck" />
+					<View className="bottle-body">
+						<View className="liquid-fill" style={{ height: `${progress}%` }} />
+						<View className="liquid-surface" />
 					</View>
+					<View className="bottle-base" />
 				</View>
 				
-				{/* 极简进度指示 */}
-				<View className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+				{/* 进度条 */}
+				<View className="w-64 h-1 bg-white bg-opacity-20 rounded-full overflow-hidden">
 					<View 
-						className="h-full rounded-full transition-all duration-300 ease-out"
-						style={{ 
-							width: `${progress}%`,
-							backgroundColor: phases[currentPhase]?.color
-						}}
+						className="h-full bg-white rounded-full transition-all duration-100 ease-out"
+						style={{ width: `${progress}%` }}
 					/>
+				</View>
+				
+				{/* 百分比显示 */}
+				<View className="text-center">
+					<Text className="text-white text-opacity-80 text-sm">
+						{Math.round(progress)}%
+					</Text>
 				</View>
 			</View>
 		</View>

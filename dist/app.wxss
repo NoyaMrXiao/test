@@ -557,6 +557,9 @@ view,text,::before,::after {
 .-z-10 {
   z-index: -10;
 }
+.z-40 {
+  z-index: 40;
+}
 .m-0d5 {
   margin: 0.125rem;
 }
@@ -856,6 +859,9 @@ view,text,::before,::after {
 }
 .h-28 {
   height: 7rem;
+}
+.h-56 {
+  height: 14rem;
 }
 .max-h-60 {
   max-height: 15rem;
@@ -3471,6 +3477,11 @@ view,text,::before,::after {
 }
 .blur-xl {
   --tw-blur: blur(24rpx);
+  -webkit-filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+          filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.blur-none {
+  --tw-blur:  ;
   -webkit-filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
           filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }

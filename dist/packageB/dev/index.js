@@ -1388,6 +1388,7 @@ function TestEntry(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Chapter1; }
 /* harmony export */ });
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
@@ -1397,6 +1398,7 @@ function TestEntry(_ref) {
 /* harmony import */ var _ChapterContain__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ChapterContain */ "./src/packageB/dev/components/chapters/ChapterContain.tsx");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
 
 
 
@@ -1433,8 +1435,25 @@ function Chapter1(_ref) {
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
     selectedAnswer = _useState2[0],
     setSelectedAnswer = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState3, 2),
+    isAnimating = _useState4[0],
+    setIsAnimating = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState5, 2),
+    animationPhase = _useState6[0],
+    setAnimationPhase = _useState6[1]; // 0: 初始, 1: 放大中, 2: 完成
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState7, 2),
+    maskVisible = _useState8[0],
+    setMaskVisible = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState9, 2),
+    cardMaskVisible = _useState0[0],
+    setCardMaskVisible = _useState0[1];
   var handleAnswer = function handleAnswer(optionIndex) {
     setSelectedAnswer(optionIndex);
+    setIsAnimating(true);
 
     // 记录答题结果
     if (onAnswerRecord) {
@@ -1442,13 +1461,83 @@ function Chapter1(_ref) {
       onAnswerRecord("chapter1_".concat(question.id), question.title, selectedOption.name, selectedOption.description);
     }
 
-    // 直接完成章节
-    onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, question.id, optionIndex));
+    // 第一阶段：开始放大动画
+    setTimeout(function () {
+      setAnimationPhase(1);
+    }, 100);
+
+    // 第二阶段：放大完成，开始遮幕动画
+    setTimeout(function () {
+      setAnimationPhase(2);
+      setMaskVisible(true);
+    }, 800);
+
+    // 第三阶段：卡片遮罩从下往上撤去
+    setTimeout(function () {
+      setCardMaskVisible(false);
+    }, 1000);
+
+    // 第四阶段：遮幕从下往上撤去
+    setTimeout(function () {
+      setMaskVisible(false);
+    }, 1400);
+
+    // 第五阶段：完成章节
+    setTimeout(function () {
+      onComplete((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_defineProperty_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, question.id, optionIndex));
+    }, 1800);
+  };
+
+  // 计算选中卡片的transform样式
+  var getSelectedCardStyle = function getSelectedCardStyle(index) {
+    if (!isAnimating || selectedAnswer !== index) return {};
+
+    // 根据卡片位置计算移动距离
+    var isTop = index < 2;
+    var isLeft = index % 2 === 0;
+
+    // 计算移动到屏幕中央的距离
+    // 假设屏幕中心在容器中央
+    var translateX = isLeft ? '50%' : '-50%';
+    var translateY = isTop ? '30%' : '-30%';
+
+    // 根据动画阶段设置不同的transform
+    if (animationPhase === 1) {
+      // 放大阶段：逐渐放大并移动
+      return {
+        transform: "translate(".concat(translateX, ", ").concat(translateY, ") scale(1.8)"),
+        zIndex: 50,
+        transition: 'all 0.7s cubic-bezier(0.4, 0, 0.2, 1)'
+      };
+    } else if (animationPhase === 2) {
+      // 完成阶段：保持放大状态
+      return {
+        transform: "translate(".concat(translateX, ", ").concat(translateY, ") scale(1.8)"),
+        zIndex: 50
+      };
+    }
+    return {};
+  };
+
+  // 计算其他卡片的样式
+  var getOtherCardStyle = function getOtherCardStyle(index) {
+    if (!isAnimating || selectedAnswer === index) return {};
+    if (animationPhase >= 1) {
+      return {
+        opacity: 0,
+        transform: 'scale(0.8)',
+        transition: 'all 0.5s ease-out',
+        pointerEvents: 'none'
+      };
+    }
+    return {};
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_ChapterContain__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    className: "",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-      className: "space-y-4 flex flex-col items-start",
+    className: "relative overflow-hidden",
+    children: [isAnimating && animationPhase >= 2 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "absolute inset-0 bg-white z-50 transition-transform duration-700 ease-in-out ".concat(maskVisible ? 'translate-y-0' : '-translate-y-full')
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
+      className: "space-y-4 flex flex-col items-start transition-all duration-500 ".concat(isAnimating && animationPhase >= 1 ? 'opacity-0 transform scale-95' : 'opacity-100'),
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
         className: "text-center text-sm font-medium text-black",
         children: "1/5"
@@ -1457,10 +1546,11 @@ function Chapter1(_ref) {
         children: question.title
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-      className: "grid grid-cols-2 gap-4",
+      className: "grid grid-cols-2 gap-3 mt-8",
       children: question.options.map(function (option, index) {
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-          className: "relative h-48 rounded-t-full overflow-hidden transition-all duration-300",
+          className: "relative h-56 rounded-t-full overflow-hidden",
+          style: (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, getSelectedCardStyle(index)), getOtherCardStyle(index)),
           onClick: function onClick() {
             return handleAnswer(index);
           },
@@ -1469,17 +1559,17 @@ function Chapter1(_ref) {
             className: "absolute inset-0 w-full h-full object-cover blur-sm",
             mode: "aspectFill"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-            className: "absolute inset-0 bg-black bg-opacity-30"
+            className: "absolute inset-0 bg-black bg-opacity-30 transition-transform duration-700 ease-in-out ".concat(isAnimating && selectedAnswer === index && !cardMaskVisible ? '-translate-y-full' : 'translate-y-0')
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-            className: "absolute inset-0 flex flex-col justify-between p-2",
+            className: "absolute inset-0 flex flex-col justify-between p-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
               className: "flex-1 flex items-center justify-center",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                className: "text-4xl font-bold text-white",
+                className: "text-5xl font-bold text-white",
                 children: option.name
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
-              className: "text-xs text-center text-white leading-relaxed",
+              className: "text-sm text-center text-white leading-relaxed",
               children: option.description
             })]
           })]

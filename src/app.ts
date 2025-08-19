@@ -49,7 +49,7 @@ function App({ children }: PropsWithChildren<any>) {
 		Taro.loadFontFace({
 			global: true,
 			family: 'HYQiHei',
-			source: `url("https://odefonts.oss-cn-shanghai.aliyuncs.com/siyuansong/HYQiHei-55S.otf")`,
+			source: `url("https://odefonts.oss-cn-shanghai.aliyuncs.com/siyuansong/SourceHanSerifCN-Light.otf")`,
 			success: () => console.log(`Loaded weight HYQiHeiY4`),
 			fail: (err) => console.error(`Failed to load weight HYQiHeiY4`, err),
 		})

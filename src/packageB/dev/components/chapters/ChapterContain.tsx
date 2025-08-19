@@ -1,4 +1,5 @@
 import { View } from "@tarojs/components";
+import { forwardRef } from "react";
 import { cn } from "@/actions/util";
 
 interface ChapterContainProps {
@@ -9,9 +10,10 @@ interface ChapterContainProps {
 	onTouchEnd?: (e: any) => void
 }
 
-export default function ChapterContain({ children, className, onTouchStart, onTouchMove, onTouchEnd }: ChapterContainProps) {
+const ChapterContain = forwardRef<any, ChapterContainProps>(({ children, className, onTouchStart, onTouchMove, onTouchEnd }, ref) => {
 	return (
 		<View 
+			ref={ref}
 			className={cn("h-screen px-6 pt-40 flex flex-col", className)}
 			onTouchStart={onTouchStart}
 			onTouchMove={onTouchMove}
@@ -20,4 +22,8 @@ export default function ChapterContain({ children, className, onTouchStart, onTo
 			{children}
 		</View>
 	)
-}
+})
+
+ChapterContain.displayName = 'ChapterContain'
+
+export default ChapterContain

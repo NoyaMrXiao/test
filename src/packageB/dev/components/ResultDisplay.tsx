@@ -1,7 +1,8 @@
 import { View, Text } from '@tarojs/components'
 import { Button } from '@/components'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import PromotionPage from './PromotionPage'
+import './ResultDisplay.css'
 
 interface ResultDisplayProps {
 	resultData: any
@@ -13,10 +14,18 @@ interface ResultDisplayProps {
 export default function ResultDisplay({ resultData, customName, onComplete }: ResultDisplayProps) {
 	const { formula } = resultData || {}
 	const [showPromotion, setShowPromotion] = useState(false)
-	const [currentSlide, setCurrentSlide] = useState(0)
 	const [touchStartY, setTouchStartY] = useState(0)
 	const [touchEndY, setTouchEndY] = useState(0)
 	const [isAnimating, setIsAnimating] = useState(false)
+	const [isLoaded, setIsLoaded] = useState(false)
+
+	// 页面加载动画
+	useEffect(() => {
+		const timer = setTimeout(() => {
+			setIsLoaded(true)
+		}, 100)
+		return () => clearTimeout(timer)
+	}, [])
 
 	const handleComplete = () => {
 		setShowPromotion(true)
@@ -33,20 +42,12 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 	}
 
 	const handleNext = () => {
-		if (currentSlide < 2 && !isAnimating) {
+		if (!isAnimating) {
 			setIsAnimating(true)
-			setCurrentSlide(currentSlide + 1)
-			setTimeout(() => setIsAnimating(false), 300)
-		} else if (currentSlide === 2) {
-			handleComplete()
-		}
-	}
-
-	const handlePrev = () => {
-		if (currentSlide > 0 && !isAnimating) {
-			setIsAnimating(true)
-			setCurrentSlide(currentSlide - 1)
-			setTimeout(() => setIsAnimating(false), 300)
+			setTimeout(() => {
+				handleComplete()
+				setIsAnimating(false)
+			}, 300)
 		}
 	}
 
@@ -67,11 +68,8 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 
 		if (Math.abs(distance) > minDistance) {
 			if (distance > 0) {
-				// 向上滑动，下一页
+				// 向上滑动，跳转到促销页面
 				handleNext()
-			} else {
-				// 向下滑动，上一页
-				handlePrev()
 			}
 		}
 
@@ -91,94 +89,9 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 		)
 	}
 
-	// 滑动内容配置
-	const slides = [
-		{
-			title: "你的气味维度卡",
-			content: (
-				<View className="w-full max-w-sm">
-					{/* 用户标题 */}
-					<View className="mb-8 text-center">
-						<Text className="text-sm text-gray-500 tracking-wide">@{customName || '你'}</Text>
-						<Text className="text-2xl font-light text-gray-900 mt-2 block tracking-wide">你的气味维度卡</Text>
-					</View>
-
-					{/* 维度图表 */}
-					<View className="flex justify-between items-end space-x-4">
-						{/* 温暖度 */}
-						<View className="flex flex-col items-center">
-							<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3">
-								<View className="w-full h-12 bg-gray-400 rounded-t-sm"></View>
-							</View>
-							<Text className="text-xs text-gray-600 tracking-wide">温暖度</Text>
-							<Text className="text-xs text-gray-400 mt-1">72%</Text>
-						</View>
-						
-						{/* 神秘感 */}
-						<View className="flex flex-col items-center">
-							<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3">
-								<View className="w-full h-14 bg-gray-400 rounded-t-sm"></View>
-							</View>
-							<Text className="text-xs text-gray-600 tracking-wide">神秘感</Text>
-							<Text className="text-xs text-gray-400 mt-1">78%</Text>
-						</View>
-						
-						{/* 活力值 */}
-						<View className="flex flex-col items-center">
-							<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3">
-								<View className="w-full h-16 bg-gray-400 rounded-t-sm"></View>
-							</View>
-							<Text className="text-xs text-gray-600 tracking-wide">活力值</Text>
-							<Text className="text-xs text-gray-400 mt-1">85%</Text>
-						</View>
-						
-						{/* 治愈力 */}
-						<View className="flex flex-col items-center">
-							<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3">
-								<View className="w-full h-10 bg-gray-400 rounded-t-sm"></View>
-							</View>
-							<Text className="text-xs text-gray-600 tracking-wide">治愈力</Text>
-							<Text className="text-xs text-gray-400 mt-1">69%</Text>
-						</View>
-					</View>
-				</View>
-			)
-		},
-		{
-			title: "性格画像",
-			content: (
-				<View className="w-full max-w-sm">
-					<Text className="text-xl font-light text-gray-900 mb-6 block text-center tracking-wide">性格画像</Text>
-					<Text className="text-sm text-gray-600 leading-relaxed text-center">
-						你是天生的理想主义者，内心丰富而敏感。追求和谐与真实，善于理解他人情感，在深度思考中寻找人生的意义。
-					</Text>
-					<Text className="text-xs text-gray-400 mt-4 text-center leading-relaxed">
-						朋友们都说你很温暖很真实，因为你敢于活出内心的样子。
-					</Text>
-				</View>
-			)
-		},
-		{
-			title: "隐藏特质",
-			content: (
-				<View className="w-full max-w-sm">
-					<Text className="text-xl font-light text-gray-900 mb-6 block text-center tracking-wide">隐藏特质</Text>
-					<Text className="text-sm text-gray-600 leading-relaxed text-center mb-4">
-						表面很温和很理性，其实内心极度敏感。你的理想主义是一种清醒，用美好对抗这个现实的世界。
-					</Text>
-					<View className="text-center">
-						<Text className="text-xs text-gray-400 border-t border-gray-200 pt-4 inline-block">
-							仅有5%的人拥有如此
-						</Text>
-					</View>
-				</View>
-			)
-		}
-	]
-
 	return (
 		<View 
-			className="h-screen bg-white flex flex-col"
+			className="h-screen bg-white flex flex-col overflow-hidden"
 			onTouchStart={handleTouchStart}
 			onTouchMove={handleTouchMove}
 			onTouchEnd={handleTouchEnd}
@@ -186,54 +99,111 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 			{/* 主要内容区域 */}
 			<View className="flex-1 flex items-center justify-center px-6">
 				<View 
-					className={`w-full max-w-md p-8 transition-all duration-300 ${
-						isAnimating ? 'transform translate-y-4 opacity-80' : 'transform translate-y-0 opacity-100'
+					className={`w-full max-w-md p-8 transition-all duration-500 ease-out ${
+						isAnimating ? 'transform translate-y-4 opacity-80 scale-95' : 'transform translate-y-0 opacity-100 scale-100'
+					} ${
+						isLoaded ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'
 					}`}
 				>
-					{slides[currentSlide].content}
+					{/* 合并的气味维度卡和性格画像 */}
+					<View className="w-full max-w-sm">
+						{/* 用户标题 */}
+						<View className="mb-8 text-center animate-fade-in-delay-1">
+							<Text className="text-sm text-gray-500 tracking-wide animate-text-glow">@{customName || '你'}</Text>
+							<Text className="text-2xl font-light text-gray-900 mt-2 block tracking-wide animate-fade-in-delay-2">你的气味维度卡</Text>
+						</View>
+
+						{/* 维度图表 */}
+						<View className="flex justify-between items-end space-x-4 mb-8 animate-fade-in-delay-3">
+							{/* 温暖度 */}
+							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
+								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
+									<View 
+										className="w-full bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill"
+										style={{ height: '72%' }}
+									></View>
+									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
+								</View>
+								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-orange-600 transition-colors duration-300">温暖度</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-orange-500 transition-colors duration-300">72%</Text>
+							</View>
+							
+							{/* 神秘感 */}
+							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
+								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
+									<View 
+										className="w-full bg-gradient-to-t from-purple-400 to-purple-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-1"
+										style={{ height: '78%' }}
+									></View>
+									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
+								</View>
+								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-purple-600 transition-colors duration-300">神秘感</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-purple-500 transition-colors duration-300">78%</Text>
+							</View>
+							
+							{/* 活力值 */}
+							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
+								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
+									<View 
+										className="w-full bg-gradient-to-t from-green-400 to-green-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-2"
+										style={{ height: '85%' }}
+									></View>
+									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
+								</View>
+								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-green-600 transition-colors duration-300">活力值</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-green-500 transition-colors duration-300">85%</Text>
+							</View>
+							
+							{/* 治愈力 */}
+							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
+								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
+									<View 
+										className="w-full bg-gradient-to-t from-blue-400 to-blue-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-3"
+										style={{ height: '69%' }}
+									></View>
+									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
+								</View>
+								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-blue-600 transition-colors duration-300">治愈力</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-blue-500 transition-colors duration-300">69%</Text>
+							</View>
+						</View>
+
+						{/* 分隔线 */}
+						<View className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent mb-8 animate-fade-in-delay-4"></View>
+
+						{/* 性格画像 */}
+						<View className="text-center animate-fade-in-delay-5">
+							<Text className="text-xl font-light text-gray-900 mb-6 block tracking-wide animate-text-shimmer">性格画像</Text>
+							<Text className="text-sm text-gray-600 leading-relaxed text-center animate-fade-in-delay-6">
+								你是天生的理想主义者，内心丰富而敏感。追求和谐与真实，善于理解他人情感，在深度思考中寻找人生的意义。
+							</Text>
+							<Text className="text-xs text-gray-400 mt-4 text-center leading-relaxed animate-fade-in-delay-7">
+								朋友们都说你很温暖很真实，因为你敢于活出内心的样子。
+							</Text>
+						</View>
+					</View>
 				</View>
 			</View>
 
 			{/* 滑动提示 */}
-			<View className="flex justify-center items-center py-4">
-				<Text className="text-xs text-gray-400 tracking-wide">
-					{currentSlide === 0 ? '向上滑动继续' : currentSlide === 2 ? '准备体验你的专属香水' : '上下滑动切换'}
-				</Text>
-			</View>
-
-			{/* 滑动指示器 */}
-			<View className="flex justify-center items-center py-4 space-x-3">
-				{slides.map((_, index) => (
-					<View 
-						key={index}
-						className={`w-3 h-3 rounded-full transition-all duration-300 ${
-							index === currentSlide ? 'bg-gray-900' : 'bg-gray-200'
-						}`}
-					/>
-				))}
+			<View className="flex justify-center items-center py-4 animate-fade-in-delay-8">
+				<View className="flex flex-col items-center">
+					<Text className="text-xs text-gray-400 tracking-wide animate-bounce-subtle">
+						向上滑动体验你的专属香水
+					</Text>
+					<View className="w-4 h-4 mt-2 animate-arrow-bounce">
+						<View className="w-2 h-2 border-t-2 border-r-2 border-gray-400 transform rotate-45"></View>
+					</View>
+				</View>
 			</View>
 
 			{/* 底部导航按钮 */}
-			<View className="px-6 py-8 flex justify-between items-center">
-				{/* 上一页按钮 */}
-				{currentSlide > 0 && (
-					<Button 
-						className="px-6 py-3 bg-gray-200 text-gray-700 rounded-none font-light text-sm tracking-wide"
-						onClick={handlePrev}
-					>
-						上一页
-					</Button>
-				)}
-				
-				{/* 占位符，保持布局平衡 */}
-				{currentSlide === 0 && <View className="w-20" />}
-
-				{/* 下一页按钮 */}
+			<View className="px-6 py-8 flex justify-center items-center animate-fade-in-delay-9">
 				<Button 
-					className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide ml-auto"
+					className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide transition-all duration-300 hover:bg-gray-800 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
 					onClick={handleNext}
 				>
-					{currentSlide === slides.length - 1 ? '开始体验' : '下一页'}
+					开始体验
 				</Button>
 			</View>
 		</View>

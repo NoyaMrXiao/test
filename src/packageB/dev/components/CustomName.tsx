@@ -18,14 +18,8 @@ export default function CustomName({ onComplete }: CustomNameProps) {
 			setIsVisible(true)
 		}, 100)
 	}, [])
-
-	// 调试：监听name变化
-	useEffect(() => {
-		console.log('Name changed:', name, 'Trimmed:', name.trim(), 'Length:', name.trim().length)
-	}, [name])
-
+	
 	const onNameChange = (e: any) => {
-		console.log(e)
 		setName(e.detail.value)
 	}
 

@@ -71,5 +71,5 @@ export default defineAppConfig({
     // 'scope.userLocationBackground': {
     //   desc: '用于获取当前位置以生成地址'
     // }
-  }
+  },
 })

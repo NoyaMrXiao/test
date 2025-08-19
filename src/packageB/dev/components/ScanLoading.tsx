@@ -35,17 +35,9 @@ export default function ScanLoading({ onComplete }: ScanLoadingProps) {
 	}, [onComplete])
 
 	return (
-		<View className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center relative overflow-hidden">
-			{/* 背景装饰 */}
-			<View className="absolute inset-0">
-				<View className="floating-bubble bubble-1" />
-				<View className="floating-bubble bubble-2" />
-				<View className="floating-bubble bubble-3" />
-				<View className="floating-bubble bubble-4" />
-			</View>
-			
+		<View className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
 			{/* 主要内容 */}
-			<View className="relative z-10 flex flex-col items-center space-y-8">
+			<View className="flex flex-col items-center space-y-8">
 				{/* 香水瓶形状的加载器 */}
 				<View className="perfume-bottle-loader">
 					<View className="bottle-neck" />

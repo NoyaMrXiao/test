@@ -3,7 +3,7 @@ import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
 import { logo } from '@/assets'
 import { Button } from '@/components'
-import Taro from '@tarojs/taro'
+import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
 
 // 使用memo优化组件渲染
@@ -166,6 +166,14 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
 const Index = () => {
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
   const safeTopDistance = statusBarHeight + navBarHeight + 20 // 状态栏 + 导航栏 + 额外间距
+
+  useShareAppMessage(() => {
+    return {
+      title: 'ODE - AI个性化香水定制',
+      path: '/pages/index/index',
+      imageUrl: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/%E6%88%AA%E5%B1%8F2025-08-19%2011.51.06.png'
+    }
+  })
 
   return (
     <AppContainer

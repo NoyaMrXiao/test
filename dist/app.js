@@ -89,7 +89,7 @@ function App(_ref) {
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().loadFontFace({
             global: true,
             family: 'HYQiHei',
-            source: "url(\"https://odefonts.oss-cn-shanghai.aliyuncs.com/siyuansong/HYQiHei-55S.otf\")",
+            source: "url(\"https://odefonts.oss-cn-shanghai.aliyuncs.com/siyuansong/SourceHanSerifCN-Light.otf\")",
             success: function success() {
               return console.log("Loaded weight HYQiHeiY4");
             },

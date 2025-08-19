@@ -1,7 +1,6 @@
-import { View, Text, Button, Image } from '@tarojs/components'
-import { useState } from 'react'
+import { View, Text, Image } from '@tarojs/components'
+import { useState, useEffect } from 'react'
 import ChapterContain from './ChapterContain'
-import { chapter1Img } from '@/data/imgUrl'
 
 interface Chapter3Props {
 	onComplete: (data: any) => void
@@ -11,8 +10,8 @@ interface Chapter3Props {
 
 const question = {
 	id: 3,
-	title: '来到了湖边,你看到一只天鹅你认为它:',
-	options: ['孤独', '自由']
+	title: '当你走进一片未知的花园时，你更愿意追随哪一条小径？',
+	options: ['光影洒落、清新明亮的草木意象', '花瓣飘落、温柔迷人的氛围']
 }
 
 export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3Props) {
@@ -32,25 +31,70 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			)
 		}
 		
-		// 直接完成章节
-		onComplete({ [question.id]: optionIndex })
+		// 延迟完成章节，让用户看到选中效果和背景铺满动画
+		setTimeout(() => {
+			onComplete({ [question.id]: optionIndex })
+		}, 1500)
 	}
 
 	return (
 		<ChapterContain className="relative overflow-hidden">
-			{/* 背景图片 - 天鹅湖 */}
+			{/* 背景图片层 */}
 			<View className="absolute inset-0">
-				<Image
-					src={chapter1Img.chapter3}
-					className="w-full h-full object-cover"
-					mode="aspectFill"
-				/>
+				{/* 左侧背景图片 */}
+				<View 
+					className="absolute left-0 top-0 h-full"
+					style={{ 
+						width: selectedAnswer === 0 ? '100%' : selectedAnswer === 1 ? '0%' : '50%',
+						transition: 'width 0.8s ease-out'
+					}}
+				>
+					<Image
+						src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/1.png"
+						className="w-full h-full object-cover"
+						mode="aspectFill"
+					/>
+				</View>
+				
+				{/* 右侧背景图片 */}
+				<View 
+					className="absolute top-0 h-full"
+					style={{ 
+						width: selectedAnswer === 1 ? '100%' : selectedAnswer === 0 ? '0%' : '50%',
+						left: selectedAnswer === 1 ? '0%' : selectedAnswer === 0 ? '100%' : '50%',
+						transition: 'width 0.8s ease-out, left 0.8s ease-out'
+					}}
+				>
+					<Image
+						src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2.png"
+						className="w-full h-full object-cover"
+						mode="aspectFill"
+					/>
+				</View>
+				
 				{/* 遮罩层 */}
-				<View className="absolute inset-0 bg-black bg-opacity-40" />
+				<View className="absolute inset-0 bg-black bg-opacity-30" />
 			</View>
 
+			{/* 点击区域层 */}
+			{selectedAnswer === null && (
+				<View className="absolute inset-0 z-40">
+					{/* 左侧点击区域 */}
+					<View 
+						className="absolute left-0 top-0 h-full w-1/2"
+						onTap={() => handleAnswer(0)}
+					/>
+					
+					{/* 右侧点击区域 */}
+					<View 
+						className="absolute right-0 top-0 h-full w-1/2"
+						onTap={() => handleAnswer(1)}
+					/>
+				</View>
+			)}
+
 			{/* 进度指示器 */}
-			<View className="relative z-10 pt-8 pl-6">
+			<View className={`relative z-10 pt-8 pl-6 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<Text className="text-sm font-medium text-white">
 					3/5
 				</Text>
@@ -58,57 +102,30 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 
 			{/* 故事文本 */}
 			<View className="flex flex-col justify-center relative z-10 px-6">
-				<View className="text-center mb-16">
-					<Text className="text-white text-3xl font-light leading-relaxed">
-						来到了湖边
+				<View className={`text-center mb-16 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+					<Text className="text-white text-xl font-light leading-relaxed">
+						当你走进一片未知的花园时
 					</Text>
-					<Text className="text-white text-3xl font-light leading-relaxed block mt-3">
-						你看到一只天鹅
-					</Text>
-					<Text className="text-white text-2xl font-medium leading-relaxed block mt-6">
-						你认为它...
+					<Text className="text-white text-xl font-light leading-relaxed block mt-3">
+						你更愿意追随哪一条小径？
 					</Text>
 				</View>
 			</View>
 
-
-			{/* 选项区域 */}
-			<View className="relative mt-auto z-10 px-6 pb-16">
-				{/* 选项按钮 */}
-				<View className="flex gap-4">
-					{question.options.map((option, index) => (
-						<Button
-							key={index}
-							className={`w-full py-4 rounded-2xl transition-all duration-300 text-center relative overflow-hidden`}
-							style={{
-								background: selectedAnswer === index 
-									? 'rgba(255, 255, 255, 0.3)'
-									: 'rgba(255, 255, 255, 0.18)',
-								border: '1px solid rgba(255, 255, 255, 0.4)',
-								backdropFilter: 'blur(15px)',
-								boxShadow: selectedAnswer === index
-									? '0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5)'
-									: '0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
-							}}
-							onClick={() => handleAnswer(index)}
-						>
-							{/* 玻璃高光效果 */}
-							<View 
-								className="absolute top-0 left-0 w-full h-1/2 rounded-t-2xl opacity-40"
-								style={{
-									background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent)'
-								}}
-							/>
-							<Text className={`text-xl font-semibold relative z-10 ${selectedAnswer === index ? 'text-white' : 'text-white'}`}>
-								{option}
-							</Text>
-						</Button>
-					))}
+			{/* 点击提示 */}
+			<View className={`absolute bottom-20 left-0 right-0 z-30 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
+				<View className="flex justify-center items-center">
+					<View className="flex flex-col items-center">
+						<View className="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-2">
+							<Text className="text-white text-lg">👆</Text>
+						</View>
+						<Text className="text-white text-xs opacity-80">点击图片选择</Text>
+					</View>
 				</View>
 			</View>
 
 			{/* 底部指示器 */}
-			<View className="flex justify-center pb-4 relative z-10">
+			<View className={`flex justify-center pb-4 relative z-10 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
 				<View className="w-8 h-1 bg-white bg-opacity-60 rounded-full" />
 			</View>
 		</ChapterContain>

@@ -146,27 +146,28 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 			
 			{/* 问题头部 */}
 			<View 
-				className={`space-y-4 flex flex-col items-start transition-all duration-500 ${
+				className={`space-y-4 flex flex-col items-start transition-all duration-500 fade-in-up ${
 					isAnimating && animationPhase >= 1 ? 'opacity-0 transform scale-95' : 'opacity-100'
 				}`}
 			>
 				<Text className="text-center text-sm font-medium text-black">
 					1/5
 				</Text>
-				<Text className="text-center text-2xl font-bold text-black leading-relaxed">
+				<Text className="text-center text-2xl font-bold text-black fade-in-up leading-relaxed">
 					{question.title}
 				</Text>
 			</View>
 	
 			{/* 季节选项卡片网格 */}
-			<View className="grid grid-cols-2 gap-3 mt-8">
+			<View
+			className="grid grid-cols-2 gap-3 mt-8">
 				{question.options.map((option, index) => (
 					<View
 						key={index}
 						className="relative h-56 rounded-t-full overflow-hidden"
 						style={{
 							...getSelectedCardStyle(index),
-							...getOtherCardStyle(index)
+							...getOtherCardStyle(index),
 						}}
 						onClick={() => handleAnswer(index)}
 					>

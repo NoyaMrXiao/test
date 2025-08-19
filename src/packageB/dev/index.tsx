@@ -20,11 +20,12 @@ export interface TestResult {
 	endTime?: number
 	totalQuestions: number
 	completedQuestions: number
+	userName?: string
 }
 
 export default function Dev() {
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('test-chapters')
+	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
 	const [testData, setTestData] = useState<any>(null)
 	const [resultData, setResultData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
@@ -83,6 +84,15 @@ export default function Dev() {
 		console.log('测试完成，总用时:', Date.now() - testResult.startTime, 'ms')
 	}
 
+	// 记录用户姓名
+	const recordUserName = (name: string) => {
+		setTestResult(prev => ({
+			...prev,
+			userName: name
+		}))
+		console.log('记录用户姓名:', name)
+	}
+
 	const handleStepChange = (step: StepType, data?: any) => {
 		setCurrentStep(step)
 
@@ -95,6 +105,12 @@ export default function Dev() {
 				}
 			} else if (step === 'custom-name') {
 				setCustomName(data)
+				// 记录用户姓名
+				recordUserName(data)
+			} else if (step === 'result-loading') {
+				// 处理从custom-name传递过来的姓名数据
+				setCustomName(data)
+				recordUserName(data)
 			} else if (step === 'result-display') {
 				setResultData(data)
 				// 测试完成，记录结束时间
@@ -121,13 +137,17 @@ export default function Dev() {
 				return (
 					<ResultLoading
 						testData={testData}
+						userName={customName}
 						onComplete={(data) => handleStepChange('result-display', data)}
 					/>
 				)
 			case 'custom-name':
 				return (
 					<CustomName
-						onComplete={(name) => handleStepChange('result-loading', name)}
+						onComplete={(name) => {
+							// 跳转到结果加载页面，传递姓名数据
+							handleStepChange('result-loading', name)
+						}}
 					/>
 				)
 			case 'result-display':
@@ -136,7 +156,6 @@ export default function Dev() {
 						resultData={resultData}
 						customName={customName}
 						testResult={testResult}
-						// onRestart={() => handleStepChange('scan-loading')}
 						onComplete={handleTestComplete}
 					/>
 				)

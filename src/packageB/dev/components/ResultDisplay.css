@@ -1,0 +1,225 @@
+/* 淡入动画 */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeInDelay {
+	0% { 
+		opacity: 0; 
+		transform: translateY(20px); 
+	}
+	100% { 
+		opacity: 1; 
+		transform: translateY(0); 
+	}
+}
+
+/* 柱状图填充动画 */
+@keyframes barFill {
+	from { 
+		height: 0; 
+	}
+	to { 
+		height: var(--target-height, 100%); 
+	}
+}
+
+/* 文字发光效果 */
+@keyframes textGlow {
+	0%, 100% { 
+		text-shadow: 0 0 5px rgba(156, 163, 175, 0.3); 
+	}
+	50% { 
+		text-shadow: 0 0 10px rgba(156, 163, 175, 0.6); 
+	}
+}
+
+/* 文字闪烁效果 */
+@keyframes textShimmer {
+	0% { 
+		background-position: -200% center; 
+	}
+	100% { 
+		background-position: 200% center; 
+	}
+}
+
+/* 轻微弹跳效果 */
+@keyframes bounceSubtle {
+	0%, 100% { 
+		transform: translateY(0); 
+	}
+	50% { 
+		transform: translateY(-3px); 
+	}
+}
+
+/* 箭头弹跳效果 */
+@keyframes arrowBounce {
+	0%, 100% { 
+		transform: translateY(0); 
+	}
+	50% { 
+		transform: translateY(-5px); 
+	}
+}
+
+/* 应用动画类 */
+.animate-fade-in-up {
+	animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+	animation: fadeInDelay 0.6s ease-out 0.2s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+	animation: fadeInDelay 0.6s ease-out 0.4s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-3 {
+	animation: fadeInDelay 0.6s ease-out 0.6s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-4 {
+	animation: fadeInDelay 0.6s ease-out 0.8s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-5 {
+	animation: fadeInDelay 0.6s ease-out 1.0s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-6 {
+	animation: fadeInDelay 0.6s ease-out 1.2s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-7 {
+	animation: fadeInDelay 0.6s ease-out 1.4s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-8 {
+	animation: fadeInDelay 0.6s ease-out 1.6s forwards;
+	opacity: 0;
+}
+
+.animate-fade-in-delay-9 {
+	animation: fadeInDelay 0.6s ease-out 1.8s forwards;
+	opacity: 0;
+}
+
+/* 柱状图填充动画 */
+.animate-bar-fill {
+	animation: barFill 1.5s ease-out 0.8s forwards;
+	height: 0;
+}
+
+.animate-bar-fill-delay-1 {
+	animation: barFill 1.5s ease-out 1.0s forwards;
+	height: 0;
+}
+
+.animate-bar-fill-delay-2 {
+	animation: barFill 1.5s ease-out 1.2s forwards;
+	height: 0;
+}
+
+.animate-bar-fill-delay-3 {
+	animation: barFill 1.5s ease-out 1.4s forwards;
+	height: 0;
+}
+
+/* 文字动画效果 */
+.animate-text-glow {
+	animation: textGlow 2s ease-in-out infinite;
+}
+
+.animate-text-shimmer {
+	background: linear-gradient(90deg, #374151, #6b7280, #374151);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	animation: textShimmer 3s ease-in-out infinite;
+}
+
+/* 弹跳动画 */
+.animate-bounce-subtle {
+	animation: bounceSubtle 2s ease-in-out infinite;
+}
+
+.animate-arrow-bounce {
+	animation: arrowBounce 2s ease-in-out infinite;
+}
+
+/* 悬停效果增强 */
+.group:hover .group-hover\:scale-110 {
+	transform: scale(1.1);
+}
+
+/* 按钮点击效果 */
+button:active {
+	transform: scale(0.95);
+}
+
+/* 平滑过渡 */
+* {
+	transition-property: all;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 响应式动画调整 */
+@media (max-width: 768px) {
+	.animate-fade-in-delay-1,
+	.animate-fade-in-delay-2,
+	.animate-fade-in-delay-3,
+	.animate-fade-in-delay-4,
+	.animate-fade-in-delay-5,
+	.animate-fade-in-delay-6,
+	.animate-fade-in-delay-7,
+	.animate-fade-in-delay-8,
+	.animate-fade-in-delay-9 {
+		animation-delay: calc(var(--delay) * 0.5s);
+	}
+}
+
+/* 性能优化 */
+.animate-fade-in-up,
+.animate-fade-in-delay-1,
+.animate-fade-in-delay-2,
+.animate-fade-in-delay-3,
+.animate-fade-in-delay-4,
+.animate-fade-in-delay-5,
+.animate-fade-in-delay-6,
+.animate-fade-in-delay-7,
+.animate-fade-in-delay-8,
+.animate-fade-in-delay-9 {
+	will-change: transform, opacity;
+}
+
+.animate-bar-fill,
+.animate-bar-fill-delay-1,
+.animate-bar-fill-delay-2,
+.animate-bar-fill-delay-3 {
+	will-change: height;
+}
+
+.animate-text-glow,
+.animate-text-shimmer,
+.animate-bounce-subtle,
+.animate-arrow-bounce {
+	will-change: transform, text-shadow, background-position;
+}

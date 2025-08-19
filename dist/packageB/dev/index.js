@@ -32,7 +32,7 @@
 
 function Dev() {
   // 状态管理
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('scan-loading'),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('test-chapters'),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
     currentStep = _useState2[0],
     setCurrentStep = _useState2[1];
@@ -1086,46 +1086,104 @@ function TestChapters(_ref) {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
     chapterData = _useState4[0],
     setChapterData = _useState4[1];
-  // 动画相关状态 
+  // 黑幕过渡相关状态 
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
     isTransitioning = _useState6[0],
     setIsTransitioning = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('up'),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState7, 2),
-    transitionDirection = _useState8[0],
-    setTransitionDirection = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    nextChapter = _useState8[0],
+    setNextChapter = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState9, 2),
-    nextChapter = _useState0[0],
-    setNextChapter = _useState0[1];
+    fadeOut = _useState0[0],
+    setFadeOut = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState1, 2),
-    enterActive = _useState10[0],
-    setEnterActive = _useState10[1];
-  var startTransition = function startTransition(direction, target) {
+    fadeIn = _useState10[0],
+    setFadeIn = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState12 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState11, 2),
+    transitionKeyword = _useState12[0],
+    setTransitionKeyword = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState14 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState13, 2),
+    showKeywords = _useState14[0],
+    setShowKeywords = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState16 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState15, 2),
+    maskOpacity = _useState16[0],
+    setMaskOpacity = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState18 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState17, 2),
+    bottleScale = _useState18[0],
+    setBottleScale = _useState18[1];
+
+  // 生成过渡关键词的函数
+  var generateTransitionKeywords = function generateTransitionKeywords(fromChapter, toChapter) {
+    var keywordsMap = {
+      1: '个性',
+      2: '场景',
+      3: '香调',
+      4: '情感',
+      5: '定制'
+    };
+
+    // 返回当前章节的关键词
+    return keywordsMap[fromChapter] || '分析';
+  };
+  var startTransition = function startTransition(target) {
     if (isTransitioning) return;
-    setTransitionDirection(direction);
+
+    // 生成过渡关键词
+    var keyword = generateTransitionKeywords(currentChapter, target);
+    setTransitionKeyword(keyword);
     setNextChapter(target);
     setIsTransitioning(true);
-    // 下一帧启动进入动画
+
+    // 第一阶段：淡出当前页面
+    setFadeOut(true);
+
+    // 第二阶段：开始蒙版动画
     setTimeout(function () {
-      return setEnterActive(true);
-    }, 20);
-    // 动画结束后切换实际章节
+      setMaskOpacity(1);
+      setBottleScale(1);
+    }, 300);
+
+    // 第三阶段：显示关键词
+    setTimeout(function () {
+      setShowKeywords(true);
+    }, 800);
+
+    // 第四阶段：开始淡出蒙版
+    setTimeout(function () {
+      setMaskOpacity(0);
+      setBottleScale(0);
+    }, 1600);
+
+    // 第五阶段：切换章节并开始淡入
     setTimeout(function () {
       setCurrentChapter(target);
-      setIsTransitioning(false);
-      setEnterActive(false);
-      setNextChapter(null);
-    }, 320);
+      setFadeOut(false);
+      setShowKeywords(false);
+      setFadeIn(true);
+
+      // 第六阶段：完成过渡
+      setTimeout(function () {
+        setIsTransitioning(false);
+        setFadeIn(false);
+        setNextChapter(null);
+        setTransitionKeyword('');
+      }, 600);
+    }, 2200);
   };
   var handleChapterComplete = function handleChapterComplete(chapterNumber, data) {
     var newData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, chapterData);
     newData["chapter".concat(chapterNumber)] = data;
     setChapterData(newData);
     if (chapterNumber < 5) {
-      startTransition('up', chapterNumber + 1);
+      startTransition(chapterNumber + 1);
     } else {
       // 所有章节完成
       onComplete(newData);
@@ -1133,7 +1191,7 @@ function TestChapters(_ref) {
   };
   var handleChapterBack = function handleChapterBack() {
     if (currentChapter > 1 && !isTransitioning) {
-      startTransition('down', currentChapter - 1);
+      startTransition(currentChapter - 1);
     }
   };
   var renderChapterByIndex = function renderChapterByIndex(index) {
@@ -1163,10 +1221,59 @@ function TestChapters(_ref) {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
     className: "relative h-screen overflow-hidden",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
-      className: "h-screen w-full",
+      className: "h-screen w-full transition-opacity duration-300 ".concat(fadeOut ? 'opacity-0' : 'opacity-100'),
       children: renderChapterByIndex(currentChapter)
+    }), isTransitioning && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      className: "absolute inset-0 h-screen w-full z-50",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute inset-0 bg-black transition-opacity duration-1000",
+        style: {
+          opacity: maskOpacity
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute inset-0 flex items-center justify-center",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "relative transition-all duration-1000 ease-in-out",
+          style: {
+            width: '200px',
+            height: '320px',
+            transform: "scale(".concat(bottleScale, ")"),
+            opacity: maskOpacity
+          },
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute top-0 left-1s2 transform -translate-x-1s2 w-8 h-16 bg-black",
+            style: {
+              borderRadius: '8px 8px 0 0'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute top-16 left-1s2 transform -translate-x-1s2 w-32 h-48 bg-black",
+            style: {
+              borderRadius: '16px 16px 8px 8px'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+            className: "absolute bottom-0 left-1s2 transform -translate-x-1s2 w-40 h-8 bg-black",
+            style: {
+              borderRadius: '0 0 20px 20px'
+            }
+          })]
+        })
+      }), showKeywords && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        className: "absolute inset-0 flex items-center justify-center",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          className: "flex flex-col items-center",
+          children: transitionKeyword.split('').map(function (_char, index) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+              className: "text-white text-3xl font-medium animate-fade-in-up",
+              style: {
+                animationDelay: "".concat(index * 100, "ms")
+              },
+              children: _char
+            }, index);
+          })
+        })
+      })]
     }), isTransitioning && nextChapter !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
-      className: "absolute inset-0 h-screen w-full transition-transform duration-300 ease-out transform ".concat(enterActive ? 'translate-y-0' : transitionDirection === 'up' ? 'translate-y-full' : '-translate-y-full'),
+      className: "absolute inset-0 h-screen w-full transition-opacity duration-300 ".concat(fadeIn ? 'opacity-100' : 'opacity-0'),
       children: renderChapterByIndex(nextChapter)
     })]
   });

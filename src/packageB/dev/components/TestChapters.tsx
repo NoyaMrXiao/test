@@ -19,26 +19,75 @@ export interface ChapterData {
 export default function TestChapters({ testData, onComplete, onAnswerRecord }: TestChaptersProps) {
 	const [currentChapter, setCurrentChapter] = useState(1)
 	const [chapterData, setChapterData] = useState<ChapterData>(testData || {})
-	// 动画相关状态 
+	// 黑幕过渡相关状态 
 	const [isTransitioning, setIsTransitioning] = useState(false)
-	const [transitionDirection, setTransitionDirection] = useState<'up' | 'down'>('up')
 	const [nextChapter, setNextChapter] = useState<number | null>(null)
-	const [enterActive, setEnterActive] = useState(false)
+	const [fadeOut, setFadeOut] = useState(false)
+	const [fadeIn, setFadeIn] = useState(false)
+	const [transitionKeyword, setTransitionKeyword] = useState<string>('')
+	const [showKeywords, setShowKeywords] = useState(false)
+	const [maskOpacity, setMaskOpacity] = useState(0)
+	const [bottleScale, setBottleScale] = useState(0)
 
-	const startTransition = (direction: 'up' | 'down', target: number) => {
+	// 生成过渡关键词的函数
+	const generateTransitionKeywords = (fromChapter: number, toChapter: number) => {
+		const keywordsMap: { [key: number]: string } = {
+			1: '个性',
+			2: '场景',
+			3: '香调',
+			4: '情感',
+			5: '定制'
+		}
+		
+		// 返回当前章节的关键词
+		return keywordsMap[fromChapter] || '分析'
+	}
+
+	const startTransition = (target: number) => {
 		if (isTransitioning) return
-		setTransitionDirection(direction)
+		
+		// 生成过渡关键词
+		const keyword = generateTransitionKeywords(currentChapter, target)
+		setTransitionKeyword(keyword)
+		
 		setNextChapter(target)
 		setIsTransitioning(true)
-		// 下一帧启动进入动画
-		setTimeout(() => setEnterActive(true), 20)
-		// 动画结束后切换实际章节
+		
+		// 第一阶段：淡出当前页面
+		setFadeOut(true)
+		
+		// 第二阶段：开始蒙版动画
+		setTimeout(() => {
+			setMaskOpacity(1)
+			setBottleScale(1)
+		}, 300)
+		
+		// 第三阶段：显示关键词
+		setTimeout(() => {
+			setShowKeywords(true)
+		}, 800)
+		
+		// 第四阶段：开始淡出蒙版
+		setTimeout(() => {
+			setMaskOpacity(0)
+			setBottleScale(0)
+		}, 1600)
+		
+		// 第五阶段：切换章节并开始淡入
 		setTimeout(() => {
 			setCurrentChapter(target)
-			setIsTransitioning(false)
-			setEnterActive(false)
-			setNextChapter(null)
-		}, 320)
+			setFadeOut(false)
+			setShowKeywords(false)
+			setFadeIn(true)
+			
+			// 第六阶段：完成过渡
+			setTimeout(() => {
+				setIsTransitioning(false)
+				setFadeIn(false)
+				setNextChapter(null)
+				setTransitionKeyword('')
+			}, 600)
+		}, 2200)
 	}
 
 	const handleChapterComplete = (chapterNumber: number, data: any) => {
@@ -47,7 +96,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 		setChapterData(newData)
 
 		if (chapterNumber < 5) {
-			startTransition('up', chapterNumber + 1)
+			startTransition(chapterNumber + 1)
 		} else {
 			// 所有章节完成
 			onComplete(newData)
@@ -56,7 +105,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 
 	const handleChapterBack = () => {
 		if (currentChapter > 1 && !isTransitioning) {
-			startTransition('down', currentChapter - 1)
+			startTransition(currentChapter - 1)
 		}
 	}
 
@@ -86,19 +135,81 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 	return (
 		<View className="relative h-screen overflow-hidden">
 			{/* 当前章节面板 */}
-			<View className="h-screen w-full">
+			<View className={`h-screen w-full transition-opacity duration-300 ${fadeOut ? 'opacity-0' : 'opacity-100'}`}>
 				{renderChapterByIndex(currentChapter)}
 			</View>
+
+			{/* 黑幕遮罩 */}
+			{isTransitioning && (
+				<View className="absolute inset-0 h-screen w-full z-50">
+					{/* 香水瓶蒙版背景 */}
+					<View 
+						className="absolute inset-0 bg-black transition-opacity duration-1000" 
+						style={{ opacity: maskOpacity }}
+					/>
+					
+					{/* 香水瓶形状蒙版 */}
+					<View className="absolute inset-0 flex items-center justify-center">
+						<View 
+							className="relative transition-all duration-1000 ease-in-out"
+							style={{
+								width: '200px',
+								height: '320px',
+								transform: `scale(${bottleScale})`,
+								opacity: maskOpacity
+							}}
+						>
+							{/* 香水瓶瓶颈 */}
+							<View 
+								className="absolute top-0 left-1/2 transform -translate-x-1/2 w-8 h-16 bg-black"
+								style={{
+									borderRadius: '8px 8px 0 0'
+								}}
+							/>
+							
+							{/* 香水瓶瓶身 */}
+							<View 
+								className="absolute top-16 left-1/2 transform -translate-x-1/2 w-32 h-48 bg-black"
+								style={{
+									borderRadius: '16px 16px 8px 8px'
+								}}
+							/>
+							
+							{/* 香水瓶瓶底 */}
+							<View 
+								className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-40 h-8 bg-black"
+								style={{
+									borderRadius: '0 0 20px 20px'
+								}}
+							/>
+						</View>
+					</View>
+					
+					{/* 过渡关键词显示 */}
+					{showKeywords && (
+						<View className="absolute inset-0 flex items-center justify-center">
+							<View className="flex flex-col items-center">
+								{transitionKeyword.split('').map((char, index) => (
+									<Text 
+										key={index}
+										className="text-white text-3xl font-medium animate-fade-in-up"
+										style={{
+											animationDelay: `${index * 100}ms`
+										}}
+									>
+										{char}
+									</Text>
+								))}
+							</View>
+						</View>
+					)}
+				</View>
+			)}
 
 			{/* 即将进入的面板 */}
 			{isTransitioning && nextChapter !== null && (
 				<View
-					className={
-						`absolute inset-0 h-screen w-full transition-transform duration-300 ease-out transform ${enterActive
-							? 'translate-y-0'
-							: (transitionDirection === 'up' ? 'translate-y-full' : '-translate-y-full')
-						}`
-					}
+					className={`absolute inset-0 h-screen w-full transition-opacity duration-300 ${fadeIn ? 'opacity-100' : 'opacity-0'}`}
 				>
 					{renderChapterByIndex(nextChapter)}
 				</View>

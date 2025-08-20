@@ -28,13 +28,55 @@
 
 
 
-// 使用memo优化组件渲染
+// 我的页面入口按钮
 
-var BrandLogo = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(function () {
+var MyPageButton = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(function () {
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState, 2),
     isVisible = _useState2[0],
     setIsVisible = _useState2[1];
+  var _useNavBarInfo = (0,_hooks_useSystemInfo__WEBPACK_IMPORTED_MODULE_5__.useNavBarInfo)(),
+    navBarHeight = _useNavBarInfo.navBarHeight;
+  var safeTopDistance = navBarHeight + 10; // 导航栏 + 额外间距
+
+  react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(function () {
+    var timer = setTimeout(function () {
+      setIsVisible(true);
+    }, 300); // 延迟300ms开始动画
+
+    return function () {
+      return clearTimeout(timer);
+    };
+  }, []);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+    className: "absolute left-6 z-30 transition-all duration-1000 ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'),
+    style: {
+      top: "".concat(safeTopDistance, "px")
+    },
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+      className: "w-10 h-10 bg-whites20 backdrop-blur-sm rounded-full flex items-center justify-center border border-whites30 hovercbg-whites30 transition-all duration-300",
+      onClick: function onClick() {
+        _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateTo({
+          url: '/packageA/my/index'
+        });
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Image, {
+        src: _assets__WEBPACK_IMPORTED_MODULE_2__.profile,
+        className: "w-6 h-6",
+        style: {
+          filter: 'brightness(0) invert(1)' // 将图标变为白色
+        }
+      })
+    })
+  });
+});
+
+// 使用memo优化组件渲染
+var BrandLogo = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(function () {
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState3, 2),
+    isVisible = _useState4[0],
+    setIsVisible = _useState4[1];
   react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(function () {
     var timer = setTimeout(function () {
       setIsVisible(true);
@@ -62,10 +104,10 @@ var BrandLogo = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(functio
   });
 });
 var CoreValue = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(function () {
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState3, 2),
-    isVisible = _useState4[0],
-    setIsVisible = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState5, 2),
+    isVisible = _useState6[0],
+    setIsVisible = _useState6[1];
   react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(function () {
     var timer = setTimeout(function () {
       setIsVisible(true);
@@ -91,14 +133,14 @@ var CoreValue = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(functio
 });
 var BottomSection = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(function (_ref) {
   var onStartTest = _ref.onStartTest;
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState5, 2),
-    isPressed = _useState6[0],
-    setIsPressed = _useState6[1];
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState7, 2),
-    isVisible = _useState8[0],
-    setIsVisible = _useState8[1];
+    isPressed = _useState8[0],
+    setIsPressed = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState9, 2),
+    isVisible = _useState0[0],
+    setIsVisible = _useState0[1];
 
   // 页面载入时触发动画
   react__WEBPACK_IMPORTED_MODULE_0___default().useEffect(function () {
@@ -152,9 +194,9 @@ var BottomSection = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(fun
   });
 });
 var Index = function Index() {
-  var _useNavBarInfo = (0,_hooks_useSystemInfo__WEBPACK_IMPORTED_MODULE_5__.useNavBarInfo)(),
-    statusBarHeight = _useNavBarInfo.statusBarHeight,
-    navBarHeight = _useNavBarInfo.navBarHeight;
+  var _useNavBarInfo2 = (0,_hooks_useSystemInfo__WEBPACK_IMPORTED_MODULE_5__.useNavBarInfo)(),
+    statusBarHeight = _useNavBarInfo2.statusBarHeight,
+    navBarHeight = _useNavBarInfo2.navBarHeight;
   var safeTopDistance = statusBarHeight + navBarHeight + 20; // 状态栏 + 导航栏 + 额外间距
 
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_4__.useShareAppMessage)(function () {
@@ -173,7 +215,7 @@ var Index = function Index() {
       mode: "aspectFill"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
       className: "absolute top-0 left-0 w-full h-full bg-blacks10 z-0"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(MyPageButton, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
       className: "flex-1 flex justify-between flex-col px-6 relative z-20",
       style: {
         paddingTop: "".concat(safeTopDistance, "px"),
@@ -182,7 +224,7 @@ var Index = function Index() {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(BrandLogo, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(CoreValue, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(BottomSection, {
         onStartTest: function onStartTest() {
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateTo({
-            url: '/packageB/dev/index'
+            url: '/pages/dev/index'
           });
         }
       })]

@@ -1,10 +1,54 @@
 import React, { memo, useState } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
-import { logo } from '@/assets'
+import { logo, profile } from '@/assets'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
+
+// 我的页面入口按钮
+const MyPageButton = memo(() => {
+  const [isVisible, setIsVisible] = useState(false)
+  const { navBarHeight } = useNavBarInfo()
+  const safeTopDistance =  navBarHeight + 10 // 导航栏 + 额外间距
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(true)
+    }, 300) // 延迟300ms开始动画
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <View
+      className={`absolute left-6 z-30 transition-all duration-1000 ${isVisible
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 -translate-y-4'
+        }`}
+      style={{
+        top: `${safeTopDistance}px`
+      }}
+    >
+      <View
+        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-300"
+        onClick={() => {
+          Taro.navigateTo({
+            url: '/packageA/my/index'
+          })
+        }}
+      >
+        <Image
+          src={profile}
+          className="w-6 h-6"
+          style={{
+            filter: 'brightness(0) invert(1)' // 将图标变为白色
+          }}
+        />
+      </View>
+    </View>
+  )
+})
 
 // 使用memo优化组件渲染
 const BrandLogo = memo(() => {
@@ -19,26 +63,22 @@ const BrandLogo = memo(() => {
   }, [])
 
   return (
-    <View className={`flex flex-col items-center justify-center mb-32 transition-all duration-1000 ${
-      isVisible 
-        ? 'opacity-100 translate-y-0' 
+    <View className={`flex flex-col items-center justify-center mb-32 transition-all duration-1000 ${isVisible
+        ? 'opacity-100 translate-y-0'
         : 'opacity-0 -translate-y-8'
-    }`}>
-      <Image 
-        src={logo} 
-        className={`w-20 h-20 object-contain transition-all duration-1000 ${
-          isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12'
-        }`}
+      }`}>
+      <Image
+        src={logo}
+        className={`w-20 h-20 object-contain transition-all duration-1000 ${isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12'
+          }`}
         style={{
           filter: 'brightness(0) invert(1)' // 将logo变为白色
         }}
       />
-      <Text className={`text-lg text-white font-medium mt-3 transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-      }`}>ODE</Text>
-      <Text className={`text-sm text-white/80 mt-1 transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-      }`}>AI个性化香水定制</Text>
+      <Text className={`text-lg text-white font-medium mt-3 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+        }`}>ODE</Text>
+      <Text className={`text-sm text-white/80 mt-1 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
+        }`}>AI个性化香水定制</Text>
     </View>
   )
 })
@@ -55,20 +95,17 @@ const CoreValue = memo(() => {
   }, [])
 
   return (
-    <View className={`flex-1 flex flex-col justify-center items-center transition-all duration-1000 ${
-      isVisible 
-        ? 'opacity-100 translate-y-0' 
+    <View className={`flex-1 flex flex-col justify-center items-center transition-all duration-1000 ${isVisible
+        ? 'opacity-100 translate-y-0'
         : 'opacity-0 translate-y-8'
-    }`}>
-      <Text className={`text-2xl font-bold text-white mb-4 text-center transition-all duration-1000 ${
-        isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
       }`}>
+      <Text className={`text-2xl font-bold text-white mb-4 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+        }`}>
         AI精准匹配 · 立即喷香体验
       </Text>
 
-      <Text className={`text-white/90 text-center text-base leading-relaxed mb-8 px-4 transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-      }`}>
+      <Text className={`text-white/90 text-center text-base leading-relaxed mb-8 px-4 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
         智能算法分析喜好，<Text className='font-semibold'>2分钟</Text>生成专属配方
       </Text>
     </View>
@@ -107,26 +144,23 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
 
   return (
     <View className='flex mt-10 flex-col items-center'>
-      <View className={`pb-12 w-full flex justify-center relative transition-all duration-1000 ${
-        isVisible 
-          ? 'opacity-100 translate-y-0' 
+      <View className={`pb-12 w-full flex justify-center relative transition-all duration-1000 ${isVisible
+          ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-8'
-      }`}>
-        
+        }`}>
+
         {/* 主按钮 */}
         <Button
-          className={`w-32 h-12 bg-black shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${
-            isPressed 
-              ? 'scale-95 shadow-xl' 
+          className={`w-32 h-12 bg-black shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isPressed
+              ? 'scale-95 shadow-xl'
               : 'scale-100 hover:scale-105'
-          }`}
+            }`}
           onClick={handleClick}
           onTouchStart={handlePressIn}
           onTouchEnd={handlePressOut}
         >
-          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${
-            isPressed ? 'scale-95' : 'scale-100'
-          }`}>
+          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isPressed ? 'scale-95' : 'scale-100'
+            }`}>
             开始定制
           </Text>
         </Button>
@@ -138,7 +172,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
             <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
           </View>
         )}
-       
+
       </View>
     </View>
   )
@@ -173,11 +207,13 @@ const Index = () => {
       {/* 背景遮罩 */}
       <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' />
 
+      {/* 我的页面入口按钮 */}
+      <MyPageButton />
 
       {/* 主要内容区域 */}
-      <View 
+      <View
         className='flex-1 flex justify-between flex-col px-6 relative z-20'
-        style={{ 
+        style={{
           paddingTop: `${safeTopDistance}px`,
           paddingBottom: '32px'
         }}
@@ -186,7 +222,7 @@ const Index = () => {
         <CoreValue />
         <BottomSection onStartTest={() => {
           Taro.navigateTo({
-            url: '/packageB/dev/index'
+            url: '/pages/dev/index'
           })
         }} />
       </View>

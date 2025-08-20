@@ -37,7 +37,7 @@
 
 function Dev() {
   // 状态管理
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('scan-loading'),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('test-chapters'),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
     currentStep = _useState2[0],
     setCurrentStep = _useState2[1];

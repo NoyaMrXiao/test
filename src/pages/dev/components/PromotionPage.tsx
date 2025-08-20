@@ -139,7 +139,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			console.log('res', res)
 			if (res) {
 				Taro.navigateTo({
-					url: '/packageA/order-confirm/index?orderId=' + res.id,
+					url: '/packageA/order-confirm/index?orderId=' + res.id + '&recipeId=' + resultData.id,
 				})
 			}
 		})

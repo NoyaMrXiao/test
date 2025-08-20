@@ -11,7 +11,7 @@ interface Chapter1Props {
 
 const question = {
 	id: 1,
-	title: '今天的心情更像哪个季节?',
+	title: '今天的心情更像哪个\n季节?',
 	options: [
 		{
 			name: '春',
@@ -153,7 +153,7 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 				<Text className="text-center text-sm font-medium text-black">
 					1/5
 				</Text>
-				<Text className="text-center text-2xl font-bold text-black fade-in-up leading-relaxed">
+				<Text className="text-start text-3xl font-bold text-black fade-in-up leading-relaxed">
 					{question.title}
 				</Text>
 			</View>

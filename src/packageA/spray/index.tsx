@@ -3,27 +3,15 @@ import Taro, { useLoad, useRouter, showToast, options } from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { AppContainer } from '@/components/layout'
 import { routes } from '@/data/route'
+import { Button } from '@/components'
 import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
 
 export default function Spray() {
   const [sprayStage, setSprayStage] = useState<'idle' | 'preparing' | 'spraying' | 'completed'>('idle')
   const [countdown, setCountdown] = useState(0)
-  const [isPressed, setIsPressed] = useState(false)
   const router = useRouter()
-  
-  // 模拟设备信息（实际应用中应该从API或存储中获取）
-  const [deviceInfo] = useState({
-    model: 'DIODE Pro  Max',
-    status: 'connected',
-    serialNumber: 'DM-2024-001',
-    location: '上海静安寺店'
-  })
 
-  const sprayData = {
-    recipeName: '午夜花开', // 这里应该从API获取真实的配方名称
-    orderId: 'cmdhahbe90003mu4idqwl4v7r'
-  }
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -141,27 +129,6 @@ export default function Spray() {
     >
       <View className="flex flex-col h-full">
 
-        {/* 设备信息卡片 */}
-        {/* <View className="mx-4 mt-4 mb-2">
-          <View className="bg-gradient-to-r from-emerald-50 to-cyan-50 border border-emerald-100 rounded-2xl p-4">
-            <View className="flex flex-row items-center justify-between">
-              <View className="flex flex-row items-center">
-                <View className={`w-3 h-3 rounded-full mr-3 ${sprayStage === 'idle' ? 'bg-green-500 animate-pulse' : sprayStage === 'completed' ? 'bg-blue-500' : 'bg-orange-500 animate-pulse'}`}></View>
-                <View>
-                  <Text className="text-gray-800 block font-medium text-base">{deviceInfo.model}</Text>
-                  <Text className="text-gray-500 text-sm">{deviceInfo.location}</Text>
-                </View>
-              </View>
-              <View className="flex flex-col items-end">
-                <Text className={`text-sm font-medium ${sprayStage === 'idle' ? 'text-green-600' : sprayStage === 'completed' ? 'text-blue-600' : 'text-orange-600'}`}>
-                  {sprayStage === 'idle' ? '已连接' : sprayStage === 'completed' ? '完成' : '工作中'}
-                </Text>
-                <Text className="text-gray-400 text-xs">{deviceInfo.serialNumber}</Text>
-              </View>
-            </View>
-          </View>
-        </View> */}
-
         {/* 状态提示区域 */}
         {sprayStage !== 'idle' && (
           <View className="mx-4 mb-4">
@@ -212,28 +179,9 @@ export default function Spray() {
         {/* 底部操作区 */}
         <View className="w-full space-y-4 mb-4 px-4">
           {/* 喷香按钮 */}
-          <View className="w-full">
-            <View
-              className={`w-full px-5 py-2.5 text-base h-12 rounded-full font-semibold flex items-center justify-center transition-all duration-300 border-none outline-none cursor-pointer active:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:ring-offset-2 ${sprayStage === 'preparing' || sprayStage === 'spraying' ? 'animate-pulse' : ''} ${isButtonDisabled ? 'opacity-60 cursor-not-allowed' : ''}`}
-              style={{
-                backgroundColor: 'black'
-              }}
-              onClick={isButtonDisabled ? undefined : handleSpray}
-            >
-              <Text
-                className="font-semibold"
-                style={{
-                  background: isButtonDisabled ? 'none' : 'linear-gradient(90deg, #F873B6 0%, #DBA5F4 48.56%, #77DEE0 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  color: isButtonDisabled ? '#9CA3AF' : 'transparent'
-                }}
-              >
-                {stageInfo.buttonText}
-              </Text>
-            </View>
-          </View>
+          <Button size='lg' onClick={handleSpray} className="w-full" variant="primary">
+            点击喷香
+          </Button>
 
           {/* 温馨提示 */}
           <View className="text-center mt-3">

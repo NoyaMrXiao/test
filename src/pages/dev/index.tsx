@@ -1,6 +1,6 @@
 import { View } from '@tarojs/components'
 import { useState } from 'react'
-import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName, ResultDisplay } from './components'
+import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
@@ -54,10 +54,10 @@ export interface IResultData {
 
 export default function Dev() {
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
+	const [currentStep, setCurrentStep] = useState<StepType>('test-chapters')
 	const [testData, setTestData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
-	
+
 	// 答题结果记录
 	const [testResult, setTestResult] = useState<TestResult>({
 		answers: [],
@@ -66,7 +66,7 @@ export default function Dev() {
 		completedQuestions: 0
 	})
 
-	
+
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
 		const newAnswer: AnswerResult = {
@@ -76,13 +76,13 @@ export default function Dev() {
 			selectedOption,
 			timestamp: Date.now()
 		}
-		
+
 		setTestResult(prev => ({
 			...prev,
 			answers: [...prev.answers, newAnswer],
 			completedQuestions: prev.completedQuestions + 1
 		}))
-		
+
 		console.log('记录答案:', newAnswer)
 	}
 
@@ -143,9 +143,9 @@ export default function Dev() {
 				if (data && typeof data === 'object') {
 					// 确保数据格式正确
 					completeTest()
-					
+
 					// 跳转到配方详情页面
-					console.log('🎯 准备跳转到配方详情页面',data)
+					console.log('🎯 准备跳转到配方详情页面', data)
 					// 这里可以使用Taro.navigateTo跳转到新页面
 					// 或者使用其他导航方式
 					Taro.navigateTo({
@@ -155,7 +155,7 @@ export default function Dev() {
 					console.warn('API返回的数据格式不正确:', data)
 					// 测试完成，记录结束时间
 					completeTest()
-					
+
 					// 跳转到配方详情页面
 					console.log('🎯 准备跳转到配方详情页面（使用默认数据）')
 				}
@@ -197,7 +197,7 @@ export default function Dev() {
 							// 处理返回的数据结构
 							const { name, testData: returnedTestData } = data
 							console.log('📝 CustomName完成，姓名:', name, '测试数据:', returnedTestData)
-							
+
 							// 如果返回了测试数据，更新状态
 							if (returnedTestData) {
 								setTestData(returnedTestData)
@@ -219,7 +219,7 @@ export default function Dev() {
 									setTestData(constructedTestData)
 								}
 							}
-							
+
 							// 跳转到结果加载页面，传递姓名数据
 							handleStepChange('result-loading', name)
 						}}

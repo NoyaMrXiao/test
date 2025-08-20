@@ -1,0 +1,60 @@
+{
+  "setting": {
+    "urlCheck": false
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "packageB/buyPerfume/paySuccess",
+          "pathName": "packageB/buyPerfume/paySuccess",
+          "query": "status=1&orderNumber=PUR20250820209494",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "packageA/spray/index",
+          "pathName": "packageA/spray/index",
+          "query": "recipeId=undefined",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dev/index",
+          "pathName": "pages/dev/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dev/index",
+          "pathName": "pages/dev/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/spray/index",
+          "pathName": "packageA/spray/index",
+          "query": "recipeId=cmej55j1v002ntrv7ah5nubcq",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/spray/index",
+          "pathName": "packageA/spray/index",
+          "query": "id=cmej58hno002ytrv7mkvhra18",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/my-formulas/index",
+          "pathName": "pages/my-formulas/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
+  }
+}

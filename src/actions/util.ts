@@ -10,7 +10,7 @@ export function cn(...inputs: ClassValue[]) {
 // 获取高度
 export const getNavBarInfo = () => {
   const menuButton = Taro.getMenuButtonBoundingClientRect();
-  const systemInfo = Taro.getSystemInfoSync();
+  const systemInfo = Taro.getWindowInfo();
   console.log('menuButton', Taro.getSystemSetting())
   console.log('systemInfo', systemInfo)
   const statusBarHeight = systemInfo.statusBarHeight || 20;

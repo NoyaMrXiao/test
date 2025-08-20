@@ -7,7 +7,7 @@ import Taro from '@tarojs/taro'
  */
 export function useTabHeight(): number {
   const tabHeight = useMemo(() => {
-    const systemInfo = Taro.getSystemInfoSync()
+    const systemInfo = Taro.getWindowInfo()
     // 获取底部安全区域高度
     if (systemInfo.safeArea && systemInfo.screenHeight) {
       return systemInfo.screenHeight - systemInfo.safeArea.bottom

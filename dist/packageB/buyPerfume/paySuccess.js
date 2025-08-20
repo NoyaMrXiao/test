@@ -39,106 +39,123 @@ function PaySuccessPage() {
       title: "支付成功",
       showHome: true
     },
-    className: "h-screen overflow-y-hidden",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-      className: "flex flex-col items-center justify-start py-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-        className: "flex flex-col items-center justify-center px-6 py-4",
+    className: "h-screen bg-gray-50",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+      className: "flex flex-col px-4 py-6",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+        className: "flex flex-col items-center justify-center mb-8",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "flex flex-col items-center mb-6",
+          className: "relative mb-6",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-3xl text-green-600",
-              children: "\u2713"
+            className: "w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+              className: "w-10 h-10 bg-green-50 rounded-full flex items-center justify-center",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
+                className: "text-xl text-green-600 font-light",
+                children: "\u2713"
+              })
             })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-xl font-bold text-gray-900 mb-1",
-            children: "\u652F\u4ED8\u6210\u529F"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-            className: "text-gray-500 text-sm",
-            children: "\u60A8\u7684\u8BA2\u5355\u5DF2\u652F\u4ED8\u6210\u529F"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+            className: "absolute inset-0 w-16 h-16 border border-green-100 rounded-full animate-pulse"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "bg-white rounded-xl shadow-sm border border-gray-100 p-4 w-full mb-4",
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+          className: "text-center mb-1",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
+            className: "text-xl font-light text-gray-900 tracking-wide",
+            children: "\u652F\u4ED8\u6210\u529F"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
+          className: "text-xs text-gray-500 font-light tracking-wide",
+          children: "\u60A8\u7684\u8BA2\u5355\u5DF2\u786E\u8BA4"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+        className: "space-y-4 flex-1",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+          className: "bg-white rounded-xl p-4 shadow-sm border border-gray-100",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
             className: "flex items-center justify-between mb-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-base font-semibold text-gray-900",
+              className: "text-base font-light text-gray-900 tracking-wide",
               children: "\u8BA2\u5355\u4FE1\u606F"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-sm text-gray-500",
+              className: "text-xs text-gray-400 font-light tracking-wider",
               children: ["#", orderNumber || '未知订单号']
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "space-y-2",
+            className: "space-y-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-              className: "flex items-center justify-between",
+              className: "flex items-center justify-between py-1d5 border-b border-gray-50",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm text-gray-600",
+                className: "text-xs text-gray-600 font-light",
                 children: "\u652F\u4ED8\u72B6\u6001"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
                 className: "flex items-center",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-                  className: "w-2 h-2 bg-green-500 rounded-full mr-2"
+                  className: "w-1 h-1 bg-green-400 rounded-full mr-2"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                  className: "text-sm text-green-600 font-medium",
+                  className: "text-xs text-green-600 font-light",
                   children: "\u5DF2\u652F\u4ED8"
                 })]
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-              className: "flex items-center justify-between",
+              className: "flex items-center justify-between py-1d5 border-b border-gray-50",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm text-gray-600",
+                className: "text-xs text-gray-600 font-light",
                 children: "\u652F\u4ED8\u65F6\u95F4"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm text-gray-900",
+                className: "text-xs text-gray-900 font-light",
                 children: new Date().toLocaleString('zh-CN')
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-              className: "flex items-center justify-between",
+              className: "flex items-center justify-between py-1d5",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm text-gray-600",
+                className: "text-xs text-gray-600 font-light",
                 children: "\u652F\u4ED8\u65B9\u5F0F"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm text-gray-900",
+                className: "text-xs text-gray-900 font-light",
                 children: "\u5FAE\u4FE1\u652F\u4ED8"
               })]
             })]
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "bg-blue-50 rounded-xl p-3 w-full mb-4",
+          className: "bg-blue-50 rounded-xl p-4 border border-blue-100",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-            className: "flex items-start gap-2",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-              className: "text-blue-500 text-base",
-              children: "\uD83D\uDCA1"
+            className: "flex items-start",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+              className: "w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mr-2 mt-0d5",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
+                className: "text-xs text-blue-600",
+                children: "\uD83D\uDCA1"
+              })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
               className: "flex-1",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-sm block font-medium text-blue-800 mb-1",
+                className: "text-xs font-light text-blue-900 mb-1 block",
                 children: "\u6E29\u99A8\u63D0\u793A"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-xs text-blue-700 leading-relaxed",
+                className: "text-xs text-blue-700 font-light leading-relaxed tracking-wide",
                 children: "\u60A8\u7684\u8BA2\u5355\u5DF2\u63D0\u4EA4\u6210\u529F\uFF0C\u6211\u4EEC\u4F1A\u5C3D\u5FEB\u4E3A\u60A8\u5B89\u6392\u53D1\u8D27\u3002\u60A8\u53EF\u4EE5\u5728\"\u6211\u7684\u8BA2\u5355\"\u4E2D\u67E5\u770B\u8BA2\u5355\u72B6\u6001\u548C\u7269\u6D41\u4FE1\u606F\u3002"
               })]
             })]
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "bg-gray-50 rounded-xl p-3 w-full mb-4",
+          className: "bg-white rounded-xl p-4 shadow-sm border border-gray-100",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
             className: "flex items-center justify-between",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-              className: "flex items-center gap-2",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                className: "text-gray-500 text-base",
-                children: "\uD83D\uDCAC"
+              className: "flex items-center flex-1",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+                className: "w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center mr-2",
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
+                  className: "text-xs text-gray-600",
+                  children: "\uD83D\uDCAC"
+                })
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                  className: "text-sm block font-medium text-gray-800",
+                  className: "text-xs font-light text-gray-900 block",
                   children: "\u8054\u7CFB\u5BA2\u670D"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.Text, {
-                  className: "text-xs text-gray-600",
+                  className: "text-xs text-gray-500 font-light",
                   children: "\u5982\u6709\u7591\u95EE\uFF0C\u8BF7\u8054\u7CFB\u5BA2\u670D"
                 })]
               })]
@@ -146,7 +163,6 @@ function PaySuccessPage() {
               variant: "secondary",
               size: "sm",
               onClick: function onClick() {
-                // 打开在线客服
                 _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().openCustomerServiceChat({
                   extInfo: {
                     url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8'
@@ -164,33 +180,33 @@ function PaySuccessPage() {
                   }
                 });
               },
-              className: "px-3 py-1d5 bg-blue-50 text-blue-600 border-blue-200 hovercbg-blue-100",
+              className: "px-3 py-1d5 bg-gray-50 text-gray-700 border-gray-200 hovercbg-gray-100 rounded-lg text-xs font-light flex-shrink-0",
               children: "\u8054\u7CFB\u5BA2\u670D"
             })]
           })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
-          className: "flex flex-col w-full space-y-2",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-            variant: "primary",
-            className: "w-full mb-2 py-2d5 bg-green-600 hovercbg-green-700",
-            onClick: function onClick() {
-              return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
-                url: '/packageA/my-orders/index'
-              });
-            },
-            children: "\u67E5\u770B\u8BA2\u5355"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-            variant: "secondary",
-            className: "w-full py-2d5",
-            onClick: function onClick() {
-              return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().switchTab({
-                url: '/pages/index/index'
-              });
-            },
-            children: "\u8FD4\u56DE\u9996\u9875"
-          })]
         })]
-      })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_4__.View, {
+        className: "mt-6 space-y-2",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+          variant: "primary",
+          className: "w-full mb-2 py-3 bg-gray-900 hovercbg-gray-800 text-white rounded-xl text-sm font-light tracking-wide shadow-sm",
+          onClick: function onClick() {
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
+              url: '/packageA/my-orders/index'
+            });
+          },
+          children: "\u67E5\u770B\u8BA2\u5355"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+          variant: "secondary",
+          className: "w-full py-3 bg-white text-gray-700 border border-gray-200 hovercbg-gray-50 rounded-xl text-sm font-light tracking-wide",
+          onClick: function onClick() {
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().switchTab({
+              url: '/pages/index/index'
+            });
+          },
+          children: "\u8FD4\u56DE\u9996\u9875"
+        })]
+      })]
     })
   });
 }

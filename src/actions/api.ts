@@ -1,5 +1,6 @@
 import Taro from '@tarojs/taro'
 import { BASE_URL_DEV, BASE_URL_PROD } from '@/data/route'
+import { routes } from '@/data/route'
 import { ApiResponse, RequestMethod } from '@/types'
 
 /**
@@ -710,5 +711,129 @@ async function refreshToken(): Promise<boolean> {
     // 刷新异常时清理认证信息
     clearAuthInfo()
     return false
+  }
+}
+
+/**
+ * 发送测试数据并获取结果
+ */
+export async function submitTestData(testData: {
+  answers: Array<{
+    questionId: string
+    question: string
+    answer: string
+    selectedOption: string
+    timestamp: number
+  }>
+  startTime: number
+  endTime?: number
+  totalQuestions: number
+  completedQuestions: number
+  userName?: string
+}) {
+  console.log('🚀 开始发送测试数据到API...')
+  console.log('📊 测试数据详情:', {
+    答案数量: testData.answers?.length || 0,
+    开始时间: new Date(testData.startTime).toLocaleString(),
+    结束时间: testData.endTime ? new Date(testData.endTime).toLocaleString() : '未设置',
+    总题数: testData.totalQuestions,
+    完成题数: testData.completedQuestions,
+    用户名: testData.userName || '未设置'
+  })
+  
+  if (testData.answers && testData.answers.length > 0) {
+    console.log('📝 答案详情:')
+    testData.answers.forEach((answer, index) => {
+      console.log(`  第${index + 1}题: ${answer.question} -> ${answer.selectedOption}`)
+    })
+  }
+  
+  try {
+    console.log('🌐 准备发送API请求...')
+    console.log('📍 请求URL:', routes.launched.aiGenerate.path)
+    console.log('🔧 请求方法:', routes.launched.aiGenerate.method)
+    console.log('📦 请求数据:', {
+      content: JSON.stringify(testData),
+      contentLength: JSON.stringify(testData).length,
+      timestamp: Date.now()
+    })
+    
+    const startTime = Date.now()
+    
+    const response = await request<{
+      warmth: number
+      mystery: number
+      vitality: number
+      healing: number
+      personality: string
+      personalityDescription: string
+      formula: {
+        name: string
+        nameEn: string
+        type: string
+        lastingTime: string
+        description: string
+        image: string
+        topNotes: string
+        topNotesDescription: string
+        middleNotes: string
+        middleNotesDescription: string
+        baseNotes: string
+        baseNotesDescription: string
+      }
+    }>({
+      url: routes.launched.aiGenerate.path,
+      dev: true,
+      options: {
+        method: routes.launched.aiGenerate.method as RequestMethod,
+        data: {
+          content: JSON.stringify(testData),
+        }
+      }
+    })
+    
+    const endTime = Date.now()
+    const duration = endTime - startTime
+    
+    console.log('✅ API请求成功!')
+    console.log('⏱️  请求耗时:', duration, 'ms')
+    console.log('📥 响应数据:', response)
+    
+    // 验证响应数据格式
+    if (response) {
+      console.log('🔍 响应数据验证:')
+      console.log('  - 温暖度(warmth):', response.warmth, typeof response.warmth)
+      console.log('  - 神秘感(mystery):', response.mystery, typeof response.mystery)
+      console.log('  - 活力(vitality):', response.vitality, typeof response.vitality)
+      console.log('  - 治愈力(healing):', response.healing, typeof response.healing)
+      console.log('  - 个性(personality):', response.personality, typeof response.personality)
+      console.log('  - 个性描述:', response.personalityDescription, typeof response.personalityDescription)
+      
+      if (response.formula) {
+        console.log('  - 配方名称:', response.formula.name)
+        console.log('  - 配方类型:', response.formula.type)
+        console.log('  - 持久时间:', response.formula.lastingTime)
+      } else {
+        console.warn('⚠️  响应中缺少formula数据')
+      }
+    } else {
+      console.warn('⚠️  响应数据为空')
+    }
+    
+    return response
+  } catch (error) {
+    console.error('❌ API请求失败!')
+    console.error('🚨 错误详情:', error)
+    
+    if (error instanceof Error) {
+      console.error('📋 错误名称:', error.name)
+      console.error('💬 错误消息:', error.message)
+      console.error('📚 错误堆栈:', error.stack)
+    }
+    
+    // 记录失败时的测试数据，便于调试
+    console.error('📊 失败的测试数据:', testData)
+    
+    throw error
   }
 }

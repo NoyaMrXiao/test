@@ -1,12 +1,11 @@
-import { View, Text, Image, ScrollView, Swiper, SwiperItem } from "@tarojs/components"
+import { View, Text, Image, ScrollView, Swiper, SwiperItem, Input } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
 import { useEffect, useMemo, useState } from "react"
 import Taro, { useRouter } from "@tarojs/taro"
-import { Button, DropdownModal } from "@/components"
+import { Button } from "@/components"
 import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
 import { PriceConfigInfo, RequestMethod, RecipeDetail } from "@/types"
-import { DropdownModalOption } from "@/components/ui/DropdownModal"
 
 export default function BuyPerfume() {
 
@@ -29,7 +28,7 @@ export default function BuyPerfume() {
 
     const [selectedSize, setSelectedSize] = useState<string>('')
     const [quantity, setQuantity] = useState<number>(1)
-    const [showSizeModal, setShowSizeModal] = useState<boolean>(false)
+    const [blessing, setBlessing] = useState<string>('')
 
     // 过滤出瓶装规格的价格配置
     const bottleSizes = useMemo(() => {
@@ -68,16 +67,6 @@ export default function BuyPerfume() {
         return sizeMap[type] || type
     }
 
-    // 构建下拉框选项
-    const dropdownOptions: DropdownModalOption[] = useMemo(() => {
-        return bottleSizes.map(size => ({
-            id: size.id,
-            label: size.name,
-            price: size.amount,
-            recommended: size.type === 'CUSTOM_BOTTLE_50ML'
-        }))
-    }, [bottleSizes])
-
     // 格式化价格显示
     const formatPrice = (price: number) => {
         return price.toString().includes('.') ? price.toFixed(2) : price.toString()
@@ -102,6 +91,24 @@ export default function BuyPerfume() {
             : ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/perfume-bottle.jpg']
     }
 
+    // 处理规格选择
+    const handleSizeSelect = (sizeId: string) => {
+        setSelectedSize(sizeId)
+    }
+
+    // 处理数量变化
+    const increaseQuantity = () => {
+        if (quantity < 50) {
+            setQuantity(prev => prev + 1)
+        }
+    }
+
+    const decreaseQuantity = () => {
+        if (quantity > 1) {
+            setQuantity(prev => prev - 1)
+        }
+    }
+
     // 处理立即购买点击
     const handleBuyNow = () => {
         if (!selectedSize) {
@@ -120,36 +127,18 @@ export default function BuyPerfume() {
             return
         }
 
-        // 打开选择弹窗
-        setShowSizeModal(true)
-    }
-
-    // 处理弹窗中的选择
-    const handleModalNextStep = (option: DropdownModalOption, modalQuantity?: number, modalBlessing?: string) => {
-        console.log('option', option)
-        // 更新选中的规格
-        setSelectedSize(option.id)
-        
-        // 更新数量（如果弹窗中有数量选择）
-        if (modalQuantity) {
-            setQuantity(modalQuantity)
-        }
-        
-        // 关闭弹窗
-        setShowSizeModal(false)
-        
         // 生成订单信息
         const orderInfo = {
             recipeId: perfumeData?.id,
             perfumeName: perfumeData?.name,
-            price: option.price || 0,
+            price: selectedSizeInfo.amount * quantity,
             imageUrl: getSelectedSizeImages()[0],
-            description: `购买${perfumeData?.name} ${option.label}规格`,
-            quantity: modalQuantity || quantity,
-            volume: option.label,
-            sizeId: option.id,
-            sizeType: option.id,
-            blessing: modalBlessing || ''
+            description: `购买${perfumeData?.name} ${getSizeDisplayName(selectedSizeInfo.type)}规格`,
+            quantity: quantity,
+            volume: getSizeDisplayName(selectedSizeInfo.type),
+            sizeId: selectedSize,
+            sizeType: selectedSize,
+            blessing: blessing
         }
 
         // 将订单信息存储到本地
@@ -171,7 +160,7 @@ export default function BuyPerfume() {
             showTabBar={false}
             // backgroundColor="#fafafa"
         >
-            <View className="py-3">
+            <ScrollView className="py-3 pb-32">
 
                 {/* 商品图片 */}
                 <View className="bg-white mb-3">
@@ -207,24 +196,24 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 商品信息 */}
-                <View className="bg-white rounded-2xl shadow-md p-4 mb-3 mx-3">
+                <View className="bg-white shadow-md p-4 mb-3 mx-3">
                     <View className="mb-3">
-                        <Text className="text-xl block font-bold text-gray-900 mb-1">{perfumeData?.name}</Text>
-                        <Text className="text-gray-500 text-sm leading-tight">{perfumeData?.nameEn}</Text>
+                        <Text className="text-lg block font-bold text-gray-900 mb-1">{perfumeData?.name}</Text>
+                        <Text className="text-gray-500 text-xs leading-tight">{perfumeData?.nameEn}</Text>
                     </View>
 
                     <View className="flex flex-row gap-2">
-                        <View className="px-3 py-1.5 bg-blue-50 rounded-lg border border-blue-200">
+                        <View className="px-3 py-1.5 bg-blue-50 border border-blue-200">
                             <Text className="text-blue-700 text-xs font-semibold">{perfumeData?.type}</Text>
                         </View>
-                        <View className="px-3 py-1.5 bg-purple-50 rounded-lg border border-purple-200">
+                        <View className="px-3 py-1.5 bg-purple-50 border border-purple-200">
                             <Text className="text-purple-700 text-xs font-semibold">{perfumeData?.lastingTime}</Text>
                         </View>
                     </View>
                 </View>
 
                 {/* 规格选择 */}
-                <View className="bg-white rounded-2xl shadow-md p-4 mb-3 mx-3">
+                <View className="bg-white shadow-md p-4 mb-3 mx-3">
                     {priceError ? (
                         <View className="flex items-center justify-center py-6">
                             <Text className="text-gray-500 text-sm">价格信息加载失败</Text>
@@ -241,45 +230,98 @@ export default function BuyPerfume() {
                             <Text className="text-gray-500 text-sm">暂无可用规格</Text>
                         </View>
                     ) : (
-                        <View className="relative">
-                            <View 
-                                className="flex items-center justify-between p-4 border border-gray-200 rounded-xl bg-white active:bg-gray-50"
-                                onClick={() => setShowSizeModal(true)}
-                            >
-                                <View className="flex items-center gap-3">
-                                    {selectedSizeInfo ? (
-                                        <>
-                                            <Text className="text-base font-semibold text-gray-900">
-                                                {getSizeDisplayName(selectedSizeInfo.type)}
-                                            </Text>
-                                            <Text className="text-sm text-gray-500">
-                                                ¥{formatPrice(selectedSizeInfo.amount)}
-                                            </Text>
-                                            {selectedSizeInfo.type === 'CUSTOM_BOTTLE_50ML' && (
-                                                <View className="px-2 py-1 bg-blue-50 rounded-full border border-blue-200">
-                                                    <Text className="text-blue-600 text-xs font-semibold">推荐</Text>
-                                                </View>
-                                            )}
-                                        </>
-                                    ) : (
-                                        <Text className="text-gray-500 text-base">请选择规格</Text>
-                                    )}
-                                </View>
-                                <View className="w-5 h-5 border-r-2 border-b-2 border-gray-400 transform -rotate-45"></View>
+                        <View>
+                            <Text className="text-sm font-semibold text-gray-900 mb-3">选择规格</Text>
+                            <View className="flex flex-wrap gap-2">
+                                {bottleSizes.map(size => {
+                                    const isSelected = selectedSize === size.id
+                                    return (
+                                        <View
+                                            key={size.id}
+                                            className={`px-4 py-2 transition-all duration-200 ${isSelected
+                                                ? 'bg-green-50 border border-green-200'
+                                                : 'bg-gray-50 border border-gray-200 active:bg-gray-100'
+                                                }`}
+                                            onClick={() => handleSizeSelect(size.id)}
+                                        >
+                                            <View className="flex items-center gap-2">
+                                                <Text className={`font-semibold text-xs ${isSelected ? 'text-green-700' : 'text-gray-900'}`}>
+                                                    {getSizeDisplayName(size.type)}
+                                                </Text>
+                                                <Text className={`text-xs ${isSelected ? 'text-green-600' : 'text-gray-500'}`}>
+                                                    ¥{formatPrice(size.amount)}
+                                                </Text>
+                                                {size.type === 'CUSTOM_BOTTLE_50ML' && (
+                                                    <View className="px-1.5 py-0.5 bg-blue-50 border border-blue-200">
+                                                        <Text className="text-blue-600 text-xs font-semibold">推荐</Text>
+                                                    </View>
+                                                )}
+                                            </View>
+                                        </View>
+                                    )
+                                })}
                             </View>
                         </View>
                     )}
                 </View>
-            </View>
+
+                {/* 数量选择 */}
+                <View className="bg-white shadow-md p-4 mb-3 mx-3">
+                    <View className="flex items-center justify-between">
+                        <Text className="text-sm font-semibold text-gray-900">数量</Text>
+                        <View className="flex items-center justify-center">
+                            <View className="flex items-center bg-gray-50 overflow-hidden border border-gray-200">
+                                <View
+                                    className={`w-8 h-8 flex items-center justify-center transition-colors ${quantity > 1
+                                        ? 'bg-white text-gray-700 active:bg-gray-100'
+                                        : 'bg-gray-100 text-gray-400'
+                                        }`}
+                                    onClick={decreaseQuantity}
+                                >
+                                    <Text className="text-base font-bold">−</Text>
+                                </View>
+                                <View className="w-12 h-8 flex items-center justify-center bg-white border-l border-r border-gray-200">
+                                    <Text className="text-base font-bold text-gray-900">{quantity}</Text>
+                                </View>
+                                <View
+                                    className={`w-8 h-8 flex items-center justify-center transition-colors ${quantity < 50
+                                        ? 'bg-white text-gray-700 active:bg-gray-100'
+                                        : 'bg-gray-100 text-gray-400'
+                                        }`}
+                                    onClick={increaseQuantity}
+                                >
+                                    <Text className="text-base font-bold">+</Text>
+                                </View>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+
+                {/* 祝福语输入 */}
+                <View className="bg-white shadow-md p-4 mb-3 mx-3">
+                    <View className="flex items-center justify-between mb-3">
+                        <Text className="text-sm font-semibold text-gray-900">@祝福语</Text>
+                        <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1">请填写留言</Text>
+                    </View>
+                    <Input
+                        className="w-full text-sm px-4 py-3 border border-gray-200 bg-white focus:border-green-500 transition-colors"
+                        placeholder="请输入祝福语（可选）"
+                        value={blessing}
+                        onInput={(e) => setBlessing(e.detail.value)}
+                        maxlength={50}
+                    />
+                </View>
+
+            </ScrollView>
 
             {/* 底部购买按钮 */}
             <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-lg">
                 <View className="flex items-center justify-between">
                     <View className="flex flex-col">
                         <View className="flex items-center gap-2">
-                            <Text className="text-2xl font-bold text-red-600">¥{formatPrice(price)}</Text>
+                            <Text className="text-xl font-bold text-red-600">¥{formatPrice(price)}</Text>
                             {selectedSizeInfo && (
-                                <View className="px-2 py-1 bg-red-50 rounded-full border border-red-200">
+                                <View className="px-2 py-1 bg-red-50 border border-red-200">
                                     <Text className="text-red-600 text-xs font-semibold">
                                         {getSizeDisplayName(selectedSizeInfo.type)} × {quantity}
                                     </Text>
@@ -305,20 +347,6 @@ export default function BuyPerfume() {
                     </View>
                 </View>
             </View>
-
-            {/* 规格选择弹窗 */}
-            <DropdownModal
-                visible={showSizeModal}
-                subtitle="请选择规格"
-                options={dropdownOptions}
-                selectedId={selectedSize}
-                onSelect={handleModalNextStep}
-                onClose={() => setShowSizeModal(false)}
-                showQuantity={true}
-                showBlessing={true}
-                formatPrice={formatPrice}
-                productImage={getSelectedSizeImages()[0]}
-            />
         </AppContainer>
     )
 }

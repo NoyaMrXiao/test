@@ -155,25 +155,21 @@ export function CommonBottomSheet({
 	if (!visible) return null
 
 	const handleMaskClick = () => {
+		console.log('CommonBottomSheet: 遮罩层被点击')
 		if (maskClosable && onClose) {
+			console.log('CommonBottomSheet: 调用 onClose')
 			onClose()
 		}
 	}
 
-	const handleContentClick = (e: any) => {
-		// 只在点击内容区域时阻止事件冒泡，避免关闭弹窗
-		e.stopPropagation()
-	}
-
 	return (
-		<View className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50">
-			<View 
-				className="absolute inset-0"
-				onClick={handleMaskClick}
-			/>
+		<View 
+			className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50"
+			onClick={handleMaskClick}
+		>
+			{/* 弹窗容器 */}
 			<View 
 				className={`bg-white rounded-t-3xl w-full max-w-lg mx-auto shadow-2xl animate-slide-up ${className}`}
-				onClick={handleContentClick}
 			>
 				{/* 顶部指示器 */}
 				<View className="flex justify-center pt-3 pb-2">

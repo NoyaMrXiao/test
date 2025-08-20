@@ -63,7 +63,7 @@ export default function AddressList() {
 
             if (result.confirm) {
                 const res = await request<UserAddressInfo>({
-                    url: routes.launched.deleteAddress.path + '/' + addressId,
+                    url: routes.launched.deleteAddress.path.replace(':id', addressId),
                     isAuthRequired: true,
                     options: {
                         method: routes.launched.deleteAddress.method as RequestMethod,

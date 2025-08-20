@@ -102,7 +102,7 @@ function AddressList() {
             }
             _context.n = 2;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_2__.request)({
-              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.deleteAddress.path + '/' + addressId,
+              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.deleteAddress.path.replace(':id', addressId),
               isAuthRequired: true,
               options: {
                 method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.deleteAddress.method

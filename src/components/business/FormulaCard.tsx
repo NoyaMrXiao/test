@@ -35,28 +35,14 @@ const getDefaultGradient = (type: string): string => {
 
 // 工具函数：获取香调类型文本
 const getFragranceTypeText = (recipe: RecipeSummary): string => {
-  return recipe.type || '未知香调'
-}
-
-// 工具函数：获取香调类型变体
-const getFragranceTypeVariant = (recipe: RecipeSummary): 'primary' | 'success' | 'warning' | 'secondary' => {
-  const type = recipe.type || ''
-  if (type && type.includes('花香')) return 'primary'
-  if (type && type.includes('木质')) return 'warning'
-  if (type && type.includes('海洋')) return 'success'
-  if (type && type.includes('果香')) return 'secondary'
-  return 'secondary'
+  return recipe.formula?.type || '未知香调'
 }
 
 // 工具函数：获取描述文本
 const getDescription = (recipe: RecipeSummary): string => {
-  return `${recipe.nameEn || ''} · ${recipe.type || '未知香调'}`
+  return `${recipe.nameEn || ''} · ${recipe.formula?.type || '未知香调'}`
 }
 
-// 工具函数：获取特性描述
-const getFeatures = (recipe: RecipeSummary): string => {
-  return `${recipe.type || '未知香调'} · ${recipe.lastingTime || ''}`
-}
 
 // 格式化时间，只显示到分钟
 const formatTime = (timeString: string): string => {
@@ -90,7 +76,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
     })
   }, [recipeSummary.id, recipeSummary])
 
-  const handleExperience =  async (e) => {
+  const handleExperience = async (e) => {
     e.stopPropagation()
 
     const formula = recipeSummary
@@ -132,15 +118,16 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
           {/* 左侧图片区域 */}
           <View className="relative w-24 h-24 rounded-xl overflow-hidden mr-3 flex-shrink-0">
             {/* 背景图片或渐变 */}
-            <View className={`w-full h-full bg-gradient-to-br ${getDefaultGradient(recipeSummary.type)}`} />
+            {/* <View className={`w-full h-full bg-gradient-to-br ${getDefaultGradient(recipeSummary.formula?.type || '')}`} /> */}
 
+            <Image src={recipeSummary.formula?.image || ''} className="w-full h-full object-cover" mode="aspectFill" />
             {/* 轻微渐变遮罩 */}
             <View className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/40" />
 
             {/* 香调类型标签 - 左上角 */}
             <View className="absolute top-1 left-1">
               <Badge
-                variant={getFragranceTypeVariant(recipeSummary)}
+                variant="primary"
                 size="sm"
               >
                 {getFragranceTypeText(recipeSummary)}
@@ -154,7 +141,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
             <View className="mb-2">
               <Text className="text-base font-bold block text-gray-900 mb-1 truncate">{recipeSummary.name || '未命名配方'}</Text>
               <Text className="text-xs text-gray-500 mb-1">{getDescription(recipeSummary)}</Text>
-              
+
               {/* 时间和地址 */}
               <View className="flex flex-col">
                 <View className="flex flex-row items-center">
@@ -163,24 +150,12 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
                 </View>
               </View>
             </View>
-
-            {/* 非整瓶购买按钮 - 保持在右侧 */}
-            {showExperienceButton && experienceButtonText && experienceButtonText !== '整瓶购买' && (
-              <Button
-                variant="fragrance"
-                size="sm"
-                onClick={handleExperience}
-                className="self-start w-full"
-              >
-                {experienceButtonText}
-              </Button>
-            )}
           </View>
         </View>
 
         {/* 下方描述区域 */}
         <View className="mt-3 pt-3 border-t border-gray-100">
-          <Text 
+          <Text
             className="text-xs text-gray-500 leading-4"
             style={{
               display: '-webkit-box',
@@ -190,18 +165,18 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
               textOverflow: 'ellipsis'
             }}
           >
-            {recipeSummary.userPersona?.description || '暂无描述'}
+            {recipeSummary.personalityDescription || '暂无描述'}
           </Text>
         </View>
 
-        {/* 整瓶购买按钮 - 放在卡片下方 */}
-        {showExperienceButton && experienceButtonText === '整瓶购买' && (
+        {/* 所有按钮 - 放在卡片下方 */}
+        {showExperienceButton && experienceButtonText && (
           <View className="mt-3 pt-3 border-t border-gray-100">
             <Button
-              variant="premium"
+              variant={experienceButtonText === '整瓶购买' ? 'premium' : 'fragrance'}
               size="sm"
               onClick={handleExperience}
-              className="w-full bg-amber-500 active:bg-amber-600"
+              className={`w-full ${experienceButtonText === '整瓶购买' ? 'bg-amber-500 active:bg-amber-600' : ''}`}
             >
               {experienceButtonText}
             </Button>

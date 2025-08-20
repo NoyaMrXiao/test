@@ -2,10 +2,8 @@ import { useState, useCallback, useMemo } from 'react'
 import { View, Text, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
-import { SearchBox, Badge, EmptyState } from '../../components'
+import { Badge } from '../../components'
 import { FormulaCard } from '../../components/business/FormulaCard'
-import { useNavBarInfo } from '../../hooks/useSystemInfo'
-import { search, empty } from '@/assets'
 import { RequestMethod, usePageData } from '@/usehooks/usePageData'
 import { routes } from '@/data/route'
 import { RecipeSummary } from '@/types'
@@ -20,10 +18,7 @@ export default function MyFormulas() {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [showRefreshHint, setShowRefreshHint] = useState(false)
   const [showRefreshSuccess, setShowRefreshSuccess] = useState(false)
-
-  const [searchValue, setSearchValue] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const { statusBarHeight, navBarHeight, totalHeight } = useNavBarInfo()
 
   const categories = [
     { id: 'all', name: '全部', variant: 'secondary' as const },
@@ -32,10 +27,6 @@ export default function MyFormulas() {
     { id: 'trial', name: '试用', variant: 'warning' as const }
   ]
 
-  const handleSearchChange = useCallback((e) => {
-    setSearchValue(e.detail.value)
-  }, [])
-
   const handleCategoryChange = useCallback((categoryId: string) => {
     setSelectedCategory(categoryId)
   }, [])
@@ -43,7 +34,7 @@ export default function MyFormulas() {
   // 下拉刷新处理函数
   const handleRefresh = useCallback(async () => {
     if (isRefreshing) return
-    
+
     setIsRefreshing(true)
     try {
       await refresh()
@@ -95,26 +86,19 @@ export default function MyFormulas() {
     }
   }, [recipes])
 
-
   // 过滤和分组配方
   const timelineGroups = useMemo(() => {
     if (!recipes) return []
 
     // 过滤配方
     const filteredFormulas = recipes.filter(formula => {
-      const searchLower = (searchValue || '').toLowerCase()
-      const matchesSearch = (formula.name?.toLowerCase() || '').includes(searchLower) ||
-        ((formula.notes?.top?.toLowerCase() || '').includes(searchLower) ||
-          (formula.notes?.middle?.toLowerCase() || '').includes(searchLower) ||
-          (formula.notes?.base?.toLowerCase() || '').includes(searchLower))
-
       // 简化状态判断
       const matchesCategory = selectedCategory === 'all' ||
         (selectedCategory === 'used' && formula.usageCount > 0) ||
         (selectedCategory === 'purchased' && formula.usageCount === 0 && !formula.isRecommended) ||
         (selectedCategory === 'trial' && formula.isRecommended)
 
-      return matchesSearch && matchesCategory
+      return matchesCategory
     })
 
     if (!filteredFormulas.length) return []
@@ -166,7 +150,7 @@ export default function MyFormulas() {
         dayGroups: dayGroupsWithIndex
       }
     })
-  }, [recipes, searchValue, selectedCategory])
+  }, [recipes, selectedCategory])
 
   // 获取状态文本
   const getStatusText = (formula: RecipeSummary) => {
@@ -191,17 +175,6 @@ export default function MyFormulas() {
     return ''
   }
 
-  // 根据香调类型获取序号颜色
-  const getFragranceTypeColor = (formula: RecipeSummary) => {
-    const type = formula.type || ''
-    if (type && type.includes('花香')) return 'bg-pink-500'
-    if (type && type.includes('木质')) return 'bg-amber-500'
-    if (type && type.includes('海洋')) return 'bg-cyan-500'
-    if (type && type.includes('果香')) return 'bg-purple-500'
-    if (type && type.includes('草本')) return 'bg-emerald-500'
-    return 'bg-emerald-500' // 默认颜色
-  }
-
   // 加载状态
   if (error) {
     return (
@@ -212,14 +185,29 @@ export default function MyFormulas() {
           title: "我的配方",
           showBack: false
         }}
-        backgroundColor="#f8fafc"
+        backgroundColor="#fafafa"
       >
-        <View className="flex flex-col items-center justify-center py-16">
-          <View className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
-            <Text className="text-2xl">⚠️</Text>
+        <View className="flex flex-col items-center justify-center py-20 px-8">
+          <View className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 border border-slate-100">
+            <Text className="text-2xl text-slate-400">⚠</Text>
           </View>
-          <Text className="text-gray-600 text-lg mb-2">加载失败</Text>
-          <Text className="text-gray-400 text-sm">请检查网络连接后重试</Text>
+          <Text className="text-slate-600 text-lg font-light mb-2">加载失败</Text>
+          <Text className="text-slate-400 text-sm text-center leading-relaxed mb-6">请检查网络连接后重试</Text>
+          
+          {/* 刷新按钮 */}
+          <View className="flex flex-col items-center space-y-3">
+            <View
+              onClick={handleRefresh}
+              className="px-6 py-3 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-xl border border-slate-200 transition-all duration-200 cursor-pointer"
+            >
+              <Text className="text-slate-700 text-sm font-medium">重新加载</Text>
+            </View>
+            
+            <View className="flex items-center space-x-2">
+              <View className="w-3 h-3 border-2 border-slate-300 border-t-transparent rounded-full animate-spin"></View>
+              <Text className="text-xs text-slate-400">点击按钮重试</Text>
+            </View>
+          </View>
         </View>
       </AppContainer>
     )
@@ -227,85 +215,84 @@ export default function MyFormulas() {
 
   return (
     <AppContainer
-      showNavigation={false}
+      showNavigation={true}
+      navigationConfig={{
+        title: "我的配方",
+        showBack: false
+      }}
       showTabBar={true}
-      backgroundColor="#f8f9fa"
       className='h-screen flex flex-col'
     >
-
-      {/* 自定义导航栏 */}
-      <View
-        className={`fixed top-0 left-0 right-0 z-50 animate-fade-in-down`}
-        style={{
-          paddingTop: statusBarHeight + 'px',
-          height: (totalHeight) + 'px',
-          animationDelay: '0.1s'
-        }}
-      >
-        <View
-          className="flex items-center justify-between px-4"
-          style={{
-            height: `${navBarHeight}px`
-          }}
-        >
-          {/* 搜索框 */}
-          <View className="flex-1 mr-2">
-            <SearchBox
-              icon={search}
-              value={searchValue}
-              onInput={handleSearchChange}
-              placeholder="搜索配方名称或香调..."
-            />
-          </View>
-          
-          {/* 刷新按钮 */}
-          <View
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${
-              isRefreshing 
-                ? 'bg-emerald-100' 
-                : 'bg-white shadow-sm hover:shadow-md active:scale-95'
-            }`}
-            onClick={handleRefresh}
-          >
-            <View className={`w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full ${
-              isRefreshing ? 'animate-spin' : ''
-            }`} />
-          </View>
+      {/* 分类标签区域 */}
+      <View className="px-4 py-6 bg-white border-b border-slate-100">
+        {/* 分类标签标题 */}
+        <View className="flex items-center justify-between mb-4">
+          <Text className="text-lg font-light text-slate-800">配方分类</Text>
+          <Text className="text-sm text-slate-400 font-light">{categories.length} 个分类</Text>
         </View>
-      </View>
 
-      {/* 分类标签 */}
-      <View
-        style={{ paddingTop: (totalHeight) + 'px' }}
-        className={`flex gap-2 overflow-x-auto my-1 px-4 animate-fade-in-up`}
-      >
-        {categories.map((category, index) => (
-          <View
-            key={category.id}
-            onClick={() => handleCategoryChange(category.id)}
-            className={`cursor-pointer animate-fade-in-right`}
-            style={{ animationDelay: `${0.15 + index * 0.05}s` }}
-          >
-            <Badge
-              variant={selectedCategory === category.id ? category.variant : 'secondary'}
-              size="md"
-              className={`transition-all duration-200 ${selectedCategory === category.id
-                ? 'shadow-sm'
-                : 'opacity-80'
-                }`}
+        {/* 分类标签容器 */}
+        <View className="flex gap-3 overflow-x-auto pb-2">
+          {categories.map((category, index) => (
+            <View
+              key={category.id}
+              onClick={() => handleCategoryChange(category.id)}
+              className={`group cursor-pointer transform transition-all duration-500 ease-out`}
+              style={{
+                animationDelay: `${0.1 + index * 0.1}s`,
+                animationFillMode: 'both'
+              }}
             >
-              {category.name}
-            </Badge>
-          </View>
-        ))}
+              <Badge
+                variant={selectedCategory === category.id ? category.variant : 'secondary'}
+                size="md"
+                className={`
+                  relative overflow-hidden transition-all duration-500 ease-out
+                  ${selectedCategory === category.id
+                    ? 'shadow-lg ring-1 ring-offset-0 ring-slate-200'
+                    : 'shadow-sm hover:shadow-md opacity-90 hover:opacity-100'
+                  }
+                  ${selectedCategory === category.id
+                    ? `ring-${category.variant === 'primary' ? 'blue' :
+                      category.variant === 'success' ? 'emerald' :
+                        category.variant === 'warning' ? 'amber' : 'slate'}-200`
+                    : ''
+                  }
+                `}
+              >
+                {/* 选中状态的背景动画 */}
+                {selectedCategory === category.id && (
+                  <View className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse" />
+                )}
+
+                {/* 标签内容 */}
+                <View className="relative z-10 flex items-center space-x-2 px-3 py-1.5">
+                  <Text className="font-medium text-sm">{category.name}</Text>
+
+                  {/* 选中状态的指示器 */}
+                  {selectedCategory === category.id && (
+                    <View className="w-1.5 h-1.5 bg-current rounded-full animate-ping opacity-75" />
+                  )}
+                </View>
+              </Badge>
+            </View>
+          ))}
+        </View>
+
+        {/* 分类说明 */}
+        <View className="mt-4 px-1">
+          <Text className="text-xs text-slate-400 leading-relaxed font-light">
+            {selectedCategory === 'all' && '显示所有配方，包括待体验、已使用和试用中的配方'}
+            {selectedCategory === 'purchased' && '已购买但尚未体验的配方，可以随时开始体验'}
+            {selectedCategory === 'used' && '已经体验过的配方，可以查看使用记录和重新体验'}
+            {selectedCategory === 'trial' && '试用中的配方，体验次数有限，珍惜每一次机会'}
+          </Text>
+        </View>
       </View>
 
       {/* 时间线列表 */}
       <ScrollView
-        className="pb-16"
-        style={{
-          height: `calc(100vh - ${totalHeight + 64}px)`
-        }}
+        style={{ height: `calc(100vh - 100px)` }}
         scrollY
         scrollWithAnimation
         refresherEnabled={true}
@@ -313,59 +300,59 @@ export default function MyFormulas() {
         onRefresherRefresh={handleRefresh}
         onRefresherPulling={handleRefresherPulling}
         onRefresherRestore={handleRefresherRestore}
-        refresherBackground="#f8f9fa"
+        refresherBackground="#fafafa"
         refresherDefaultStyle="black"
         refresherThreshold={80}
       >
-        <View className={`px-4 animate-fade-in-up`} style={{ animationDelay: '0.2s' }}>
+        <View className="px-4 py-6">
           {/* 下拉刷新提示 */}
           {showRefreshHint && !isRefreshing && (
-            <View className="flex items-center justify-center py-2 mb-2 bg-emerald-50 rounded-lg border border-emerald-200">
+            <View className="flex items-center justify-center py-3 mb-4 bg-emerald-50 rounded-xl border border-emerald-100">
               <View className="flex items-center space-x-2">
-                <View className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></View>
-                <Text className="text-xs text-emerald-600">下拉刷新配方列表</Text>
+                <View className="w-3.5 h-3.5 border-2 border-emerald-300 border-t-transparent rounded-full animate-spin"></View>
+                <Text className="text-xs text-emerald-600 font-light">下拉刷新配方列表</Text>
               </View>
             </View>
           )}
-          
+
           {/* 刷新状态指示器 */}
           {isRefreshing && (
-            <View className="flex items-center justify-center py-2 mb-3">
+            <View className="flex items-center justify-center py-3 mb-4">
               <View className="flex items-center space-x-2">
-                <View className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></View>
-                <Text className="text-xs text-emerald-600">正在刷新...</Text>
+                <View className="w-3.5 h-3.5 border-2 border-emerald-300 border-t-transparent rounded-full animate-spin"></View>
+                <Text className="text-xs text-emerald-600 font-light">正在刷新...</Text>
               </View>
             </View>
           )}
-          
+
           {/* 刷新成功提示 */}
           {showRefreshSuccess && (
-            <View className="flex items-center justify-center py-2 mb-3 bg-green-50 rounded border border-green-200 animate-fade-in">
+            <View className="flex items-center justify-center py-3 mb-4 bg-emerald-50 rounded-xl border border-emerald-100 animate-fade-in">
               <View className="flex items-center space-x-2">
-                <View className="w-3.5 h-3.5 bg-green-500 rounded-full flex items-center justify-center">
-                  <Text className="text-white text-[10px]">✓</Text>
+                <View className="w-3.5 h-3.5 bg-emerald-400 rounded-full flex items-center justify-center">
+                  <Text className="text-white text-xs">✓</Text>
                 </View>
-                <Text className="text-xs text-green-600">
+                <Text className="text-xs text-emerald-600 font-light">
                   已更新 ({recipes?.length || 0})
                 </Text>
               </View>
             </View>
           )}
-          
+
           {timelineGroups.map((group, groupIndex) => (
             <View
               key={group.date}
-              className={`relative animate-fade-in-up`}
+              className={`relative mb-8`}
               style={{ animationDelay: `${0.25 + groupIndex * 0.05}s` }}
             >
               {/* 月份标题 */}
-              <View className="flex flex-row items-center mb-4 mt-4">
+              <View className="flex flex-row items-center mb-6">
                 <View className="flex flex-row items-center">
-                  <View className="w-3.5 h-3.5 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full mr-2.5 shadow" />
-                  <Text className="text-base font-bold text-gray-800">{group.displayDate}</Text>
+                  <View className="w-3.5 h-3.5 bg-gradient-to-br from-slate-300 to-slate-400 rounded-full mr-3 shadow-sm" />
+                  <Text className="text-base font-light text-slate-700">{group.displayDate}</Text>
                 </View>
-                <View className="flex-1 h-px bg-gradient-to-r from-emerald-200 to-transparent ml-3" />
-                <Text className="text-[10px] text-gray-400 ml-3">
+                <View className="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-3" />
+                <Text className="text-xs text-slate-400 ml-3 font-light">
                   {group.dayGroups.reduce((total, dayGroup) => total + dayGroup.formulas.length, 0)} 个配方
                 </Text>
               </View>
@@ -373,70 +360,62 @@ export default function MyFormulas() {
               {/* 该月份的配方列表 */}
               <View className="relative">
                 {/* 时间轴线条 */}
-                <View className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-300 via-cyan-300 to-emerald-300 opacity-20" />
+                <View className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-slate-200 via-slate-300 to-slate-200 opacity-30" />
 
                 {group.dayGroups.map((dayGroup, dayIndex) => (
-                  <View key={dayGroup.dayKey}>
+                  <View key={dayGroup.dayKey} className="mb-6">
                     {/* 日期标题 - 与时间轴连接 */}
-                      <View className="relative mb-3">
+                    <View className="relative mb-4">
                       {/* 时间轴连接线 */}
-                        <View className="absolute left-4 top-1/2 w-7 h-0.5 bg-gradient-to-r from-emerald-300 to-emerald-200 transform -translate-y-1/2" />
+                      <View className="absolute left-5 top-1/2 w-6 h-px bg-gradient-to-r from-slate-300 to-slate-200 transform -translate-y-1/2" />
 
                       {/* 日期标题内容 */}
-                        <View className="ml-12 flex flex-row items-center">
-                          <View className="flex flex-row items-center bg-gradient-to-r from-emerald-50 to-cyan-50 px-2.5 py-1.5 rounded-lg shadow-sm relative">
+                      <View className="ml-12 flex flex-row items-center">
+                        <View className="flex flex-row items-center bg-white px-3 py-2 rounded-xl shadow-sm border border-slate-100 relative">
                           {/* 左侧连接点 */}
-                            <View className="absolute -left-1 top-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full transform -translate-y-1/2 border-2 border-white shadow-sm" />
-                          <View className="flex flex-col ml-1">
-                              <Text className="text-xs font-bold text-emerald-700">
+                          <View className="absolute -left-1.5 top-1/2 w-2.5 h-2.5 bg-slate-300 rounded-full transform -translate-y-1/2 border-2 border-white shadow-sm" />
+                          <View className="flex flex-col">
+                            <Text className="text-xs font-medium text-slate-700">
                               {dayGroup.dayDisplay}
-                            </Text>
-                              <Text className="text-[10px] font-medium text-emerald-600 mt-0.5">
-                              {dayGroup.formulas.length} 个配方
                             </Text>
                           </View>
                         </View>
-
                       </View>
                     </View>
 
                     {dayGroup.formulas.map((formula, formulaIndex) => (
                       <View
                         key={formula.id}
-                        className={`relative mb-6 animate-fade-in-left`}
+                        className={`relative mb-5`}
                         style={{ animationDelay: `${0.3 + groupIndex * 0.05 + dayIndex * 0.02 + formulaIndex * 0.01}s` }}
                       >
                         {/* 时间轴节点 - 显示序号 */}
-                          <View className={`absolute left-4 top-6 w-5 h-5 text-white text-[10px] font-bold rounded-full shadow z-10 flex items-center justify-center ${getFragranceTypeColor(formula)}`}>
+                        <View className={`absolute bg-slate-100 text-slate-700 border-slate-200 left-5 top-6 w-5 h-5 text-[10px] font-medium rounded-full shadow-sm border flex items-center justify-center`}>
                           {formula.dayIndex}
                         </View>
 
-
-
-                        {/* 日期和状态标签 */}
-                          <View className="ml-12 mb-1.5 flex flex-row items-center justify-between">
+                        {/* 状态标签 */}
+                        <View className="ml-12 mb-2 flex flex-row items-center justify-end">
                           <View className="flex flex-row items-center">
-                          </View>
-                          <View className="flex flex-row items-center">
-                              <Text className="text-[10px] text-gray-400 mr-2">
+                            <Text className="text-[10px] text-slate-400 font-light">
                               {getStatusText(formula)}
                             </Text>
                           </View>
                         </View>
 
                         {/* 配方卡片 */}
-                          <View className="ml-12">
+                        <View className="ml-12">
                           <FormulaCard
                             formula={formula}
                             onExperience={handleExperience}
-                              className="w-full shadow-sm hover:shadow-md transition-shadow border border-gray-100"
+                            className="w-full shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100 rounded-xl overflow-hidden"
                             showExperienceButton={shouldShowExperienceButton(formula)}
                             experienceButtonText={getExperienceButtonText(formula)}
                           />
                         </View>
 
                         {/* 连接线装饰 */}
-                          <View className="absolute left-7 top-0 w-4 h-5 border-l-2 border-b-2 border-emerald-200 border-dashed opacity-30" />
+                        <View className="absolute left-7 top-0 w-4 h-6 border-l border-b border-slate-200 border-dashed opacity-20" />
                       </View>
                     ))}
                   </View>
@@ -445,36 +424,20 @@ export default function MyFormulas() {
 
               {/* 分组分隔符 */}
               {groupIndex < timelineGroups.length - 1 && (
-                <View className="flex items-center justify-center my-6">
-                  <View className="w-6 h-0.5 bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
-                  <View className="w-1.5 h-1.5 bg-gray-300 rounded-full mx-2.5" />
-                  <View className="w-6 h-0.5 bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
+                <View className="flex items-center justify-center my-8">
+                  <View className="w-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+                  <View className="w-1.5 h-1.5 bg-slate-200 rounded-full mx-3" />
+                  <View className="w-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
                 </View>
               )}
             </View>
           ))}
         </View>
 
-        {/* 空状态 */}
-        {timelineGroups.length === 0 && (
-          <EmptyState
-            icon={empty}
-            title={searchValue ? '没有找到相关配方' : '还没有专属配方'}
-            description={searchValue
-              ? '试试调整搜索关键词，或者创建一个新的香氛配方'
-              : '和AI香氛顾问聊聊，定制您的专属香氛配方'
-            }
-            actionText={searchValue ? '创建新配方' : '开始定制配方'}
-            onAction={() => Taro.navigateTo({ url: '/packageA/ai-chat/index' })}
-          />
-        )}
-
         {/* 底部留白 */}
         {timelineGroups.length > 0 && (
           <View className="h-8" />
         )}
-
-        <View className="h-20"></View>
       </ScrollView>
     </AppContainer>
   )

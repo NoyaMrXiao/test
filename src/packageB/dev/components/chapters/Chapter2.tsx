@@ -27,6 +27,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 	const [sliderValue, setSliderValue] = useState<number>(data !== undefined ? data : 50)
 	const [isDragging, setIsDragging] = useState(false)
 	const [swipeStartY, setSwipeStartY] = useState<number | null>(null)
+	const [hasCompleted, setHasCompleted] = useState(false)
 
 	// 使用 useMemo 缓存颜色计算结果
 	const colors = useMemo(() => {
@@ -82,6 +83,11 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 	}
 
 	const handleNextQuestion = () => {
+		// 防止重复调用
+		if (hasCompleted) return
+		
+		setHasCompleted(true)
+		
 		if (onAnswerRecord) {
 			const answer = sliderValue <= 50 ? question.options.left : question.options.right
 			onAnswerRecord(

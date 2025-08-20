@@ -8,12 +8,13 @@ import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
 import { request } from "@/actions/api"
 import { IOrderResponse } from "@/packageA/formula-detail"
-import AddressSelector from "@/components/buyPerfume/AddressSelector"
 import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
+import { arrowRight } from "@/assets"
 
 // 订单信息接口
 interface OrderInfo {
     recipeId: string
+    type: string
     perfumeName: string
     price: number
     imageUrl: string
@@ -76,12 +77,6 @@ export default function ConfimeOrder() {
         setShowAddressModal(true)
     }
 
-    // 管理地址
-    const manageAddress = () => {
-        Taro.navigateTo({
-            url: '/packageB/address/addressList'
-        })
-    }
 
     // 添加地址
     const addAddress = () => {
@@ -92,16 +87,11 @@ export default function ConfimeOrder() {
 
     // 处理地址选择
     const handleAddressSelect = (address: UserAddressInfo) => {
+        console.log('confimeOrder: handleAddressSelect 被调用', { addressId: address.id, addressName: address.receiverName })
         setSelectedAddress(address)
+        console.log('confimeOrder: 设置 selectedAddress 完成')
         setShowAddressModal(false)
-    }
-
-    // 数量加减（1-10）
-    const increaseQuantity = () => {
-        setQuantity(prev => (prev < 10 ? prev + 1 : prev))
-    }
-    const decreaseQuantity = () => {
-        setQuantity(prev => (prev > 1 ? prev - 1 : prev))
+        console.log('confimeOrder: 设置 showAddressModal 为 false')
     }
 
     // 处理微信支付
@@ -172,6 +162,7 @@ export default function ConfimeOrder() {
             // 创建订单数据
             const orderPayload = {
                 recipeId: orderInfo.recipeId,
+                type: orderInfo.type,
                 perfumeName: orderInfo.perfumeName,
                 price: totalPrice,
                 imageUrl: orderInfo.imageUrl,
@@ -312,19 +303,19 @@ export default function ConfimeOrder() {
 			<ScrollView scrollY className="h-full pb-20">
 				<View className="px-3 py-3 space-y-3">
 					{/* 收货地址选择 */}
-                    <View className="bg-white rounded-2xl shadow-sm p-3 mb-3">
+                    <View className="bg-white shadow-sm p-4 mb-3">
                         <View
-                            className="rounded-xl p-4 bg-white border border-gray-200 active:bg-gray-50"
+                            className="bg-white active:bg-gray-50"
                             onClick={selectedAddress ? selectAddress : addAddress}
                         >
                             {selectedAddress ? (
-                                <View className="flex items-start justify-between">
+                                <View className="flex items-center justify-between">
                                     <View className="flex-1">
                                         <View className="flex items-center gap-2 mb-1">
                                             <Text className="font-semibold text-gray-900 text-base">{selectedAddress.receiverName}</Text>
                                             <Text className="text-gray-700 text-sm">{selectedAddress.receiverPhone}</Text>
                                             {selectedAddress.isDefault && (
-                                                <View className="px-2 py-0.5 bg-red-50 rounded-full border border-red-200">
+                                                <View className="px-2 py-0.5 bg-red-50 border border-red-200">
                                                     <Text className="text-xs text-red-600">默认</Text>
                                                 </View>
                                             )}
@@ -333,7 +324,7 @@ export default function ConfimeOrder() {
                                             {selectedAddress.province} {selectedAddress.city} {selectedAddress.district} {selectedAddress.detailAddress}
                                         </Text>
                                     </View>
-                                    <Text className="text-gray-400 text-xl">›</Text>
+                                    <Image src={arrowRight} className="w-4 h-4" />
                                 </View>
                             ) : (
                                 <View className="flex items-center justify-between">
@@ -348,11 +339,11 @@ export default function ConfimeOrder() {
                     </View>
 
 					{/* 商品信息 */}
-                    <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
+                    <View className="bg-white shadow-sm p-4 mb-3">
                         <View className="flex items-center gap-3">
                             <Image
                                 src={orderInfo.imageUrl}
-                                className="w-20 h-20 rounded-xl object-cover"
+                                className="w-20 h-20 object-cover"
                                 mode="aspectFill"
                             />
                             <View className="flex-1">
@@ -367,7 +358,7 @@ export default function ConfimeOrder() {
                     </View>
 
 					{/* 订单金额 */}
-                    <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
+                    <View className="bg-white shadow-sm p-4 mb-3">
 						<View className="flex text-sm items-center justify-between mb-3">
 							<Text className=" text-font1 font-medium">商品总价 共{quantity}件商品</Text>
 							<Text className="text-font1">¥{formatPrice(getTotalPrice())}</Text>
@@ -381,10 +372,10 @@ export default function ConfimeOrder() {
                     </View>
 
 					{/* 备注输入 */}
-                    <View className="bg-white rounded-2xl shadow-sm p-4 mb-3">
+                    <View className="bg-white shadow-sm p-4 mb-3">
                         <View className="flex items-center justify-between mb-3">
                             <Text className="text-base  font-semibold text-gray-900">订单备注</Text>
-                            <Input className="border-2 border-gray-200 rounded-xl resize-none focus:border-red-500 focus:outline-none transition-all duration-200 text-gray-900 text-sm leading-relaxed" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
+                            <Input className="border-2 border-gray-200 resize-none focus:border-red-500 focus:outline-none transition-all duration-200 text-gray-900 text-sm leading-relaxed" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
                         </View>
                     </View>
                 </View>
@@ -401,7 +392,7 @@ export default function ConfimeOrder() {
                         <Button
                             variant="primary"
                             size="lg"
-                            className={`w-32 h-12 rounded-full font-semibold text-base shadow-lg ${isProcessing || !selectedAddress
+                            className={`w-32 h-12 font-semibold text-base shadow-lg ${isProcessing || !selectedAddress
                                 ? 'bg-gray-300 text-gray-500'
                                 : 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white'
                                 }`}
@@ -430,7 +421,10 @@ export default function ConfimeOrder() {
                 addresses={addressList || []}
                 selectedAddressId={selectedAddress?.id}
                 onSelect={handleAddressSelect}
-                onClose={() => setShowAddressModal(false)}
+                onClose={() => {
+                    console.log('confimeOrder: 地址弹窗 onClose 被调用')
+                    setShowAddressModal(false)
+                }}
                 onAddAddress={addAddress}
                 onEditAddress={handleEditAddress}
                 onGetWechatAddress={handleGetWechatAddress}

@@ -46,12 +46,19 @@
 function EditAddress() {
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
       id: '',
+      userId: '',
       receiverName: '',
       receiverPhone: '',
       province: '',
       city: '',
+      district: '',
       detailAddress: '',
-      isDefault: false
+      postalCode: '',
+      addressTag: '',
+      isDefault: false,
+      isActive: true,
+      createdAt: '',
+      updatedAt: ''
     }),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState, 2),
     formData = _useState2[0],
@@ -60,12 +67,24 @@ function EditAddress() {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState3, 2),
     selectedAreaIndex = _useState4[0],
     setSelectedAreaIndex = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState5, 2),
+    loading = _useState6[0],
+    setLoading = _useState6[1];
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
     var _Taro$getCurrentInsta;
     // 获取地址ID
     var params = (_Taro$getCurrentInsta = _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().getCurrentInstance()) === null || _Taro$getCurrentInsta === void 0 || (_Taro$getCurrentInsta = _Taro$getCurrentInsta.router) === null || _Taro$getCurrentInsta === void 0 ? void 0 : _Taro$getCurrentInsta.params;
     if (params !== null && params !== void 0 && params.addressId) {
       fetchAddressDetail(params.addressId);
+    } else {
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
+        title: '地址ID不存在',
+        icon: 'none'
+      });
+      setTimeout(function () {
+        _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+      }, 1500);
     }
   }, []);
 
@@ -95,6 +114,8 @@ function EditAddress() {
         return item.value === city;
       })) || 0;
       console.log('城市索引:', cityIndex);
+
+      // 修复district查找逻辑 - district是字符串数组中的元素
       var districtIndex = ((_areaData$provinceInd2 = _data_areaData__WEBPACK_IMPORTED_MODULE_6__.areaData[provinceIndex].children) === null || _areaData$provinceInd2 === void 0 || (_areaData$provinceInd2 = _areaData$provinceInd2[cityIndex]) === null || _areaData$provinceInd2 === void 0 || (_areaData$provinceInd2 = _areaData$provinceInd2.children) === null || _areaData$provinceInd2 === void 0 ? void 0 : _areaData$provinceInd2.findIndex(function (item) {
         return item === district;
       })) || 0;
@@ -112,56 +133,76 @@ function EditAddress() {
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
-            _context.p = 0;
-            _context.n = 1;
+            setLoading(true);
+            _context.p = 1;
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showLoading({
+              title: '加载中...'
+            });
+            _context.n = 2;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_2__.request)({
-              url: "".concat(_data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.getAddressDetail.path, "/").concat(id),
+              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.getAddressDetail.path.replace(':id', id),
               isAuthRequired: true,
               options: {
                 method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.getAddressDetail.method
               }
             });
-          case 1:
-            res = _context.v;
-            if (res) {
-              address = res;
-              console.log('获取到的地址信息:', address);
-              setFormData({
-                id: address.id,
-                receiverName: address.receiverName,
-                receiverPhone: address.receiverPhone,
-                province: address.province,
-                city: address.city,
-                district: address.district,
-                detailAddress: address.detailAddress,
-                isDefault: address.isDefault
-              });
-
-              // 设置选择器的索引
-              if (address.province && address.city && address.district) {
-                console.log('设置地区索引:', address.province, address.city, address.district);
-                setAreaIndexByAddress(address.province, address.city, address.district);
-              }
-            }
-            _context.n = 3;
-            break;
           case 2:
-            _context.p = 2;
+            res = _context.v;
+            if (!res) {
+              _context.n = 3;
+              break;
+            }
+            address = res;
+            console.log('获取到的地址信息:', address);
+            setFormData({
+              id: address.id,
+              userId: address.userId,
+              receiverName: address.receiverName,
+              receiverPhone: address.receiverPhone,
+              province: address.province,
+              city: address.city,
+              district: address.district || '',
+              detailAddress: address.detailAddress,
+              postalCode: address.postalCode || '',
+              addressTag: address.addressTag || '',
+              isDefault: address.isDefault,
+              isActive: address.isActive,
+              createdAt: address.createdAt,
+              updatedAt: address.updatedAt
+            });
+
+            // 设置选择器的索引
+            if (address.province && address.city && address.district) {
+              console.log('设置地区索引:', address.province, address.city, address.district);
+              setAreaIndexByAddress(address.province, address.city, address.district);
+            }
+            _context.n = 4;
+            break;
+          case 3:
+            throw new Error('地址不存在');
+          case 4:
+            _context.n = 6;
+            break;
+          case 5:
+            _context.p = 5;
             _t = _context.v;
             console.error('获取地址详情失败:', _t);
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
-              title: '获取地址详情失败',
+              title: _t instanceof Error ? _t.message : '获取地址详情失败',
               icon: 'none'
             });
-          case 3:
-            _context.p = 3;
+            setTimeout(function () {
+              _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+            }, 1500);
+          case 6:
+            _context.p = 6;
+            setLoading(false);
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().hideLoading();
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().hideToast();
-            return _context.f(3);
-          case 4:
+            return _context.f(6);
+          case 7:
             return _context.a(2);
         }
-      }, _callee, null, [[0, 2, 3, 4]]);
+      }, _callee, null, [[1, 5, 6, 7]]);
     }));
     return function fetchAddressDetail(_x) {
       return _ref.apply(this, arguments);
@@ -228,30 +269,48 @@ function EditAddress() {
   // 提交表单
   var handleSubmit = /*#__PURE__*/function () {
     var _ref2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee2() {
-      var res, _t2;
+      var updateData, res, _t2;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
-            if (validateForm()) {
+            if (!(!validateForm() || loading)) {
               _context2.n = 1;
               break;
             }
             return _context2.a(2);
           case 1:
-            _context2.p = 1;
-            _context2.n = 2;
+            setLoading(true);
+            _context2.p = 2;
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showLoading({
+              title: '保存中...'
+            });
+
+            // 构建更新数据，只包含需要更新的字段
+            updateData = {
+              receiverName: formData.receiverName,
+              receiverPhone: formData.receiverPhone,
+              province: formData.province,
+              city: formData.city,
+              district: formData.district,
+              detailAddress: formData.detailAddress,
+              postalCode: formData.postalCode,
+              addressTag: formData.addressTag,
+              isDefault: formData.isDefault
+            };
+            console.log('提交的更新数据:', updateData);
+            _context2.n = 3;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_2__.request)({
-              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.editAddress.path + '/' + formData.id,
+              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.editAddress.path.replace(':id', formData.id),
               isAuthRequired: true,
               options: {
                 method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.editAddress.method,
-                data: formData
+                data: updateData
               }
             });
-          case 2:
+          case 3:
             res = _context2.v;
             if (!res) {
-              _context2.n = 3;
+              _context2.n = 4;
               break;
             }
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
@@ -264,25 +323,30 @@ function EditAddress() {
             setTimeout(function () {
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
             }, 1500);
-            _context2.n = 4;
+            _context2.n = 5;
             break;
-          case 3:
-            throw new Error('编辑失败');
           case 4:
-            _context2.n = 6;
-            break;
+            throw new Error('编辑失败');
           case 5:
-            _context2.p = 5;
+            _context2.n = 7;
+            break;
+          case 6:
+            _context2.p = 6;
             _t2 = _context2.v;
             console.error('编辑地址失败:', _t2);
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
-              title: '编辑失败',
+              title: _t2 instanceof Error ? _t2.message : '编辑失败',
               icon: 'none'
             });
-          case 6:
+          case 7:
+            _context2.p = 7;
+            setLoading(false);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().hideLoading();
+            return _context2.f(7);
+          case 8:
             return _context2.a(2);
         }
-      }, _callee2, null, [[1, 5]]);
+      }, _callee2, null, [[2, 6, 7, 8]]);
     }));
     return function handleSubmit() {
       return _ref2.apply(this, arguments);
@@ -304,6 +368,11 @@ function EditAddress() {
     var province = ((_areaData$value$ = _data_areaData__WEBPACK_IMPORTED_MODULE_6__.areaData[value[0]]) === null || _areaData$value$ === void 0 ? void 0 : _areaData$value$.value) || '';
     var city = ((_areaData$value$2 = _data_areaData__WEBPACK_IMPORTED_MODULE_6__.areaData[value[0]]) === null || _areaData$value$2 === void 0 || (_areaData$value$2 = _areaData$value$2.children) === null || _areaData$value$2 === void 0 || (_areaData$value$2 = _areaData$value$2[value[1]]) === null || _areaData$value$2 === void 0 ? void 0 : _areaData$value$2.value) || '';
     var district = ((_areaData$value$3 = _data_areaData__WEBPACK_IMPORTED_MODULE_6__.areaData[value[0]]) === null || _areaData$value$3 === void 0 || (_areaData$value$3 = _areaData$value$3.children) === null || _areaData$value$3 === void 0 || (_areaData$value$3 = _areaData$value$3[value[1]]) === null || _areaData$value$3 === void 0 || (_areaData$value$3 = _areaData$value$3.children) === null || _areaData$value$3 === void 0 ? void 0 : _areaData$value$3[value[2]]) || '';
+    console.log('选择器改变:', {
+      province: province,
+      city: city,
+      district: district
+    });
     updateFormData('province', province);
     updateFormData('city', city);
     updateFormData('district', district);
@@ -334,6 +403,25 @@ function EditAddress() {
     }
     return '请选择省市区';
   };
+  if (loading && !formData.id) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
+      showNavigation: true,
+      showTabBar: false,
+      navigationConfig: {
+        title: "编辑地址",
+        showBack: true,
+        textColor: '#000'
+      },
+      backgroundColor: "#f8fafc",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+        className: "flex items-center justify-center h-full",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
+          className: "text-gray-500",
+          children: "\u52A0\u8F7D\u4E2D..."
+        })
+      })
+    });
+  }
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
     showNavigation: true,
     showTabBar: false,
@@ -484,7 +572,8 @@ function EditAddress() {
         size: "lg",
         className: "w-full",
         onClick: handleSubmit,
-        children: "\u4FDD\u5B58\u5730\u5740"
+        disabled: loading,
+        children: loading ? '保存中...' : '保存地址'
       })
     })]
   });

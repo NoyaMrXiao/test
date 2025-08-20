@@ -61,10 +61,10 @@ function BuyPerfume() {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState3, 2),
     quantity = _useState4[0],
     setQuantity = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(''),
     _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState5, 2),
-    showSizeModal = _useState6[0],
-    setShowSizeModal = _useState6[1];
+    blessing = _useState6[0],
+    setBlessing = _useState6[1];
 
   // 过滤出瓶装规格的价格配置
   var bottleSizes = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(function () {
@@ -107,18 +107,6 @@ function BuyPerfume() {
     return sizeMap[type] || type;
   };
 
-  // 构建下拉框选项
-  var dropdownOptions = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(function () {
-    return bottleSizes.map(function (size) {
-      return {
-        id: size.id,
-        label: size.name,
-        price: size.amount,
-        recommended: size.type === 'CUSTOM_BOTTLE_50ML'
-      };
-    });
-  }, [bottleSizes]);
-
   // 格式化价格显示
   var formatPrice = function formatPrice(price) {
     return price.toString().includes('.') ? price.toFixed(2) : price.toString();
@@ -143,6 +131,27 @@ function BuyPerfume() {
     return selectedSizeInfo.imageUrls && selectedSizeInfo.imageUrls.length > 0 ? selectedSizeInfo.imageUrls : ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/perfume-bottle.jpg'];
   };
 
+  // 处理规格选择
+  var handleSizeSelect = function handleSizeSelect(sizeId) {
+    setSelectedSize(sizeId);
+  };
+
+  // 处理数量变化
+  var increaseQuantity = function increaseQuantity() {
+    if (quantity < 50) {
+      setQuantity(function (prev) {
+        return prev + 1;
+      });
+    }
+  };
+  var decreaseQuantity = function decreaseQuantity() {
+    if (quantity > 1) {
+      setQuantity(function (prev) {
+        return prev - 1;
+      });
+    }
+  };
+
   // 处理立即购买点击
   var handleBuyNow = function handleBuyNow() {
     if (!selectedSize) {
@@ -160,36 +169,18 @@ function BuyPerfume() {
       return;
     }
 
-    // 打开选择弹窗
-    setShowSizeModal(true);
-  };
-
-  // 处理弹窗中的选择
-  var handleModalNextStep = function handleModalNextStep(option, modalQuantity, modalBlessing) {
-    console.log('option', option);
-    // 更新选中的规格
-    setSelectedSize(option.id);
-
-    // 更新数量（如果弹窗中有数量选择）
-    if (modalQuantity) {
-      setQuantity(modalQuantity);
-    }
-
-    // 关闭弹窗
-    setShowSizeModal(false);
-
     // 生成订单信息
     var orderInfo = {
       recipeId: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.id,
       perfumeName: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.name,
-      price: option.price || 0,
+      price: selectedSizeInfo.amount * quantity,
       imageUrl: getSelectedSizeImages()[0],
-      description: "\u8D2D\u4E70".concat(perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.name, " ").concat(option.label, "\u89C4\u683C"),
-      quantity: modalQuantity || quantity,
-      volume: option.label,
-      sizeId: option.id,
-      sizeType: option.id,
-      blessing: modalBlessing || ''
+      description: "\u8D2D\u4E70".concat(perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.name, " ").concat(getSizeDisplayName(selectedSizeInfo.type), "\u89C4\u683C"),
+      quantity: quantity,
+      volume: getSizeDisplayName(selectedSizeInfo.type),
+      sizeId: selectedSize,
+      sizeType: selectedSize,
+      blessing: blessing
     };
 
     // 将订单信息存储到本地
@@ -209,8 +200,8 @@ function BuyPerfume() {
     showTabBar: false
     // backgroundColor="#fafafa"
     ,
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-      className: "py-3",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.ScrollView, {
+      className: "py-3 pb-32",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
         className: "bg-white mb-3",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
@@ -247,26 +238,26 @@ function BuyPerfume() {
           })
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-        className: "bg-white rounded-2xl shadow-md p-4 mb-3 mx-3",
+        className: "bg-white shadow-md p-4 mb-3 mx-3",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
           className: "mb-3",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-            className: "text-xl block font-bold text-gray-900 mb-1",
+            className: "text-lg block font-bold text-gray-900 mb-1",
             children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.name
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-            className: "text-gray-500 text-sm leading-tight",
+            className: "text-gray-500 text-xs leading-tight",
             children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.nameEn
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
           className: "flex flex-row gap-2",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-            className: "px-3 py-1d5 bg-blue-50 rounded-lg border border-blue-200",
+            className: "px-3 py-1d5 bg-blue-50 border border-blue-200",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
               className: "text-blue-700 text-xs font-semibold",
               children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.type
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-            className: "px-3 py-1d5 bg-purple-50 rounded-lg border border-purple-200",
+            className: "px-3 py-1d5 bg-purple-50 border border-purple-200",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
               className: "text-purple-700 text-xs font-semibold",
               children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.lastingTime
@@ -274,7 +265,7 @@ function BuyPerfume() {
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-        className: "bg-white rounded-2xl shadow-md p-4 mb-3 mx-3",
+        className: "bg-white shadow-md p-4 mb-3 mx-3",
         children: priceError ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
           className: "flex items-center justify-center py-6",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
@@ -298,38 +289,94 @@ function BuyPerfume() {
             className: "text-gray-500 text-sm",
             children: "\u6682\u65E0\u53EF\u7528\u89C4\u683C"
           })
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "relative",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-            className: "flex items-center justify-between p-4 border border-gray-200 rounded-xl bg-white activecbg-gray-50",
-            onClick: function onClick() {
-              return setShowSizeModal(true);
-            },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-              className: "flex items-center gap-3",
-              children: selectedSizeInfo ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-                  className: "text-base font-semibold text-gray-900",
-                  children: getSizeDisplayName(selectedSizeInfo.type)
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-                  className: "text-sm text-gray-500",
-                  children: ["\xA5", formatPrice(selectedSizeInfo.amount)]
-                }), selectedSizeInfo.type === 'CUSTOM_BOTTLE_50ML' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-                  className: "px-2 py-1 bg-blue-50 rounded-full border border-blue-200",
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-                    className: "text-blue-600 text-xs font-semibold",
-                    children: "\u63A8\u8350"
-                  })
-                })]
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-                className: "text-gray-500 text-base",
-                children: "\u8BF7\u9009\u62E9\u89C4\u683C"
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-              className: "w-5 h-5 border-r-2 border-b-2 border-gray-400 transform -rotate-45"
-            })]
-          })
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm font-semibold text-gray-900 mb-3",
+            children: "\u9009\u62E9\u89C4\u683C"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex flex-wrap gap-2",
+            children: bottleSizes.map(function (size) {
+              var isSelected = selectedSize === size.id;
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "px-4 py-2 transition-all duration-200 ".concat(isSelected ? 'bg-green-50 border border-green-200' : 'bg-gray-50 border border-gray-200 activecbg-gray-100'),
+                onClick: function onClick() {
+                  return handleSizeSelect(size.id);
+                },
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                  className: "flex items-center gap-2",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                    className: "font-semibold text-xs ".concat(isSelected ? 'text-green-700' : 'text-gray-900'),
+                    children: getSizeDisplayName(size.type)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                    className: "text-xs ".concat(isSelected ? 'text-green-600' : 'text-gray-500'),
+                    children: ["\xA5", formatPrice(size.amount)]
+                  }), size.type === 'CUSTOM_BOTTLE_50ML' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                    className: "px-1d5 py-0d5 bg-blue-50 border border-blue-200",
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                      className: "text-blue-600 text-xs font-semibold",
+                      children: "\u63A8\u8350"
+                    })
+                  })]
+                })
+              }, size.id);
+            })
+          })]
         })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+        className: "bg-white shadow-md p-4 mb-3 mx-3",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "flex items-center justify-between",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm font-semibold text-gray-900",
+            children: "\u6570\u91CF"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex items-center justify-center",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+              className: "flex items-center bg-gray-50 overflow-hidden border border-gray-200",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-8 h-8 flex items-center justify-center transition-colors ".concat(quantity > 1 ? 'bg-white text-gray-700 activecbg-gray-100' : 'bg-gray-100 text-gray-400'),
+                onClick: decreaseQuantity,
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                  className: "text-base font-bold",
+                  children: "\u2212"
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-12 h-8 flex items-center justify-center bg-white border-l border-r border-gray-200",
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                  className: "text-base font-bold text-gray-900",
+                  children: quantity
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-8 h-8 flex items-center justify-center transition-colors ".concat(quantity < 50 ? 'bg-white text-gray-700 activecbg-gray-100' : 'bg-gray-100 text-gray-400'),
+                onClick: increaseQuantity,
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                  className: "text-base font-bold",
+                  children: "+"
+                })
+              })]
+            })
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+        className: "bg-white shadow-md p-4 mb-3 mx-3",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "flex items-center justify-between mb-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm font-semibold text-gray-900",
+            children: "@\u795D\u798F\u8BED"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-xs text-gray-500 bg-gray-100 px-2 py-1",
+            children: "\u8BF7\u586B\u5199\u7559\u8A00"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Input, {
+          className: "w-full text-sm px-4 py-3 border border-gray-200 bg-white focuscborder-green-500 transition-colors",
+          placeholder: "\u8BF7\u8F93\u5165\u795D\u798F\u8BED\uFF08\u53EF\u9009\uFF09",
+          value: blessing,
+          onInput: function onInput(e) {
+            return setBlessing(e.detail.value);
+          },
+          maxlength: 50
+        })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
       className: "fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-lg",
@@ -340,10 +387,10 @@ function BuyPerfume() {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
             className: "flex items-center gap-2",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-              className: "text-2xl font-bold text-red-600",
+              className: "text-xl font-bold text-red-600",
               children: ["\xA5", formatPrice(price)]
             }), selectedSizeInfo && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-              className: "px-2 py-1 bg-red-50 rounded-full border border-red-200",
+              className: "px-2 py-1 bg-red-50 border border-red-200",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
                 className: "text-red-600 text-xs font-semibold",
                 children: [getSizeDisplayName(selectedSizeInfo.type), " \xD7 ", quantity]
@@ -369,19 +416,6 @@ function BuyPerfume() {
           }) : null]
         })]
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.DropdownModal, {
-      visible: showSizeModal,
-      subtitle: "\u8BF7\u9009\u62E9\u89C4\u683C",
-      options: dropdownOptions,
-      selectedId: selectedSize,
-      onSelect: handleModalNextStep,
-      onClose: function onClose() {
-        return setShowSizeModal(false);
-      },
-      showQuantity: true,
-      showBlessing: true,
-      formatPrice: formatPrice,
-      productImage: getSelectedSizeImages()[0]
     })]
   });
 }

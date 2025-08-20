@@ -40,9 +40,9 @@ export const routes = {
         // 地址管理相关接口
         getAddressList: { path: '/addresses', method: 'GET' },
         addAddress: { path: '/addresses', method: 'POST' },
-        editAddress: { path: '/addresses', method: 'PUT' },
-        deleteAddress: { path: '/addresses', method: 'DELETE' },
-        getAddressDetail: { path: '/addresses', method: 'GET' },
+        editAddress: { path: '/addresses/:id', method: 'PUT' },
+        deleteAddress: { path: '/addresses/:id', method: 'DELETE' },
+        getAddressDetail: { path: '/addresses/:id', method: 'GET' },
         setDefaultAddress: { path: '/addresses/:id/default', method: 'PUT' },
         getAddressDefault: { path: '/addresses/default', method: 'GET' },
 
@@ -101,7 +101,7 @@ export const routes = {
         pricesGrouped: { path: '/prices/grouped', method: 'GET' },
         pricesByType: { path: '/prices/type', method: 'GET' },
         pricesDetail: { path: '/prices/:id', method: 'GET' },
-
+        pricesMachine: { path: '/prices/machine:id', method: 'GET' },
         // 地址相关
         addressesDefault: { path: '/addresses/default', method: 'GET' },
 
@@ -122,6 +122,7 @@ export const routes = {
         questionnairesStart: { path: '/questionnaires/:questionnaireId/start', method: 'POST' },
         questionnairesUserResponses: { path: '/questionnaires/user-responses', method: 'GET' },
         questionnairesSubmit: { path: '/questionnaires/user-responses/:id/submit', method: 'POST' },
+        questionnairesSubmitTest: { path: '/chat/completions', method: 'POST' },
 
         // 原料相关
         ingredients: { path: '/ingredients', method: 'GET' },

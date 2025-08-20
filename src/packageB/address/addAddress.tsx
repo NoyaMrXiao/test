@@ -11,18 +11,6 @@ import { areaData } from "@/data/areaData"
 import { RequestMethod, UserAddressInfo } from "@/types"
 
 
-async function getReadableAddress() {
-    // 1. 获取经纬度（gcj02 适配国内地图）
-    const res = await Taro.getLocation({
-        type: 'wgs84',
-    })
-
-    console.log('获取经纬度成功', res)
-    const { latitude, longitude, speed, accuracy } = res
-    return { latitude, longitude, speed, accuracy }
-}
-
-
 export default function AddAddress() {
     // 获取本地地址
     const [formData, setFormData] = useState<Partial<UserAddressInfo>>({
@@ -189,8 +177,6 @@ export default function AddAddress() {
         return '请选择省市区'
     }
 
-    const address = getReadableAddress()
-    console.log('地址信息', address)
 
     return (
         <AppContainer

@@ -11,20 +11,36 @@ import { areaData } from "@/data/areaData"
 export default function EditAddress() {
     const [formData, setFormData] = useState<UserAddressInfo>({
         id: '',
+        userId: '',
         receiverName: '',  
         receiverPhone: '',
         province: '',
         city: '',
+        district: '',
         detailAddress: '',
+        postalCode: '',
+        addressTag: '',
         isDefault: false,
+        isActive: true,
+        createdAt: '',
+        updatedAt: '',
     })
     const [selectedAreaIndex, setSelectedAreaIndex] = useState([0, 0, 0])
+    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         // 获取地址ID
         const params = Taro.getCurrentInstance()?.router?.params
         if (params?.addressId) {
             fetchAddressDetail(params.addressId)
+        } else {
+            Taro.showToast({
+                title: '地址ID不存在',
+                icon: 'none',
+            })
+            setTimeout(() => {
+                Taro.navigateBack()
+            }, 1500)
         }
     }, [])
 
@@ -48,6 +64,7 @@ export default function EditAddress() {
             const cityIndex = areaData[provinceIndex].children?.findIndex(item => item.value === city) || 0
             console.log('城市索引:', cityIndex)
             
+            // 修复district查找逻辑 - district是字符串数组中的元素
             const districtIndex = areaData[provinceIndex].children?.[cityIndex]?.children?.findIndex(item => item === district) || 0
             console.log('区县索引:', districtIndex)
             
@@ -59,9 +76,12 @@ export default function EditAddress() {
 
     // 获取地址详情
     const fetchAddressDetail = async (id: string) => {
+        setLoading(true)
         try {
+            Taro.showLoading({ title: '加载中...' })
+            
             const res = await request<UserAddressInfo>({
-                url: `${routes.launched.getAddressDetail.path}/${id}`,
+                url: routes.launched.getAddressDetail.path.replace(':id', id),
                 isAuthRequired: true,
                 options: {
                     method: routes.launched.getAddressDetail.method as RequestMethod,
@@ -74,13 +94,19 @@ export default function EditAddress() {
                 
                 setFormData({
                     id: address.id,
+                    userId: address.userId,
                     receiverName: address.receiverName,
                     receiverPhone: address.receiverPhone,
                     province: address.province,
                     city: address.city,
-                    district: address.district,
+                    district: address.district || '',
                     detailAddress: address.detailAddress,
+                    postalCode: address.postalCode || '',
+                    addressTag: address.addressTag || '',
                     isDefault: address.isDefault,
+                    isActive: address.isActive,
+                    createdAt: address.createdAt,
+                    updatedAt: address.updatedAt,
                 })
 
                 // 设置选择器的索引
@@ -88,16 +114,21 @@ export default function EditAddress() {
                     console.log('设置地区索引:', address.province, address.city, address.district)
                     setAreaIndexByAddress(address.province, address.city, address.district)
                 }
+            } else {
+                throw new Error('地址不存在')
             }
         } catch (error) {
             console.error('获取地址详情失败:', error)
             Taro.showToast({
-                title: '获取地址详情失败',
+                title: error instanceof Error ? error.message : '获取地址详情失败',
                 icon: 'none',
             })
-        }finally{
+            setTimeout(() => {
+                Taro.navigateBack()
+            }, 1500)
+        } finally {
+            setLoading(false)
             Taro.hideLoading()
-            Taro.hideToast()
         }
     }
 
@@ -166,15 +197,33 @@ export default function EditAddress() {
 
     // 提交表单
     const handleSubmit = async () => {
-        if (!validateForm()) return
+        if (!validateForm() || loading) return
 
+        setLoading(true)
         try {
+            Taro.showLoading({ title: '保存中...' })
+            
+            // 构建更新数据，只包含需要更新的字段
+            const updateData = {
+                receiverName: formData.receiverName,
+                receiverPhone: formData.receiverPhone,
+                province: formData.province,
+                city: formData.city,
+                district: formData.district,
+                detailAddress: formData.detailAddress,
+                postalCode: formData.postalCode,
+                addressTag: formData.addressTag,
+                isDefault: formData.isDefault,
+            }
+
+            console.log('提交的更新数据:', updateData)
+
             const res = await request<UserAddressInfo>({
-                url: routes.launched.editAddress.path + '/' + formData.id,
+                url: routes.launched.editAddress.path.replace(':id', formData.id),
                 isAuthRequired: true,
                 options: {
                     method: routes.launched.editAddress.method as RequestMethod,
-                    data: formData
+                    data: updateData
                 }
             })
 
@@ -196,10 +245,13 @@ export default function EditAddress() {
         } catch (error) {
             console.error('编辑地址失败:', error)
             Taro.showToast({
-                title: '编辑失败',
+                title: error instanceof Error ? error.message : '编辑失败',
                 icon: 'none',
             })
-        } 
+        } finally {
+            setLoading(false)
+            Taro.hideLoading()
+        }
     }
 
     // 更新表单数据
@@ -218,6 +270,8 @@ export default function EditAddress() {
         const province = areaData[value[0]]?.value || ''
         const city = areaData[value[0]]?.children?.[value[1]]?.value || ''
         const district = areaData[value[0]]?.children?.[value[1]]?.children?.[value[2]] || ''
+        
+        console.log('选择器改变:', { province, city, district })
         
         updateFormData('province', province)
         updateFormData('city', city)
@@ -247,6 +301,25 @@ export default function EditAddress() {
             return `${formData.province} ${formData.city} ${formData.district}`
         }
         return '请选择省市区'
+    }
+
+    if (loading && !formData.id) {
+        return (
+            <AppContainer
+                showNavigation={true}
+                showTabBar={false}
+                navigationConfig={{
+                    title: "编辑地址",
+                    showBack: true,
+                    textColor: '#000'
+                }}
+                backgroundColor="#f8fafc"
+            >
+                <View className="flex items-center justify-center h-full">
+                    <Text className="text-gray-500">加载中...</Text>
+                </View>
+            </AppContainer>
+        )
     }
 
     return (
@@ -372,8 +445,9 @@ export default function EditAddress() {
                     size="lg"
                     className="w-full"
                     onClick={handleSubmit}
+                    disabled={loading}
                 >
-                    保存地址
+                    {loading ? '保存中...' : '保存地址'}
                 </Button>
             </View>
         </AppContainer>

@@ -1,5 +1,6 @@
 import { View, Text } from '@tarojs/components'
 import { useEffect, useState } from 'react'
+import { submitTestData } from '@/actions/api'
 
 interface ResultLoadingProps {
 	testData: any
@@ -11,9 +12,44 @@ export default function ResultLoading({ testData, userName, onComplete }: Result
 	const [visibleSteps, setVisibleSteps] = useState<number[]>([])
 	const [showPersonalInfo, setShowPersonalInfo] = useState(false)
 	const [showMBTI, setShowMBTI] = useState(false)
+	const [isLoading, setIsLoading] = useState(false)
+	const [error, setError] = useState<string | null>(null)
+	const [apiResult, setApiResult] = useState<any>(null)
+
+	// 调试信息：组件挂载时打印props
+	useEffect(() => {
+		console.log('🚀 ResultLoading组件挂载')
+		console.log('📊 接收到的props:')
+		console.log('  - testData:', testData)
+		console.log('  - userName:', userName)
+		console.log('  - onComplete:', typeof onComplete)
+		
+		// 检查testData的类型和内容
+		if (testData) {
+			console.log('✅ testData存在，类型:', typeof testData)
+			console.log('🔍 testData内容:', testData)
+			if (typeof testData === 'object') {
+				console.log('📋 testData的键:', Object.keys(testData))
+			}
+		} else {
+			console.warn('⚠️  testData为null或undefined')
+		}
+	}, [testData, userName, onComplete])
 
 	// 根据用户测试数据生成个性化的分析步骤
 	const generateAnalysisSteps = (testData: any) => {
+		// 检查testData是否存在
+		if (!testData) {
+			console.warn('⚠️  generateAnalysisSteps: testData为null或undefined，使用默认步骤')
+			return [
+				'你停下脚步，气味在你身边停留。',
+				'你触碰旧信，记忆从纸页升起。',
+				'你会等人，也更容易让人想念。',
+				'你不想听见什么，你只想「听见静」。',
+				'你还愿意再读一遍，就像香气从未走远。',
+			]
+		}
+		
 		// 从章节数据中提取用户选择
 		const extractUserChoices = (data: any) => {
 			if (!data) return []
@@ -101,79 +137,135 @@ export default function ResultLoading({ testData, userName, onComplete }: Result
 			}
 			
 			const selectedSecondOption = secondOptions[secondChoice] || secondOptions[0]
-			analysisSteps.push(`你的一天从「${selectedSecondOption}」开始，这塑造了你的生活节奏。`)
+			analysisSteps.push(`你的日常偏好是「${selectedSecondOption}」，这反映了你的生活态度。`)
 		}
 
-		// 根据随机问题的选择分析个性特征
+		// 根据第三题选择分析情感状态
 		if (userChoices.length > 2) {
-			const randomChoices = userChoices.slice(2)
-			
-			// 为每个额外的选择生成分析
-			randomChoices.forEach((choice, index) => {
-				// 根据章节类型生成不同的分析
-				const analysisTemplates = [
-					`你的第${index + 3}个选择是${choice}，这反映了你的深层偏好。`,
-					`你的第${index + 3}个选择是${choice}，这揭示了你的个性特征。`,
-					`你的第${index + 3}个选择是${choice}，这体现了你的价值观。`,
-					`你的第${index + 3}个选择是${choice}，这展现了你的生活态度。`,
-					`你的第${index + 3}个选择是${choice}，这定义了你的个人风格。`
-				]
-				
-				analysisSteps.push(analysisTemplates[index] || analysisTemplates[0])
-			})
-		}
-
-		// 如果分析步骤不足5个，补充默认步骤
-		while (analysisSteps.length < 5) {
-			const defaultSteps = [
-				'你的选择揭示了内心深处的渴望。',
-				'每一个偏好都指向你独特的个性。',
-				'你的品味塑造了你的世界。',
-				'在香气中，你找到了自己的影子。',
-				'这就是你，独一无二的你。'
+			const thirdChoice = userChoices[2]
+			const thirdOptions = [
+				'你渴望被理解，也愿意理解他人',
+				'你追求完美，但也能接受不完美',
+				'你独立自主，但也需要温暖的拥抱',
+				'你理性冷静，但内心也有柔软的一面'
 			]
-			analysisSteps.push(defaultSteps[analysisSteps.length - 1] || '你的选择很有意义。')
+			const selectedThirdOption = thirdOptions[thirdChoice] || thirdOptions[0]
+			analysisSteps.push(`你的情感状态是「${selectedThirdOption}」，这展现了你的内心世界。`)
 		}
 
-		// 只返回前5个分析步骤
-		return analysisSteps.slice(0, 5)
+		// 根据第四题选择分析未来期望
+		if (userChoices.length > 3) {
+			const fourthChoice = userChoices[3]
+			const fourthOptions = [
+				'你希望找到属于自己的独特香气',
+				'你期待通过香气表达内心的情感',
+				'你想要一款能陪伴你度过不同时刻的香水',
+				'你渴望发现能激发灵感的香调组合'
+			]
+			const selectedFourthOption = fourthOptions[fourthChoice] || fourthOptions[0]
+			analysisSteps.push(`你对未来的期望是「${selectedFourthOption}」，这指引着你的选择方向。`)
+		}
+
+		// 根据第五题选择分析个性特征
+		if (userChoices.length > 4) {
+			const fifthChoice = userChoices[4]
+			const fifthOptions = [
+				'你是一个充满想象力的梦想家',
+				'你是一个脚踏实地的实干家',
+				'你是一个追求平衡的和谐者',
+				'你是一个勇于探索的冒险家'
+			]
+			const selectedFifthOption = fifthOptions[fifthChoice] || fifthOptions[0]
+			analysisSteps.push(`你的个性特征是「${selectedFifthOption}」，这决定了你的香调偏好。`)
+		}
+
+		return analysisSteps
 	}
 
-	const analysisSteps = generateAnalysisSteps(testData)
+	// 发送测试数据到API
+	const sendTestDataToAPI = async () => {
+		if (isLoading) return
+		
+		setIsLoading(true)
+		setError(null)
+		
+		try {
+			// 检查testData是否存在
+			if (!testData) {
+				console.warn('⚠️  testData为null或undefined，无法发送API请求')
+				setError('测试数据缺失，无法生成个性化结果')
+				return
+			}
+			
+			// 构建测试数据
+			const testDataToSend = {
+				answers: testData.answers || [],
+				startTime: testData.startTime || Date.now(),
+				endTime: Date.now(),
+				totalQuestions: testData.totalQuestions || 0,
+				completedQuestions: testData.completedQuestions || 0,
+				userName: userName || ''
+			}
+			
+			console.log('📤 ResultLoading组件开始发送测试数据到API:', testDataToSend)
+			console.log('🔍 原始testData:', testData)
+			
+			// 调用API获取结果
+			const result = await submitTestData(testDataToSend)
+			
+			console.log('📥 ResultLoading组件收到API结果:', result)
+			
+			// 保存API结果
+			setApiResult(result)
+			
+		} catch (err) {
+			console.error('❌ ResultLoading组件API请求失败:', err)
+			console.error('🚨 错误详情:', {
+				error: err,
+				testData: testData,
+				userName: userName
+			})
+			setError('获取结果失败，请稍后重试')
+		} finally {
+			setIsLoading(false)
+		}
+	}
 
+	// 在组件开始时立即发送API请求
 	useEffect(() => {
-		// 连贯的流程：个人信息 → 分析过程 → 结果展示
+		console.log('🚀 ResultLoading组件挂载，立即开始发送API请求')
+		sendTestDataToAPI()
+	}, []) // 空依赖数组，只在组件挂载时执行一次
+
+	// 动画效果的时间轴
+	useEffect(() => {
+		// 连贯的时间轴：个人信息展示 -> 分析步骤 -> MBTI结果 -> 等待API结果
 		const timeline = [
-			{ action: () => setShowPersonalInfo(true), delay: 300 },
-			{ action: () => setVisibleSteps([0]), delay: 1000 },
-			{ action: () => setVisibleSteps([0, 1]), delay: 2000 },
-			{ action: () => setVisibleSteps([0, 1, 2]), delay: 3000 },
-			{ action: () => setVisibleSteps([0, 1, 2, 3]), delay: 4000 },
-			{ action: () => setVisibleSteps([0, 1, 2, 3, 4]), delay: 5000 },
-			{ action: () => {
-				setShowMBTI(true)
-			}, delay: 6000 }, // 分析完成后直接显示结果
-			{ action: () => {
-				// 停留3秒后进入下一步
-				const resultData = {
-					formula: {
-						name: '专属香氛配方',
-						description: '基于您的测试结果，我们为您定制了这款专属香氛',
-						ingredients: [
-							{ name: '玫瑰精油', percentage: 30 },
-							{ name: '茉莉精油', percentage: 25 },
-							{ name: '柑橘精油', percentage: 20 },
-							{ name: '檀香精油', percentage: 15 },
-							{ name: '麝香精油', percentage: 10 }
-						],
-						characteristics: ['清新淡雅', '持久舒适', '适合日常使用'],
-						recommendation: '这款配方特别适合您的个人偏好和使用场景'
-					},
-					testData: testData,
-					userName: userName
-				}
-				onComplete(resultData)
-			}, delay: 9000 }
+			{ action: () => setShowPersonalInfo(true), delay: 500 },
+			{ action: () => setVisibleSteps([0]), delay: 1500 },
+			{ action: () => setVisibleSteps([0, 1]), delay: 2500 },
+			{ action: () => setVisibleSteps([0, 1, 2]), delay: 3500 },
+			{ action: () => setVisibleSteps([0, 1, 2, 3]), delay: 4500 },
+			{ action: () => setVisibleSteps([0, 1, 2, 3, 4]), delay: 5500 },
+			{ action: () => setShowMBTI(true), delay: 6500 },
+			{ 
+				action: () => {
+					// 检查API是否已完成
+					if (apiResult) {
+						console.log('✅ 动画完成，API结果已就绪，准备跳转')
+						onComplete(apiResult)
+					} else if (error) {
+						console.log('⚠️  动画完成，API失败，等待用户操作')
+						// 如果API失败，不自动跳转，等待用户操作或重试
+						// 可以显示重试按钮或其他操作选项
+					} else {
+						console.log('⏳ 动画完成，API仍在进行中，继续等待...')
+						// 如果API还在进行中，继续等待
+						// 可以设置一个更长的等待时间，或者显示"正在等待结果"的提示
+					}
+				}, 
+				delay: 7500 
+			}
 		]
 
 		// 执行连贯的时间轴
@@ -184,7 +276,21 @@ export default function ResultLoading({ testData, userName, onComplete }: Result
 		return () => {
 			// 清理定时器
 		}
-	}, [testData, onComplete])
+	}, [apiResult, error, onComplete])
+
+	// 监听API结果变化，一旦有结果就立即跳转
+	useEffect(() => {
+		if (apiResult) {
+			console.log('🚀 API结果已返回，准备跳转')
+			// 延迟一小段时间让用户看到结果已准备就绪的提示
+			setTimeout(() => {
+				onComplete(apiResult)
+			}, 1000)
+		}
+	}, [apiResult, onComplete])
+
+	// 生成分析步骤
+	const analysisSteps = generateAnalysisSteps(testData)
 
 	// 计算每句话的透明度和层次感
 	const getStepOpacity = (stepIndex: number) => {
@@ -212,9 +318,16 @@ export default function ResultLoading({ testData, userName, onComplete }: Result
 						{userName || '@张三'}
 					</Text>
 					<Text className="block text-base text-gray-600 tracking-wide">
-						正在推演你的结果
+						{isLoading ? '正在分析你的结果...' : '正在推演你的结果'}
 					</Text>
 				</View>
+
+				{/* 错误提示 */}
+				{error && (
+					<View className="text-center p-3 bg-red-50 border border-red-200 rounded-lg">
+						<Text className="text-red-600 text-sm">{error}</Text>
+					</View>
+				)}
 
 				{/* 连贯的探索式文字呈现 */}
 				<View className="space-y-3">
@@ -258,6 +371,28 @@ export default function ResultLoading({ testData, userName, onComplete }: Result
 					<Text className="text-xs text-gray-400 tracking-wider">
 						探索中...
 					</Text>
+				</View>
+
+				{/* API状态显示 */}
+				<View className="text-center space-y-2">
+					{isLoading && (
+						<Text className="text-sm text-blue-600">正在获取个性化结果...</Text>
+					)}
+					{apiResult && (
+						<View className="space-y-2">
+							<Text className="text-sm text-green-600">✅ 结果已准备就绪</Text>
+							<Text className="text-xs text-gray-500">即将跳转到配方详情页面...</Text>
+						</View>
+					)}
+					{error && (
+						<View className="space-y-2">
+							<Text className="text-sm text-red-600">⚠️ 获取结果失败</Text>
+							<Text className="text-xs text-gray-500">请检查网络连接或稍后重试</Text>
+						</View>
+					)}
+					{!isLoading && !apiResult && !error && (
+						<Text className="text-sm text-gray-600">等待API响应中...</Text>
+					)}
 				</View>
 			</View>
 		</View>

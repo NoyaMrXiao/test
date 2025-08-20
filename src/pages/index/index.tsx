@@ -29,6 +29,9 @@ const BrandLogo = memo(() => {
         className={`w-20 h-20 object-contain transition-all duration-1000 ${
           isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12'
         }`}
+        style={{
+          filter: 'brightness(0) invert(1)' // 将logo变为白色
+        }}
       />
       <Text className={`text-lg text-white font-medium mt-3 transition-all duration-1000 ${
         isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
@@ -109,33 +112,19 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
           ? 'opacity-100 translate-y-0' 
           : 'opacity-0 translate-y-8'
       }`}>
-        {/* 多层脉冲动画背景 */}
-        <View className='absolute inset-0 flex items-center justify-center'>
-          <View className={`w-24 h-24 rounded-full bg-gradient-to-r from-purple-400/20 to-pink-400/20 transition-all duration-1000 ${
-            isVisible ? 'animate-pulse scale-100' : 'scale-0'
-          }`} />
-          <View className={`absolute w-28 h-28 rounded-full bg-gradient-to-r from-purple-300/15 to-pink-300/15 transition-all duration-1000 ${
-            isVisible ? 'animate-pulse scale-100' : 'scale-0'
-          }`} style={{ animationDelay: '0.5s' }} />
-        </View>
         
         {/* 主按钮 */}
         <Button
-          className={`w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${
+          className={`w-32 h-12 bg-black shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${
             isPressed 
-              ? 'scale-95 shadow-xl shadow-purple-500/50 rotate-3' 
+              ? 'scale-95 shadow-xl' 
               : 'scale-100 hover:scale-105'
-          } ${isVisible ? 'animate-bounce' : ''}`}
-          style={{
-            animationDelay: '1.2s',
-            animationDuration: '1s',
-            animationIterationCount: 1
-          }}
+          }`}
           onClick={handleClick}
           onTouchStart={handlePressIn}
           onTouchEnd={handlePressOut}
         >
-          <Text className={`text-white text-sm font-bold text-center transition-all duration-200 ${
+          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${
             isPressed ? 'scale-95' : 'scale-100'
           }`}>
             开始定制
@@ -145,18 +134,11 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
         {/* 点击波纹效果 */}
         {isPressed && (
           <View className='absolute inset-0 flex items-center justify-center pointer-events-none'>
-            <View className='w-20 h-20 rounded-full bg-white/20 animate-ping' />
-            <View className='absolute w-24 h-24 rounded-full bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
+            <View className='w-32 h-12 bg-white/20 animate-ping' />
+            <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
           </View>
         )}
-
-        {/* 装饰性光点 */}
-        <View className={`absolute -top-2 -right-2 w-3 h-3 bg-yellow-400 rounded-full transition-all duration-1000 ${
-          isVisible ? 'animate-bounce opacity-100' : 'opacity-0 scale-0'
-        }`} style={{ animationDelay: '1.5s' }} />
-        <View className={`absolute -bottom-1 -left-1 w-2 h-2 bg-blue-400 rounded-full transition-all duration-1000 ${
-          isVisible ? 'animate-bounce opacity-100' : 'opacity-0 scale-0'
-        }`} style={{ animationDelay: '2s' }} />
+       
       </View>
     </View>
   )
@@ -183,7 +165,7 @@ const Index = () => {
 
       {/* 背景图片 */}
       <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/bg.gif'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2_N%20%283%29.gif'
         className='w-full h-full object-cover absolute top-0 left-0 z-0'
         mode='aspectFill'
       />

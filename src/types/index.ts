@@ -169,8 +169,8 @@ export interface RecipeSummary {
   id: string;
   code: string;
   name: string;
-  nameEn?: string;
-  type: string;
+  nameEn: string;
+  imageUrl: string;
   lastingTime: string;
   isRecommended: boolean;
   usageCount: number;
@@ -178,15 +178,25 @@ export interface RecipeSummary {
   creatorId?: string;
   creatorName?: string;
   category?: RecipeCategoryInfo; // 配方类别信息
-  userPersona?: {
-    title: string;
-    description: string;
+  notes?: string;
+  formula?: {
+    name: string; 
+    nameEn: string;
+    type: string; 
+    image: string;
+    topNotes: string;
+    middleNotes: string;
+    baseNotes: string;
+    topNotesDescription: string;
+    middleNotesDescription: string;
+    baseNotesDescription: string;
   };
-  notes?: {
-    top: string;
-    middle: string;
-    base: string;
-  };
+  personality?: string;
+  personalityDescription?: string;
+  healing?: number;
+  mystery?: number;
+  vitality?: number;
+  warmth?: number;
   createdAt: string;
   updatedAt: string;
 }

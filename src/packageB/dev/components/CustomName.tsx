@@ -5,10 +5,11 @@ import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
 
 interface CustomNameProps {
-	onComplete: (name: string) => void
+	onComplete: (data: { name: string; testData?: any }) => void
+	testData?: any
 }
 
-export default function CustomName({ onComplete }: CustomNameProps) {
+export default function CustomName({ onComplete, testData }: CustomNameProps) {
 	const [name, setName] = useState<string>('')
 	const [isVisible, setIsVisible] = useState(false)
 
@@ -25,7 +26,11 @@ export default function CustomName({ onComplete }: CustomNameProps) {
 
 	const handleSubmit = () => {
 		if (name.trim()) {
-			onComplete(name.trim())
+			// 传递姓名和测试数据
+			onComplete({
+				name: name.trim(),
+				testData: testData
+			})
 		}
 	}
 

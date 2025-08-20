@@ -1,18 +1,18 @@
 import { View, Text } from '@tarojs/components'
 import { Button } from '@/components'
 import { useState, useEffect } from 'react'
+import React from 'react'
 import PromotionPage from './PromotionPage'
 import './ResultDisplay.css'
+import { IResultData } from '../index'
 
 interface ResultDisplayProps {
-	resultData: any
+	resultData: IResultData
 	customName?: string
 	testResult?: any
-	onComplete?: () => void
 }
 
-export default function ResultDisplay({ resultData, customName, onComplete }: ResultDisplayProps) {
-	const { formula } = resultData || {}
+export default function ResultDisplay({ resultData, customName }: ResultDisplayProps) {
 	const [showPromotion, setShowPromotion] = useState(false)
 	const [touchStartY, setTouchStartY] = useState(0)
 	const [touchEndY, setTouchEndY] = useState(0)
@@ -29,12 +29,6 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 
 	const handleComplete = () => {
 		setShowPromotion(true)
-	}
-
-	const handlePurchase = () => {
-		if (onComplete) {
-			onComplete()
-		}
 	}
 
 	const handleBack = () => {
@@ -62,7 +56,7 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 
 	const handleTouchEnd = () => {
 		if (!touchStartY || !touchEndY) return
-		
+
 		const distance = touchStartY - touchEndY
 		const minDistance = 50 // 最小滑动距离
 
@@ -81,16 +75,15 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 	if (showPromotion) {
 		return (
 			<PromotionPage
-				formulaData={formula}
+				resultData={resultData}
 				customName={customName}
-				onPurchase={handlePurchase}
 				onBack={handleBack}
 			/>
 		)
 	}
 
 	return (
-		<View 
+		<View
 			className="h-screen bg-white flex flex-col overflow-hidden"
 			onTouchStart={handleTouchStart}
 			onTouchMove={handleTouchMove}
@@ -98,12 +91,10 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 		>
 			{/* 主要内容区域 */}
 			<View className="flex-1 flex items-center justify-center px-6">
-				<View 
-					className={`w-full max-w-md p-8 transition-all duration-500 ease-out ${
-						isAnimating ? 'transform translate-y-4 opacity-80 scale-95' : 'transform translate-y-0 opacity-100 scale-100'
-					} ${
-						isLoaded ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'
-					}`}
+				<View
+					className={`w-full max-w-md p-8 transition-all duration-500 ease-out ${isAnimating ? 'transform translate-y-4 opacity-80 scale-95' : 'transform translate-y-0 opacity-100 scale-100'
+						} ${isLoaded ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'
+						}`}
 				>
 					{/* 合并的气味维度卡和性格画像 */}
 					<View className="w-full max-w-sm">
@@ -118,53 +109,65 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 							{/* 温暖度 */}
 							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
-									<View 
+									<View
 										className="w-full bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill"
-										style={{ height: '72%' }}
+										style={{ 
+											'--target-height': `${resultData.warmth}%`,
+											height: `${resultData.warmth}%`
+										} as React.CSSProperties}
 									></View>
 									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
 								</View>
 								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-orange-600 transition-colors duration-300">温暖度</Text>
-								<Text className="text-xs text-gray-400 mt-1 group-hover:text-orange-500 transition-colors duration-300">72%</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-orange-500 transition-colors duration-300">{resultData.warmth}</Text>
 							</View>
-							
+
 							{/* 神秘感 */}
 							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
-									<View 
+									<View
 										className="w-full bg-gradient-to-t from-purple-400 to-purple-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-1"
-										style={{ height: '78%' }}
+										style={{ 
+											'--target-height': `${resultData.mystery}%`,
+											height: `${resultData.mystery}%`
+										} as React.CSSProperties}
 									></View>
 									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
 								</View>
 								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-purple-600 transition-colors duration-300">神秘感</Text>
-								<Text className="text-xs text-gray-400 mt-1 group-hover:text-purple-500 transition-colors duration-300">78%</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-purple-500 transition-colors duration-300">{resultData.mystery}</Text>
 							</View>
-							
+
 							{/* 活力值 */}
 							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
-									<View 
+									<View
 										className="w-full bg-gradient-to-t from-green-400 to-green-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-2"
-										style={{ height: '85%' }}
+										style={{ 
+											'--target-height': `${resultData.vitality}%`,
+											height: `${resultData.vitality}%`
+										} as React.CSSProperties}
 									></View>
 									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
 								</View>
 								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-green-600 transition-colors duration-300">活力值</Text>
-								<Text className="text-xs text-gray-400 mt-1 group-hover:text-green-500 transition-colors duration-300">85%</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-green-500 transition-colors duration-300">{resultData.vitality}</Text>
 							</View>
-							
+
 							{/* 治愈力 */}
 							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
-									<View 
+									<View
 										className="w-full bg-gradient-to-t from-blue-400 to-blue-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-3"
-										style={{ height: '69%' }}
+										style={{ 
+											'--target-height': `${resultData.healing}%`,
+											height: `${resultData.healing}%`
+										} as React.CSSProperties}
 									></View>
 									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
 								</View>
 								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-blue-600 transition-colors duration-300">治愈力</Text>
-								<Text className="text-xs text-gray-400 mt-1 group-hover:text-blue-500 transition-colors duration-300">69%</Text>
+								<Text className="text-xs text-gray-400 mt-1 group-hover:text-blue-500 transition-colors duration-300">{resultData.healing}</Text>
 							</View>
 						</View>
 
@@ -174,11 +177,11 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 						{/* 性格画像 */}
 						<View className="text-center animate-fade-in-delay-5">
 							<Text className="text-xl font-light text-gray-900 mb-6 block tracking-wide animate-text-shimmer">性格画像</Text>
-							<Text className="text-sm text-gray-600 leading-relaxed text-center animate-fade-in-delay-6">
-								你是天生的理想主义者，内心丰富而敏感。追求和谐与真实，善于理解他人情感，在深度思考中寻找人生的意义。
+							<Text className="text-sm block text-gray-600 leading-relaxed text-center animate-fade-in-delay-6">
+								{resultData.personality}
 							</Text>
 							<Text className="text-xs text-gray-400 mt-4 text-center leading-relaxed animate-fade-in-delay-7">
-								朋友们都说你很温暖很真实，因为你敢于活出内心的样子。
+								{resultData.personalityDescription}
 							</Text>
 						</View>
 					</View>
@@ -192,14 +195,14 @@ export default function ResultDisplay({ resultData, customName, onComplete }: Re
 						向上滑动体验你的专属香水
 					</Text>
 					<View className="w-4 h-4 mt-2 animate-arrow-bounce">
-						<View className="w-2 h-2 border-t-2 border-r-2 border-gray-400 transform rotate-45"></View>
+						<View className="w-2 h-2 border-t-2 border-r-2 border-gray-400 transform rotate-[45deg]"></View>
 					</View>
 				</View>
 			</View>
 
 			{/* 底部导航按钮 */}
 			<View className="px-6 py-8 flex justify-center items-center animate-fade-in-delay-9">
-				<Button 
+				<Button
 					className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide transition-all duration-300 hover:bg-gray-800 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
 					onClick={handleNext}
 				>

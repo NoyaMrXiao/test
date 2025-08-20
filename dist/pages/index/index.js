@@ -48,7 +48,10 @@ var BrandLogo = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(functio
     className: "flex flex-col items-center justify-center mb-32 transition-all duration-1000 ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'),
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Image, {
       src: _assets__WEBPACK_IMPORTED_MODULE_2__.logo,
-      className: "w-20 h-20 object-contain transition-all duration-1000 ".concat(isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12')
+      className: "w-20 h-20 object-contain transition-all duration-1000 ".concat(isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12'),
+      style: {
+        filter: 'brightness(0) invert(1)' // 将logo变为白色
+      }
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
       className: "text-lg text-white font-medium mt-3 transition-all duration-1000 ".concat(isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'),
       children: "ODE"
@@ -125,50 +128,25 @@ var BottomSection = /*#__PURE__*/(0,react__WEBPACK_IMPORTED_MODULE_0__.memo)(fun
     className: "flex mt-10 flex-col items-center",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
       className: "pb-12 w-full flex justify-center relative transition-all duration-1000 ".concat(isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'),
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-        className: "absolute inset-0 flex items-center justify-center",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "w-24 h-24 rounded-full bg-gradient-to-r from-purple-400s20 to-pink-400s20 transition-all duration-1000 ".concat(isVisible ? 'animate-pulse scale-100' : 'scale-0')
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "absolute w-28 h-28 rounded-full bg-gradient-to-r from-purple-300s15 to-pink-300s15 transition-all duration-1000 ".concat(isVisible ? 'animate-pulse scale-100' : 'scale-0'),
-          style: {
-            animationDelay: '0.5s'
-          }
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
-        className: "w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ".concat(isPressed ? 'scale-95 shadow-xl shadow-purple-500s50 rotate-3' : 'scale-100 hovercscale-105', " ").concat(isVisible ? 'animate-bounce' : ''),
-        style: {
-          animationDelay: '1.2s',
-          animationDuration: '1s',
-          animationIterationCount: 1
-        },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+        className: "w-32 h-12 bg-black shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ".concat(isPressed ? 'scale-95 shadow-xl' : 'scale-100 hovercscale-105'),
         onClick: handleClick,
         onTouchStart: handlePressIn,
         onTouchEnd: handlePressOut,
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-          className: "text-white text-sm font-bold text-center transition-all duration-200 ".concat(isPressed ? 'scale-95' : 'scale-100'),
+          className: "text-white text-base font-bold text-center transition-all duration-200 ".concat(isPressed ? 'scale-95' : 'scale-100'),
           children: "\u5F00\u59CB\u5B9A\u5236"
         })
       }), isPressed && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
         className: "absolute inset-0 flex items-center justify-center pointer-events-none",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "w-20 h-20 rounded-full bg-whites20 animate-ping"
+          className: "w-32 h-12 bg-whites20 animate-ping"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "absolute w-24 h-24 rounded-full bg-whites10 animate-ping",
+          className: "absolute w-40 h-16 bg-whites10 animate-ping",
           style: {
             animationDelay: '0.2s'
           }
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-        className: "absolute -top-2 -right-2 w-3 h-3 bg-yellow-400 rounded-full transition-all duration-1000 ".concat(isVisible ? 'animate-bounce opacity-100' : 'opacity-0 scale-0'),
-        style: {
-          animationDelay: '1.5s'
-        }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-        className: "absolute -bottom-1 -left-1 w-2 h-2 bg-blue-400 rounded-full transition-all duration-1000 ".concat(isVisible ? 'animate-bounce opacity-100' : 'opacity-0 scale-0'),
-        style: {
-          animationDelay: '2s'
-        }
       })]
     })
   });
@@ -190,7 +168,7 @@ var Index = function Index() {
     showTabBar: true,
     className: "h-screen flex flex-col",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Image, {
-      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/bg.gif",
+      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2_N%20%283%29.gif",
       className: "w-full h-full object-cover absolute top-0 left-0 z-0",
       mode: "aspectFill"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {

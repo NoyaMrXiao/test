@@ -1513,16 +1513,6 @@ function DeviceCard(_ref) {
 
 
 
-// 工具函数：获取默认渐变
-var getDefaultGradient = function getDefaultGradient(type) {
-  var typeStr = type || '';
-  if (typeStr.includes('花香')) return 'from-pink-400 to-rose-500';
-  if (typeStr.includes('草本')) return 'from-emerald-400 to-green-500';
-  if (typeStr.includes('木质')) return 'from-amber-400 to-orange-500';
-  if (typeStr.includes('海洋')) return 'from-cyan-400 to-blue-500';
-  return 'from-blue-500 to-purple-500';
-};
-
 // 工具函数：获取香调类型文本
 var getFragranceTypeText = function getFragranceTypeText(recipe) {
   var _recipe$formula;
@@ -1568,7 +1558,7 @@ var FormulaCard = function FormulaCard(_ref) {
   }, [recipeSummary.id, recipeSummary]);
   var handleExperience = /*#__PURE__*/function () {
     var _ref2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_8__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().m(function _callee(e) {
-      var formula;
+      var formula, buttonText;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
@@ -1580,15 +1570,16 @@ var FormulaCard = function FormulaCard(_ref) {
             }
             return _context.a(2);
           case 1:
-            if (formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0)) {
-              // 跳转购买页面
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().navigateTo({
-                url: "/packageB/buyPerfume/buyPerfume?recipeId=".concat(formula.id || '')
-              });
-            } else if (formula.remainingUses && formula.remainingUses > 0) {
+            buttonText = getExperienceButton();
+            if (buttonText === '去使用') {
               // 跳转喷香页面
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().navigateTo({
                 url: "/packageA/spray/index?recipeId=".concat(formula.id || '')
+              });
+            } else if (buttonText === '整瓶购买') {
+              // 跳转整瓶购买页面
+              _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().navigateTo({
+                url: "/packageB/buyPerfume/buyPerfume?recipeId=".concat(formula.id || '')
               });
             }
           case 2:
@@ -1603,8 +1594,14 @@ var FormulaCard = function FormulaCard(_ref) {
 
   // 判断是否显示体验按钮及按钮文本
   var getExperienceButton = function getExperienceButton() {
-    if (recipeSummary && recipeSummary.usageCount > 0) {
-      return '再体验一次';
+    if (recipeSummary) {
+      if (recipeSummary.usageCount > 0) {
+        // 已使用过，显示整瓶购买
+        return '整瓶购买';
+      } else if (recipeSummary.remainingUses && recipeSummary.remainingUses > 0) {
+        // 未使用过但有剩余次数，显示去使用
+        return '去使用';
+      }
     }
     return null;
   };
@@ -1679,7 +1676,7 @@ var FormulaCard = function FormulaCard(_ref) {
           variant: experienceButtonText === '整瓶购买' ? 'premium' : 'fragrance',
           size: "sm",
           onClick: handleExperience,
-          className: "w-full ".concat(experienceButtonText === '整瓶购买' ? 'bg-amber-500 activecbg-amber-600' : ''),
+          className: "w-full ".concat(experienceButtonText === '整瓶购买' ? 'bg-amber-500 activecbg-amber-600' : 'bg-emerald-500 activecbg-emerald-600'),
           children: experienceButtonText
         })
       })]

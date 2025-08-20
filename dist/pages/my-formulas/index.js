@@ -237,15 +237,17 @@ function MyFormulas() {
 
   // 判断是否显示体验按钮
   var shouldShowExperienceButton = function shouldShowExperienceButton(formula) {
-    return formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0) || !!formula.remainingUses && formula.remainingUses > 0;
+    return formula.usageCount > 0 || !!formula.remainingUses && formula.remainingUses > 0;
   };
 
   // 获取体验按钮文本
   var getExperienceButtonText = function getExperienceButtonText(formula) {
-    if (formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0)) {
+    if (formula.usageCount > 0) {
+      // 已使用过，显示整瓶购买
       return '整瓶购买';
     }
     if (formula.remainingUses && formula.remainingUses > 0) {
+      // 未使用过但有剩余次数，显示去使用
       return '去使用';
     }
     return '';
@@ -503,7 +505,7 @@ function MyFormulas() {
           }, group.date);
         })]
       }), timelineGroups.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
-        className: "h-8"
+        className: "h-40"
       })]
     })]
   });

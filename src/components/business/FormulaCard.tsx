@@ -23,15 +23,7 @@ export interface FormulaCardProps {
   experienceButtonText?: string
 }
 
-// 工具函数：获取默认渐变
-const getDefaultGradient = (type: string): string => {
-  const typeStr = type || ''
-  if (typeStr.includes('花香')) return 'from-pink-400 to-rose-500'
-  if (typeStr.includes('草本')) return 'from-emerald-400 to-green-500'
-  if (typeStr.includes('木质')) return 'from-amber-400 to-orange-500'
-  if (typeStr.includes('海洋')) return 'from-cyan-400 to-blue-500'
-  return 'from-blue-500 to-purple-500'
-}
+
 
 // 工具函数：获取香调类型文本
 const getFragranceTypeText = (recipe: RecipeSummary): string => {
@@ -82,23 +74,31 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
     const formula = recipeSummary
     if (!formula) return
 
-    if (formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0)) {
-      // 跳转购买页面
-      Taro.navigateTo({
-        url: `/packageB/buyPerfume/buyPerfume?recipeId=${formula.id || ''}`
-      })
-    } else if (formula.remainingUses && formula.remainingUses > 0) {
+    const buttonText = getExperienceButton()
+    
+    if (buttonText === '去使用') {
       // 跳转喷香页面
       Taro.navigateTo({
         url: `/packageA/spray/index?recipeId=${formula.id || ''}`
+      })
+    } else if (buttonText === '整瓶购买') {
+      // 跳转整瓶购买页面
+      Taro.navigateTo({
+        url: `/packageB/buyPerfume/buyPerfume?recipeId=${formula.id || ''}`
       })
     }
   }
 
   // 判断是否显示体验按钮及按钮文本
   const getExperienceButton = () => {
-    if (recipeSummary && recipeSummary.usageCount > 0) {
-      return '再体验一次'
+    if (recipeSummary) {
+      if (recipeSummary.usageCount > 0) {
+        // 已使用过，显示整瓶购买
+        return '整瓶购买'
+      } else if (recipeSummary.remainingUses && recipeSummary.remainingUses > 0) {
+        // 未使用过但有剩余次数，显示去使用
+        return '去使用'
+      }
     }
     return null
   }
@@ -176,7 +176,11 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
               variant={experienceButtonText === '整瓶购买' ? 'premium' : 'fragrance'}
               size="sm"
               onClick={handleExperience}
-              className={`w-full ${experienceButtonText === '整瓶购买' ? 'bg-amber-500 active:bg-amber-600' : ''}`}
+              className={`w-full ${
+                experienceButtonText === '整瓶购买' 
+                  ? 'bg-amber-500 active:bg-amber-600' 
+                  : 'bg-emerald-500 active:bg-emerald-600'
+              }`}
             >
               {experienceButtonText}
             </Button>

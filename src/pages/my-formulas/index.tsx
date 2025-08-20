@@ -160,16 +160,17 @@ export default function MyFormulas() {
 
   // 判断是否显示体验按钮
   const shouldShowExperienceButton = (formula: RecipeSummary) => {
-    return (formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0)) ||
-      (!!formula.remainingUses && formula.remainingUses > 0)
+    return formula.usageCount > 0 || (!!formula.remainingUses && formula.remainingUses > 0)
   }
 
   // 获取体验按钮文本
   const getExperienceButtonText = (formula: RecipeSummary) => {
-    if (formula.usageCount > 0 && (!formula.remainingUses || formula.remainingUses === 0)) {
+    if (formula.usageCount > 0) {
+      // 已使用过，显示整瓶购买
       return '整瓶购买'
     }
     if (formula.remainingUses && formula.remainingUses > 0) {
+      // 未使用过但有剩余次数，显示去使用
       return '去使用'
     }
     return ''
@@ -193,7 +194,7 @@ export default function MyFormulas() {
           </View>
           <Text className="text-slate-600 text-lg font-light mb-2">加载失败</Text>
           <Text className="text-slate-400 text-sm text-center leading-relaxed mb-6">请检查网络连接后重试</Text>
-          
+
           {/* 刷新按钮 */}
           <View className="flex flex-col items-center space-y-3">
             <View
@@ -202,7 +203,7 @@ export default function MyFormulas() {
             >
               <Text className="text-slate-700 text-sm font-medium">重新加载</Text>
             </View>
-            
+
             <View className="flex items-center space-x-2">
               <View className="w-3 h-3 border-2 border-slate-300 border-t-transparent rounded-full animate-spin"></View>
               <Text className="text-xs text-slate-400">点击按钮重试</Text>
@@ -292,7 +293,7 @@ export default function MyFormulas() {
 
       {/* 时间线列表 */}
       <ScrollView
-        style={{ height: `calc(100vh - 100px)` }}
+        style={{ height: `calc(100vh - 100px)`}}
         scrollY
         scrollWithAnimation
         refresherEnabled={true}
@@ -436,7 +437,7 @@ export default function MyFormulas() {
 
         {/* 底部留白 */}
         {timelineGroups.length > 0 && (
-          <View className="h-8" />
+          <View className="h-40" />
         )}
       </ScrollView>
     </AppContainer>

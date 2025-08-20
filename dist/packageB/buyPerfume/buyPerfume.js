@@ -32,7 +32,7 @@
 
 
 function BuyPerfume() {
-  var _router$params;
+  var _router$params, _perfumeData$formula, _perfumeData$formula2, _perfumeData$formula3, _perfumeData$formula4, _perfumeData$formula5, _perfumeData$formula6, _perfumeData$formula7, _perfumeData$formula8;
   var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_2__.useRouter)();
   var recipeId = (_router$params = router.params) === null || _router$params === void 0 ? void 0 : _router$params.recipeId;
 
@@ -65,6 +65,10 @@ function BuyPerfume() {
     _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState5, 2),
     blessing = _useState6[0],
     setBlessing = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState7, 2),
+    showFormulaModal = _useState8[0],
+    setShowFormulaModal = _useState8[1];
 
   // 过滤出瓶装规格的价格配置
   var bottleSizes = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(function () {
@@ -183,13 +187,23 @@ function BuyPerfume() {
       blessing: blessing
     };
 
-    // 将订单信息存储到本地
-    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().setStorageSync('currentOrderInfo', orderInfo);
+    // 将订单信息编码为URL参数
+    var orderParams = encodeURIComponent(JSON.stringify(orderInfo));
 
-    // 跳转到支付页面
+    // 跳转到支付页面，通过URL参数传递订单信息
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-      url: '/packageB/buyPerfume/confimeOrder'
+      url: "/packageB/buyPerfume/confimeOrder?orderInfo=".concat(orderParams)
     });
+  };
+
+  // 打开香调信息弹窗
+  var openFormulaModal = function openFormulaModal() {
+    setShowFormulaModal(true);
+  };
+
+  // 关闭香调信息弹窗
+  var closeFormulaModal = function closeFormulaModal() {
+    setShowFormulaModal(false);
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
     navigationConfig: {
@@ -249,19 +263,22 @@ function BuyPerfume() {
             children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.nameEn
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-          className: "flex flex-row gap-2",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-            className: "px-3 py-1d5 bg-blue-50 border border-blue-200",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-              className: "text-blue-700 text-xs font-semibold",
-              children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.type
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
-            className: "px-3 py-1d5 bg-purple-50 border border-purple-200",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
-              className: "text-purple-700 text-xs font-semibold",
-              children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.lastingTime
-            })
+          className: "flex items-center justify-between",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "flex items-center gap-2",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-sm text-gray-600",
+              children: "\u9999\u8C03\u7C7B\u578B"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-sm font-medium text-gray-800",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula = perfumeData.formula) === null || _perfumeData$formula === void 0 ? void 0 : _perfumeData$formula.type) || '未知香调'
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+            variant: "secondary",
+            size: "sm",
+            onClick: openFormulaModal,
+            className: "px-3 py-1d5 bg-blue-50 text-blue-600 border-blue-200 hovercbg-blue-100",
+            children: "\u67E5\u770B\u8BE6\u60C5"
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
@@ -416,6 +433,112 @@ function BuyPerfume() {
           }) : null]
         })]
       })
+    }), showFormulaModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+      className: "fixed inset-0 z-50 flex items-end",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+        className: "absolute inset-0 bg-blacks50",
+        onClick: closeFormulaModal
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+        className: "relative w-full bg-white rounded-t-3xl p-6 max-h-_80vh_ overflow-y-auto",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "flex items-center justify-between mb-6",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-xl font-bold text-gray-900",
+            children: "\u9999\u8C03\u914D\u65B9\u8BE6\u60C5"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full cursor-pointer",
+            onClick: closeFormulaModal,
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-gray-500 text-lg",
+              children: "\xD7"
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "mb-6",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-lg block font-semibold text-gray-900 mb-2",
+            children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.name
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm block text-gray-600 mb-3",
+            children: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.nameEn
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm text-gray-700 leading-relaxed",
+            children: (perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.personalityDescription) || '暂无描述'
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "space-y-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-pink-100",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+              className: "flex items-center gap-2 mb-2",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-3 h-3 bg-pink-400 rounded-full"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                className: "text-sm font-semibold text-pink-800",
+                children: "\u524D\u8C03"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-sm font-medium text-pink-700 mb-1",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula2 = perfumeData.formula) === null || _perfumeData$formula2 === void 0 ? void 0 : _perfumeData$formula2.topNotes) || '暂无信息'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-xs text-pink-600 leading-relaxed",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula3 = perfumeData.formula) === null || _perfumeData$formula3 === void 0 ? void 0 : _perfumeData$formula3.topNotesDescription) || '前调是香水的第一印象，通常持续15-30分钟'
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-xl border border-purple-100",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+              className: "flex items-center gap-2 mb-2",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-3 h-3 bg-purple-400 rounded-full"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                className: "text-sm font-semibold text-purple-800",
+                children: "\u4E2D\u8C03"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-sm font-medium text-purple-700 mb-1",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula4 = perfumeData.formula) === null || _perfumeData$formula4 === void 0 ? void 0 : _perfumeData$formula4.middleNotes) || '暂无信息'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-xs text-purple-600 leading-relaxed",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula5 = perfumeData.formula) === null || _perfumeData$formula5 === void 0 ? void 0 : _perfumeData$formula5.middleNotesDescription) || '中调是香水的核心，通常持续2-4小时'
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+            className: "bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-100",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+              className: "flex items-center gap-2 mb-2",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+                className: "w-3 h-3 bg-amber-400 rounded-full"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+                className: "text-sm font-semibold text-amber-800",
+                children: "\u540E\u8C03"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-sm font-medium text-amber-700 mb-1",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula6 = perfumeData.formula) === null || _perfumeData$formula6 === void 0 ? void 0 : _perfumeData$formula6.baseNotes) || '暂无信息'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+              className: "text-xs text-amber-600 leading-relaxed",
+              children: (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula7 = perfumeData.formula) === null || _perfumeData$formula7 === void 0 ? void 0 : _perfumeData$formula7.baseNotesDescription) || '后调是香水的余韵，通常持续4-8小时'
+            })]
+          })]
+        }), (perfumeData === null || perfumeData === void 0 || (_perfumeData$formula8 = perfumeData.formula) === null || _perfumeData$formula8 === void 0 ? void 0 : _perfumeData$formula8.type) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm font-semibold text-blue-800 mb-2",
+            children: "\u9999\u8C03\u7279\u5F81"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm text-blue-700 leading-relaxed",
+            children: perfumeData.formula.type
+          })]
+        }), (perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.lastingTime) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+          className: "mt-4 p-4 bg-green-50 rounded-xl border border-green-100",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm font-semibold text-green-800 mb-2",
+            children: "\u6301\u4E45\u5EA6"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.Text, {
+            className: "text-sm text-green-700 leading-relaxed",
+            children: perfumeData.lastingTime
+          })]
+        })]
+      })]
     })]
   });
 }

@@ -44,6 +44,7 @@
 // 订单信息接口
 
 function ConfimeOrder() {
+  var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_2__.useRouter)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(null),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_10__["default"])(_useState, 2),
     selectedAddress = _useState2[0],
@@ -77,23 +78,38 @@ function ConfimeOrder() {
     }),
     addressList = _usePageData.data;
 
-  // 页面加载时获取订单信息
+  // 页面加载时从URL参数获取订单信息
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    var storedOrderInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().getStorageSync('currentOrderInfo');
-    if (storedOrderInfo) {
-      setOrderInfo(storedOrderInfo);
-      if (storedOrderInfo.quantity && storedOrderInfo.quantity > 0) {
-        setQuantity(storedOrderInfo.quantity);
+    var _router$params;
+    var orderInfoParam = (_router$params = router.params) === null || _router$params === void 0 ? void 0 : _router$params.orderInfo;
+    if (orderInfoParam) {
+      try {
+        var decodedOrderInfo = JSON.parse(decodeURIComponent(orderInfoParam));
+        setOrderInfo(decodedOrderInfo);
+        if (decodedOrderInfo.quantity && decodedOrderInfo.quantity > 0) {
+          setQuantity(decodedOrderInfo.quantity);
+        }
+        // 如果有祝福语，设置为备注
+        if (decodedOrderInfo.blessing) {
+          setRemark(decodedOrderInfo.blessing);
+        }
+      } catch (error) {
+        console.error('解析订单信息失败:', error);
+        _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().showToast({
+          title: '订单信息解析失败',
+          icon: 'none'
+        });
+        _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateBack();
       }
     } else {
-      // 如果没有订单信息，返回上一页
+      // 如果没有订单信息参数，返回上一页
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().showToast({
         title: '订单信息丢失',
         icon: 'none'
       });
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateBack();
     }
-  }, []);
+  }, [router.params]);
 
   // 处理地址列表，设置默认地址
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
@@ -137,8 +153,8 @@ function ConfimeOrder() {
 
   // 处理微信支付
   var handlePayment = /*#__PURE__*/function () {
-    var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().m(function _callee(payData) {
-      var res, errorMsg, orderNumber, _errorMsg, _orderNumber, _t;
+    var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().m(function _callee(payData, orderNumber) {
+      var res, errorMsg, _errorMsg, _t;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
@@ -159,18 +175,15 @@ function ConfimeOrder() {
                 title: '支付成功',
                 icon: 'success'
               });
-              // 清除本地存储的订单信息
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().removeStorageSync('currentOrderInfo');
               // 跳转到支付成功页面
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-                url: '/packageB/buyPerfume/paySuccess?status=1'
+                url: "/packageB/buyPerfume/paySuccess?status=1&orderNumber=".concat(orderNumber)
               });
             } else {
               // 支付失败，跳转到支付失败页面
               errorMsg = '支付被取消或失败';
-              orderNumber = _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().getStorageSync('currentOrderNumber') || '';
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-                url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(errorMsg), "&orderNumber=").concat(orderNumber)
+                url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(errorMsg))
               });
             }
             _context.n = 3;
@@ -181,16 +194,15 @@ function ConfimeOrder() {
             console.error('支付异常:', _t);
             // 支付异常，跳转到支付失败页面
             _errorMsg = '支付异常，请重试';
-            _orderNumber = _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().getStorageSync('currentOrderNumber') || '';
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-              url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(_errorMsg), "&orderNumber=").concat(_orderNumber)
+              url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(_errorMsg))
             });
           case 3:
             return _context.a(2);
         }
       }, _callee, null, [[0, 2]]);
     }));
-    return function handlePayment(_x) {
+    return function handlePayment(_x, _x2) {
       return _ref.apply(this, arguments);
     };
   }();
@@ -228,7 +240,8 @@ function ConfimeOrder() {
             totalPrice = unitPrice * quantity; // 创建订单数据
             orderPayload = {
               recipeId: orderInfo.recipeId,
-              type: orderInfo.type,
+              type: 'PURCHASE_PERFUME',
+              // 固定为购买香水类型
               perfumeName: orderInfo.perfumeName,
               price: totalPrice,
               imageUrl: orderInfo.imageUrl,
@@ -265,8 +278,7 @@ function ConfimeOrder() {
             }
             throw new Error('创建订单失败');
           case 5:
-            // 保存订单号到本地存储，用于支付失败时显示
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().setStorageSync('currentOrderNumber', res.orderNumber);
+            console.log('创建订单成功:', res);
 
             // 准备微信支付参数
             bodyData = {
@@ -296,12 +308,11 @@ function ConfimeOrder() {
             }
             throw new Error('获取微信支付参数失败');
           case 7:
-            console.log('创建订单成功:', res);
             console.log('微信支付参数:', wxPayParams);
 
             // 调用支付
             _context2.n = 8;
-            return handlePayment(wxPayParams);
+            return handlePayment(wxPayParams, res.orderNumber);
           case 8:
             _context2.n = 10;
             break;

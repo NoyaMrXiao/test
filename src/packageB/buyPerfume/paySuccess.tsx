@@ -1,30 +1,17 @@
-import { View, Text, Image } from "@tarojs/components";
-import Taro from "@tarojs/taro";
+import { View, Text } from "@tarojs/components";
+import Taro, { useRouter } from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { Button } from "@/components";
 
-const wechat = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/weChatOde.jpg'
-
 export default function PaySuccessPage() {
-    const status = Taro.getCurrentInstance()?.router?.params?.status;
+    const router = useRouter()
+    const status = router.params?.status;
+    const orderNumber = router.params?.orderNumber;
     const statusNumber = parseInt(status || '0');
+
     if (!statusNumber) {
         Taro.navigateBack();
         return null;
-    }
-
-    const handleLongPress = () => {
-        Taro.previewImage({
-            urls: [wechat],
-            current: wechat,
-            showmenu: true,
-            success: () => {
-                console.log('previewImage success');
-            },
-            fail: () => {
-                console.log('previewImage fail');
-            }
-        })
     }
 
     return (
@@ -32,54 +19,113 @@ export default function PaySuccessPage() {
             showNavigation={true}
             showTabBar={false}
             navigationConfig={{
-                title: "购买香水",
-                showBack: true
+                title: "支付成功",
+                showHome: true
             }}
+            className="h-screen overflow-y-hidden"
         >
-            <View className="flex flex-col items-center justify-start  py-8">
-                <View className="flex flex-col items-center justify-center px-8 py-6">
-                    {/* VIP天使用户感谢信 */}
-                    <View className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-4 w-full mb-6 border border-amber-200">
-                        <View className="flex items-center justify-center mb-3">
-                            <Text className="text-lg font-bold text-amber-600">🎉 VIP天使用户感谢信</Text>
+            <View className="flex flex-col items-center justify-start py-4">
+                <View className="flex flex-col items-center justify-center px-6 py-4">
+                    {/* 支付成功图标 */}
+                    <View className="flex flex-col items-center mb-6">
+                        <View className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3">
+                            <Text className="text-3xl text-green-600">✓</Text>
                         </View>
-                        <Text className="text-sm text-gray-700 leading-relaxed mb-3">
-                            致亲爱的偶的留香机体验用户：
-                        </Text>
-                        <Text className="text-sm text-gray-700 leading-relaxed mb-3">
-                            您已经是我司的VIP天使用户，感谢您的使用，并且选择购买我司香水！
-                        </Text>
-                        <Text className="text-sm text-gray-700 leading-relaxed mb-3">
-                            由于我司还处于市场投放测试阶段，暂时没有办法为您提供香水送货服务。
-                        </Text>
-                        <View className="bg-amber-100 rounded-lg p-3 mb-3">
-                            <Text className="text-sm text-amber-800 font-medium leading-relaxed">
-                                💝 特别承诺：我们会在送货服务上线第一时间为您免费赠送今日定制的香水！
-                            </Text>
+                        <Text className="text-xl font-bold text-gray-900 mb-1">支付成功</Text>
+                        <Text className="text-gray-500 text-sm">您的订单已支付成功</Text>
+                    </View>
+
+                    {/* 订单信息卡片 */}
+                    <View className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 w-full mb-4">
+                        <View className="flex items-center justify-between mb-3">
+                            <Text className="text-base font-semibold text-gray-900">订单信息</Text>
+                            <Text className="text-sm text-gray-500">#{orderNumber || '未知订单号'}</Text>
                         </View>
-                        <Text className="text-xs text-gray-600 text-center">
-                            请加入我们的留香计划交流群或多多关注小程序获取最新动态
-                        </Text>
+
+                        <View className="space-y-2">
+                            <View className="flex items-center justify-between">
+                                <Text className="text-sm text-gray-600">支付状态</Text>
+                                <View className="flex items-center">
+                                    <View className="w-2 h-2 bg-green-500 rounded-full mr-2"></View>
+                                    <Text className="text-sm text-green-600 font-medium">已支付</Text>
+                                </View>
+                            </View>
+
+                            <View className="flex items-center justify-between">
+                                <Text className="text-sm text-gray-600">支付时间</Text>
+                                <Text className="text-sm text-gray-900">{new Date().toLocaleString('zh-CN')}</Text>
+                            </View>
+
+                            <View className="flex items-center justify-between">
+                                <Text className="text-sm text-gray-600">支付方式</Text>
+                                <Text className="text-sm text-gray-900">微信支付</Text>
+                            </View>
+                        </View>
                     </View>
 
                     {/* 温馨提示 */}
-                    <View className="bg-blue-50 rounded-lg p-4 w-full mb-6">
-                        <View className="flex justify-center items-center w-full mt-4">
-                            <Image
-                                src={wechat}
-                                className="w-32 h-40"
-                                mode="scaleToFill"
-                                onLongPress={handleLongPress}
-                            />
+                    <View className="bg-blue-50 rounded-xl p-3 w-full mb-4">
+                        <View className="flex items-start gap-2">
+                            <Text className="text-blue-500 text-base">💡</Text>
+                            <View className="flex-1">
+                                <Text className="text-sm block font-medium text-blue-800 mb-1">温馨提示</Text>
+                                <Text className="text-xs text-blue-700 leading-relaxed">
+                                    您的订单已提交成功，我们会尽快为您安排发货。您可以在"我的订单"中查看订单状态和物流信息。
+                                </Text>
+                            </View>
                         </View>
-                        <Text className="text-xs text-blue-400 text-center mt-2">长按识别二维码</Text>
+                    </View>
+
+                    {/* 客服联系 */}
+                    <View className="bg-gray-50 rounded-xl p-3 w-full mb-4">
+                        <View className="flex items-center justify-between">
+                            <View className="flex items-center gap-2">
+                                <Text className="text-gray-500 text-base">💬</Text>
+                                <View>
+                                    <Text className="text-sm block font-medium text-gray-800">联系客服</Text>
+                                    <Text className="text-xs text-gray-600">如有疑问，请联系客服</Text>
+                                </View>
+                            </View>
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => {
+                                    // 打开在线客服
+                                    Taro.openCustomerServiceChat({
+                                        extInfo: { url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8' },
+                                        corpId: 'ww2e4638e826d39495',
+                                        success: function (res) {
+                                            console.log('客服聊天打开成功:', res)
+                                        },
+                                        fail: function (err) {
+                                            console.error('客服聊天打开失败:', err)
+                                            Taro.showToast({
+                                                title: '客服暂时不可用',
+                                                icon: 'none'
+                                            })
+                                        }
+                                    })
+                                }}
+                                className="px-3 py-1.5 bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100"
+                            >
+                                联系客服
+                            </Button>
+                        </View>
                     </View>
 
                     {/* 操作按钮 */}
-                    <View className="flex flex-col w-full space-y-3">
+                    <View className="flex flex-col w-full space-y-2">
+                        <Button
+                            variant="primary"
+                            className="w-full mb-2 py-2.5 bg-green-600 hover:bg-green-700"
+                            onClick={() => Taro.navigateTo({ url: '/packageA/my-orders/index' })}
+                        >
+                            查看订单
+                        </Button>
+
                         <Button
                             variant="secondary"
-                            className="w-full py-3"
+                            className="w-full py-2.5"
                             onClick={() => Taro.switchTab({ url: '/pages/index/index' })}
                         >
                             返回首页

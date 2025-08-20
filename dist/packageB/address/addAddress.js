@@ -44,7 +44,6 @@
 
 
 function AddAddress() {
-  // 获取本地地址
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
       receiverName: '',
       receiverPhone: '',
@@ -270,7 +269,7 @@ function AddAddress() {
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Input, {
                   value: formData.receiverName || '',
                   placeholder: "\u8BF7\u8F93\u5165\u6536\u8D27\u4EBA\u59D3\u540D",
-                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },
@@ -292,7 +291,7 @@ function AddAddress() {
                   placeholder: "\u8BF7\u8F93\u5165\u624B\u673A\u53F7\u7801",
                   type: "number",
                   maxlength: 11,
-                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },
@@ -320,12 +319,12 @@ function AddAddress() {
                   value: selectedAreaIndex,
                   onChange: handleAreaChange,
                   onColumnChange: handleAreaColumnChange,
-                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg flex items-center justify-between",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg flex items-center justify-end",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                    className: "text-base flex-1 ".concat(formData.province ? 'text-gray-800' : 'text-gray-400'),
+                    className: "text-sm flex-1 text-right ".concat(formData.province ? 'text-gray-800' : 'text-gray-400'),
                     children: getSelectedAreaText()
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
-                    className: "text-gray-400 ml-2",
+                    className: "text-gray-400 text-lg ml-2",
                     children: "\u203A"
                   })]
                 })]
@@ -339,8 +338,8 @@ function AddAddress() {
                   })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Input, {
                   value: formData.detailAddress || '',
-                  placeholder: "\u8BF7\u8F93\u5165\u8BE6\u7EC6\u5730\u5740\uFF0C\u5982\u8857\u9053\u3001\u95E8\u724C\u53F7\u7B49",
-                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-base border-0",
+                  placeholder: "\u8BF7\u8F93\u5165\u8BE6\u7EC6\u5730\u5740",
+                  className: "w-2s3 ml-3 px-3 py-2d5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right",
                   style: {
                     fontFamily: "'sc-font', sans-serif"
                   },

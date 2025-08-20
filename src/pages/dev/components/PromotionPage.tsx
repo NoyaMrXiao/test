@@ -2,10 +2,10 @@ import { View, Text } from '@tarojs/components'
 import { Button } from '@/components'
 import { useState, useEffect } from 'react'
 import { IResultData } from '../index'
-import { PriceConfigInfo } from '@/types'
 import { routes } from '@/data'
 import { request } from '@/actions/api'
 import Taro from '@tarojs/taro'
+import { getCache, setCache } from '@/actions/device'
 
 interface PromotionPageProps {
 	resultData: IResultData
@@ -15,58 +15,58 @@ interface PromotionPageProps {
 
 // 价格配置类型
 interface PriceConfig {
-  id: string
-  type: 'EXPERIENCE_SPRAY' | 'CUSTOM_BOTTLE_30ML' | 'CUSTOM_BOTTLE_50ML' | 'CUSTOM_BOTTLE_100ML' | 'GIFT_WRAP' | 'EXPRESS_SHIPPING'
-  name: string
-  amount: number
-  currency: 'CNY' | 'USD' | 'EUR'
-  description: string
-  imageUrls: string[]
+	id: string
+	type: 'EXPERIENCE_SPRAY' | 'CUSTOM_BOTTLE_30ML' | 'CUSTOM_BOTTLE_50ML' | 'CUSTOM_BOTTLE_100ML' | 'GIFT_WRAP' | 'EXPRESS_SHIPPING'
+	name: string
+	amount: number
+	currency: 'CNY' | 'USD' | 'EUR'
+	description: string
+	imageUrls: string[]
 }
 
 // 机器信息类型
 interface Machine {
-  id: number
-  code: string
-  location: string
-  status: 'active' | 'inactive' | 'maintenance'
+	id: number
+	code: string
+	location: string
+	status: 'active' | 'inactive' | 'maintenance'
 }
 
 // 价格配置项类型
 interface PriceConfigItem {
-  id: string
-  machineId: number
-  priceConfigId: string
-  customAmount: number
-  isActive: boolean
-  createdAt: string
-  updatedAt: string
-  priceConfig: PriceConfig
-  machine: Machine
+	id: string
+	machineId: number
+	priceConfigId: string
+	customAmount: number
+	isActive: boolean
+	createdAt: string
+	updatedAt: string
+	priceConfig: PriceConfig
+	machine: Machine
 }
 
 // 价格类型枚举
 export enum PriceType {
-  EXPERIENCE_SPRAY = 'PRICE_EXPERIENCE_SPRAY',
-  CUSTOM_BOTTLE_30ML = 'CUSTOM_BOTTLE_30ML',
-  CUSTOM_BOTTLE_50ML = 'CUSTOM_BOTTLE_50ML',
-  CUSTOM_BOTTLE_100ML = 'CUSTOM_BOTTLE_100ML',
-  GIFT_WRAP = 'GIFT_WRAP',
-  EXPRESS_SHIPPING = 'EXPRESS_SHIPPING'
+	EXPERIENCE_SPRAY = 'PRICE_EXPERIENCE_SPRAY',
+	CUSTOM_BOTTLE_30ML = 'CUSTOM_BOTTLE_30ML',
+	CUSTOM_BOTTLE_50ML = 'CUSTOM_BOTTLE_50ML',
+	CUSTOM_BOTTLE_100ML = 'CUSTOM_BOTTLE_100ML',
+	GIFT_WRAP = 'GIFT_WRAP',
+	EXPRESS_SHIPPING = 'EXPRESS_SHIPPING'
 }
 
 // 货币类型枚举
 export enum Currency {
-  CNY = 'CNY',
-  USD = 'USD',
-  EUR = 'EUR'
+	CNY = 'CNY',
+	USD = 'USD',
+	EUR = 'EUR'
 }
 
 // 机器状态枚举
 export enum MachineStatus {
-  ACTIVE = 'active',
-  INACTIVE = 'inactive',
-  MAINTENANCE = 'maintenance'
+	ACTIVE = 'active',
+	INACTIVE = 'inactive',
+	MAINTENANCE = 'maintenance'
 }
 
 export default function PromotionPage({ resultData, customName, onBack }: PromotionPageProps) {
@@ -75,37 +75,21 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [showFormula, setShowFormula] = useState(false)
 	const [showButtons, setShowButtons] = useState(false)
 	const [price, setPrice] = useState<number | null>(null)
-	const [bottlePrice, setBottlePrice] = useState<number | null>(null)
 	const formulaData = resultData.formula
+	const [deviceId, setDeviceId] = useState<string | null>(getCache<string>('deviceId'))
 
 	useEffect(() => {
 		// 页面加载时的动画序列
 		setIsVisible(true)
-		request<PriceConfigItem[]>({
-			url: routes.launched.pricesMachine.path.replace(':id', "/1"),
-			isAuthRequired: true,
-			dev: true,
-		})
-		.then((res) => {
-			// 找到体验价格
-			console.log('res', res)
-			const experiencePrice = res?.find((item) => item.priceConfigId === PriceType.EXPERIENCE_SPRAY)
-			console.log('experiencePrice', experiencePrice)
-			setPrice(experiencePrice?.customAmount || 0)
-
-			// 找到30ml整瓶价格
-			const bottlePrice = res?.find((item) => item.priceConfigId === PriceType.CUSTOM_BOTTLE_30ML)
-			setBottlePrice(bottlePrice?.customAmount || 0)
-		})
 
 		const timer1 = setTimeout(() => {
 			setShowContent(true)
 		}, 300)
-		
+
 		const timer2 = setTimeout(() => {
 			setShowFormula(true)
 		}, 600)
-		
+
 		const timer3 = setTimeout(() => {
 			setShowButtons(true)
 		}, 900)
@@ -117,8 +101,27 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 		}
 	}, [])
 
+	useEffect(() => {
+		if (deviceId) {
+			request<PriceConfigItem[]>({
+				url: routes.launched.pricesMachine.path.replace(':id', `/${deviceId}`),
+				isAuthRequired: true,
+				dev: true,
+			})
+				.then((res) => {
+					// 找到体验价格
+					console.log('res', res)
+					const experiencePrice = res?.find((item) => item.priceConfigId === PriceType.EXPERIENCE_SPRAY)
+					console.log('experiencePrice', experiencePrice)
+					setPrice(experiencePrice?.customAmount || 0)
+				})
+		}
+
+	}, [deviceId])
+
+
 	const onPurchase = () => {
-		const orderBody={
+		const orderBody = {
 			recipeId: resultData.id,
 			perfumeName: resultData.formula.name,
 			price: price,
@@ -134,9 +137,33 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			isAuthRequired: true,
 		}).then((res) => {
 			console.log('res', res)
-			if(res){
+			if (res) {
 				Taro.navigateTo({
 					url: '/packageA/order-confirm/index?orderId=' + res.id,
+				})
+			}
+		})
+	}
+
+	const onScanDevice = () => {
+		// 扫码绑定设备
+		Taro.scanCode({
+			success: (res) => {
+				console.log('扫码结果:', res)
+				// 处理扫码结果，可能需要调用API绑定设备
+				获取结果result: "https://app.leeloong.cn/wx/?id=72"
+				// 获取id
+				const id = res.result.split('?id=')[1]
+				console.log('id', id)
+				// 调用绑定设备接口
+				setCache('deviceId', id)
+				setDeviceId(id)
+			},
+			fail: (err) => {
+				console.error('扫码失败:', err)
+				Taro.showToast({
+					title: '扫码失败',
+					icon: 'none'
 				})
 			}
 		})
@@ -161,7 +188,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const hasUsageCount = Boolean(resultData.usageCount && resultData.usageCount > 0)
 
 	return (
-		<View className={`h-screen bg-white flex flex-col transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+		<View className={`h-full flex-1 bg-white flex flex-col transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
 			{/* 主要内容区域 */}
 			<View className="flex-1 flex items-center justify-center px-6">
 				<View className={`w-full max-w-md p-8 transition-all duration-700 ease-out ${showContent ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
@@ -224,17 +251,25 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			{/* 底部操作区域 */}
 			<View className={`px-6 py-8 flex flex-col items-center space-y-4 transition-all duration-700 ease-out ${showButtons ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
 				{/* 主要操作按钮 */}
-				{hasRemainingUses ? (
-					// 还有剩余次数，显示"去使用"按钮
-					<Button 
+				{!deviceId ? (
+					// 没有设备ID，显示扫码绑定设备按钮
+					<Button
+						className="px-8 py-3 bg-blue-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-blue-700 active:scale-95"
+						onClick={onScanDevice}
+					>
+						扫码绑定设备
+					</Button>
+				) : hasRemainingUses ? (
+					// 有设备ID且有剩余次数，显示"去使用"按钮
+					<Button
 						className="px-8 py-3 bg-emerald-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-emerald-700 active:scale-95"
 						onClick={onUseExperience}
 					>
 						去使用 (剩余{resultData.remainingUses}次)
 					</Button>
 				) : (
-					// 没有剩余次数，显示"立即体验喷香"按钮
-					<Button 
+					// 有设备ID但没有剩余次数，显示"立即体验喷香"按钮
+					<Button
 						className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-800 active:scale-95"
 						onClick={onPurchase}
 					>
@@ -244,17 +279,17 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 
 				{/* 如果已经使用过，显示整瓶购买按钮 */}
 				{hasUsageCount && (
-					<Button 
+					<Button
 						className="px-8 mt-2 py-3 bg-amber-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-amber-700 active:scale-95"
 						onClick={onBuyBottle}
 					>
 						整瓶购买
 					</Button>
 				)}
-				
+
 				{/* 查看上一页按钮 */}
 				{onBack && (
-					<Button 
+					<Button
 						className="px-8 py-3 mt-2 bg-gray-100 text-gray-600 rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-200 active:scale-95"
 						onClick={onBack}
 					>

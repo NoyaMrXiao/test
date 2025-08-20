@@ -8,6 +8,7 @@ export default defineAppConfig({
     'pages/others/user-agreement',
     'pages/others/service-terms',
     'pages/others/test',
+    'pages/dev/index',
   ],
   subPackages: [
     {

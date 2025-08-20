@@ -84,7 +84,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 
 	return (
 		<View
-			className="h-screen bg-white flex flex-col overflow-hidden"
+			className="h-full flex-1 bg-white flex flex-col overflow-hidden"
 			onTouchStart={handleTouchStart}
 			onTouchMove={handleTouchMove}
 			onTouchEnd={handleTouchEnd}

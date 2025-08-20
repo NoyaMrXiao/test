@@ -1,13 +1,12 @@
 import { View, Text, Image, ScrollView, Input } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
 import { useEffect, useState } from "react"
-import Taro from "@tarojs/taro"
+import Taro, { useRouter } from "@tarojs/taro"
 import { Button } from "@/components"
 import { UserAddressInfo, WechatPayParams, RequestMethod } from "@/types"
 import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
 import { request } from "@/actions/api"
-import { IOrderResponse } from "@/packageA/formula-detail"
 import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
 import { arrowRight } from "@/assets"
 
@@ -23,9 +22,11 @@ interface OrderInfo {
     volume: string
     sizeId: string
     sizeType: string
+    blessing?: string
 }
 
 export default function ConfimeOrder() {
+    const router = useRouter()
     const [selectedAddress, setSelectedAddress] = useState<UserAddressInfo | null>(null);
     const [remark, setRemark] = useState('');
     const [isProcessing, setIsProcessing] = useState(false);
@@ -40,23 +41,37 @@ export default function ConfimeOrder() {
         pageName: 'UserAddresses'
     })
 
-    // 页面加载时获取订单信息
+    // 页面加载时从URL参数获取订单信息
     useEffect(() => {
-        const storedOrderInfo = Taro.getStorageSync('currentOrderInfo');
-        if (storedOrderInfo) {
-            setOrderInfo(storedOrderInfo);
-            if (storedOrderInfo.quantity && storedOrderInfo.quantity > 0) {
-                setQuantity(storedOrderInfo.quantity)
+        const orderInfoParam = router.params?.orderInfo;
+        if (orderInfoParam) {
+            try {
+                const decodedOrderInfo = JSON.parse(decodeURIComponent(orderInfoParam));
+                setOrderInfo(decodedOrderInfo);
+                if (decodedOrderInfo.quantity && decodedOrderInfo.quantity > 0) {
+                    setQuantity(decodedOrderInfo.quantity);
+                }
+                // 如果有祝福语，设置为备注
+                if (decodedOrderInfo.blessing) {
+                    setRemark(decodedOrderInfo.blessing);
+                }
+            } catch (error) {
+                console.error('解析订单信息失败:', error);
+                Taro.showToast({
+                    title: '订单信息解析失败',
+                    icon: 'none'
+                });
+                Taro.navigateBack();
             }
         } else {
-            // 如果没有订单信息，返回上一页
+            // 如果没有订单信息参数，返回上一页
             Taro.showToast({
                 title: '订单信息丢失',
                 icon: 'none'
             });
             Taro.navigateBack();
         }
-    }, []);
+    }, [router.params]);
 
     // 处理地址列表，设置默认地址
     useEffect(() => {
@@ -95,7 +110,7 @@ export default function ConfimeOrder() {
     }
 
     // 处理微信支付
-    const handlePayment = async (payData: WechatPayParams) => {
+    const handlePayment = async (payData: WechatPayParams, orderNumber: string) => {
         try {
             const res = await Taro.requestPayment({
                 timeStamp: payData.timeStamp.toString(),
@@ -111,27 +126,23 @@ export default function ConfimeOrder() {
                     title: '支付成功',
                     icon: 'success'
                 })
-                // 清除本地存储的订单信息
-                Taro.removeStorageSync('currentOrderInfo');
                 // 跳转到支付成功页面
                 Taro.navigateTo({
-                    url: '/packageB/buyPerfume/paySuccess?status=1'
+                    url: `/packageB/buyPerfume/paySuccess?status=1&orderNumber=${orderNumber}`
                 })
             } else {
                 // 支付失败，跳转到支付失败页面
                 const errorMsg = '支付被取消或失败';
-                const orderNumber = Taro.getStorageSync('currentOrderNumber') || '';
                 Taro.navigateTo({
-                    url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}&orderNumber=${orderNumber}`
+                    url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}`
                 })
             }
         } catch (error) {
             console.error('支付异常:', error);
             // 支付异常，跳转到支付失败页面
             const errorMsg = '支付异常，请重试';
-            const orderNumber = Taro.getStorageSync('currentOrderNumber') || '';
             Taro.navigateTo({
-                url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}&orderNumber=${orderNumber}`
+                url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}`
             })
         }
     }
@@ -162,7 +173,7 @@ export default function ConfimeOrder() {
             // 创建订单数据
             const orderPayload = {
                 recipeId: orderInfo.recipeId,
-                type: orderInfo.type,
+                type: 'PURCHASE_PERFUME', // 固定为购买香水类型
                 perfumeName: orderInfo.perfumeName,
                 price: totalPrice,
                 imageUrl: orderInfo.imageUrl,
@@ -184,7 +195,7 @@ export default function ConfimeOrder() {
             console.log('创建订单数据:', orderPayload)
 
             // 调用创建订单API
-            const res = await request<IOrderResponse>({
+            const res = await request<any>({
                 url: routes.launched.ordersPurchase.path,
                 options: {
                     method: routes.launched.ordersPurchase.method as RequestMethod,
@@ -196,8 +207,7 @@ export default function ConfimeOrder() {
                 throw new Error('创建订单失败')
             }
 
-            // 保存订单号到本地存储，用于支付失败时显示
-            Taro.setStorageSync('currentOrderNumber', res.orderNumber);
+            console.log('创建订单成功:', res)
 
             // 准备微信支付参数
             const bodyData = {
@@ -225,11 +235,10 @@ export default function ConfimeOrder() {
                 throw new Error('获取微信支付参数失败')
             }
 
-            console.log('创建订单成功:', res)
             console.log('微信支付参数:', wxPayParams)
 
             // 调用支付
-            await handlePayment(wxPayParams);
+            await handlePayment(wxPayParams, res.orderNumber);
 
         } catch (error) {
             console.error('订单创建失败:', error)

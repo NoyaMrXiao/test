@@ -29,6 +29,7 @@ export default function BuyPerfume() {
     const [selectedSize, setSelectedSize] = useState<string>('')
     const [quantity, setQuantity] = useState<number>(1)
     const [blessing, setBlessing] = useState<string>('')
+    const [showFormulaModal, setShowFormulaModal] = useState(false)
 
     // 过滤出瓶装规格的价格配置
     const bottleSizes = useMemo(() => {
@@ -141,13 +142,23 @@ export default function BuyPerfume() {
             blessing: blessing
         }
 
-        // 将订单信息存储到本地
-        Taro.setStorageSync('currentOrderInfo', orderInfo)
+        // 将订单信息编码为URL参数
+        const orderParams = encodeURIComponent(JSON.stringify(orderInfo))
 
-        // 跳转到支付页面
+        // 跳转到支付页面，通过URL参数传递订单信息
         Taro.navigateTo({
-            url: '/packageB/buyPerfume/confimeOrder'
+            url: `/packageB/buyPerfume/confimeOrder?orderInfo=${orderParams}`
         })
+    }
+
+    // 打开香调信息弹窗
+    const openFormulaModal = () => {
+        setShowFormulaModal(true)
+    }
+
+    // 关闭香调信息弹窗
+    const closeFormulaModal = () => {
+        setShowFormulaModal(false)
     }
 
     return (
@@ -158,7 +169,7 @@ export default function BuyPerfume() {
             }}
             showNavigation={true}
             showTabBar={false}
-            // backgroundColor="#fafafa"
+        // backgroundColor="#fafafa"
         >
             <ScrollView className="py-3 pb-32">
 
@@ -201,14 +212,21 @@ export default function BuyPerfume() {
                         <Text className="text-lg block font-bold text-gray-900 mb-1">{perfumeData?.name}</Text>
                         <Text className="text-gray-500 text-xs leading-tight">{perfumeData?.nameEn}</Text>
                     </View>
-
-                    <View className="flex flex-row gap-2">
-                        <View className="px-3 py-1.5 bg-blue-50 border border-blue-200">
-                            <Text className="text-blue-700 text-xs font-semibold">{perfumeData?.type}</Text>
+                    
+                    {/* 香调信息查看按钮 */}
+                    <View className="flex items-center justify-between">
+                        <View className="flex items-center gap-2">
+                            <Text className="text-sm text-gray-600">香调类型</Text>
+                            <Text className="text-sm font-medium text-gray-800">{perfumeData?.formula?.type || '未知香调'}</Text>
                         </View>
-                        <View className="px-3 py-1.5 bg-purple-50 border border-purple-200">
-                            <Text className="text-purple-700 text-xs font-semibold">{perfumeData?.lastingTime}</Text>
-                        </View>
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={openFormulaModal}
+                            className="px-3 py-1.5 bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100"
+                        >
+                            查看详情
+                        </Button>
                     </View>
                 </View>
 
@@ -347,6 +365,103 @@ export default function BuyPerfume() {
                     </View>
                 </View>
             </View>
+
+            {/* 香调信息弹窗 */}
+            {showFormulaModal && (
+                <View className="fixed inset-0 z-50 flex items-end">
+                    {/* 背景遮罩 */}
+                    <View 
+                        className="absolute inset-0 bg-black/50" 
+                        onClick={closeFormulaModal}
+                    />
+                    
+                    {/* 弹窗内容 */}
+                    <View className="relative w-full bg-white rounded-t-3xl p-6 max-h-[80vh] overflow-y-auto">
+                        {/* 弹窗头部 */}
+                        <View className="flex items-center justify-between mb-6">
+                            <Text className="text-xl font-bold text-gray-900">香调配方详情</Text>
+                            <View 
+                                className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full cursor-pointer"
+                                onClick={closeFormulaModal}
+                            >
+                                <Text className="text-gray-500 text-lg">×</Text>
+                            </View>
+                        </View>
+
+                        {/* 配方基本信息 */}
+                        <View className="mb-6">
+                            <Text className="text-lg block font-semibold text-gray-900 mb-2">{perfumeData?.name}</Text>
+                            <Text className="text-sm block text-gray-600 mb-3">{perfumeData?.nameEn}</Text>
+                            <Text className="text-sm text-gray-700 leading-relaxed">{perfumeData?.personalityDescription || '暂无描述'}</Text>
+                        </View>
+
+                        {/* 香调层次 */}
+                        <View className="space-y-4">
+                            {/* 前调 */}
+                            <View className="bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-pink-100">
+                                <View className="flex items-center gap-2 mb-2">
+                                    <View className="w-3 h-3 bg-pink-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-pink-800">前调</Text>
+                                </View>
+                                <Text className="text-sm font-medium text-pink-700 mb-1">
+                                    {perfumeData?.formula?.topNotes || '暂无信息'}
+                                </Text>
+                                <Text className="text-xs text-pink-600 leading-relaxed">
+                                    {perfumeData?.formula?.topNotesDescription || '前调是香水的第一印象，通常持续15-30分钟'}
+                                </Text>
+                            </View>
+
+                            {/* 中调 */}
+                            <View className="bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-xl border border-purple-100">
+                                <View className="flex items-center gap-2 mb-2">
+                                    <View className="w-3 h-3 bg-purple-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-purple-800">中调</Text>
+                                </View>
+                                <Text className="text-sm font-medium text-purple-700 mb-1">
+                                    {perfumeData?.formula?.middleNotes || '暂无信息'}
+                                </Text>
+                                <Text className="text-xs text-purple-600 leading-relaxed">
+                                    {perfumeData?.formula?.middleNotesDescription || '中调是香水的核心，通常持续2-4小时'}
+                                </Text>
+                            </View>
+
+                            {/* 后调 */}
+                            <View className="bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-100">
+                                <View className="flex items-center gap-2 mb-2">
+                                    <View className="w-3 h-3 bg-amber-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-amber-800">后调</Text>
+                                </View>
+                                <Text className="text-sm font-medium text-amber-700 mb-1">
+                                    {perfumeData?.formula?.baseNotes || '暂无信息'}
+                                </Text>
+                                <Text className="text-xs text-amber-600 leading-relaxed">
+                                    {perfumeData?.formula?.baseNotesDescription || '后调是香水的余韵，通常持续4-8小时'}
+                                </Text>
+                            </View>
+                        </View>
+
+                        {/* 香调特征 */}
+                        {perfumeData?.formula?.type && (
+                            <View className="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+                                <Text className="text-sm font-semibold text-blue-800 mb-2">香调特征</Text>
+                                <Text className="text-sm text-blue-700 leading-relaxed">
+                                    {perfumeData.formula.type}
+                                </Text>
+                            </View>
+                        )}
+
+                        {/* 持久度信息 */}
+                        {perfumeData?.lastingTime && (
+                            <View className="mt-4 p-4 bg-green-50 rounded-xl border border-green-100">
+                                <Text className="text-sm font-semibold text-green-800 mb-2">持久度</Text>
+                                <Text className="text-sm text-green-700 leading-relaxed">
+                                    {perfumeData.lastingTime}
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                </View>
+            )}
         </AppContainer>
     )
 }

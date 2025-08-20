@@ -12,7 +12,6 @@ import { RequestMethod, UserAddressInfo } from "@/types"
 
 
 export default function AddAddress() {
-    // 获取本地地址
     const [formData, setFormData] = useState<Partial<UserAddressInfo>>({
         receiverName: '',
         receiverPhone: '',
@@ -204,7 +203,7 @@ export default function AddAddress() {
                                     <Input
                                         value={formData.receiverName || ''}
                                         placeholder="请输入收货人姓名"
-                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('receiverName', e.detail.value)}
                                         maxlength={20}
@@ -220,7 +219,7 @@ export default function AddAddress() {
                                         placeholder="请输入手机号码"
                                         type="number"
                                         maxlength={11}
-                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('receiverPhone', e.detail.value)}
                                     />
@@ -241,12 +240,12 @@ export default function AddAddress() {
                                         value={selectedAreaIndex}
                                         onChange={handleAreaChange}
                                         onColumnChange={handleAreaColumnChange}
-                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg flex items-center justify-between"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg flex items-center justify-end"
                                     >
-                                        <Text className={`text-base flex-1 ${formData.province ? 'text-gray-800' : 'text-gray-400'}`}>
+                                        <Text className={`text-sm flex-1 text-right ${formData.province ? 'text-gray-800' : 'text-gray-400'}`}>
                                             {getSelectedAreaText()}
                                         </Text>
-                                        <Text className="text-gray-400 ml-2">›</Text>
+                                        <Text className="text-gray-400 text-lg ml-2">›</Text>
                                     </Picker>
                                 </View>
 
@@ -256,8 +255,8 @@ export default function AddAddress() {
                                     </Text>
                                     <Input
                                         value={formData.detailAddress || ''}
-                                        placeholder="请输入详细地址，如街道、门牌号等"
-                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
+                                        placeholder="请输入详细地址"
+                                        className="w-2/3 ml-3 px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-sm border-0 text-right"
                                         style={{ fontFamily: "'sc-font', sans-serif" }}
                                         onInput={(e) => updateFormData('detailAddress', e.detail.value)}
                                         maxlength={100}

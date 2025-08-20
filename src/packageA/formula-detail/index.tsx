@@ -1,8 +1,9 @@
-import ResultDisplay from "@/packageB/dev/components/ResultDisplay";
+import { AppContainer } from "@/components/layout";
 import { useDeviceId, usePageData } from "@/usehooks";
 import { useState } from "react";
 import { routes } from "@/data";
 import Taro from "@tarojs/taro";
+import { ResultDisplay } from "@/pages/dev/components";
 // 接口
 
 export interface IFormula {
@@ -68,15 +69,27 @@ export default function FormulaDetail() {
       setResultData(data)
     }
   })
- 
+
   const deviceId = useDeviceId()
   console.log('deviceId', deviceId)
   console.log('formulaData', formulaData)
 
   return (
-    <ResultDisplay
-      resultData={resultData}
-      testResult={resultData}
-    />
+    <AppContainer
+      showNavigation={true}
+      navigationConfig={
+        {
+          title: '配方详情',
+          showBack: true,
+        }
+      }
+      className="h-screen"
+    >
+      <ResultDisplay
+        resultData={resultData}
+        testResult={resultData}
+      />
+    </AppContainer>
+
   )
 }

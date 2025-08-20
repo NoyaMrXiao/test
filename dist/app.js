@@ -281,100 +281,6 @@ function App(_ref) {
 
 /***/ }),
 
-/***/ "./src/actions/device.ts":
-/*!*******************************!*\
-  !*** ./src/actions/device.ts ***!
-  \*******************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "setCache": function() { return /* binding */ setCache; }
-/* harmony export */ });
-/* unused harmony exports getCache, clearCorruptedCache */
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js");
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
-
-
-var EXPIRE_TIME = 30 * 60 * 1000; // 30分钟（毫秒）
-
-// 设置缓存
-function setCache(key, data) {
-  try {
-    var record = {
-      value: data,
-      expire: Date.now() + EXPIRE_TIME
-    };
-    _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync(key, record);
-  } catch (error) {
-    console.error('设置缓存失败:', error);
-  }
-}
-function getCache(key) {
-  try {
-    var record = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync(key);
-
-    // 如果没有记录或记录为空
-    if (!record) {
-      return null;
-    }
-
-    // 如果记录不是对象类型或缺少必要属性
-    if ((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_1__["default"])(record) !== 'object' || record === null || !record.hasOwnProperty('expire')) {
-      console.warn("\u7F13\u5B58\u6570\u636E\u683C\u5F0F\u4E0D\u6B63\u786E\uFF0C\u6E05\u9664key: ".concat(key));
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().removeStorageSync(key);
-      return null;
-    }
-
-    // 检查是否过期
-    if (Date.now() > record.expire) {
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().removeStorageSync(key);
-      return null;
-    }
-    return record.value;
-  } catch (error) {
-    console.error('获取缓存失败:', error);
-    // 如果发生错误，尝试清除可能损坏的缓存
-    try {
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().removeStorageSync(key);
-    } catch (removeError) {
-      console.error('清除损坏缓存失败:', removeError);
-    }
-    return null;
-  }
-}
-
-// 清理所有过期或损坏的缓存
-function clearCorruptedCache() {
-  try {
-    var storageInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageInfoSync();
-    var keys = storageInfo.keys;
-    keys.forEach(function (key) {
-      // 跳过系统关键数据
-      if (key === 'token' || key === 'userInfo') {
-        return;
-      }
-      try {
-        var data = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync(key);
-        // 检查是否是我们的缓存格式
-        if (data && (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_1__["default"])(data) === 'object' && data.hasOwnProperty('expire')) {
-          if (Date.now() > data.expire) {
-            console.log("\u6E05\u7406\u8FC7\u671F\u7F13\u5B58: ".concat(key));
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().removeStorageSync(key);
-          }
-        }
-      } catch (error) {
-        console.warn("\u6E05\u7406\u635F\u574F\u7F13\u5B58: ".concat(key), error);
-        _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().removeStorageSync(key);
-      }
-    });
-  } catch (error) {
-    console.error('清理缓存过程中出错:', error);
-  }
-}
-
-/***/ }),
-
 /***/ "./src/app.ts":
 /*!********************!*\
   !*** ./src/app.ts ***!
@@ -405,7 +311,7 @@ function clearCorruptedCache() {
 
 
 
-var config = {"pages":["pages/index/index","pages/onboarding/index","pages/login/index","pages/my-formulas/index","pages/others/privacy-policy","pages/others/user-agreement","pages/others/service-terms","pages/others/test"],"subPackages":[{"root":"packageA","pages":["spray/index","recommend/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index","test-questions/test"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","dev/index","buyPerfume/confimeOrder","buyPerfume/payFailed"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{"scope.userLocation":{"desc":"用于获取当前位置以生成地址"}}};
+var config = {"pages":["pages/index/index","pages/onboarding/index","pages/login/index","pages/my-formulas/index","pages/others/privacy-policy","pages/others/user-agreement","pages/others/service-terms","pages/others/test","pages/dev/index"],"subPackages":[{"root":"packageA","pages":["spray/index","recommend/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index","test-questions/test"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","dev/index","buyPerfume/confimeOrder","buyPerfume/payFailed"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{"scope.userLocation":{"desc":"用于获取当前位置以生成地址"}}};
 _tarojs_runtime__WEBPACK_IMPORTED_MODULE_1__.window.__taroAppConfig = config
 var inst = App((0,_tarojs_plugin_framework_react_dist_runtime__WEBPACK_IMPORTED_MODULE_2__.createReactApp)(_node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_app_app_ts__WEBPACK_IMPORTED_MODULE_4__["default"], react__WEBPACK_IMPORTED_MODULE_5__, (react_dom__WEBPACK_IMPORTED_MODULE_6___default()), config))
 

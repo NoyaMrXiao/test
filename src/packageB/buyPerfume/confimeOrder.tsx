@@ -6,9 +6,10 @@ import { Button } from "@/components"
 import { UserAddressInfo, WechatPayParams, RequestMethod } from "@/types"
 import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
-import { request } from "@/actions/api"
+import { request, trackEvent } from "@/actions/api"
 import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
 import { arrowRight } from "@/assets"
+import { TabContain } from "@/components/layout"
 
 // 订单信息接口
 interface OrderInfo {
@@ -35,7 +36,7 @@ export default function ConfimeOrder() {
     const [showAddressModal, setShowAddressModal] = useState(false);
 
     // 获取用户地址列表
-    const { data: addressList } = usePageData<UserAddressInfo[]>({
+    const { data: addressList, refresh: refreshAddressList } = usePageData<UserAddressInfo[]>({
         url: routes.launched.getAddressList.path,
         method: routes.launched.getAddressList.method as RequestMethod,
         pageName: 'UserAddresses'
@@ -87,6 +88,60 @@ export default function ConfimeOrder() {
         }
     }, [addressList])
 
+    // 监听地址相关事件，自动刷新地址列表
+    useEffect(() => {
+        const handleAddressAdded = (newAddress: UserAddressInfo) => {
+            console.log('确认订单页面：监听到地址添加事件，新地址:', newAddress)
+
+            // 刷新地址列表
+            refreshAddressList().then(() => {
+                // 刷新完成后，自动选择新添加的地址
+                if (newAddress && newAddress.id) {
+                    console.log('自动选择新添加的地址:', newAddress.id)
+                    setSelectedAddress(newAddress)
+                }
+            })
+        }
+
+        const handleAddressEdited = (updatedAddress: UserAddressInfo) => {
+            console.log('确认订单页面：监听到地址编辑事件，更新地址:', updatedAddress)
+
+            // 刷新地址列表
+            refreshAddressList().then(() => {
+                // 如果当前选中的地址被编辑了，更新选中状态
+                if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+                    console.log('更新当前选中的地址信息')
+                    setSelectedAddress(updatedAddress)
+                }
+            })
+        }
+
+        const handleAddressDeleted = (deletedAddressId: string) => {
+            console.log('确认订单页面：监听到地址删除事件，删除地址ID:', deletedAddressId)
+
+            // 刷新地址列表
+            refreshAddressList().then(() => {
+                // 如果当前选中的地址被删除了，清空选择
+                if (selectedAddress && selectedAddress.id === deletedAddressId) {
+                    console.log('当前选中的地址已被删除，清空选择')
+                    setSelectedAddress(null)
+                }
+            })
+        }
+
+        // 监听地址相关事件
+        Taro.eventCenter.on('addressAdded', handleAddressAdded)
+        Taro.eventCenter.on('addressEdited', handleAddressEdited)
+        Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
+
+        // 清理事件监听器
+        return () => {
+            Taro.eventCenter.off('addressAdded', handleAddressAdded)
+            Taro.eventCenter.off('addressEdited', handleAddressEdited)
+            Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
+        }
+    }, [refreshAddressList, selectedAddress])
+
     // 选择地址
     const selectAddress = () => {
         setShowAddressModal(true)
@@ -96,7 +151,7 @@ export default function ConfimeOrder() {
     // 添加地址
     const addAddress = () => {
         Taro.navigateTo({
-            url: '/packageB/address/addAddress'
+            url: '/packageB/address/addAddress?from=confirmOrder'
         })
     }
 
@@ -112,6 +167,12 @@ export default function ConfimeOrder() {
     // 处理微信支付
     const handlePayment = async (payData: WechatPayParams, orderNumber: string) => {
         try {
+            trackEvent('调起微信支付', {
+                pagePath: '/packageB/buyPerfume/confimeOrder',
+                eventProperties: {
+                    orderNumber: orderNumber,
+                }
+            })
             const res = await Taro.requestPayment({
                 timeStamp: payData.timeStamp.toString(),
                 nonceStr: payData.nonceStr,
@@ -134,7 +195,7 @@ export default function ConfimeOrder() {
                 // 支付失败，跳转到支付失败页面
                 const errorMsg = '支付被取消或失败';
                 Taro.navigateTo({
-                    url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}`
+                    url: `/packageB/buyPerfume/payFailed?status=0&orderNumber=${orderNumber}&errorMsg=${encodeURIComponent(errorMsg)}`
                 })
             }
         } catch (error) {
@@ -142,7 +203,7 @@ export default function ConfimeOrder() {
             // 支付异常，跳转到支付失败页面
             const errorMsg = '支付异常，请重试';
             Taro.navigateTo({
-                url: `/packageB/buyPerfume/payFailed?status=0&errorMsg=${encodeURIComponent(errorMsg)}`
+                url: `/packageB/buyPerfume/payFailed?status=0&orderNumber=${orderNumber}&errorMsg=${encodeURIComponent(errorMsg)}`
             })
         }
     }
@@ -303,16 +364,16 @@ export default function ConfimeOrder() {
         <AppContainer
             navigationConfig={{
                 title: '确认订单',
-                showBack:true
+                showBack: true
             }}
             showNavigation={true}
             showTabBar={false}
             backgroundColor="#fafafa"
         >
-			<ScrollView scrollY className="h-full pb-20">
-				<View className="px-3 py-3 space-y-3">
-					{/* 收货地址选择 */}
-                    <View className="bg-white shadow-sm p-4 mb-3">
+            <ScrollView scrollY className="h-full pb-20">
+                <View className="px-3 py-3 space-y-3">
+                    {/* 收货地址选择 */}
+                    <View className="bg-white p-4 mb-3 rounded-lg">
                         <View
                             className="bg-white active:bg-gray-50"
                             onClick={selectedAddress ? selectAddress : addAddress}
@@ -321,11 +382,11 @@ export default function ConfimeOrder() {
                                 <View className="flex items-center justify-between">
                                     <View className="flex-1">
                                         <View className="flex items-center gap-2 mb-1">
-                                            <Text className="font-semibold text-gray-900 text-base">{selectedAddress.receiverName}</Text>
+                                            <Text className="text-gray-900 text-base">{selectedAddress.receiverName}</Text>
                                             <Text className="text-gray-700 text-sm">{selectedAddress.receiverPhone}</Text>
                                             {selectedAddress.isDefault && (
-                                                <View className="px-2 py-0.5 bg-red-50 border border-red-200">
-                                                    <Text className="text-xs text-red-600">默认</Text>
+                                                <View className="px-2 py-0.5 bg-gray-100 border border-gray-200 rounded-md">
+                                                    <Text className="text-xs text-gray-600">默认</Text>
                                                 </View>
                                             )}
                                         </View>
@@ -339,7 +400,7 @@ export default function ConfimeOrder() {
                                 <View className="flex items-center justify-between">
                                     <View>
                                         <Text className="block text-gray-400 text-sm">暂未获取到收货地址</Text>
-                                        <Text className="block text-gray-900 font-semibold mt-1">请新建收货地址</Text>
+                                        <Text className="block text-xs text-gray-900 mt-1">请新建收货地址</Text>
                                     </View>
                                     <Text className="text-gray-400 text-xl">›</Text>
                                 </View>
@@ -347,81 +408,79 @@ export default function ConfimeOrder() {
                         </View>
                     </View>
 
-					{/* 商品信息 */}
-                    <View className="bg-white shadow-sm p-4 mb-3">
+                    {/* 商品信息 */}
+                    <View className="bg-white p-4 mb-3 rounded-lg">
                         <View className="flex items-center gap-3">
                             <Image
                                 src={orderInfo.imageUrl}
-                                className="w-20 h-20 object-cover"
+                                className="w-20 h-20 object-cover rounded-lg"
                                 mode="aspectFill"
                             />
                             <View className="flex-1">
-                                <Text className="text-lg font-semibold text-gray-900 mb-1">{orderInfo.perfumeName}</Text>
-								{/* <Text className="text-gray-500 text-sm mb-2">{orderInfo.description}</Text> */}
-								<View className="flex items-center justify-between mt-1">
-									<Text className="text-gray-500 text-xs">规格：{orderInfo.volume} × {quantity}</Text>
-									<Text className="text-gray-900 text-sm">¥{formatPrice(getUnitPrice())}</Text>
-								</View>
+                                <Text className="text-lg text-gray-900 mb-1">{orderInfo.perfumeName}</Text>
+                                {/* <Text className="text-gray-500 text-sm mb-2">{orderInfo.description}</Text> */}
+                                <View className="flex items-center justify-between mt-1">
+                                    <Text className="text-gray-500 text-xs">规格：{orderInfo.volume} × {quantity}</Text>
+                                    <Text className="text-gray-900 text-sm font-bold">¥{formatPrice(getUnitPrice())}</Text>
+                                </View>
                             </View>
                         </View>
                     </View>
 
-					{/* 订单金额 */}
-                    <View className="bg-white shadow-sm p-4 mb-3">
-						<View className="flex text-sm items-center justify-between mb-3">
-							<Text className=" text-font1 font-medium">商品总价 共{quantity}件商品</Text>
-							<Text className="text-font1">¥{formatPrice(getTotalPrice())}</Text>
+                    {/* 订单金额 */}
+                    <View className="bg-white p-4 mb-3 rounded-lg">
+                        <View className="flex text-sm items-center justify-between mb-3">
+                            <Text className="text-gray-700">商品总价 共{quantity}件商品</Text>
+                            <Text className="text-gray-900 font-bold">¥{formatPrice(getTotalPrice())}</Text>
                         </View>
                         <View className="border-t border-gray-200 pt-2 mt-2">
-                            <View className="flex items-center justify-between">
-								<Text className="text-lg font-semibold text-gray-900">合计：</Text>
-								<Text className="text-2xl font-bold text-red-600">¥{formatPrice(getTotalPrice())}</Text>
+                            <View className="flex items-center justify-end">
+                                <Text className="text-base font-bold">合计： ¥{formatPrice(getTotalPrice())}</Text>
                             </View>
                         </View>
                     </View>
 
-					{/* 备注输入 */}
-                    <View className="bg-white shadow-sm p-4 mb-3">
+                    {/* 备注输入 */}
+                    <View className="bg-white p-4 mb-3 rounded-lg">
                         <View className="flex items-center justify-between mb-3">
-                            <Text className="text-base  font-semibold text-gray-900">订单备注</Text>
-                            <Input className="border-2 border-gray-200 resize-none focus:border-red-500 focus:outline-none transition-all duration-200 text-gray-900 text-sm leading-relaxed" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
+                            <Text className="text-sm text-gray-900">订单备注</Text>
+                            <Input className="border-2 border-gray-200 resize-none focus:border-gray-400 focus:outline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
                         </View>
                     </View>
                 </View>
             </ScrollView>
 
             {/* 底部提交订单 */}
-            <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-xl">
-                <View className="flex items-center justify-between">
-                    <View className="flex flex-col">
-                        <Text className="text-xs text-gray-500">应付：</Text>
-                        <Text className="text-2xl font-bold text-green-600">¥{formatPrice(getTotalPrice())}</Text>
+            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-white border-t border-gray-200 shadow-xl rounded-t-2xl">
+                <TabContain>
+                    <View className="flex items-center justify-between">
+                        <View className="flex flex-col">
+                            <Text className="text-xs text-gray-500">应付：</Text>
+                            <Text className="text-2xl font-bold text-red-600">¥{formatPrice(getTotalPrice())}</Text>
+                        </View>
+                        <View className="flex flex-col items-end">
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                onClick={createOrderAndPay}
+                                disabled={isProcessing || !selectedAddress}
+                                className=""
+                            >
+                                {isProcessing ? (
+                                    <View className="flex items-center gap-2">
+                                        <View className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></View>
+                                        <Text>处理中...</Text>
+                                    </View>
+                                ) : (
+                                    <Text>提交订单</Text>
+                                )}
+                            </Button>
+                            {!selectedAddress ? (
+                                <Text className="text-xs text-gray-400 mt-1">请选择收货地址</Text>
+                            ) : null}
+                        </View>
                     </View>
-                    <View className="flex flex-col items-end">
-                        <Button
-                            variant="primary"
-                            size="lg"
-                            className={`w-32 h-12 font-semibold text-base shadow-lg ${isProcessing || !selectedAddress
-                                ? 'bg-gray-300 text-gray-500'
-                                : 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white'
-                                }`}
-                            onClick={createOrderAndPay}
-                            disabled={isProcessing || !selectedAddress}
-                        >
-                            {isProcessing ? (
-                                <View className="flex items-center gap-2">
-                                    <View className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></View>
-                                    <Text>处理中...</Text>
-                                </View>
-                            ) : (
-                                <Text>提交订单</Text>
-                            )}
-                        </Button>
-                        {!selectedAddress ? (
-                            <Text className="text-xs text-gray-400 mt-1">请选择收货地址</Text>
-                        ) : null}
-                    </View>
-                </View>
+                </TabContain>
             </View>
 
             {/* 地址选择弹窗 */}

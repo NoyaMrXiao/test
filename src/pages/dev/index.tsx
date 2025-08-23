@@ -1,7 +1,9 @@
 import { View } from '@tarojs/components'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
+import { useScan } from '@/usehooks/useScan'
+import { trackEvent } from '@/actions/api'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
 
@@ -53,10 +55,14 @@ export interface IResultData {
 }
 
 export default function Dev() {
+	const { isScan } = useScan()
+	console.log('isScan', isScan)
+
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('test-chapters')
+	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
 	const [testData, setTestData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
+	const [stepStartTime, setStepStartTime] = useState<number>(Date.now())
 
 	// 答题结果记录
 	const [testResult, setTestResult] = useState<TestResult>({
@@ -65,6 +71,42 @@ export default function Dev() {
 		totalQuestions: 0,
 		completedQuestions: 0
 	})
+
+	// 记录扫码进入事件
+	useEffect(() => {
+		if (isScan) {
+			trackEvent('扫码进入测试页面', {
+				pagePath: '/pages/dev/index',
+				eventProperties: {
+					entry_method: 'scan',
+					scan_time: new Date().toISOString()
+				}
+			})
+		}
+	}, [isScan])
+
+	// 记录页面离开事件
+	useEffect(() => {
+		return () => {
+			// 页面卸载时记录
+			if (testResult.completedQuestions > 0) {
+				const totalDuration = Date.now() - testResult.startTime
+				trackEvent('离开测试页面', {
+					pagePath: '/pages/dev/index',
+					eventProperties: {
+						page_duration_ms: totalDuration,
+						page_duration_seconds: Math.round(totalDuration / 1000),
+						test_progress: testResult.completedQuestions,
+						total_questions: testResult.totalQuestions,
+						completion_rate: ((testResult.completedQuestions / testResult.totalQuestions) * 100).toFixed(1) + '%',
+						leave_time: new Date().toISOString()
+					}
+				})
+			}
+		}
+	}, [testResult])
+
+
 
 
 	// 记录单个答案
@@ -83,28 +125,75 @@ export default function Dev() {
 			completedQuestions: prev.completedQuestions + 1
 		}))
 
+		// 记录答题日志
+		trackEvent('答题记录', {
+			pagePath: '/pages/dev/index',
+			elementId: `question_${questionId}`,
+			eventProperties: {
+				question_id: questionId,
+				question_text: question,
+				selected_answer: answer,
+				selected_option: selectedOption,
+				answer_timestamp: new Date().toISOString(),
+				question_number: testResult.completedQuestions + 1,
+				total_questions: testResult.totalQuestions,
+				completion_rate: ((testResult.completedQuestions + 1) / testResult.totalQuestions * 100).toFixed(1) + '%'
+			}
+		})
+
 		console.log('记录答案:', newAnswer)
 	}
 
 	// 开始测试
 	const startTest = (totalQuestions: number) => {
+		const startTime = Date.now()
 		setTestResult(prev => ({
 			...prev,
-			startTime: Date.now(),
+			startTime,
 			totalQuestions,
 			completedQuestions: 0,
 			answers: []
 		}))
+
+		// 记录开始测试日志
+		trackEvent('开始测试', {
+			pagePath: '/pages/dev/index',
+			eventProperties: {
+				total_questions: totalQuestions,
+				test_start_time: new Date(startTime).toISOString(),
+				entry_method: isScan ? 'scan' : 'direct'
+			}
+		})
+
 		console.log('开始测试，总题数:', totalQuestions)
 	}
 
 	// 完成测试
 	const completeTest = () => {
+		const endTime = Date.now()
+		const totalDuration = endTime - testResult.startTime
+		
 		setTestResult(prev => ({
 			...prev,
-			endTime: Date.now()
+			endTime
 		}))
-		console.log('测试完成，总用时:', Date.now() - testResult.startTime, 'ms')
+
+		// 记录完成测试日志
+		trackEvent('完成测试', {
+			pagePath: '/pages/dev/index',
+			eventProperties: {
+				total_duration_ms: totalDuration,
+				total_duration_seconds: Math.round(totalDuration / 1000),
+				total_questions: testResult.totalQuestions,
+				completed_questions: testResult.completedQuestions,
+				completion_rate: ((testResult.completedQuestions / testResult.totalQuestions) * 100).toFixed(1) + '%',
+				test_start_time: new Date(testResult.startTime).toISOString(),
+				test_end_time: new Date(endTime).toISOString(),
+				average_time_per_question: Math.round(totalDuration / testResult.completedQuestions)
+			}
+		})
+
+		console.log('测试完成，总用时:', totalDuration, 'ms')
 	}
 
 	// 记录用户姓名
@@ -113,10 +202,41 @@ export default function Dev() {
 			...prev,
 			userName: name
 		}))
+
+		// 记录用户姓名日志
+		trackEvent('记录用户姓名', {
+			pagePath: '/pages/dev/index',
+			eventProperties: {
+				user_name: name,
+				name_length: name.length,
+				record_time: new Date().toISOString(),
+				test_progress: testResult.completedQuestions > 0 ? 'completed' : 'not_started'
+			}
+		})
+
 		console.log('记录用户姓名:', name)
 	}
 
 	const handleStepChange = (step: StepType, data?: any) => {
+		// 记录步骤切换日志
+		const previousStep = currentStep
+		const stepDuration = Date.now() - stepStartTime
+		
+		if (previousStep !== 'scan-loading') {
+			trackEvent('测试步骤切换', {
+				pagePath: '/pages/dev/index',
+				eventProperties: {
+					from_step: previousStep,
+					to_step: step,
+					step_duration_ms: stepDuration,
+					step_start_time: new Date(stepStartTime).toISOString(),
+					step_end_time: new Date().toISOString()
+				}
+			})
+		}
+
+		// 重置步骤开始时间
+		setStepStartTime(Date.now())
 		setCurrentStep(step)
 
 		if (data) {
@@ -182,11 +302,6 @@ export default function Dev() {
 					<ResultLoading
 						testData={testData}
 						userName={customName}
-						onComplete={(data) => {
-							// 直接处理结果数据，不再跳转到result-display步骤
-							console.log('🎯 ResultLoading完成，准备跳转到配方详情页面')
-							handleStepChange('result-display', data)
-						}}
 					/>
 				)
 			case 'custom-name':

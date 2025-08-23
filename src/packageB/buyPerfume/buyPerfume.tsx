@@ -6,6 +6,8 @@ import { Button } from "@/components"
 import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
 import { PriceConfigInfo, RequestMethod, RecipeDetail } from "@/types"
+import { trackEvent } from "@/actions/api"
+import { TabContain } from "@/components/layout"
 
 export default function BuyPerfume() {
 
@@ -36,11 +38,10 @@ export default function BuyPerfume() {
         if (!productPrice) return []
         return productPrice.filter(size =>
             size.type === 'CUSTOM_BOTTLE_30ML' ||
-            size.type === 'CUSTOM_BOTTLE_50ML' ||
-            size.type === 'CUSTOM_BOTTLE_100ML'
+            size.type === 'CUSTOM_BOTTLE_50ML'
         ).sort((a, b) => {
-            // 按容量大小排序：30ml -> 50ml -> 100ml
-            const sizeOrder = { 'CUSTOM_BOTTLE_30ML': 1, 'CUSTOM_BOTTLE_50ML': 2, 'CUSTOM_BOTTLE_100ML': 3 }
+            // 按容量大小排序：30ml -> 50ml
+            const sizeOrder = { 'CUSTOM_BOTTLE_30ML': 1, 'CUSTOM_BOTTLE_50ML': 2 }
             return sizeOrder[a.type] - sizeOrder[b.type]
         })
     }, [productPrice])
@@ -58,15 +59,7 @@ export default function BuyPerfume() {
         return 0
     }, [selectedSizeInfo, quantity])
 
-    // 获取规格显示名称
-    const getSizeDisplayName = (type: string) => {
-        const sizeMap = {
-            'CUSTOM_BOTTLE_30ML': '30ml',
-            'CUSTOM_BOTTLE_50ML': '50ml',
-            'CUSTOM_BOTTLE_100ML': '100ml'
-        }
-        return sizeMap[type] || type
-    }
+
 
     // 格式化价格显示
     const formatPrice = (price: number) => {
@@ -84,12 +77,12 @@ export default function BuyPerfume() {
 
     // 获取当前选中规格的图片列表
     const getSelectedSizeImages = () => {
-        if (!selectedSizeInfo) return ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/perfume-bottle.jpg']
+        if (!selectedSizeInfo) return ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%9B%BE%E7%89%87%20%281%29/S7.png']
 
         // 优先使用API返回的规格图片列表
         return (selectedSizeInfo.imageUrls && selectedSizeInfo.imageUrls.length > 0)
             ? selectedSizeInfo.imageUrls
-            : ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/perfume-bottle.jpg']
+            : ['https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%9B%BE%E7%89%87%20%281%29/S7.png']
     }
 
     // 处理规格选择
@@ -128,15 +121,22 @@ export default function BuyPerfume() {
             return
         }
 
+        trackEvent('生成购买香水订单', {
+            pagePath: '/packageB/buyPerfume/buyPerfume',
+            eventProperties: {
+                recipeId: perfumeData?.id,
+                perfumeName: perfumeData?.name,
+            }
+        })
         // 生成订单信息
         const orderInfo = {
             recipeId: perfumeData?.id,
             perfumeName: perfumeData?.name,
-            price: selectedSizeInfo.amount * quantity,
+            price: selectedSizeInfo.amount * quantity / 100,
             imageUrl: getSelectedSizeImages()[0],
-            description: `购买${perfumeData?.name} ${getSizeDisplayName(selectedSizeInfo.type)}规格`,
+            description: `购买${perfumeData?.name} ${selectedSizeInfo.name}规格`,
             quantity: quantity,
-            volume: getSizeDisplayName(selectedSizeInfo.type),
+            volume: selectedSizeInfo.name,
             sizeId: selectedSize,
             sizeType: selectedSize,
             blessing: blessing
@@ -171,10 +171,10 @@ export default function BuyPerfume() {
             showTabBar={false}
         // backgroundColor="#fafafa"
         >
-            <ScrollView className="py-3 pb-32">
+            <ScrollView className="py-2 pb-28">
 
                 {/* 商品图片 */}
-                <View className="bg-white mb-3">
+                <View className="bg-white mb-2">
                     <View className="relative">
                         <Swiper
                             className="w-full"
@@ -207,12 +207,12 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 商品信息 */}
-                <View className="bg-white shadow-md p-4 mb-3 mx-3">
-                    <View className="mb-3">
+                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                    <View className="mb-2">
                         <Text className="text-lg block font-bold text-gray-900 mb-1">{perfumeData?.name}</Text>
                         <Text className="text-gray-500 text-xs leading-tight">{perfumeData?.nameEn}</Text>
                     </View>
-                    
+
                     {/* 香调信息查看按钮 */}
                     <View className="flex items-center justify-between">
                         <View className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export default function BuyPerfume() {
                             variant="secondary"
                             size="sm"
                             onClick={openFormulaModal}
-                            className="px-3 py-1.5 bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100"
+                            className="px-3 py-1.5 bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200 rounded-md"
                         >
                             查看详情
                         </Button>
@@ -231,47 +231,47 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 规格选择 */}
-                <View className="bg-white shadow-md p-4 mb-3 mx-3">
+                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
                     {priceError ? (
-                        <View className="flex items-center justify-center py-6">
+                        <View className="flex items-center justify-center py-4">
                             <Text className="text-gray-500 text-sm">价格信息加载失败</Text>
                         </View>
                     ) : !productPrice ? (
-                        <View className="flex items-center justify-center py-6">
+                        <View className="flex items-center justify-center py-4">
                             <View className="flex items-center gap-2">
                                 <View className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></View>
                                 <Text className="text-gray-500 text-sm">加载中...</Text>
                             </View>
                         </View>
                     ) : bottleSizes.length === 0 ? (
-                        <View className="flex items-center justify-center py-6">
+                        <View className="flex items-center justify-center py-4">
                             <Text className="text-gray-500 text-sm">暂无可用规格</Text>
                         </View>
                     ) : (
                         <View>
-                            <Text className="text-sm font-semibold text-gray-900 mb-3">选择规格</Text>
+                            <Text className="text-sm font-semibold text-gray-900 mb-2">选择规格</Text>
                             <View className="flex flex-wrap gap-2">
                                 {bottleSizes.map(size => {
                                     const isSelected = selectedSize === size.id
                                     return (
                                         <View
                                             key={size.id}
-                                            className={`px-4 py-2 transition-all duration-200 ${isSelected
-                                                ? 'bg-green-50 border border-green-200'
+                                            className={`px-3 py-1.5 transition-all duration-200 rounded-md ${isSelected
+                                                ? 'bg-gray-100 border border-gray-300'
                                                 : 'bg-gray-50 border border-gray-200 active:bg-gray-100'
                                                 }`}
                                             onClick={() => handleSizeSelect(size.id)}
                                         >
                                             <View className="flex items-center gap-2">
-                                                <Text className={`font-semibold text-xs ${isSelected ? 'text-green-700' : 'text-gray-900'}`}>
-                                                    {getSizeDisplayName(size.type)}
+                                                <Text className={`font-semibold text-xs ${isSelected ? 'text-gray-800' : 'text-gray-900'}`}>
+                                                    {size.name}
                                                 </Text>
-                                                <Text className={`text-xs ${isSelected ? 'text-green-600' : 'text-gray-500'}`}>
-                                                    ¥{formatPrice(size.amount)}
+                                                <Text className={`text-xs ${isSelected ? 'text-gray-700' : 'text-gray-500'}`}>
+                                                    ¥{formatPrice(size.amount / 100)}
                                                 </Text>
                                                 {size.type === 'CUSTOM_BOTTLE_50ML' && (
-                                                    <View className="px-1.5 py-0.5 bg-blue-50 border border-blue-200">
-                                                        <Text className="text-blue-600 text-xs font-semibold">推荐</Text>
+                                                    <View className="px-1.5 py-0.5 bg-gray-100 border border-gray-200 rounded-md">
+                                                        <Text className="text-gray-600 text-xs font-semibold">推荐</Text>
                                                     </View>
                                                 )}
                                             </View>
@@ -284,13 +284,13 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 数量选择 */}
-                <View className="bg-white shadow-md p-4 mb-3 mx-3">
+                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
                     <View className="flex items-center justify-between">
                         <Text className="text-sm font-semibold text-gray-900">数量</Text>
                         <View className="flex items-center justify-center">
-                            <View className="flex items-center bg-gray-50 overflow-hidden border border-gray-200">
+                            <View className="flex items-center bg-gray-50 overflow-hidden border border-gray-200 rounded-md">
                                 <View
-                                    className={`w-8 h-8 flex items-center justify-center transition-colors ${quantity > 1
+                                    className={`w-7 h-7 flex items-center justify-center transition-colors ${quantity > 1
                                         ? 'bg-white text-gray-700 active:bg-gray-100'
                                         : 'bg-gray-100 text-gray-400'
                                         }`}
@@ -298,11 +298,11 @@ export default function BuyPerfume() {
                                 >
                                     <Text className="text-base font-bold">−</Text>
                                 </View>
-                                <View className="w-12 h-8 flex items-center justify-center bg-white border-l border-r border-gray-200">
+                                <View className="w-10 h-7 flex items-center justify-center bg-white border-l border-r border-gray-200">
                                     <Text className="text-base font-bold text-gray-900">{quantity}</Text>
                                 </View>
                                 <View
-                                    className={`w-8 h-8 flex items-center justify-center transition-colors ${quantity < 50
+                                    className={`w-7 h-7 flex items-center justify-center transition-colors ${quantity < 50
                                         ? 'bg-white text-gray-700 active:bg-gray-100'
                                         : 'bg-gray-100 text-gray-400'
                                         }`}
@@ -316,13 +316,13 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 祝福语输入 */}
-                <View className="bg-white shadow-md p-4 mb-3 mx-3">
-                    <View className="flex items-center justify-between mb-3">
+                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                    <View className="flex items-center justify-between mb-2">
                         <Text className="text-sm font-semibold text-gray-900">@祝福语</Text>
-                        <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1">请填写留言</Text>
+                        <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">请填写留言</Text>
                     </View>
                     <Input
-                        className="w-full text-sm px-4 py-3 border border-gray-200 bg-white focus:border-green-500 transition-colors"
+                        className="w-full text-sm px-3 py-2 border border-gray-200 bg-white focus:border-gray-400 transition-colors rounded-md"
                         placeholder="请输入祝福语（可选）"
                         value={blessing}
                         onInput={(e) => setBlessing(e.detail.value)}
@@ -333,54 +333,57 @@ export default function BuyPerfume() {
             </ScrollView>
 
             {/* 底部购买按钮 */}
-            <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-lg">
-                <View className="flex items-center justify-between">
-                    <View className="flex flex-col">
-                        <View className="flex items-center gap-2">
-                            <Text className="text-xl font-bold text-red-600">¥{formatPrice(price)}</Text>
-                            {selectedSizeInfo && (
-                                <View className="px-2 py-1 bg-red-50 border border-red-200">
-                                    <Text className="text-red-600 text-xs font-semibold">
-                                        {getSizeDisplayName(selectedSizeInfo.type)} × {quantity}
-                                    </Text>
-                                </View>
-                            )}
+            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-white border-t border-gray-200 rounded-t-2xl">
+                <TabContain>
+                    <View className="flex items-center justify-between">
+                        <View className="flex flex-col">
+                            <View className="flex items-center gap-2">
+                                <Text className="text-xl font-bold text-gray-900">¥{formatPrice(price / 100)}</Text>
+                                {selectedSizeInfo && (
+                                    <View className="px-2 py-1 bg-gray-100 border border-gray-200 rounded-md">
+                                        <Text className="text-gray-700 text-xs font-semibold">
+                                            {selectedSizeInfo.name} × {quantity}
+                                        </Text>
+                                    </View>
+                                )}
+                            </View>
+                            <Text className="text-xs text-gray-500 mt-1">
+                                {selectedSizeInfo ? '含运费' : '请选择规格'}
+                            </Text>
                         </View>
-                        <Text className="text-xs text-gray-500 mt-1">
-                            {selectedSizeInfo ? '含运费' : '请选择规格'}
-                        </Text>
+                        <View className="flex flex-col items-end">
+                            <Button
+                                variant="primary"
+                                size="md"
+                                onClick={handleBuyNow}
+                                disabled={!selectedSize}
+                                className="bg-gray-800 hover:bg-gray-700 active:bg-gray-900 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 rounded-full"
+                            >
+                                <Text>立即购买</Text>
+                            </Button>
+                            {!selectedSize ? (
+                                <Text className="text-xs text-gray-400 mt-1">请选择规格</Text>
+                            ) : null}
+                        </View>
                     </View>
-                    <View className="flex flex-col items-end">
-                        <Button
-                            variant="primary"
-                            size="md"
-                            onClick={handleBuyNow}
-                            disabled={!selectedSize}
-                        >
-                            <Text>立即购买</Text>
-                        </Button>
-                        {!selectedSize ? (
-                            <Text className="text-xs text-gray-400 mt-1">请选择规格</Text>
-                        ) : null}
-                    </View>
-                </View>
+                </TabContain>
             </View>
 
             {/* 香调信息弹窗 */}
             {showFormulaModal && (
                 <View className="fixed inset-0 z-50 flex items-end">
                     {/* 背景遮罩 */}
-                    <View 
-                        className="absolute inset-0 bg-black/50" 
+                    <View
+                        className="absolute inset-0 bg-black/50"
                         onClick={closeFormulaModal}
                     />
-                    
+
                     {/* 弹窗内容 */}
                     <View className="relative w-full bg-white rounded-t-3xl p-6 max-h-[80vh] overflow-y-auto">
                         {/* 弹窗头部 */}
                         <View className="flex items-center justify-between mb-6">
                             <Text className="text-xl font-bold text-gray-900">香调配方详情</Text>
-                            <View 
+                            <View
                                 className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full cursor-pointer"
                                 onClick={closeFormulaModal}
                             >
@@ -398,43 +401,43 @@ export default function BuyPerfume() {
                         {/* 香调层次 */}
                         <View className="space-y-4">
                             {/* 前调 */}
-                            <View className="bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-pink-100">
+                            <View className="bg-gray-50 p-4 rounded-xl">
                                 <View className="flex items-center gap-2 mb-2">
-                                    <View className="w-3 h-3 bg-pink-400 rounded-full"></View>
-                                    <Text className="text-sm font-semibold text-pink-800">前调</Text>
+                                    <View className="w-3 h-3 bg-gray-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-gray-800">前调</Text>
                                 </View>
-                                <Text className="text-sm font-medium text-pink-700 mb-1">
+                                <Text className="text-sm font-medium text-gray-700 mb-1">
                                     {perfumeData?.formula?.topNotes || '暂无信息'}
                                 </Text>
-                                <Text className="text-xs text-pink-600 leading-relaxed">
+                                <Text className="text-xs text-gray-600 leading-relaxed">
                                     {perfumeData?.formula?.topNotesDescription || '前调是香水的第一印象，通常持续15-30分钟'}
                                 </Text>
                             </View>
 
                             {/* 中调 */}
-                            <View className="bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-xl border border-purple-100">
+                            <View className="bg-gray-50 p-4 rounded-xl">
                                 <View className="flex items-center gap-2 mb-2">
-                                    <View className="w-3 h-3 bg-purple-400 rounded-full"></View>
-                                    <Text className="text-sm font-semibold text-purple-800">中调</Text>
+                                    <View className="w-3 h-3 bg-gray-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-gray-800">中调</Text>
                                 </View>
-                                <Text className="text-sm font-medium text-purple-700 mb-1">
+                                <Text className="text-sm font-medium text-gray-700 mb-1">
                                     {perfumeData?.formula?.middleNotes || '暂无信息'}
                                 </Text>
-                                <Text className="text-xs text-purple-600 leading-relaxed">
+                                <Text className="text-xs text-gray-600 leading-relaxed">
                                     {perfumeData?.formula?.middleNotesDescription || '中调是香水的核心，通常持续2-4小时'}
                                 </Text>
                             </View>
 
                             {/* 后调 */}
-                            <View className="bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-100">
+                            <View className="bg-gray-50 p-4 rounded-xl">
                                 <View className="flex items-center gap-2 mb-2">
-                                    <View className="w-3 h-3 bg-amber-400 rounded-full"></View>
-                                    <Text className="text-sm font-semibold text-amber-800">后调</Text>
+                                    <View className="w-3 h-3 bg-gray-400 rounded-full"></View>
+                                    <Text className="text-sm font-semibold text-gray-800">后调</Text>
                                 </View>
-                                <Text className="text-sm font-medium text-amber-700 mb-1">
+                                <Text className="text-sm font-medium text-gray-700 mb-1">
                                     {perfumeData?.formula?.baseNotes || '暂无信息'}
                                 </Text>
-                                <Text className="text-xs text-amber-600 leading-relaxed">
+                                <Text className="text-xs text-gray-600 leading-relaxed">
                                     {perfumeData?.formula?.baseNotesDescription || '后调是香水的余韵，通常持续4-8小时'}
                                 </Text>
                             </View>
@@ -442,9 +445,9 @@ export default function BuyPerfume() {
 
                         {/* 香调特征 */}
                         {perfumeData?.formula?.type && (
-                            <View className="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
-                                <Text className="text-sm font-semibold text-blue-800 mb-2">香调特征</Text>
-                                <Text className="text-sm text-blue-700 leading-relaxed">
+                            <View className="mt-6 p-4 bg-gray-50 rounded-xl">
+                                <Text className="text-sm font-semibold text-gray-800 mb-2">香调特征</Text>
+                                <Text className="text-sm text-gray-700 leading-relaxed">
                                     {perfumeData.formula.type}
                                 </Text>
                             </View>
@@ -452,9 +455,9 @@ export default function BuyPerfume() {
 
                         {/* 持久度信息 */}
                         {perfumeData?.lastingTime && (
-                            <View className="mt-4 p-4 bg-green-50 rounded-xl border border-green-100">
-                                <Text className="text-sm font-semibold text-green-800 mb-2">持久度</Text>
-                                <Text className="text-sm text-green-700 leading-relaxed">
+                            <View className="mt-4 p-4 bg-gray-50 rounded-xl">
+                                <Text className="text-sm font-semibold text-gray-800 mb-2">持久度</Text>
+                                <Text className="text-sm text-gray-700 leading-relaxed">
                                     {perfumeData.lastingTime}
                                 </Text>
                             </View>

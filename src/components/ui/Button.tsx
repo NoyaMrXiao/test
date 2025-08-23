@@ -25,8 +25,8 @@ export function Button({
   const baseClasses = 'font-semibold flex items-center justify-center transition-all duration-300 border-none outline-none cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2'
   
   const variantClasses = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500 shadow-md hover:shadow-lg',
-    secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500 shadow-md hover:shadow-lg',
+    primary: 'bg-black text-white hover:bg-gray-800 focus:ring-blue-500 shadow-md hover:shadow-lg',
+    secondary: 'bg-gray-500 text-white hover:bg-gray-700 focus:ring-gray-500 shadow-md hover:shadow-lg',
     outline: 'bg-transparent border-2 border-blue-600 text-blue-600 hover:bg-blue-50 hover:border-blue-700 hover:text-blue-700 focus:ring-blue-500 transition-all duration-200',
     ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-500 transition-all duration-200',
     premium: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 focus:ring-amber-500 shadow-lg hover:shadow-xl',

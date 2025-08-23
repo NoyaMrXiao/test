@@ -40,7 +40,6 @@ export { Container } from './layout/Container'
 // 业务组件
 export { PerfumeCard } from './business/PerfumeCard'
 export { DeviceCard } from './business/DeviceCard'
-export { RecommendedFormulas } from './business/RecommendedFormulas'
 export { FormulaCard } from './business/FormulaCard'
 export { FragranceFeature } from './business/FragranceFeature'
 export { FormulaHeader } from './business/FormulaHeader'
@@ -56,7 +55,6 @@ export { ShareModal } from './business/ShareModal'
 
 // 导出业务组件相关类型
 export type { FormulaCardProps } from './business/FormulaCard'
-export type { RecommendedFormulasProps } from './business/RecommendedFormulas'
 export type { OrderItemProps } from './business/OrderItem'
 export type { UserInfo, UserProfileCardProps } from './business/UserProfileCard'
 export type { OrderSummaryCardProps } from './business/OrderSummaryCard' 

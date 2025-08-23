@@ -14,7 +14,7 @@ const ChapterContain = forwardRef<any, ChapterContainProps>(({ children, classNa
 	return (
 		<View 
 			ref={ref}
-			className={cn("h-screen px-6 pt-40 flex flex-col", className)}
+			className={cn("h-screen px-6 pt-32 flex flex-col", className)}
 			onTouchStart={onTouchStart}
 			onTouchMove={onTouchMove}
 			onTouchEnd={onTouchEnd}

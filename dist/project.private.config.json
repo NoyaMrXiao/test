@@ -6,51 +6,51 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageB/buyPerfume/paySuccess",
-          "pathName": "packageB/buyPerfume/paySuccess",
-          "query": "status=1&orderNumber=PUR20250820209494",
+          "name": "packageB/buyPerfume/payFailed",
+          "pathName": "packageB/buyPerfume/payFailed",
+          "query": "status=0&errorMsg=%25E6%2594%25AF%25E4%25BB%2598%25E5%25BC%2582%25E5%25B8%25B8%25EF%25BC%258C%25E8%25AF%25B7%25E9%2587%258D%25E8%25AF%2595",
           "scene": null,
           "launchMode": "default"
         },
         {
-          "name": "packageA/spray/index",
-          "pathName": "packageA/spray/index",
-          "query": "recipeId=undefined",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/dev/index",
-          "pathName": "pages/dev/index",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/dev/index",
-          "pathName": "pages/dev/index",
-          "query": "",
+          "name": "packageB/buyPerfume/confimeOrder",
+          "pathName": "packageB/buyPerfume/confimeOrder",
+          "query": "orderInfo=%257B%2522recipeId%2522%253A4%252C%2522perfumeName%2522%253A%2522%25E5%2585%2589%25E5%25BD%25B1%25E8%258A%25B1%25E5%259B%25AD%2522%252C%2522price%2522%253A128%252C%2522imageUrl%2522%253A%2522https%253A%252F%252Fodefonts.oss-cn-shanghai.aliyuncs.com%252Fstatic%252F%2525E5%25259B%2525BE%2525E7%252589%252587%252520%2525281%252529%252FS6.png%2522%252C%2522description%2522%253A%2522%25E8%25B4%25AD%25E4%25B9%25B0%25E5%2585%2589%25E5%25BD%25B1%25E8%258A%25B1%25E5%259B%25AD%252017ml%25E8%25A7%2584%25E6%25A0%25BC%2522%252C%2522quantity%2522%253A1%252C%2522volume%2522%253A%252217ml%2522%252C%2522sizeId%2522%253A1%252C%2522sizeType%2522%253A1%252C%2522blessing%2522%253A%2522%2522%257D",
           "launchMode": "default",
           "scene": null
         },
         {
           "name": "packageA/spray/index",
           "pathName": "packageA/spray/index",
-          "query": "recipeId=cmej55j1v002ntrv7ah5nubcq",
+          "query": "recipeId=4",
           "launchMode": "default",
           "scene": null
         },
         {
-          "name": "packageA/spray/index",
-          "pathName": "packageA/spray/index",
-          "query": "id=cmej58hno002ytrv7mkvhra18",
+          "name": "packageA/order-confirm/index",
+          "pathName": "packageA/order-confirm/index",
+          "query": "orderId=3&recipeId=4",
           "launchMode": "default",
           "scene": null
         },
         {
-          "name": "pages/my-formulas/index",
-          "pathName": "pages/my-formulas/index",
+          "name": "packageA/formula-detail/index",
+          "pathName": "packageA/formula-detail/index",
+          "query": "recipeId=4&from=dev",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/my/index",
+          "pathName": "packageA/my/index",
           "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/formula-detail/index",
+          "pathName": "packageA/formula-detail/index",
+          "query": "recipeId=cmel0j5db000btrufyk6tnpbh",
           "launchMode": "default",
           "scene": null
         }

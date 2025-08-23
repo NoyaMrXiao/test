@@ -2,7 +2,7 @@ import { View, Text, Image } from '@tarojs/components'
 import { useLoad, navigateTo, showToast, useRouter } from '@tarojs/taro'
 import { useEffect, useState } from 'react'
 import { AppContainer } from '../../components/layout'
-import { trackPageView, trackButtonClick } from '../../actions/api'
+import { trackEvent } from '../../actions/api'
 import Taro from '@tarojs/taro'
 import { Button, PurchaseModal, ShareModal } from '@/components'
 import { TopIcon } from '@/assets'
@@ -46,9 +46,11 @@ export default function SpraySuccess() {
 
     // 追踪页面访问
     try {
-      await trackPageView('/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        timestamp: Date.now()
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          recipeName: sprayInfo.recipeName,
+          timestamp: Date.now()
+        }
       })
     } catch (error) {
       console.error('页面访问追踪失败:', error)
@@ -89,8 +91,10 @@ export default function SpraySuccess() {
   const handleClose = async () => {
     // 追踪关闭按钮点击
     try {
-      await trackButtonClick('close_button', '关闭', '/packageA/spray/spray-success', {
-        action: 'close_success_page',
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          action: 'close_success_page',
+        }
       })
     } catch (error) {
       console.error('关闭按钮追踪失败:', error)
@@ -102,9 +106,11 @@ export default function SpraySuccess() {
   const handlePurchase = async () => {
     // 追踪购买按钮点击
     try {
-      await trackButtonClick('purchase_button', '购买同款配方', '/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        action: 'show_purchase_modal',
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          recipeName: sprayInfo.recipeName,
+          action: 'show_purchase_modal',
+        }
       })
     } catch (error) {
       console.error('购买按钮追踪失败:', error)
@@ -118,9 +124,11 @@ export default function SpraySuccess() {
   const handleConfirmPurchase = async () => {
     // 追踪确认购买
     try {
-      await trackButtonClick('confirm_purchase', '去购买', '/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        action: 'confirm_purchase',
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          recipeName: sprayInfo.recipeName,
+          action: 'confirm_purchase',
+        }
       })
     } catch (error) {
       console.error('确认购买追踪失败:', error)
@@ -139,9 +147,11 @@ export default function SpraySuccess() {
   const handleShare = async () => {
     // 追踪分享按钮点击
     try {
-      await trackButtonClick('share_button', '立即分享', '/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        action: 'show_share_modal',
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          recipeName: sprayInfo.recipeName,
+          action: 'show_share_modal',
+        }
       })
     } catch (error) {
       console.error('分享按钮追踪失败:', error)
@@ -166,33 +176,16 @@ export default function SpraySuccess() {
     // 保存图片到相册
     showToast({ title: '已保存到相册', icon: 'success' })
     try {
-      await trackButtonClick('save_to_album', '保存相册', '/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        action: 'save_share_image'
+      await trackEvent('/packageA/spray/spray-success', {
+        eventProperties: {
+          recipeName: sprayInfo.recipeName,
+          action: 'save_share_image'
+        }
       })
     } catch (error) {
       console.error('保存相册追踪失败:', error)
     }
   }
-
-  const handleShareToWechat = async () => {
-    // 分享到微信
-    showToast({ title: '正在打开微信分享', icon: 'success' })
-    try {
-      await trackButtonClick('share_to_wechat', '微信分享', '/packageA/spray/spray-success', {
-        recipeName: sprayInfo.recipeName,
-        action: 'share_to_wechat'
-      })
-    } catch (error) {
-      console.error('微信分享追踪失败:', error)
-    }
-  }
-
-  const handleCloseShareModal = () => {
-    setShowShareModal(false)
-    setShareImageUrl('')
-  }
-
 
   const navigationConfig = {
     title: '体验成功',
@@ -221,7 +214,7 @@ export default function SpraySuccess() {
           <BuyBottleCard onBuyBottle={handlePurchase} />
 
           {/* 分享卡片 */}
-          <View className="bg-gradient-to-br from-orange-10 via-orange-20 to-orange-30 rounded-3xl p-5 border border-orange-20 shadow-md">
+          {/* <View className="bg-gradient-to-br from-orange-10 via-orange-20 to-orange-30 rounded-3xl p-5 border border-orange-20 shadow-md">
             <View className="flex items-center justify-between mb-4">
               <View className="flex items-center gap-3">
                 <View className="w-12 h-12 bg-gradient-to-br from-orange to-orange-dark rounded-2xl flex items-center justify-center shadow-md">
@@ -247,7 +240,7 @@ export default function SpraySuccess() {
                 <Text className="text-base font-bold text-white">立即分享</Text>
               </View>
             </Button>
-          </View>
+          </View> */}
         </View>
       </View>
 
@@ -260,7 +253,7 @@ export default function SpraySuccess() {
       />
 
       {/* 分享弹窗 */}
-      <ShareModal
+      {/* <ShareModal
         visible={showShareModal}
         recipeName={sprayInfo.recipeName}
         onClose={handleCloseShareModal}
@@ -269,7 +262,7 @@ export default function SpraySuccess() {
         onShareToWechat={handleShareToWechat}
         shareImageUrl={shareImageUrl}
         isGeneratingImage={isGeneratingImage}
-      />
+      /> */}
     </AppContainer>
   )
 } 

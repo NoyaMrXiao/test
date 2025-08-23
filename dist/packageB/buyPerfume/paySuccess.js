@@ -1,4 +1,4 @@
-"use strict";
+"use strict";require("../sub-vendors.js");
 (wx["webpackJsonp"] = wx["webpackJsonp"] || []).push([["packageB/buyPerfume/paySuccess"],{
 
 /***/ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageB/buyPerfume/paySuccess!./src/packageB/buyPerfume/paySuccess.tsx":

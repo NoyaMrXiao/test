@@ -203,7 +203,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 			{/* 底部导航按钮 */}
 			<View className="px-6 py-8 flex justify-center items-center animate-fade-in-delay-9">
 				<Button
-					className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide transition-all duration-300 hover:bg-gray-800 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
+					className="px-8 py-3 bg-gray-900 text-white rounded-full font-light text-sm tracking-wide transition-all duration-300 hover:bg-gray-800 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
 					onClick={handleNext}
 				>
 					开始体验

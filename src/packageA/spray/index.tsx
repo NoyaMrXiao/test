@@ -1,17 +1,19 @@
 import { View, Text, Image } from '@tarojs/components'
-import Taro, { useLoad, useRouter, showToast, options } from '@tarojs/taro'
-import { useState, useEffect } from 'react'
+import Taro, { useRouter } from '@tarojs/taro'
+import { useState } from 'react'
 import { AppContainer } from '@/components/layout'
 import { routes } from '@/data/route'
 import { Button } from '@/components'
 import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
+import { getCache, setCache } from '@/actions/device'
+import { trackEvent } from '@/actions/api'
 
 export default function Spray() {
   const [sprayStage, setSprayStage] = useState<'idle' | 'preparing' | 'spraying' | 'completed'>('idle')
   const [countdown, setCountdown] = useState(0)
   const router = useRouter()
-
+  const [deviceId, setDeviceId] = useState<string | null>(getCache('deviceId'))
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -36,6 +38,13 @@ export default function Spray() {
   // }, [countdown])
 
   const handleClickSpray = async () => {
+    trackEvent('点击喷香', {
+      pagePath: '/packageA/spray/index',
+      eventProperties: {
+        recipeId: router.params.recipeId,
+      }
+    })
+    
     try {
       const res = await request({
         url: routes.launched.clickSpray.path,
@@ -43,35 +52,72 @@ export default function Spray() {
           method: routes.launched.clickSpray.method as RequestMethod,
           data: {
             recipeId: router.params.recipeId,
-            machineId: '1234567890'
+            machineId: deviceId
           }
         }
       })
-      console.log(res)
+      console.log('res', res)
 
       if (res) {
+
         setSprayStage('preparing')
+        // 先触发事件传递数据
+        // 同时通过URL参数传递关键数据作为备用方案
+        const urlParams = `?recipeId=${router.params.recipeId}`
+
+        // 延迟跳转，确保事件被正确触发
+        setTimeout(() => {
+          Taro.navigateTo({
+            url: `/packageA/spray/spray-success${urlParams}`
+          })
+        }, 500) // 减少延迟时间
       }
     } catch (error) {
+      Taro.showToast({
+        title: '机器正在使用中，请稍后再试',
+        icon: 'none'
+      })
       console.error(error)
     }
   }
 
+  const onScanDevice = () => {
+    // 扫码绑定设备
+    Taro.scanCode({
+      success: (res) => {
+        console.log('扫码结果:', res)
+        // 处理扫码结果，可能需要调用API绑定设备
+        // 获取结果result: "https://app.leeloong.cn/wx/?id=72"
+        // 获取id
+        const id = res.result.split('?id=')[1]
+        console.log('id', id)
+        // 调用绑定设备接口
+        setCache('deviceId', id)
+        setDeviceId(id)
+        setTimeout(() => {
+          handleClickSpray()
+        }, 500)
+
+      },
+      fail: (err) => {
+        console.error('扫码失败:', err)
+        Taro.showToast({
+          title: '扫码失败',
+          icon: 'none'
+        })
+      }
+    })
+  }
+
   const handleSpray = () => {
+    if (!deviceId) {
+      onScanDevice()
+      return
+    }
+
     Taro.vibrateShort()
     handleClickSpray()
 
-
-    // 先触发事件传递数据
-    // 同时通过URL参数传递关键数据作为备用方案
-    const urlParams = `?recipeId=${router.params.recipeId}`
-
-    // 延迟跳转，确保事件被正确触发
-    setTimeout(() => {
-      Taro.navigateTo({
-        url: `/packageA/spray/spray-success${urlParams}`
-      })
-    }, 500) // 减少延迟时间
   }
 
 
@@ -82,7 +128,6 @@ export default function Spray() {
     showHomeAndBack: true
   }
 
-  const isButtonDisabled = sprayStage !== 'idle'
 
   // 获取当前阶段的显示信息
   const getStageInfo = () => {

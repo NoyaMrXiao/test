@@ -86,9 +86,11 @@ function SpraySuccess() {
           // 追踪页面访问
           _context.p = 1;
           _context.n = 2;
-          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackPageView)('/packageA/spray/spray-success', {
-            recipeName: sprayInfo.recipeName,
-            timestamp: Date.now()
+          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+            eventProperties: {
+              recipeName: sprayInfo.recipeName,
+              timestamp: Date.now()
+            }
           });
         case 2:
           _context.n = 4;
@@ -139,8 +141,10 @@ function SpraySuccess() {
           case 0:
             _context2.p = 0;
             _context2.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('close_button', '关闭', '/packageA/spray/spray-success', {
-              action: 'close_success_page'
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+              eventProperties: {
+                action: 'close_success_page'
+              }
             });
           case 1:
             _context2.n = 3;
@@ -170,9 +174,11 @@ function SpraySuccess() {
           case 0:
             _context3.p = 0;
             _context3.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('purchase_button', '购买同款配方', '/packageA/spray/spray-success', {
-              recipeName: sprayInfo.recipeName,
-              action: 'show_purchase_modal'
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+              eventProperties: {
+                recipeName: sprayInfo.recipeName,
+                action: 'show_purchase_modal'
+              }
             });
           case 1:
             _context3.n = 3;
@@ -202,9 +208,11 @@ function SpraySuccess() {
           case 0:
             _context4.p = 0;
             _context4.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('confirm_purchase', '去购买', '/packageA/spray/spray-success', {
-              recipeName: sprayInfo.recipeName,
-              action: 'confirm_purchase'
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+              eventProperties: {
+                recipeName: sprayInfo.recipeName,
+                action: 'confirm_purchase'
+              }
             });
           case 1:
             _context4.n = 3;
@@ -238,9 +246,11 @@ function SpraySuccess() {
           case 0:
             _context5.p = 0;
             _context5.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('share_button', '立即分享', '/packageA/spray/spray-success', {
-              recipeName: sprayInfo.recipeName,
-              action: 'show_share_modal'
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+              eventProperties: {
+                recipeName: sprayInfo.recipeName,
+                action: 'show_share_modal'
+              }
             });
           case 1:
             _context5.n = 3;
@@ -299,9 +309,11 @@ function SpraySuccess() {
             });
             _context7.p = 1;
             _context7.n = 2;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('save_to_album', '保存相册', '/packageA/spray/spray-success', {
-              recipeName: sprayInfo.recipeName,
-              action: 'save_share_image'
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+              eventProperties: {
+                recipeName: sprayInfo.recipeName,
+                action: 'save_share_image'
+              }
             });
           case 2:
             _context7.n = 4;
@@ -319,43 +331,6 @@ function SpraySuccess() {
       return _ref7.apply(this, arguments);
     };
   }();
-  var handleShareToWechat = /*#__PURE__*/function () {
-    var _ref8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee8() {
-      var _t7;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context8) {
-        while (1) switch (_context8.n) {
-          case 0:
-            // 分享到微信
-            (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.showToast)({
-              title: '正在打开微信分享',
-              icon: 'success'
-            });
-            _context8.p = 1;
-            _context8.n = 2;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackButtonClick)('share_to_wechat', '微信分享', '/packageA/spray/spray-success', {
-              recipeName: sprayInfo.recipeName,
-              action: 'share_to_wechat'
-            });
-          case 2:
-            _context8.n = 4;
-            break;
-          case 3:
-            _context8.p = 3;
-            _t7 = _context8.v;
-            console.error('微信分享追踪失败:', _t7);
-          case 4:
-            return _context8.a(2);
-        }
-      }, _callee8, null, [[1, 3]]);
-    }));
-    return function handleShareToWechat() {
-      return _ref8.apply(this, arguments);
-    };
-  }();
-  var handleCloseShareModal = function handleCloseShareModal() {
-    setShowShareModal(false);
-    setShareImageUrl('');
-  };
   var navigationConfig = {
     title: '体验成功',
     showBack: false,
@@ -378,69 +353,17 @@ function SpraySuccess() {
         src: _assets__WEBPACK_IMPORTED_MODULE_5__.TopIcon,
         className: "w-full mt-10",
         mode: "widthFix"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
         className: "mt-auto mb-6 space-y-4",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_business_PurchaseSection__WEBPACK_IMPORTED_MODULE_6__.BuyBottleCard, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_business_PurchaseSection__WEBPACK_IMPORTED_MODULE_6__.BuyBottleCard, {
           onBuyBottle: handlePurchase
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-          className: "bg-gradient-to-br from-orange-10 via-orange-20 to-orange-30 rounded-3xl p-5 border border-orange-20 shadow-md",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-            className: "flex items-center justify-between mb-4",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-              className: "flex items-center gap-3",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-                className: "w-12 h-12 bg-gradient-to-br from-orange to-orange-dark rounded-2xl flex items-center justify-center shadow-md",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                  className: "text-white text-base",
-                  children: "\uD83D\uDCE4"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                  className: "text-base font-bold block text-neutral",
-                  children: "\u5206\u4EAB\u7ED9\u597D\u53CB"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                  className: "text-sm text-neutral-60",
-                  children: "\u597D\u53CB\u53EF\u83B7\u5F97\u514D\u8D39\u55B7\u9999\u4F53\u9A8C"
-                })]
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-              className: "text-right",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                className: "text-sm block text-orange font-medium",
-                children: "\u514D\u8D39\u4F53\u9A8C"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                className: "text-xs block text-orange-60",
-                children: "\u9650\u65F6\u6D3B\u52A8"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-            onClick: handleShare,
-            variant: "secondary",
-            className: "w-full bg-gradient-to-r from-orange to-orange-dark hovercfrom-orange-dark hovercto-orange shadow-lg",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
-              className: "relative z-10 flex items-center justify-center gap-2",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-                className: "text-base font-bold text-white",
-                children: "\u7ACB\u5373\u5206\u4EAB"
-              })
-            })
-          })]
-        })]
+        })
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_4__.PurchaseModal, {
       visible: showPurchaseModal,
       sprayInfo: sprayInfo,
       onClose: handleClosePurchaseModal,
       onConfirmPurchase: handleConfirmPurchase
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_4__.ShareModal, {
-      visible: showShareModal,
-      recipeName: sprayInfo.recipeName,
-      onClose: handleCloseShareModal,
-      onGenerateImage: handleGenerateShareImage,
-      onSaveToAlbum: handleSaveToAlbum,
-      onShareToWechat: handleShareToWechat,
-      shareImageUrl: shareImageUrl,
-      isGeneratingImage: isGeneratingImage
     })]
   });
 }

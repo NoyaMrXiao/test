@@ -30,7 +30,7 @@ export default function OrderConfirm() {
     const bodyData = {
       "orderId": orderData?.orderNumber,
       "body": orderData?.perfumeName,
-      "totalFee": orderData?.price! * 100,
+      "totalFee": orderData?.price!,
       "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
       "attach": {
         "userId": orderData?.userId,
@@ -131,7 +131,7 @@ export default function OrderConfirm() {
 
         {/* 支付金额 */}
         <Text className="text-black block text-4xl font-light mb-4">
-          ¥{orderData?.price}
+          ¥{(orderData?.price ? orderData?.price / 100 : 0).toFixed(2)}
         </Text>
 
         {/* 商家信息 */}

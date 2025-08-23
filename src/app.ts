@@ -1,8 +1,7 @@
-import { PropsWithChildren, useState } from 'react'
-import { useLaunch, useDidShow, useLoad, useDidHide } from '@tarojs/taro'
-import { generateAppSession, trackAppLaunch, trackAppShow, trackAppHide } from './actions/api'
+import { PropsWithChildren } from 'react'
+import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
+import { generateAppSession, trackEvent } from './actions/api'
 import './app.css'
-import { setCache } from './actions/device'
 import Taro from '@tarojs/taro'
 import { routes } from './data/route'
 import { request } from './actions/api'
@@ -18,29 +17,7 @@ interface WechatLoginResponse {
 }
 
 function App({ children }: PropsWithChildren<any>) {
-	const [isScan, setIsScan] = useState(false)
-
-	useLoad((options) => {
-		console.log('current', options)
-		if (options.q) {
-			const decodedUrl = decodeURIComponent(options.q)
-			console.log('二维码链接：', decodedUrl)
-			// 进一步解析 decodedUrl 获取所需的参数
-			// 参数存在?id=6,那就获取6
-			const id = decodedUrl.split('?id=')[1]
-			console.log('id', id)
-			// 追踪日志，从二维码进入
-			createUserBehaviorEvent({
-				eventType: 'scan_qrcode',
-				eventName: '扫码进入',
-				eventProperties: {
-					id: id
-				}
-			})
-			setCache('deviceId', id)
-			setIsScan(true)
-		}
-	})
+	
 
 	useLaunch(async () => {
 		console.log('App launched.')
@@ -74,7 +51,7 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 📊 追踪应用启动事件（等待设备信息获取完成）
 		try {
-			await trackAppLaunch()
+			await trackEvent('应用启动')
 		} catch (error) {
 			console.error('应用启动追踪失败:', error)
 		}
@@ -82,11 +59,11 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useDidShow(async () => {
 		// 📱 每次从后台切回前台时追踪
-		const loginRes = await Taro.login()
-		console.log('邓丽香', loginRes)
+		// const loginRes = await Taro.login()
+		// console.log('邓丽香', loginRes)
 
 		try {
-			await trackAppShow()
+			await trackEvent('应用显示')
 		} catch (error) {
 			console.error('应用显示追踪失败:', error)
 		}
@@ -95,9 +72,9 @@ function App({ children }: PropsWithChildren<any>) {
 	useDidHide(async () => {
 		// 📱 每次从后台切回前台时追踪
 		try {
-			await trackAppHide()
+			await trackEvent('应用隐藏')
 		} catch (error) {
-			console.error('应用显示追踪失败:', error)
+			console.error('应用隐藏追踪失败:', error)
 		}
 	})
 
@@ -122,6 +99,7 @@ function App({ children }: PropsWithChildren<any>) {
 			const response = await request<WechatLoginResponse>({
 				url: routes.launched.userAuth.path,
 				isAuthRequired: false,
+				showLoading: false,
 				options: {
 					method: routes.launched.userAuth.method as RequestMethod,
 					data: {
@@ -154,7 +132,6 @@ function App({ children }: PropsWithChildren<any>) {
 
 				// 追踪登录成功事件
 				createUserBehaviorEvent({
-					eventType: 'login',
 					eventName: '用户登录成功',
 					eventProperties: {
 						isNewUser: user.isNewUser,

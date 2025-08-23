@@ -3,6 +3,8 @@ import { View, Text, Navigator, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { homeIcon, perfumeIcon, homeIconActive, perfumeIconActive, codeIcon } from '@/assets'
 import { useTabHeight } from '@/usehooks/useTabHeight'
+import { setCache } from '@/actions/device'
+import { trackEvent } from '@/actions/api'
 
 const tabs = [
   { id: 'home', label: '首页', path: '/pages/index/index', icon: homeIcon, activeIcon: homeIconActive },
@@ -18,7 +20,7 @@ export default function BottomTabBar() {
   return (
     <View
       id="bottomTabBar"
-      className="fixed rounded-t-3xl z-50 px-3 bottom-0 left-0 w-full bg-white"
+      className="fixed z-50 px-3 bottom-0 left-0 w-full bg-white"
     >
       <View className="grid grid-cols-3">
         <Navigator
@@ -40,6 +42,12 @@ export default function BottomTabBar() {
           <View
             onClick={() => {
               Taro.vibrateShort()
+              trackEvent('小程序扫码体验', {
+                pagePath: '/pages/index/index',
+                eventProperties: {
+                  entry_method: 'scan'
+                }
+              })
 
               // 显示扫码引导提示
               Taro.showModal({
@@ -59,10 +67,11 @@ export default function BottomTabBar() {
                           title: '扫码成功！',
                           icon: 'success'
                         })
+                        setCache('deviceId', result.result.split('?id=')[1])
                         // 可以根据扫码结果跳转到相应页面
-                        // navigateTo({
-                        //   url: `/pages/spray/index?code=${result.result}`
-                        // })
+                        Taro.navigateTo({
+                          url: `/pages/dev/index`
+                        })
                       },
                       fail: (error) => {
                         console.log('扫码失败:', error)

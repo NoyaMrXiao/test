@@ -2,7 +2,6 @@ import { useState, useCallback, useMemo } from 'react'
 import { View, Text, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
-import { Badge } from '../../components'
 import { FormulaCard } from '../../components/business/FormulaCard'
 import { RequestMethod, usePageData } from '@/usehooks/usePageData'
 import { routes } from '@/data/route'
@@ -16,7 +15,7 @@ export default function MyFormulas() {
     method: routes.launched.getcardlist.method as RequestMethod,
     pageName: 'MyFormulas'
   })
-
+  
   // 获取tab栏高度和导航栏信息
   const tabBarHeight = useTabHeight()
   const { statusBarHeight } = useNavBarInfo()

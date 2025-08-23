@@ -15,7 +15,7 @@ interface PurchaseModalProps {
   onConfirmPurchase: () => void
 }
 
-export function PurchaseModal({
+export function   PurchaseModal({
   visible,
   sprayInfo,
   onClose,
@@ -69,7 +69,7 @@ export function PurchaseModal({
       <View className="pb-4">
         <Button
           onClick={onConfirmPurchase}
-          variant="primary"
+          variant="fragrance"
           size="md"
           className="w-full mb-1"
         >

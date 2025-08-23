@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from 'react'
 import Taro, { useLoad as taroUseLoad } from '@tarojs/taro'
 import { routes } from '@/data/route'
-import { request, trackUserBehavior } from '@/actions/api'
+import { request, trackEvent } from '@/actions/api'
 import { RequestMethod } from '@/types'
 
 /**
@@ -148,15 +148,13 @@ export function usePageData<T = any>(options: UsePageDataOptions): UsePageDataRe
       })
       console.log('response', response)
 
-      trackUserBehavior({
-        eventType: 'page_view',
-        eventName: url,
+      trackEvent(url, {
         pagePath: pageName,
         eventProperties: {
-          method,
+          method: method,
           data: postData,
           response: response
-        }
+        },
       })
       // 处理响应数据
       const processedData = processResponseData(response)

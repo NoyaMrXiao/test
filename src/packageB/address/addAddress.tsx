@@ -1,17 +1,18 @@
 import { View, Text, Input, Switch, ScrollView, Picker } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { request } from "@/actions/api"
 import { routes } from "@/data/route"
-import Taro from "@tarojs/taro"
+import Taro, { useRouter } from "@tarojs/taro"
 import {
     Button
 } from "@/components"
 import { areaData } from "@/data/areaData"
 import { RequestMethod, UserAddressInfo } from "@/types"
-
+import { TabContain } from "@/components/layout"
 
 export default function AddAddress() {
+    const router = useRouter()
     const [formData, setFormData] = useState<Partial<UserAddressInfo>>({
         receiverName: '',
         receiverPhone: '',
@@ -21,6 +22,15 @@ export default function AddAddress() {
         isDefault: false,
     })
     const [selectedAreaIndex, setSelectedAreaIndex] = useState([0, 0, 0])
+    const [isFromConfirmOrder, setIsFromConfirmOrder] = useState(false)
+
+    // 检查页面来源
+    useEffect(() => {
+        const from = router.params?.from
+        if (from === 'confirmOrder') {
+            setIsFromConfirmOrder(true)
+        }
+    }, [router.params])
 
     // 构建多级选择器的数据结构
     const getMultiSelectorData = () => {
@@ -115,8 +125,17 @@ export default function AddAddress() {
                 })
 
                 // 触发地址添加事件
-                Taro.eventCenter.trigger('addressAdded')
-                Taro.navigateBack()
+                Taro.eventCenter.trigger('addressAdded', res)
+
+                // 如果是从确认订单页面来的，自动选择新地址并返回
+                if (isFromConfirmOrder) {
+                    // 延迟一下，确保事件被触发
+                    setTimeout(() => {
+                        Taro.navigateBack()
+                    }, 500)
+                } else {
+                    Taro.navigateBack()
+                }
             } else {
                 throw new Error('添加失败')
             }
@@ -294,6 +313,7 @@ export default function AddAddress() {
 
             {/* 底部保存按钮 */}
             <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100">
+            <TabContain>
                 <Button
                     variant="primary"
                     size="lg"
@@ -301,6 +321,7 @@ export default function AddAddress() {
                 >
                     保存地址
                 </Button>
+            </TabContain>
             </View>
         </AppContainer>
     )

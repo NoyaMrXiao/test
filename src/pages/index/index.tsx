@@ -1,10 +1,11 @@
-import React, { memo, useState } from 'react'
+import { memo, useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
 import { logo, profile } from '@/assets'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
+import { trackEvent } from '@/actions/api'
 
 // 我的页面入口按钮
 const MyPageButton = memo(() => {
@@ -12,7 +13,7 @@ const MyPageButton = memo(() => {
   const { navBarHeight } = useNavBarInfo()
   const safeTopDistance =  navBarHeight + 10 // 导航栏 + 额外间距
 
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(true)
     }, 300) // 延迟300ms开始动画
@@ -33,6 +34,7 @@ const MyPageButton = memo(() => {
       <View
         className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-300"
         onClick={() => {
+          Taro.vibrateShort()
           Taro.navigateTo({
             url: '/packageA/my/index'
           })
@@ -54,7 +56,7 @@ const MyPageButton = memo(() => {
 const BrandLogo = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
 
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(true)
     }, 200) // 延迟200ms开始动画
@@ -86,7 +88,7 @@ const BrandLogo = memo(() => {
 const CoreValue = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
 
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(true)
     }, 500) // 延迟500ms开始动画
@@ -117,7 +119,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   const [isVisible, setIsVisible] = useState(false)
 
   // 页面载入时触发动画
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setIsVisible(true)
     }, 800) // 延迟800ms开始动画
@@ -151,10 +153,11 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
 
         {/* 主按钮 */}
         <Button
-          className={`w-32 h-12 bg-black shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isPressed
+          variant='primary'
+          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isPressed
               ? 'scale-95 shadow-xl'
               : 'scale-100 hover:scale-105'
-            }`}
+            }`} 
           onClick={handleClick}
           onTouchStart={handlePressIn}
           onTouchEnd={handlePressOut}
@@ -178,7 +181,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   )
 })
 
-
+ 
 const Index = () => {
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
   const safeTopDistance = statusBarHeight + navBarHeight + 20 // 状态栏 + 导航栏 + 额外间距
@@ -221,6 +224,12 @@ const Index = () => {
         <BrandLogo />
         <CoreValue />
         <BottomSection onStartTest={() => {
+          trackEvent('开始测试', {
+            pagePath: '/pages/index/index',
+            eventProperties: {
+              entry_method: 'direct'
+            }
+          })
           Taro.navigateTo({
             url: '/pages/dev/index'
           })

@@ -36,7 +36,7 @@ interface Machine {
 interface PriceConfigItem {
 	id: string
 	machineId: number
-	priceConfigId: string
+	priceConfigId: number
 	customAmount: number
 	isActive: boolean
 	createdAt: string
@@ -47,7 +47,7 @@ interface PriceConfigItem {
 
 // 价格类型枚举
 export enum PriceType {
-	EXPERIENCE_SPRAY = 'PRICE_EXPERIENCE_SPRAY',
+	EXPERIENCE_SPRAY = 'EXPERIENCE_SPRAY',
 	CUSTOM_BOTTLE_30ML = 'CUSTOM_BOTTLE_30ML',
 	CUSTOM_BOTTLE_50ML = 'CUSTOM_BOTTLE_50ML',
 	CUSTOM_BOTTLE_100ML = 'CUSTOM_BOTTLE_100ML',
@@ -111,7 +111,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				.then((res) => {
 					// 找到体验价格
 					console.log('res', res)
-					const experiencePrice = res?.find((item) => item.priceConfigId === PriceType.EXPERIENCE_SPRAY)
+					const experiencePrice = res?.find((item) => item.priceConfigId === 5)
 					console.log('experiencePrice', experiencePrice)
 					setPrice(experiencePrice?.customAmount || 0)
 				})
@@ -172,7 +172,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const onUseExperience = () => {
 		// 跳转到喷香页面
 		Taro.navigateTo({
-			url: `/packageA/spray/index?id=${resultData.id}`,
+			url: `/packageA/spray/index?id=${resultData.id}&machineId=${deviceId}`,
 		})
 	}
 
@@ -254,7 +254,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				{!deviceId ? (
 					// 没有设备ID，显示扫码绑定设备按钮
 					<Button
-						className="px-8 py-3 bg-blue-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-blue-700 active:scale-95"
+						className="w-64 px-8 py-3 bg-blue-600 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-blue-700 active:scale-95"
 						onClick={onScanDevice}
 					>
 						扫码绑定设备
@@ -262,7 +262,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				) : hasRemainingUses ? (
 					// 有设备ID且有剩余次数，显示"去使用"按钮
 					<Button
-						className="px-8 py-3 bg-emerald-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-emerald-700 active:scale-95"
+						className="w-64 px-8 py-3 bg-emerald-600 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-emerald-700 active:scale-95"
 						onClick={onUseExperience}
 					>
 						去使用 (剩余{resultData.remainingUses}次)
@@ -270,17 +270,17 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				) : (
 					// 有设备ID但没有剩余次数，显示"立即体验喷香"按钮
 					<Button
-						className="px-8 py-3 bg-gray-900 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-800 active:scale-95"
+						className="w-64 px-8 py-3 bg-gray-900 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-800 active:scale-95"
 						onClick={onPurchase}
 					>
-						¥{price} 立即体验喷香
+						¥{(price ? price / 100 : 0).toFixed(2)} 立即体验喷香
 					</Button>
 				)}
 
 				{/* 如果已经使用过，显示整瓶购买按钮 */}
 				{hasUsageCount && (
 					<Button
-						className="px-8 mt-2 py-3 bg-amber-600 text-white rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-amber-700 active:scale-95"
+						className="w-64 mt-2 py-3 bg-amber-600 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-amber-700 active:scale-95"
 						onClick={onBuyBottle}
 					>
 						整瓶购买
@@ -290,7 +290,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				{/* 查看上一页按钮 */}
 				{onBack && (
 					<Button
-						className="px-8 py-3 mt-2 bg-gray-100 text-gray-600 rounded-none font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-200 active:scale-95"
+						className="w-64 py-3 mt-2 bg-gray-100 text-gray-600 rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-200 active:scale-95"
 						onClick={onBack}
 					>
 						查看上一页

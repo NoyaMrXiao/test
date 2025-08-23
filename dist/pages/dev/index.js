@@ -10,18 +10,22 @@
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ Dev; }
 /* harmony export */ });
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/typeof.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/toConsumableArray.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components */ "./src/pages/dev/components/index.ts");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _usehooks_useScan__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/usehooks/useScan */ "./src/usehooks/useScan.ts");
+/* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
+
+
 
 
 
@@ -36,30 +40,72 @@
 // 测试数据接口
 
 function Dev() {
+  var _useScan = (0,_usehooks_useScan__WEBPACK_IMPORTED_MODULE_3__.useScan)(),
+    isScan = _useScan.isScan;
+  console.log('isScan', isScan);
+
   // 状态管理
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('test-chapters'),
-    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('scan-loading'),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState, 2),
     currentStep = _useState2[0],
     setCurrentStep = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState3, 2),
     testData = _useState4[0],
     setTestData = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState5, 2),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState5, 2),
     customName = _useState6[0],
     setCustomName = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(Date.now()),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState7, 2),
+    stepStartTime = _useState8[0],
+    setStepStartTime = _useState8[1];
 
   // 答题结果记录
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       answers: [],
       startTime: Date.now(),
       totalQuestions: 0,
       completedQuestions: 0
     }),
-    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState7, 2),
-    testResult = _useState8[0],
-    setTestResult = _useState8[1];
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState9, 2),
+    testResult = _useState0[0],
+    setTestResult = _useState0[1];
+
+  // 记录扫码进入事件
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (isScan) {
+      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('扫码进入测试页面', {
+        pagePath: '/pages/dev/index',
+        eventProperties: {
+          entry_method: 'scan',
+          scan_time: new Date().toISOString()
+        }
+      });
+    }
+  }, [isScan]);
+
+  // 记录页面离开事件
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    return function () {
+      // 页面卸载时记录
+      if (testResult.completedQuestions > 0) {
+        var totalDuration = Date.now() - testResult.startTime;
+        (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('离开测试页面', {
+          pagePath: '/pages/dev/index',
+          eventProperties: {
+            page_duration_ms: totalDuration,
+            page_duration_seconds: Math.round(totalDuration / 1000),
+            test_progress: testResult.completedQuestions,
+            total_questions: testResult.totalQuestions,
+            completion_rate: (testResult.completedQuestions / testResult.totalQuestions * 100).toFixed(1) + '%',
+            leave_time: new Date().toISOString()
+          }
+        });
+      }
+    };
+  }, [testResult]);
 
   // 记录单个答案
   var recordAnswer = function recordAnswer(questionId, question, answer, selectedOption) {
@@ -71,47 +117,120 @@ function Dev() {
       timestamp: Date.now()
     };
     setTestResult(function (prev) {
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, prev), {}, {
-        answers: [].concat((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(prev.answers), [newAnswer]),
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, prev), {}, {
+        answers: [].concat((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_toConsumableArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(prev.answers), [newAnswer]),
         completedQuestions: prev.completedQuestions + 1
       });
+    });
+
+    // 记录答题日志
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('答题记录', {
+      pagePath: '/pages/dev/index',
+      elementId: "question_".concat(questionId),
+      eventProperties: {
+        question_id: questionId,
+        question_text: question,
+        selected_answer: answer,
+        selected_option: selectedOption,
+        answer_timestamp: new Date().toISOString(),
+        question_number: testResult.completedQuestions + 1,
+        total_questions: testResult.totalQuestions,
+        completion_rate: ((testResult.completedQuestions + 1) / testResult.totalQuestions * 100).toFixed(1) + '%'
+      }
     });
     console.log('记录答案:', newAnswer);
   };
 
   // 开始测试
   var startTest = function startTest(totalQuestions) {
+    var startTime = Date.now();
     setTestResult(function (prev) {
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, prev), {}, {
-        startTime: Date.now(),
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, prev), {}, {
+        startTime: startTime,
         totalQuestions: totalQuestions,
         completedQuestions: 0,
         answers: []
       });
+    });
+
+    // 记录开始测试日志
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('开始测试', {
+      pagePath: '/pages/dev/index',
+      eventProperties: {
+        total_questions: totalQuestions,
+        test_start_time: new Date(startTime).toISOString(),
+        entry_method: isScan ? 'scan' : 'direct'
+      }
     });
     console.log('开始测试，总题数:', totalQuestions);
   };
 
   // 完成测试
   var completeTest = function completeTest() {
+    var endTime = Date.now();
+    var totalDuration = endTime - testResult.startTime;
     setTestResult(function (prev) {
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, prev), {}, {
-        endTime: Date.now()
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, prev), {}, {
+        endTime: endTime
       });
     });
-    console.log('测试完成，总用时:', Date.now() - testResult.startTime, 'ms');
+
+    // 记录完成测试日志
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('完成测试', {
+      pagePath: '/pages/dev/index',
+      eventProperties: {
+        total_duration_ms: totalDuration,
+        total_duration_seconds: Math.round(totalDuration / 1000),
+        total_questions: testResult.totalQuestions,
+        completed_questions: testResult.completedQuestions,
+        completion_rate: (testResult.completedQuestions / testResult.totalQuestions * 100).toFixed(1) + '%',
+        test_start_time: new Date(testResult.startTime).toISOString(),
+        test_end_time: new Date(endTime).toISOString(),
+        average_time_per_question: Math.round(totalDuration / testResult.completedQuestions)
+      }
+    });
+    console.log('测试完成，总用时:', totalDuration, 'ms');
   };
 
   // 记录用户姓名
   var recordUserName = function recordUserName(name) {
     setTestResult(function (prev) {
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, prev), {}, {
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_7__["default"])({}, prev), {}, {
         userName: name
       });
+    });
+
+    // 记录用户姓名日志
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('记录用户姓名', {
+      pagePath: '/pages/dev/index',
+      eventProperties: {
+        user_name: name,
+        name_length: name.length,
+        record_time: new Date().toISOString(),
+        test_progress: testResult.completedQuestions > 0 ? 'completed' : 'not_started'
+      }
     });
     console.log('记录用户姓名:', name);
   };
   var handleStepChange = function handleStepChange(step, data) {
+    // 记录步骤切换日志
+    var previousStep = currentStep;
+    var stepDuration = Date.now() - stepStartTime;
+    if (previousStep !== 'scan-loading') {
+      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('测试步骤切换', {
+        pagePath: '/pages/dev/index',
+        eventProperties: {
+          from_step: previousStep,
+          to_step: step,
+          step_duration_ms: stepDuration,
+          step_start_time: new Date(stepStartTime).toISOString(),
+          step_end_time: new Date().toISOString()
+        }
+      });
+    }
+
+    // 重置步骤开始时间
+    setStepStartTime(Date.now());
     setCurrentStep(step);
     if (data) {
       if (step === 'test-chapters') {
@@ -134,7 +253,7 @@ function Dev() {
         console.log('🔍 当前testData状态:', testData);
       } else if (step === 'result-display') {
         // 处理API返回的结果数据
-        if (data && (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_7__["default"])(data) === 'object') {
+        if (data && (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_typeof_js__WEBPACK_IMPORTED_MODULE_9__["default"])(data) === 'object') {
           // 确保数据格式正确
           completeTest();
 
@@ -159,19 +278,19 @@ function Dev() {
   var renderCurrentStep = function renderCurrentStep() {
     switch (currentStep) {
       case 'scan-loading':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ScanLoading, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ScanLoading, {
           onComplete: function onComplete() {
             return handleStepChange('test-entry');
           }
         });
       case 'test-entry':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.TestEntry, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.TestEntry, {
           onStart: function onStart() {
             return handleStepChange('test-chapters');
           }
         });
       case 'test-chapters':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.TestChapters, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.TestChapters, {
           testData: testData,
           onComplete: function onComplete(data) {
             return handleStepChange('custom-name', data);
@@ -179,17 +298,12 @@ function Dev() {
           onAnswerRecord: recordAnswer
         });
       case 'result-loading':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ResultLoading, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ResultLoading, {
           testData: testData,
-          userName: customName,
-          onComplete: function onComplete(data) {
-            // 直接处理结果数据，不再跳转到result-display步骤
-            console.log('🎯 ResultLoading完成，准备跳转到配方详情页面');
-            handleStepChange('result-display', data);
-          }
+          userName: customName
         });
       case 'custom-name':
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.CustomName, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.CustomName, {
           testData: testData,
           onComplete: function onComplete(data) {
             // 处理返回的数据结构
@@ -224,14 +338,14 @@ function Dev() {
           }
         });
       default:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ScanLoading, {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_1__.ScanLoading, {
           onComplete: function onComplete() {
             return handleStepChange('test-entry');
           }
         });
     }
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_10__.View, {
     className: "dev-page min-h-screen relative bg-white",
     children: renderCurrentStep()
   });
@@ -258,6 +372,51 @@ var inst = Page((0,_tarojs_runtime__WEBPACK_IMPORTED_MODULE_0__.createPageConfig
 
 /* unused harmony default export */ var __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_pages_dev_index_index_tsx__WEBPACK_IMPORTED_MODULE_1__["default"]);
 
+
+/***/ }),
+
+/***/ "./src/usehooks/useScan.ts":
+/*!*********************************!*\
+  !*** ./src/usehooks/useScan.ts ***!
+  \*********************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "useScan": function() { return /* binding */ useScan; }
+/* harmony export */ });
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
+
+
+
+
+var useScan = function useScan() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
+    isScan = _useState2[0],
+    setIsScan = _useState2[1];
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLoad)(function (options) {
+    console.log('current', options);
+    if (options.q) {
+      var decodedUrl = decodeURIComponent(options.q);
+      console.log('二维码链接：', decodedUrl);
+      // 进一步解析 decodedUrl 获取所需的参数
+      // 参数存在?id=6,那就获取6
+      var id = decodedUrl.split('?id=')[1];
+      console.log('id', id);
+      // 追踪日志，从二维码进入
+      (0,_actions_device__WEBPACK_IMPORTED_MODULE_1__.setCache)('deviceId', id);
+      setIsScan(true);
+    }
+  });
+  return {
+    isScan: isScan
+  };
+};
 
 /***/ })
 

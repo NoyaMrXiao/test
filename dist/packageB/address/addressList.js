@@ -1,4 +1,4 @@
-"use strict";
+"use strict";require("../sub-vendors.js");
 (wx["webpackJsonp"] = wx["webpackJsonp"] || []).push([["packageB/address/addressList"],{
 
 /***/ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageB/address/addressList!./src/packageB/address/addressList.tsx":
@@ -57,13 +57,21 @@ function AddressList() {
       refresh();
     };
 
+    // 监听地址删除事件
+    var handleAddressDeleted = function handleAddressDeleted() {
+      // 重新获取地址列表
+      refresh();
+    };
+
     // 添加事件监听
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.on('addressAdded', handleAddressAdded);
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.on('addressEdited', handleAddressEdited);
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.on('addressDeleted', handleAddressDeleted);
     return function () {
       // 清理事件监听
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.off('addressAdded', handleAddressAdded);
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.off('addressEdited', handleAddressEdited);
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.off('addressDeleted', handleAddressDeleted);
     };
   }, [refresh]);
 

@@ -1,19 +1,14 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
-    'pages/onboarding/index',
-    'pages/login/index',
     'pages/my-formulas/index',
-    'pages/others/privacy-policy',
-    'pages/others/user-agreement',
-    'pages/others/service-terms',
-    'pages/others/test',
     'pages/dev/index',
   ],
   subPackages: [
     {
       root: 'packageA',
       pages: [
+        'login/index',
         'spray/index',
         'recommend/index',
         'spray/spray-success',
@@ -23,8 +18,7 @@ export default defineAppConfig({
         'my-orders/order-detail',
         'my/index',
         'my/edit',
-        'order-confirm/index',
-        'test-questions/test'
+        'order-confirm/index'
       ]
     },
     {
@@ -36,7 +30,11 @@ export default defineAppConfig({
         'address/addAddress',
         'address/editAddress',
         'buyPerfume/confimeOrder',
-        'buyPerfume/payFailed'
+        'buyPerfume/payFailed',
+        'others/privacy-policy',
+        'others/user-agreement',
+        'others/service-terms',
+        'others/test',
       ]
     }
   ],

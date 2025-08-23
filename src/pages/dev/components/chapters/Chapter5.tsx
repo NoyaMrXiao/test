@@ -79,20 +79,15 @@ const AudioWaveform = ({ isPlaying, onClick }: { isPlaying: boolean; onClick: ()
 // 选项卡片组件
 const OptionCard = ({ 
 	option, 
-	index, 
 	isSelected, 
 	isSubmitting, 
-	onClick,
-	showAnimation,
-	animationDelay
+	onClick
 }: {
 	option: { text: string; image: string }
 	index: number
 	isSelected: boolean
 	isSubmitting: boolean
 	onClick: () => void
-	showAnimation: boolean
-	animationDelay: number
 }) => {
 	return (
 		<View
@@ -101,12 +96,6 @@ const OptionCard = ({
 					? 'ring-4 ring-purple-500 ring-opacity-80 shadow-xl scale-110'
 					: 'ring-2 ring-gray-200 hover:ring-purple-300 hover:shadow-lg hover:scale-105'
 			} ${isSubmitting && !isSelected ? 'opacity-40 scale-95' : ''}`}
-			style={{
-				opacity: showAnimation ? 1 : 0,
-				transform: showAnimation ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.8)',
-				transitionDelay: `${animationDelay}ms`,
-				transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
-			}}
 			onClick={onClick}
 		>
 			{/* 背景图片 */}
@@ -134,8 +123,6 @@ const OptionCard = ({
 					{option.text}
 				</Text>
 			</View>
-			
-
 			
 			{/* 选中时的光晕效果 */}
 			{isSelected && (
@@ -169,108 +156,107 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 	const [isPlaying, setIsPlaying] = useState(false)
 	const audioContextRef = useRef<Taro.InnerAudioContext | null>(null)
 	const [isSubmitting, setIsSubmitting] = useState(false)
-	const [showHeader, setShowHeader] = useState(false)
-	const [showTitle, setShowTitle] = useState(false)
-	const [showOptions, setShowOptions] = useState(false)
 
 	// 初始化音频上下文并自动播放
 	useEffect(() => {
-		// 优化的页面加载动画序列
-		const headerTimer = setTimeout(() => {
-			setShowHeader(true)
-		}, 200)
-		
-		const titleTimer = setTimeout(() => {
-			setShowTitle(true)
-		}, 600)
-		
-		const optionsTimer = setTimeout(() => {
-			setShowOptions(true)
-		}, 1000)
-
-		let audio: Taro.InnerAudioContext | null = null
-		
-		try {
-			// 使用Taro的音频API
-			audio = Taro.createInnerAudioContext()
+		// 延迟初始化音频，避免页面加载时的卡顿
+		const audioInitTimer = setTimeout(() => {
+			let audio: Taro.InnerAudioContext | null = null
 			
-			// 确保使用HTTPS协议
-			const audioUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/audio/%E4%B9%85%E7%9F%B3%E8%AD%B2%20-%20Summer.mp3'
-			audio.src = audioUrl
-			audio.loop = true
-			audio.volume = 0.7
-			
-			// 添加加载状态监听
-			audio.onCanplay(() => {
-				console.log('音频加载完成，开始播放')
-				// 自动播放音乐
-				try {
-					audio?.play()
-					setIsPlaying(true)
-				} catch (error) {
-					console.error('音频播放失败:', error)
-				}
-			})
-			
-			audio.onPlay(() => {
-				console.log('音频开始播放')
-				setIsPlaying(true)
-			})
-			
-			audio.onPause(() => {
-				console.log('音频暂停')
-				setIsPlaying(false)
-			})
-			
-			audio.onStop(() => {
-				console.log('音频停止')
-				setIsPlaying(false)
-			})
-			
-			audio.onError((res) => {
-				console.error('音频播放错误:', res)
-				console.error('错误详情:', res.errMsg)
-				setIsPlaying(false)
+			try {
+				// 使用Taro的音频API
+				audio = Taro.createInnerAudioContext()
 				
-				// 尝试使用备用音频源
-				if (res.errMsg && res.errMsg.includes('404')) {
-					console.log('尝试使用备用音频源...')
-					// 这里可以添加备用音频URL
-				}
-			})
-			
-			// 添加加载进度监听
-			audio.onWaiting(() => {
-				console.log('音频加载中...')
-			})
-			
-			audioContextRef.current = audio
-		} catch (error) {
-			console.error('音频初始化失败:', error)
-			setIsPlaying(false)
-		}
+				// 确保使用HTTPS协议
+				const audioUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/audio/%E4%B9%85%E7%9F%B3%E8%AD%B2%20-%20Summer.mp3'
+				audio.src = audioUrl
+				audio.loop = true
+				audio.volume = 0.7
+				
+				// 添加加载状态监听
+				audio.onCanplay(() => {
+					console.log('音频加载完成，开始播放')
+					// 延迟播放，确保页面完全加载
+					setTimeout(() => {
+						try {
+							audio?.play()
+							setIsPlaying(true)
+						} catch (error) {
+							console.error('音频播放失败:', error)
+						}
+					}, 500)
+				})
+				
+				audio.onPlay(() => {
+					console.log('音频开始播放')
+					setIsPlaying(true)
+				})
+				
+				audio.onPause(() => {
+					console.log('音频暂停')
+					setIsPlaying(false)
+				})
+				
+				audio.onStop(() => {
+					console.log('音频停止')
+					setIsPlaying(false)
+				})
+				
+				audio.onError((res) => {
+					console.error('音频播放错误:', res)
+					console.error('错误详情:', res.errMsg)
+					setIsPlaying(false)
+					
+					// 尝试使用备用音频源
+					if (res.errMsg && res.errMsg.includes('404')) {
+						console.log('尝试使用备用音频源...')
+						// 这里可以添加备用音频URL
+					}
+				})
+				
+				// 添加加载进度监听
+				audio.onWaiting(() => {
+					console.log('音频加载中...')
+				})
+				
+				audioContextRef.current = audio
+			} catch (error) {
+				console.error('音频初始化失败:', error)
+				setIsPlaying(false)
+			}
+		}, 1000) // 延迟1秒初始化音频
 		
 		// 清理函数
 		return () => {
-			clearTimeout(headerTimer)
-			clearTimeout(titleTimer)
-			clearTimeout(optionsTimer)
+			clearTimeout(audioInitTimer)
 			try {
 				// 更安全的音频销毁检查
+				const audio = audioContextRef.current
 				if (audio && 
 					typeof audio === 'object' && 
-					audio !== null) {
+					audio !== null &&
+					audioContextRef.current === audio) { // 确保引用仍然有效
 					// 先暂停音频
 					if (typeof audio.pause === 'function') {
-						audio.pause()
+						try {
+							audio.pause()
+						} catch (pauseError) {
+							console.log('音频暂停失败:', pauseError)
+						}
 					}
 					// 然后销毁
 					if (typeof audio.destroy === 'function') {
-						audio.destroy()
+						try {
+							audio.destroy()
+						} catch (destroyError) {
+							console.log('音频销毁失败:', destroyError)
+						}
 					}
+					// 清空引用
+					audioContextRef.current = null
 				}
 			} catch (error) {
-				console.error('音频销毁失败:', error)
+				console.log('音频销毁失败:', error)
 			}
 		}
 	}, [])
@@ -345,20 +331,29 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 				const audio = audioContextRef.current
 				if (audio && 
 					typeof audio === 'object' && 
-					audio !== null) {
+					audio !== null &&
+					audioContextRef.current === audio) { // 确保引用仍然有效
 					// 先暂停音频
 					if (typeof audio.pause === 'function') {
-						audio.pause()
+						try {
+							audio.pause()
+						} catch (pauseError) {
+							console.log('音频暂停失败:', pauseError)
+						}
 					}
 					// 然后销毁
 					if (typeof audio.destroy === 'function') {
-						audio.destroy()
+						try {
+							audio.destroy()
+						} catch (destroyError) {
+							console.log('音频销毁失败:', destroyError)
+						}
 					}
 					// 清空引用
 					audioContextRef.current = null
 				}
 			} catch (error) {
-				console.error('音频上下文销毁失败:', error)
+				console.log('音频上下文清理失败:', error)
 			}
 		}
 	}, [])
@@ -370,14 +365,7 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 				{/* 头部区域 */}
 				<View className="space-y-8 flex flex-col items-center relative">
 					{/* 指示器和音乐控制按钮行 */}
-					<View 
-						className="w-full flex justify-between items-center"
-						style={{
-							opacity: showHeader ? 1 : 0,
-							transform: showHeader ? 'translateY(0)' : 'translateY(-20px)',
-							transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
-						}}
-					>
+					<View className="w-full flex justify-between items-center">
 						<Text className="text-center text-sm font-medium text-black">
 							5/5
 						</Text>
@@ -389,15 +377,7 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 					</View>
 					
 					{/* 标题区域 */}
-					<View 
-						className="text-center space-y-4"
-						style={{
-							opacity: showTitle ? 1 : 0,
-							transform: showTitle ? 'translateY(0)' : 'translateY(-20px)',
-							transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
-							transitionDelay: '200ms'
-						}}
-					>
+					<View className="text-center space-y-4">
 						<Text className="text-3xl font-bold text-gray-800 leading-relaxed">
 							{question.title}
 						</Text>
@@ -414,8 +394,6 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 							isSelected={selectedAnswer === 0}
 							isSubmitting={isSubmitting}
 							onClick={() => handleAnswer(0)}
-							showAnimation={showOptions}
-							animationDelay={0}
 						/>
 					</View>
 
@@ -427,8 +405,6 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 							isSelected={selectedAnswer === 1}
 							isSubmitting={isSubmitting}
 							onClick={() => handleAnswer(1)}
-							showAnimation={showOptions}
-							animationDelay={100}
 						/>
 
 						<OptionCard
@@ -437,8 +413,6 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 							isSelected={selectedAnswer === 2}
 							isSubmitting={isSubmitting}
 							onClick={() => handleAnswer(2)}
-							showAnimation={showOptions}
-							animationDelay={200}
 						/>
 					</View>
 				</View>

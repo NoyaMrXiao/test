@@ -6,11 +6,12 @@ import { checkRight } from '../../assets'
 import { usePageData } from '@/usehooks'
 import { routes } from '@/data/route'
 import { RequestMethod } from '@/types'
-import { defaultUserInfo, settingItems } from '@/data/myPageData'
+import { settingItems } from '@/data/myPageData'
 import { OrderStatsInfo } from '@/types'
+import { useUserInfo } from '@/usehooks/useUser'
 
 export default function My() {
-  const { data: orderStats} = usePageData<OrderStatsInfo>({
+  const { data: orderStats } = usePageData<OrderStatsInfo>({
     url: routes.launched.ordersStats.path,
     method: routes.launched.ordersStats.method as RequestMethod,
     pageName: 'my'
@@ -18,7 +19,9 @@ export default function My() {
 
   console.log('orderStats', orderStats)
 
-
+  // 使用本地存储的用户数据
+  const { user } = useUserInfo()
+  
 
   // 跳转到订单页面
   const handleOrderNavigation = () => {
@@ -52,11 +55,18 @@ export default function My() {
 
           {/* 用户个人信息卡片 */}
           <UserProfileCard
-            userInfo={defaultUserInfo}
+            userInfo={
+              {
+                name: user?.name || '',
+                status: '今日已使用香氛 ✅',
+                avatarUrl: user?.avatar || '',
+                level: user?.level || 1
+              }
+            }
           />
 
           {/* 订单统计卡片 */}
-          <OrderSummaryCard 
+          <OrderSummaryCard
             orderStats={orderStats}
             onViewAll={handleOrderNavigation}
             onOrderClick={handleOrderStatusNavigation}
@@ -64,27 +74,46 @@ export default function My() {
 
           {/* 服务与设置 */}
           <View className="bg-bg-secondary rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <View className="px-4 py-3 border-b border-gray-100">
+              <Text className="text-gray-600 text-sm font-medium">服务与设置</Text>
+            </View>
             {settingItems.map((item, index) => (
-              item.openType === 'contact' ? (
-                // 联系客服使用 Button 组件
-                <Button
-                  openType="contact"
-                  key={item.id}
-                  className={`flex items-center justify-between w-full px-0 py-0 bg-transparent border-none text-left ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''
-                    }`}
-                  hoverClass="none"
-                  style={{
-                    backgroundColor: 'transparent',
-                    border: 'none',
-                    borderRadius: '0',
-                    fontSize: 'inherit',
-                    lineHeight: 'inherit',
-                    padding: '0'
-                  }}
-                >
-                  <View className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors">
+              <View
+                key={item.id}
+                className={`relative ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''}`}
+              >
+                {item.openType === 'contact' ? (
+                  // 联系客服使用 Button 组件
+                  <Button
+                    openType="contact"
+                    className="flex items-center justify-between w-full px-0 py-0 bg-transparent border-none text-left"
+                    hoverClass="none"
+                  >
+                    <View className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200">
+                      <View className="flex items-center gap-3">
+                        <View className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-sm">
+                          <Image src={item.icon} className="w-5 h-5" />
+                        </View>
+                        <View className="flex-1">
+                          <Text className="text-gray-900 text-base font-medium">{item.title}</Text>
+                          {item.description && (
+                            <Text className="text-gray-500 text-sm mt-1">{item.description}</Text>
+                          )}
+                        </View>
+                      </View>
+                      <View className="w-6 h-6 flex items-center justify-center">
+                        <Image src={checkRight} className="w-4 h-4 opacity-60" />
+                      </View>
+                    </View>
+                  </Button>
+                ) : (
+                  // 其他项目使用 View 组件
+                  <View
+                    className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                    onClick={() => { }}
+                  >
                     <View className="flex items-center gap-3">
-                      <View className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+                      <View className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-sm">
                         <Image src={item.icon} className="w-5 h-5" />
                       </View>
                       <View className="flex-1">
@@ -98,31 +127,8 @@ export default function My() {
                       <Image src={checkRight} className="w-4 h-4 opacity-60" />
                     </View>
                   </View>
-                </Button>
-              ) : (
-                // 其他项目使用 View 组件
-                <View
-                  key={item.id}
-                  className={`flex items-center justify-between px-4 py-4 active:bg-gray-50 transition-colors cursor-pointer ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''
-                    }`}
-                  onClick={() => { }}
-                >
-                  <View className="flex items-center gap-3">
-                    <View className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-                      <Image src={item.icon} className="w-5 h-5" />
-                    </View>
-                    <View className="flex-1">
-                      <Text className="text-gray-900 text-base font-medium">{item.title}</Text>
-                      {item.description && (
-                        <Text className="text-gray-500 text-sm mt-1">{item.description}</Text>
-                      )}
-                    </View>
-                  </View>
-                  <View className="w-6 h-6 flex items-center justify-center">
-                    <Image src={checkRight} className="w-4 h-4 opacity-60" />
-                  </View>
-                </View>
-              )
+                )}
+              </View>
             ))}
           </View>
 

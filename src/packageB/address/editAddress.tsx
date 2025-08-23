@@ -1,18 +1,19 @@
 import { View, Text, Input, Switch, ScrollView, Picker } from "@tarojs/components"
-import { AppContainer } from "@/components/layout"
+import { AppContainer, TabContain } from "@/components/layout"
 import { useEffect, useState } from "react"
 import { request } from "@/actions/api"
 import { routes } from "@/data/route"
-import Taro from "@tarojs/taro"
+import Taro, { useRouter } from "@tarojs/taro"
 import { Button } from "@/components"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { areaData } from "@/data/areaData"
 
 export default function EditAddress() {
+    const router = useRouter()
     const [formData, setFormData] = useState<UserAddressInfo>({
         id: '',
         userId: '',
-        receiverName: '',  
+        receiverName: '',
         receiverPhone: '',
         province: '',
         city: '',
@@ -30,9 +31,9 @@ export default function EditAddress() {
 
     useEffect(() => {
         // 获取地址ID
-        const params = Taro.getCurrentInstance()?.router?.params
-        if (params?.addressId) {
-            fetchAddressDetail(params.addressId)
+        const addressId = router.params?.id || router.params?.addressId
+        if (addressId) {
+            fetchAddressDetail(addressId)
         } else {
             Taro.showToast({
                 title: '地址ID不存在',
@@ -42,32 +43,32 @@ export default function EditAddress() {
                 Taro.navigateBack()
             }, 1500)
         }
-    }, [])
+    }, [router.params])
 
     // 构建多级选择器的数据结构
     const getMultiSelectorData = () => {
         const provinces = areaData.map(item => item.value)
         const cities = areaData[selectedAreaIndex[0]]?.children?.map(item => item.value) || []
         const districts = areaData[selectedAreaIndex[0]]?.children?.[selectedAreaIndex[1]]?.children || []
-        
+
         return [provinces, cities, districts]
     }
 
     // 根据地址信息设置选择器索引
     const setAreaIndexByAddress = (province: string, city: string, district: string) => {
         console.log('查找地区索引:', province, city, district)
-        
+
         const provinceIndex = areaData.findIndex(item => item.value === province)
         console.log('省份索引:', provinceIndex)
-        
+
         if (provinceIndex !== -1) {
             const cityIndex = areaData[provinceIndex].children?.findIndex(item => item.value === city) || 0
             console.log('城市索引:', cityIndex)
-            
+
             // 修复district查找逻辑 - district是字符串数组中的元素
             const districtIndex = areaData[provinceIndex].children?.[cityIndex]?.children?.findIndex(item => item === district) || 0
             console.log('区县索引:', districtIndex)
-            
+
             const newIndex = [provinceIndex, cityIndex, districtIndex]
             console.log('设置选择器索引:', newIndex)
             setSelectedAreaIndex(newIndex)
@@ -79,7 +80,7 @@ export default function EditAddress() {
         setLoading(true)
         try {
             Taro.showLoading({ title: '加载中...' })
-            
+
             const res = await request<UserAddressInfo>({
                 url: routes.launched.getAddressDetail.path.replace(':id', id),
                 isAuthRequired: true,
@@ -91,7 +92,7 @@ export default function EditAddress() {
             if (res) {
                 const address = res
                 console.log('获取到的地址信息:', address)
-                
+
                 setFormData({
                     id: address.id,
                     userId: address.userId,
@@ -202,7 +203,7 @@ export default function EditAddress() {
         setLoading(true)
         try {
             Taro.showLoading({ title: '保存中...' })
-            
+
             // 构建更新数据，只包含需要更新的字段
             const updateData = {
                 receiverName: formData.receiverName,
@@ -232,10 +233,10 @@ export default function EditAddress() {
                     title: '编辑成功',
                     icon: 'success',
                 })
-                
-                // 触发地址编辑事件
-                Taro.eventCenter.trigger('addressEdited')
-                
+
+                // 触发地址编辑事件，传递更新后的地址信息
+                Taro.eventCenter.trigger('addressEdited', res)
+
                 setTimeout(() => {
                     Taro.navigateBack()
                 }, 1500)
@@ -246,6 +247,58 @@ export default function EditAddress() {
             console.error('编辑地址失败:', error)
             Taro.showToast({
                 title: error instanceof Error ? error.message : '编辑失败',
+                icon: 'none',
+            })
+        } finally {
+            setLoading(false)
+            Taro.hideLoading()
+        }
+    }
+
+    // 删除地址
+    const handleDelete = async () => {
+        // 显示确认删除对话框
+        const result = await Taro.showModal({
+            title: '确认删除',
+            content: '确定要删除这个地址吗？删除后无法恢复。',
+            confirmText: '删除',
+            confirmColor: '#EF4444',
+            cancelText: '取消'
+        })
+
+        if (!result.confirm) return
+
+        setLoading(true)
+        try {
+            Taro.showLoading({ title: '删除中...' })
+
+            const res = await request<boolean>({
+                url: routes.launched.deleteAddress.path.replace(':id', formData.id),
+                isAuthRequired: true,
+                options: {
+                    method: routes.launched.deleteAddress.method as RequestMethod,
+                }
+            })
+
+            if (res) {
+                Taro.showToast({
+                    title: '删除成功',
+                    icon: 'success',
+                })
+
+                // 触发地址删除事件
+                Taro.eventCenter.trigger('addressDeleted', formData.id)
+
+                setTimeout(() => {
+                    Taro.navigateBack()
+                }, 1500)
+            } else {
+                throw new Error('删除失败')
+            }
+        } catch (error) {
+            console.error('删除地址失败:', error)
+            Taro.showToast({
+                title: error instanceof Error ? error.message : '删除失败',
                 icon: 'none',
             })
         } finally {
@@ -266,13 +319,13 @@ export default function EditAddress() {
     const handleAreaChange = (e: any) => {
         const value = e.detail.value
         setSelectedAreaIndex(value)
-        
+
         const province = areaData[value[0]]?.value || ''
         const city = areaData[value[0]]?.children?.[value[1]]?.value || ''
         const district = areaData[value[0]]?.children?.[value[1]]?.children?.[value[2]] || ''
-        
+
         console.log('选择器改变:', { province, city, district })
-        
+
         updateFormData('province', province)
         updateFormData('city', city)
         updateFormData('district', district)
@@ -283,7 +336,7 @@ export default function EditAddress() {
         const { column, value } = e.detail
         const newIndex = [...selectedAreaIndex]
         newIndex[column] = value
-        
+
         // 如果改变的是省份或城市，重置后面的选择
         if (column === 0) {
             newIndex[1] = 0
@@ -291,7 +344,7 @@ export default function EditAddress() {
         } else if (column === 1) {
             newIndex[2] = 0
         }
-        
+
         setSelectedAreaIndex(newIndex)
     }
 
@@ -335,7 +388,7 @@ export default function EditAddress() {
         >
             <ScrollView scrollY className="h-full pb-24">
                 <View className="px-4 py-4">
-                    
+
                     {/* 表单区域 */}
                     <View className="bg-white rounded-xl shadow-sm border border-gray-50 overflow-hidden">
                         {/* 收货人信息 */}
@@ -435,20 +488,46 @@ export default function EditAddress() {
                             </Text>
                         </View>
                     </View>
+
+                    {/* 删除提示 */}
+                    <View className="mt-3 p-3 bg-red-50 rounded-lg">
+                        <View className="flex items-start gap-2">
+                            <Text className="text-red-500 text-sm">⚠️</Text>
+                            <Text className="text-red-700 text-xs leading-relaxed">
+                                删除地址后将无法恢复，请谨慎操作
+                            </Text>
+                        </View>
+                    </View>
                 </View>
             </ScrollView>
 
-            {/* 底部保存按钮 */}
+            {/* 底部按钮区域 */}
             <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100">
-                <Button
-                    variant="primary"
-                    size="lg"
-                    className="w-full"
-                    onClick={handleSubmit}
-                    disabled={loading}
-                >
-                    {loading ? '保存中...' : '保存地址'}
-                </Button>
+                <TabContain>
+                    <View className="flex gap-3">
+                        {/* 删除按钮 */}
+                        <Button
+                            variant="secondary"
+                            size="lg"
+                            className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+                            onClick={handleDelete}
+                            disabled={loading}
+                        >
+                            删除地址
+                        </Button>
+
+                        {/* 保存按钮 */}
+                        <Button
+                            variant="primary"
+                            size="lg"
+                            className="flex-1"
+                            onClick={handleSubmit}
+                            disabled={loading}
+                        >
+                            {loading ? '保存中...' : '保存地址'}
+                        </Button>
+                    </View>
+                </TabContain>
             </View>
         </AppContainer>
     )

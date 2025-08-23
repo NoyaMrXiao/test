@@ -1,64 +1,121 @@
-import { View, Text, Image } from "@tarojs/components";
+import { View, Text } from "@tarojs/components";
 import { useEffect } from "react";
-import Taro from "@tarojs/taro";
+import Taro, { useRouter } from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { Button } from "@/components";
+import { request } from "@/actions/api";
+import { routes } from "@/data/route";
+import { RequestMethod } from "@/types";
+
+// 订单信息接口
+interface OrderInfo {
+    recipeId: string
+    type: string
+    perfumeName: string
+    price: number
+    imageUrl: string
+    description: string
+    quantity: number
+    volume: string
+    sizeId: string
+    sizeType: string
+    blessing?: string
+}
 
 export default function PayFailedPage() {
-    const status = Taro.getCurrentInstance()?.router?.params?.status;
-    const orderNumber = Taro.getCurrentInstance()?.router?.params?.orderNumber;
-    const errorMsg = Taro.getCurrentInstance()?.router?.params?.errorMsg || '支付失败';
+    const router = useRouter()
+    const orderNumber = router.params?.orderNumber;
+    const errorMsg = router.params?.errorMsg || '支付失败';
 
-    // 页面加载时保存订单信息，用于重新下单
+    // 页面加载时的基本处理
     useEffect(() => {
-        // 如果当前页面有订单信息，保存到本地存储
-        const currentOrderInfo = Taro.getStorageSync('currentOrderInfo');
-        if (currentOrderInfo) {
-            // 保存失败订单信息，用于重新下单
-            Taro.setStorageSync('failedOrderInfo', {
-                ...currentOrderInfo,
-                orderNumber: orderNumber,
-                errorMsg: errorMsg,
-                failedTime: new Date().toISOString()
-            });
+        // 记录支付失败信息，用于日志或分析
+        if (orderNumber) {
+            console.log('支付失败:', { orderNumber, errorMsg });
         }
     }, [orderNumber, errorMsg]);
 
-    // 重新下单
-    const handleRetryOrder = () => {
-        // 获取失败订单信息
-        const failedOrderInfo = Taro.getStorageSync('failedOrderInfo');
-        
-        if (failedOrderInfo) {
-            // 恢复订单信息到当前订单
-            Taro.setStorageSync('currentOrderInfo', {
-                recipeId: failedOrderInfo.recipeId,
-                perfumeName: failedOrderInfo.perfumeName,
-                price: failedOrderInfo.price,
-                imageUrl: failedOrderInfo.imageUrl,
-                description: failedOrderInfo.description,
-                quantity: failedOrderInfo.quantity,
-                volume: failedOrderInfo.volume,
-                sizeId: failedOrderInfo.sizeId,
-                sizeType: failedOrderInfo.sizeType
-            });
-            
-            // 清除失败订单信息
-            Taro.removeStorageSync('failedOrderInfo');
-            
-            // 跳转到确认订单页面
-            Taro.navigateTo({
-                url: '/packageB/buyPerfume/confimeOrder'
-            });
-        } else {
-            // 如果没有失败订单信息，返回首页
+    // 重新支付
+    const handleRetryOrder = async () => {
+        if (!orderNumber) {
             Taro.showToast({
-                title: '订单信息已丢失',
+                title: '订单号不存在',
                 icon: 'none'
             });
-            Taro.switchTab({ 
-                url: '/pages/index/index' 
+            return;
+        }
+
+        try {
+            Taro.showLoading({ title: '获取订单信息中...' });
+            
+            // 调用接口获取订单基本信息
+            const orderInfo = await request<any>({
+                url: routes.launched.getOrderDetail.path.replace(':id', orderNumber),
+                isAuthRequired: true,
+                options: {
+                    method: routes.launched.getOrderDetail.method as RequestMethod,
+                }
             });
+
+            if (orderInfo) {
+                // 构建重新下单所需的订单信息
+                const retryOrderInfo = {
+                    recipeId: orderInfo.recipeId,
+                    type: orderInfo.type || 'PURCHASE_PERFUME',
+                    perfumeName: orderInfo.perfumeName,
+                    price: orderInfo.price,
+                    imageUrl: orderInfo.imageUrl,
+                    description: orderInfo.description,
+                    quantity: orderInfo.quantity || 1,
+                    volume: orderInfo.volume,
+                    sizeId: orderInfo.sizeId,
+                    sizeType: orderInfo.sizeType,
+                    blessing: orderInfo.blessing || ''
+                };
+
+                // 跳转到确认订单页面，通过URL参数传递订单信息
+                const encodedOrderInfo = encodeURIComponent(JSON.stringify(retryOrderInfo));
+                Taro.navigateTo({
+                    url: `/packageB/buyPerfume/confimeOrder?orderInfo=${encodedOrderInfo}`
+                });
+            } else {
+                throw new Error('获取订单信息失败');
+            }
+        } catch (error) {
+            console.error('获取订单信息失败:', error);
+            
+            // 显示错误提示，提供联系客服选项
+            Taro.showModal({
+                title: '获取订单信息失败',
+                content: '无法获取订单信息，建议联系客服处理或重新下单',
+                confirmText: '联系客服',
+                cancelText: '返回首页',
+                success: (res) => {
+                    if (res.confirm) {
+                        // 打开客服聊天
+                        Taro.openCustomerServiceChat({
+                            extInfo: { url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8' },
+                            corpId: 'ww2e4638e826d39495',
+                            success: function (res) {
+                                console.log('客服聊天打开成功:', res)
+                            },
+                            fail: function (err) {
+                                console.error('客服聊天打开失败:', err)
+                                Taro.showToast({
+                                    title: '客服暂时不可用',
+                                    icon: 'none'
+                                })
+                            }
+                        })
+                    } else {
+                        Taro.switchTab({ 
+                            url: '/pages/index/index' 
+                        });
+                    }
+                }
+            });
+        } finally {
+            Taro.hideLoading();
         }
     }
 
@@ -84,118 +141,124 @@ export default function PayFailedPage() {
                 title: "支付失败",
                 showBack: true
             }}
+            className="h-screen bg-gray-50"
         >
-            <View className="flex flex-col items-center justify-start py-8 px-6">
-                
-                {/* 支付失败图标和标题 */}
+            {/* 主要内容区域 */}
+            <View className="flex flex-col px-4 py-6">
+                {/* 失败状态区域 */}
                 <View className="flex flex-col items-center justify-center mb-8">
-                    <View className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                        <Text className="text-4xl">❌</Text>
+                    {/* 失败图标 - 紧凑设计 */}
+                    <View className="relative mb-6">
+                        <View className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100">
+                            <View className="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center">
+                                <Text className="text-xl text-red-600 font-light">✕</Text>
+                            </View>
+                        </View>
+                        {/* 微妙的装饰圆环 */}
+                        <View className="absolute inset-0 w-16 h-16 border border-red-100 rounded-full animate-pulse"></View>
                     </View>
-                    <Text className="text-2xl font-bold text-gray-900 mb-2">支付失败</Text>
-                    <Text className="text-gray-500 text-center leading-relaxed">
-                        {errorMsg}
-                    </Text>
-                </View>
 
-                {/* 订单信息 */}
-                {orderNumber && (
-                    <View className="bg-gray-50 rounded-2xl p-4 w-full mb-6">
-                        <View className="flex items-center justify-between mb-2">
-                            <Text className="text-sm text-gray-600">订单号</Text>
-                            <Text className="text-sm text-gray-900 font-medium">{orderNumber}</Text>
-                        </View>
-                        <Text className="text-xs text-gray-500">
-                            请记录此订单号，如有疑问请联系客服
-                        </Text>
-                    </View>
-                )}
-
-                {/* 失败原因分析 */}
-                <View className="bg-blue-50 rounded-2xl p-4 w-full mb-6">
-                    <View className="flex items-center mb-3">
-                        <Text className="text-lg font-semibold text-blue-700">💡 可能的原因</Text>
-                    </View>
-                    <View className="space-y-2">
-                        <View className="flex items-start gap-2">
-                            <Text className="text-blue-500 text-sm">•</Text>
-                            <Text className="text-sm text-blue-700">网络连接不稳定</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-blue-500 text-sm">•</Text>
-                            <Text className="text-sm text-blue-700">微信支付余额不足</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-blue-500 text-sm">•</Text>
-                            <Text className="text-sm text-blue-700">支付超时</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-blue-500 text-sm">•</Text>
-                            <Text className="text-sm text-blue-700">系统临时故障</Text>
-                        </View>
+                    {/* 标题文字 - 紧凑设计 */}
+                    <View className="text-center mb-1">
+                        <Text className="text-xl font-light text-gray-900 tracking-wide">支付失败</Text>
                     </View>
                 </View>
 
-                {/* 解决方案 */}
-                <View className="bg-green-50 rounded-2xl p-4 w-full mb-8">
-                    <View className="flex items-center mb-3">
-                        <Text className="text-lg font-semibold text-green-700">🔧 解决方案</Text>
+                {/* 信息卡片区域 */}
+                <View className="space-y-4 flex-1">
+                
+                    {/* 订单信息提示 */}
+                    {orderNumber && (
+                        <View className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+                            <View className="flex items-center justify-between mb-3">
+                                <Text className="text-base font-light text-gray-900 tracking-wide">订单信息</Text>
+                                <Text className="text-xs text-gray-400 font-light tracking-wider">#{orderNumber}</Text>
+                            </View>
+                            <Text className="text-xs text-gray-600 font-light leading-relaxed">
+                                您可以点击下方"重新支付"按钮，我们将为您重新获取订单信息并完成支付。
+                            </Text>
+                        </View>
+                    )}
+
+                    {/* 快速解决方案 - 紧凑提示设计 */}
+                    <View className="bg-red-50 rounded-xl p-4 border border-red-100">
+                        <View className="flex items-start">
+                            <View className="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center mr-2 mt-0.5">
+                                <Text className="text-xs text-red-600">💡</Text>
+                            </View>
+                            <View className="flex-1">
+                                <Text className="text-xs font-light text-red-900 mb-1 block">快速解决</Text>
+                                <Text className="text-xs text-red-700 font-light leading-relaxed tracking-wide">
+                                    网络问题或余额不足是常见原因，建议检查网络连接和微信支付余额后重新尝试。
+                                </Text>
+                            </View>
+                        </View>
                     </View>
-                    <View className="space-y-2">
-                        <View className="flex items-start gap-2">
-                            <Text className="text-green-500 text-sm">•</Text>
-                            <Text className="text-sm text-green-700">检查网络连接</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-green-500 text-sm">•</Text>
-                            <Text className="text-sm text-green-700">确认微信支付余额充足</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-green-500 text-sm">•</Text>
-                            <Text className="text-sm text-green-700">重新尝试支付</Text>
-                        </View>
-                        <View className="flex items-start gap-2">
-                            <Text className="text-green-500 text-sm">•</Text>
-                            <Text className="text-sm text-green-700">联系客服获取帮助</Text>
+
+                    {/* 客服联系 - 紧凑设计 */}
+                    <View className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+                        <View className="flex items-center justify-between">
+                            <View className="flex items-center flex-1">
+                                <View className="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center mr-2">
+                                    <Text className="text-xs text-gray-600">💬</Text>
+                                </View>
+                                <View>
+                                    <Text className="text-xs font-light text-gray-900 block">联系客服</Text>
+                                    <Text className="text-xs text-gray-500 font-light">如有疑问，请联系客服</Text>
+                                </View>
+                            </View>
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => {
+                                    Taro.openCustomerServiceChat({
+                                        extInfo: { url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8' },
+                                        corpId: 'ww2e4638e826d39495',
+                                        success: function (res) {
+                                            console.log('客服聊天打开成功:', res)
+                                        },
+                                        fail: function (err) {
+                                            console.error('客服聊天打开失败:', err)
+                                            Taro.showToast({
+                                                title: '客服暂时不可用',
+                                                icon: 'none'
+                                            })
+                                        }
+                                    })
+                                }}
+                                className="px-3 py-1.5 bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 rounded-lg text-xs font-light flex-shrink-0"
+                            >
+                                联系客服
+                            </Button>
                         </View>
                     </View>
                 </View>
 
-                {/* 操作按钮 */}
-                <View className="flex flex-col w-full space-y-3">
+                {/* 操作按钮区域 - 紧凑按钮设计 */}
+                <View className="mt-6 space-y-2">
                     <Button
                         variant="primary"
-                        className="w-full py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700"
+                        className="w-full mb-2 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-light tracking-wide shadow-sm"
                         onClick={handleRetryOrder}
                     >
-                        重新下单
+                        重新支付
                     </Button>
-                    
+
                     <Button
                         variant="secondary"
-                        className="w-full py-3"
+                        className="w-full py-3 bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 rounded-xl text-sm font-light tracking-wide"
                         onClick={handleViewOrders}
                     >
                         查看订单
                     </Button>
-                    
+
                     <Button
                         variant="outline"
-                        className="w-full py-3 border-gray-300 text-gray-600"
+                        className="w-full py-3 border-gray-300 text-gray-600 hover:bg-gray-50 rounded-xl text-sm font-light tracking-wide"
                         onClick={handleGoHome}
                     >
                         返回首页
                     </Button>
-                </View>
-
-                {/* 客服信息 */}
-                <View className="mt-8 text-center">
-                    <Text className="text-xs text-gray-400">
-                        如需帮助，请联系客服
-                    </Text>
-                    <Text className="text-xs text-blue-500 block mt-1">
-                        客服热线：400-xxx-xxxx
-                    </Text>
                 </View>
             </View>
         </AppContainer>

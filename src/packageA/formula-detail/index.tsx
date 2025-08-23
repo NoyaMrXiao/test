@@ -1,5 +1,5 @@
 import { AppContainer } from "@/components/layout";
-import { useDeviceId, usePageData } from "@/usehooks";
+import { usePageData } from "@/usehooks";
 import { useState } from "react";
 import { routes } from "@/data";
 import Taro from "@tarojs/taro";
@@ -69,9 +69,8 @@ export default function FormulaDetail() {
       setResultData(data)
     }
   })
+  const { from } = Taro.getCurrentInstance().router!.params
 
-  const deviceId = useDeviceId()
-  console.log('deviceId', deviceId)
   console.log('formulaData', formulaData)
 
   return (
@@ -80,10 +79,11 @@ export default function FormulaDetail() {
       navigationConfig={
         {
           title: '配方详情',
-          showBack: true,
+          showBack: from === 'dev' ? false : true,
+          showHome: from === 'dev' ? true : false,
         }
       }
-      className="h-screen"
+      className="h-screen flex flex-col"
     >
       <ResultDisplay
         resultData={resultData}

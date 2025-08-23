@@ -68,7 +68,7 @@ function OrderConfirm() {
             bodyData = {
               "orderId": orderData === null || orderData === void 0 ? void 0 : orderData.orderNumber,
               "body": orderData === null || orderData === void 0 ? void 0 : orderData.perfumeName,
-              "totalFee": (orderData === null || orderData === void 0 ? void 0 : orderData.price) * 100,
+              "totalFee": orderData === null || orderData === void 0 ? void 0 : orderData.price,
               "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
               "attach": {
                 "userId": orderData === null || orderData === void 0 ? void 0 : orderData.userId,
@@ -193,7 +193,7 @@ function OrderConfirm() {
         children: ["\u652F\u4ED8\u5269\u4F59\u65F6\u95F4 ", formatCountdown(countdown)]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
         className: "text-black block text-4xl font-light mb-4",
-        children: ["\xA5", orderData === null || orderData === void 0 ? void 0 : orderData.price]
+        children: ["\xA5", (orderData !== null && orderData !== void 0 && orderData.price ? (orderData === null || orderData === void 0 ? void 0 : orderData.price) / 100 : 0).toFixed(2)]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
         className: "text-gray-500 text-sm",
         children: ["DIODE\u9999\u6C1B\u5B9A\u5236\xB7", orderData === null || orderData === void 0 ? void 0 : orderData.perfumeName, "(", orderData === null || orderData === void 0 || (_orderData$recipe2 = orderData.recipe) === null || _orderData$recipe2 === void 0 ? void 0 : _orderData$recipe2.type, ")-", orderData === null || orderData === void 0 ? void 0 : orderData.orderNumber]

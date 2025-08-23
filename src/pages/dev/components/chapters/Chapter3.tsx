@@ -1,5 +1,5 @@
 import { View, Text, Image } from '@tarojs/components'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import ChapterContain from './ChapterContain'
 
 interface Chapter3Props {
@@ -94,7 +94,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			)}
 
 			{/* 进度指示器 */}
-			<View className={`relative z-10 pt-8 pl-6 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
+			<View className={`relative z-10 pt-8 pl-6 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<Text className="text-sm font-medium text-white">
 					3/5
 				</Text>
@@ -102,7 +102,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 
 			{/* 故事文本 */}
 			<View className="flex flex-col justify-center relative z-10 px-6">
-				<View className={`text-center mb-16 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+				<View className={`text-center mb-16 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 					<Text className="text-white text-xl font-light leading-relaxed">
 						当你走进一片未知的花园时
 					</Text>
@@ -113,7 +113,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			</View>
 
 			{/* 点击提示 */}
-			<View className={`absolute bottom-20 left-0 right-0 z-30 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
+			<View className={`absolute bottom-20 left-0 right-0 z-30 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<View className="flex justify-center items-center">
 					<View className="flex flex-col items-center">
 						<View className="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-2">
@@ -125,7 +125,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			</View>
 
 			{/* 底部指示器 */}
-			<View className={`flex justify-center pb-4 relative z-10 fade-in-up ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+			<View className={`flex justify-center pb-4 relative z-10 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<View className="w-8 h-1 bg-white bg-opacity-60 rounded-full" />
 			</View>
 		</ChapterContain>

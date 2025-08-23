@@ -1,4 +1,4 @@
-"use strict";
+"use strict";require("../sub-vendors.js");
 (wx["webpackJsonp"] = wx["webpackJsonp"] || []).push([["packageB/buyPerfume/confimeOrder"],{
 
 /***/ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageB/buyPerfume/confimeOrder!./src/packageB/buyPerfume/confimeOrder.tsx":
@@ -27,6 +27,7 @@
 /* harmony import */ var _assets__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/assets */ "./src/assets/index.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__);
+
 
 
 
@@ -76,7 +77,8 @@ function ConfimeOrder() {
       method: _data_route__WEBPACK_IMPORTED_MODULE_5__.routes.launched.getAddressList.method,
       pageName: 'UserAddresses'
     }),
-    addressList = _usePageData.data;
+    addressList = _usePageData.data,
+    refreshAddressList = _usePageData.refresh;
 
   // 页面加载时从URL参数获取订单信息
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
@@ -127,6 +129,58 @@ function ConfimeOrder() {
     }
   }, [addressList]);
 
+  // 监听地址相关事件，自动刷新地址列表
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var handleAddressAdded = function handleAddressAdded(newAddress) {
+      console.log('确认订单页面：监听到地址添加事件，新地址:', newAddress);
+
+      // 刷新地址列表
+      refreshAddressList().then(function () {
+        // 刷新完成后，自动选择新添加的地址
+        if (newAddress && newAddress.id) {
+          console.log('自动选择新添加的地址:', newAddress.id);
+          setSelectedAddress(newAddress);
+        }
+      });
+    };
+    var handleAddressEdited = function handleAddressEdited(updatedAddress) {
+      console.log('确认订单页面：监听到地址编辑事件，更新地址:', updatedAddress);
+
+      // 刷新地址列表
+      refreshAddressList().then(function () {
+        // 如果当前选中的地址被编辑了，更新选中状态
+        if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+          console.log('更新当前选中的地址信息');
+          setSelectedAddress(updatedAddress);
+        }
+      });
+    };
+    var handleAddressDeleted = function handleAddressDeleted(deletedAddressId) {
+      console.log('确认订单页面：监听到地址删除事件，删除地址ID:', deletedAddressId);
+
+      // 刷新地址列表
+      refreshAddressList().then(function () {
+        // 如果当前选中的地址被删除了，清空选择
+        if (selectedAddress && selectedAddress.id === deletedAddressId) {
+          console.log('当前选中的地址已被删除，清空选择');
+          setSelectedAddress(null);
+        }
+      });
+    };
+
+    // 监听地址相关事件
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.on('addressAdded', handleAddressAdded);
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.on('addressEdited', handleAddressEdited);
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.on('addressDeleted', handleAddressDeleted);
+
+    // 清理事件监听器
+    return function () {
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.off('addressAdded', handleAddressAdded);
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.off('addressEdited', handleAddressEdited);
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().eventCenter.off('addressDeleted', handleAddressDeleted);
+    };
+  }, [refreshAddressList, selectedAddress]);
+
   // 选择地址
   var selectAddress = function selectAddress() {
     setShowAddressModal(true);
@@ -135,7 +189,7 @@ function ConfimeOrder() {
   // 添加地址
   var addAddress = function addAddress() {
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-      url: '/packageB/address/addAddress'
+      url: '/packageB/address/addAddress?from=confirmOrder'
     });
   };
 
@@ -159,6 +213,12 @@ function ConfimeOrder() {
         while (1) switch (_context.n) {
           case 0:
             _context.p = 0;
+            (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('调起微信支付', {
+              pagePath: '/packageB/buyPerfume/confimeOrder',
+              eventProperties: {
+                orderNumber: orderNumber
+              }
+            });
             _context.n = 1;
             return _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().requestPayment({
               timeStamp: payData.timeStamp.toString(),
@@ -183,7 +243,7 @@ function ConfimeOrder() {
               // 支付失败，跳转到支付失败页面
               errorMsg = '支付被取消或失败';
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-                url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(errorMsg))
+                url: "/packageB/buyPerfume/payFailed?status=0&orderNumber=".concat(orderNumber, "&errorMsg=").concat(encodeURIComponent(errorMsg))
               });
             }
             _context.n = 3;
@@ -195,7 +255,7 @@ function ConfimeOrder() {
             // 支付异常，跳转到支付失败页面
             _errorMsg = '支付异常，请重试';
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-              url: "/packageB/buyPerfume/payFailed?status=0&errorMsg=".concat(encodeURIComponent(_errorMsg))
+              url: "/packageB/buyPerfume/payFailed?status=0&orderNumber=".concat(orderNumber, "&errorMsg=").concat(encodeURIComponent(_errorMsg))
             });
           case 3:
             return _context.a(2);
@@ -397,7 +457,7 @@ function ConfimeOrder() {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
         className: "px-3 py-3 space-y-3",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "bg-white shadow-sm p-4 mb-3",
+          className: "bg-white p-4 mb-3 rounded-lg",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
             className: "bg-white activecbg-gray-50",
             onClick: selectedAddress ? selectAddress : addAddress,
@@ -408,15 +468,15 @@ function ConfimeOrder() {
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
                   className: "flex items-center gap-2 mb-1",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                    className: "font-semibold text-gray-900 text-base",
+                    className: "text-gray-900 text-base",
                     children: selectedAddress.receiverName
                   }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
                     className: "text-gray-700 text-sm",
                     children: selectedAddress.receiverPhone
                   }), selectedAddress.isDefault && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-                    className: "px-2 py-0d5 bg-red-50 border border-red-200",
+                    className: "px-2 py-0d5 bg-gray-100 border border-gray-200 rounded-md",
                     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                      className: "text-xs text-red-600",
+                      className: "text-xs text-gray-600",
                       children: "\u9ED8\u8BA4"
                     })
                   })]
@@ -435,7 +495,7 @@ function ConfimeOrder() {
                   className: "block text-gray-400 text-sm",
                   children: "\u6682\u672A\u83B7\u53D6\u5230\u6536\u8D27\u5730\u5740"
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                  className: "block text-gray-900 font-semibold mt-1",
+                  className: "block text-xs text-gray-900 mt-1",
                   children: "\u8BF7\u65B0\u5EFA\u6536\u8D27\u5730\u5740"
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
@@ -445,17 +505,17 @@ function ConfimeOrder() {
             })
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "bg-white shadow-sm p-4 mb-3",
+          className: "bg-white p-4 mb-3 rounded-lg",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
             className: "flex items-center gap-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Image, {
               src: orderInfo.imageUrl,
-              className: "w-20 h-20 object-cover",
+              className: "w-20 h-20 object-cover rounded-lg",
               mode: "aspectFill"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
               className: "flex-1",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                className: "text-lg font-semibold text-gray-900 mb-1",
+                className: "text-lg text-gray-900 mb-1",
                 children: orderInfo.perfumeName
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
                 className: "flex items-center justify-between mt-1",
@@ -463,45 +523,42 @@ function ConfimeOrder() {
                   className: "text-gray-500 text-xs",
                   children: ["\u89C4\u683C\uFF1A", orderInfo.volume, " \xD7 ", quantity]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                  className: "text-gray-900 text-sm",
+                  className: "text-gray-900 text-sm font-bold",
                   children: ["\xA5", formatPrice(getUnitPrice())]
                 })]
               })]
             })]
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "bg-white shadow-sm p-4 mb-3",
+          className: "bg-white p-4 mb-3 rounded-lg",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
             className: "flex text-sm items-center justify-between mb-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-              className: " text-font1 font-medium",
+              className: "text-gray-700",
               children: ["\u5546\u54C1\u603B\u4EF7 \u5171", quantity, "\u4EF6\u5546\u54C1"]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-              className: "text-font1",
+              className: "text-gray-900 font-bold",
               children: ["\xA5", formatPrice(getTotalPrice())]
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
             className: "border-t border-gray-200 pt-2 mt-2",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-              className: "flex items-center justify-between",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                className: "text-lg font-semibold text-gray-900",
-                children: "\u5408\u8BA1\uFF1A"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                className: "text-2xl font-bold text-red-600",
-                children: ["\xA5", formatPrice(getTotalPrice())]
-              })]
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+              className: "flex items-center justify-end",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+                className: "text-base font-bold",
+                children: ["\u5408\u8BA1\uFF1A \xA5", formatPrice(getTotalPrice())]
+              })
             })
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "bg-white shadow-sm p-4 mb-3",
+          className: "bg-white p-4 mb-3 rounded-lg",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
             className: "flex items-center justify-between mb-3",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-              className: "text-base  font-semibold text-gray-900",
+              className: "text-sm text-gray-900",
               children: "\u8BA2\u5355\u5907\u6CE8"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Input, {
-              className: "border-2 border-gray-200 resize-none focuscborder-red-500 focuscoutline-none transition-all duration-200 text-gray-900 text-sm leading-relaxed",
+              className: "border-2 border-gray-200 resize-none focuscborder-gray-400 focuscoutline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md",
               placeholder: "\u5907\u6CE8\u5EFA\u8BAE\u63D0\u524D\u534F\u5546\uFF08250\u5B57\u4EE5\u5185\uFF09",
               value: remark,
               onInput: function onInput(e) {
@@ -513,41 +570,43 @@ function ConfimeOrder() {
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-      className: "fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-xl",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-        className: "flex items-center justify-between",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "flex flex-col",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-            className: "text-xs text-gray-500",
-            children: "\u5E94\u4ED8\uFF1A"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-            className: "text-2xl font-bold text-green-600",
-            children: ["\xA5", formatPrice(getTotalPrice())]
+      className: "fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-white border-t border-gray-200 shadow-xl rounded-t-2xl",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.TabContain, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+          className: "flex items-center justify-between",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+            className: "flex flex-col",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+              className: "text-xs text-gray-500",
+              children: "\u5E94\u4ED8\uFF1A"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+              className: "text-2xl font-bold text-red-600",
+              children: ["\xA5", formatPrice(getTotalPrice())]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+            className: "flex flex-col items-end",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+              variant: "primary",
+              size: "lg",
+              onClick: createOrderAndPay,
+              disabled: isProcessing || !selectedAddress,
+              className: "",
+              children: isProcessing ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+                className: "flex items-center gap-2",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
+                  className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+                  children: "\u5904\u7406\u4E2D..."
+                })]
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+                children: "\u63D0\u4EA4\u8BA2\u5355"
+              })
+            }), !selectedAddress ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
+              className: "text-xs text-gray-400 mt-1",
+              children: "\u8BF7\u9009\u62E9\u6536\u8D27\u5730\u5740"
+            }) : null]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-          className: "flex flex-col items-end",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
-            variant: "primary",
-            size: "lg",
-            className: "w-32 h-12 font-semibold text-base shadow-lg ".concat(isProcessing || !selectedAddress ? 'bg-gray-300 text-gray-500' : 'bg-gradient-to-r from-red-500 to-red-600 hovercfrom-red-600 hovercto-red-700 text-white'),
-            onClick: createOrderAndPay,
-            disabled: isProcessing || !selectedAddress,
-            children: isProcessing ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-              className: "flex items-center gap-2",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.View, {
-                className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-                children: "\u5904\u7406\u4E2D..."
-              })]
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-              children: "\u63D0\u4EA4\u8BA2\u5355"
-            })
-          }), !selectedAddress ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_13__.Text, {
-            className: "text-xs text-gray-400 mt-1",
-            children: "\u8BF7\u9009\u62E9\u6536\u8D27\u5730\u5740"
-          }) : null]
-        })]
+        })
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_components_ui_AddressSelectModal__WEBPACK_IMPORTED_MODULE_7__.AddressSelectModal, {
       visible: showAddressModal,
@@ -592,7 +651,7 @@ var inst = Page((0,_tarojs_runtime__WEBPACK_IMPORTED_MODULE_0__.createPageConfig
 },
 /******/ function(__webpack_require__) { // webpackRuntimeModules
 /******/ var __webpack_exec__ = function(moduleId) { return __webpack_require__(__webpack_require__.s = moduleId); }
-/******/ __webpack_require__.O(0, ["taro","vendors","common"], function() { return __webpack_exec__("./src/packageB/buyPerfume/confimeOrder.tsx"); });
+/******/ __webpack_require__.O(0, ["packageB/sub-vendors","taro","vendors","common"], function() { return __webpack_exec__("./src/packageB/buyPerfume/confimeOrder.tsx"); });
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);

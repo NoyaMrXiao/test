@@ -1,4 +1,4 @@
-"use strict";
+"use strict";require("../sub-vendors.js");
 (wx["webpackJsonp"] = wx["webpackJsonp"] || []).push([["packageB/address/editAddress"],{
 
 /***/ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageB/address/editAddress!./src/packageB/address/editAddress.tsx":
@@ -44,6 +44,7 @@
 
 
 function EditAddress() {
+  var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_4__.useRouter)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
       id: '',
       userId: '',
@@ -72,11 +73,11 @@ function EditAddress() {
     loading = _useState6[0],
     setLoading = _useState6[1];
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    var _Taro$getCurrentInsta;
+    var _router$params, _router$params2;
     // 获取地址ID
-    var params = (_Taro$getCurrentInsta = _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().getCurrentInstance()) === null || _Taro$getCurrentInsta === void 0 || (_Taro$getCurrentInsta = _Taro$getCurrentInsta.router) === null || _Taro$getCurrentInsta === void 0 ? void 0 : _Taro$getCurrentInsta.params;
-    if (params !== null && params !== void 0 && params.addressId) {
-      fetchAddressDetail(params.addressId);
+    var addressId = ((_router$params = router.params) === null || _router$params === void 0 ? void 0 : _router$params.id) || ((_router$params2 = router.params) === null || _router$params2 === void 0 ? void 0 : _router$params2.addressId);
+    if (addressId) {
+      fetchAddressDetail(addressId);
     } else {
       _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
         title: '地址ID不存在',
@@ -86,7 +87,7 @@ function EditAddress() {
         _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
       }, 1500);
     }
-  }, []);
+  }, [router.params]);
 
   // 构建多级选择器的数据结构
   var getMultiSelectorData = function getMultiSelectorData() {
@@ -318,8 +319,8 @@ function EditAddress() {
               icon: 'success'
             });
 
-            // 触发地址编辑事件
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.trigger('addressEdited');
+            // 触发地址编辑事件，传递更新后的地址信息
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.trigger('addressEdited', res);
             setTimeout(function () {
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
             }, 1500);
@@ -350,6 +351,88 @@ function EditAddress() {
     }));
     return function handleSubmit() {
       return _ref2.apply(this, arguments);
+    };
+  }();
+
+  // 删除地址
+  var handleDelete = /*#__PURE__*/function () {
+    var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee3() {
+      var result, res, _t3;
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context3) {
+        while (1) switch (_context3.n) {
+          case 0:
+            _context3.n = 1;
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showModal({
+              title: '确认删除',
+              content: '确定要删除这个地址吗？删除后无法恢复。',
+              confirmText: '删除',
+              confirmColor: '#EF4444',
+              cancelText: '取消'
+            });
+          case 1:
+            result = _context3.v;
+            if (result.confirm) {
+              _context3.n = 2;
+              break;
+            }
+            return _context3.a(2);
+          case 2:
+            setLoading(true);
+            _context3.p = 3;
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showLoading({
+              title: '删除中...'
+            });
+            _context3.n = 4;
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_2__.request)({
+              url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.deleteAddress.path.replace(':id', formData.id),
+              isAuthRequired: true,
+              options: {
+                method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.deleteAddress.method
+              }
+            });
+          case 4:
+            res = _context3.v;
+            if (!res) {
+              _context3.n = 5;
+              break;
+            }
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
+              title: '删除成功',
+              icon: 'success'
+            });
+
+            // 触发地址删除事件
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.trigger('addressDeleted', formData.id);
+            setTimeout(function () {
+              _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+            }, 1500);
+            _context3.n = 6;
+            break;
+          case 5:
+            throw new Error('删除失败');
+          case 6:
+            _context3.n = 8;
+            break;
+          case 7:
+            _context3.p = 7;
+            _t3 = _context3.v;
+            console.error('删除地址失败:', _t3);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().showToast({
+              title: _t3 instanceof Error ? _t3.message : '删除失败',
+              icon: 'none'
+            });
+          case 8:
+            _context3.p = 8;
+            setLoading(false);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().hideLoading();
+            return _context3.f(8);
+          case 9:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[3, 7, 8, 9]]);
+    }));
+    return function handleDelete() {
+      return _ref3.apply(this, arguments);
     };
   }();
 
@@ -563,17 +646,41 @@ function EditAddress() {
               children: "\u8BF7\u786E\u4FDD\u6536\u8D27\u4EBA\u59D3\u540D\u4E0E\u8EAB\u4EFD\u8BC1\u4E00\u81F4\uFF0C\u624B\u673A\u53F7\u7801\u51C6\u786E\u65E0\u8BEF"
             })]
           })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+          className: "mt-3 p-3 bg-red-50 rounded-lg",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+            className: "flex items-start gap-2",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
+              className: "text-red-500 text-sm",
+              children: "\u26A0\uFE0F"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.Text, {
+              className: "text-red-700 text-xs leading-relaxed",
+              children: "\u5220\u9664\u5730\u5740\u540E\u5C06\u65E0\u6CD5\u6062\u590D\uFF0C\u8BF7\u8C28\u614E\u64CD\u4F5C"
+            })]
+          })
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
       className: "fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
-        variant: "primary",
-        size: "lg",
-        className: "w-full",
-        onClick: handleSubmit,
-        disabled: loading,
-        children: loading ? '保存中...' : '保存地址'
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.TabContain, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
+          className: "flex gap-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
+            variant: "secondary",
+            size: "lg",
+            className: "flex-1 bg-red-500 hovercbg-red-600 text-white",
+            onClick: handleDelete,
+            disabled: loading,
+            children: "\u5220\u9664\u5730\u5740"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
+            variant: "primary",
+            size: "lg",
+            className: "flex-1",
+            onClick: handleSubmit,
+            disabled: loading,
+            children: loading ? '保存中...' : '保存地址'
+          })]
+        })
       })
     })]
   });

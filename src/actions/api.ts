@@ -8,9 +8,7 @@ import { ApiResponse, RequestMethod } from '@/types'
  */
 interface UserBehaviorEvent {
   eventId: string                        // 事件唯一标识，必填
-  userId: string                         // 用户ID，必填
   sessionId: string                      // 会话ID，必填
-  eventType: string                      // 事件类型，必填 (后端支持的事件类型)
   eventName: string                      // 事件名称，必填
   pagePath?: string                      // 页面路径，可选
   elementId?: string                     // 元素ID，可选
@@ -34,46 +32,7 @@ interface UserBehaviorEvent {
   timestamp: number                      // 时间戳(毫秒)，必填
 }
 
-/**
- * 后端支持的事件类型枚举
- */
-export enum EventType {
-  // 基础交互事件
-  CLICK = 'click',
-  PAGE_VIEW = 'page_view',
-  SCROLL = 'scroll',
-  INPUT = 'input',
-  SUBMIT = 'submit',
-  SEARCH = 'search',
-  SHARE = 'share',
-  DOWNLOAD = 'download',
-  
-  // 用户行为事件
-  LOGIN = 'login',
-  LOGOUT = 'logout',
-  PURCHASE = 'purchase',
-  ADD_TO_CART = 'add_to_cart',
-  REMOVE_FROM_CART = 'remove_from_cart',
-  SCAN_QR = 'scan_qr',
-  
-  // 应用功能事件
-  RECIPE_SELECT = 'recipe_select',
-  PERFUME_SPRAY = 'perfume_spray',
-  QUESTIONNAIRE_START = 'questionnaire_start',
-  QUESTIONNAIRE_COMPLETE = 'questionnaire_complete',
-  
-  // 应用生命周期事件
-  APP_LAUNCH = 'app_launch',
-  APP_CLOSE = 'app_close',
-  
-  // 自定义事件
-  CUSTOM = 'custom'
-}
 
-/**
- * 事件类型验证数组
- */
-const VALID_EVENT_TYPES = Object.values(EventType)
 
 /**
  * 追踪信息接口（保持向后兼容）
@@ -182,22 +141,6 @@ export function getCurrentSessionInfo() {
 }
 
 /**
- * 获取或生成会话ID（保持向后兼容）
- */
-function getSessionId(): string {
-  // 现在返回活动会话ID，更适合API请求追踪
-  return getActivitySession()
-}
-
-/**
- * 获取用户ID
- */
-function getUserId(): string {
-  const userInfo = Taro.getStorageSync('userInfo')
-  return userInfo?.userId?.toString() || userInfo?.openId || 'anonymous'
-}
-
-/**
  * 获取用户属性
  */
 function getUserProperties(): Record<string, any> {
@@ -283,18 +226,20 @@ export async function request<T>({
   url,
   isAuthRequired = true,
   dev = true,
-  options = {}
+  options = {},
+  showLoading = true
 }: {
   url: string
   dev?: boolean
   isAuthRequired?: boolean
   options?: RequestOptions
+  showLoading?: boolean
 }) {
   try {
     // 获取认证 token
     const token = Taro.getStorageSync('token')
     const userInfo = Taro.getStorageSync('userInfo')
-    
+
     console.log('当前用户信息:', userInfo)
     console.log('当前token:', token)
 
@@ -322,9 +267,11 @@ export async function request<T>({
     console.log('请求URL:', requestUrl)
     console.log('请求参数:', options.data)
 
-    Taro.showLoading({
-      title: '加载中...',
-    })
+    if (showLoading) {
+      Taro.showLoading({
+        title: '加载中...',
+      })
+    }
 
     // 构建请求头
     const headers: Record<string, string> = {
@@ -351,7 +298,7 @@ export async function request<T>({
       // 检查是否是 token 过期错误
       if (res.data.message?.includes('token') || res.data.message?.includes('unauthorized') || res.statusCode === 401) {
         console.warn('Token 可能已过期，尝试刷新...')
-        
+
         // 尝试刷新 token
         const refreshResult = await refreshToken()
         if (refreshResult) {
@@ -360,10 +307,17 @@ export async function request<T>({
           return await request<T>({ url, isAuthRequired, dev, options })
         }
       }
-      
+
+      if (res.statusCode === 429) {
+        Taro.showToast({
+          title: '请求过于频繁，请稍后再试',
+          icon: 'none',
+        })
+        return Promise.reject(new Error('请求过于频繁，请稍后再试'))
+      }
       // 后端接口返回错误
       Taro.showToast({
-        title: `请求错误：${res.data.message}`,
+        title: `网络错误，请稍后重试`,
         icon: 'none',
       })
       return Promise.reject(new Error(`HTTP ${res.data.message}`))
@@ -377,34 +331,27 @@ export async function request<T>({
     })
     return Promise.reject(err)
   } finally {
-    Taro.hideToast()
-    Taro.hideLoading()
+    if (showLoading) {
+      Taro.hideToast()
+    }
+    if (showLoading) {
+      Taro.hideLoading()
+    }
   }
 }
 
-/**
- * 验证事件类型是否有效
- */
-function validateEventType(eventType: string): eventType is EventType {
-  return VALID_EVENT_TYPES.includes(eventType as EventType)
-}
+
 
 /**
  * 创建完整的用户行为事件对象
  */
 export async function createUserBehaviorEvent(params: {
-  eventType: EventType | string
   eventName: string
   pagePath?: string
   elementId?: string
   eventProperties?: Record<string, any>
   includeLocation?: boolean
 }): Promise<UserBehaviorEvent> {
-  // 验证事件类型
-  if (!validateEventType(params.eventType)) {
-    console.warn(`不支持的事件类型: ${params.eventType}，将使用 'custom' 类型`)
-    params.eventType = EventType.CUSTOM
-  }
   const deviceInfo = await getDeviceInfoNew()
   const pageInfo = getCurrentPageInfo()
   const sessionInfo = getCurrentSessionInfo()
@@ -417,9 +364,7 @@ export async function createUserBehaviorEvent(params: {
 
   const event: UserBehaviorEvent = {
     eventId: generateEventId(),
-    userId: getUserId(),
     sessionId: sessionInfo.activitySessionId,
-    eventType: params.eventType,
     eventName: params.eventName,
     pagePath: params.pagePath || pageInfo.page_name,
     elementId: params.elementId,
@@ -447,9 +392,7 @@ export async function createUserBehaviorEvent(params: {
   }
 
   console.log('创建用户行为事件:', {
-    eventType: event.eventType,
     eventName: event.eventName,
-    userId: event.userId,
     deviceInfoComplete: isDeviceInfoComplete,
     deviceModel: deviceInfo?.model,
     deviceSystem: deviceInfo?.system
@@ -460,9 +403,9 @@ export async function createUserBehaviorEvent(params: {
 
 /**
  * 专门的追踪请求函数，用于发送用户行为数据（新版本）
+ * 使用新的 /logs 接口
  */
 export async function trackUserBehavior(eventData: {
-  eventType: EventType | string
   eventName: string
   pagePath?: string
   elementId?: string
@@ -470,18 +413,41 @@ export async function trackUserBehavior(eventData: {
   includeLocation?: boolean
 }) {
   try {
-    // const behaviorEvent = await createUserBehaviorEvent(eventData)
-    // console.log('发送用户行为事件:', behaviorEvent)
+    const behaviorEvent = await createUserBehaviorEvent(eventData)
+    console.log('发送用户行为事件:', behaviorEvent)
 
-    // return await request({
-    //   url: routes.launched.addOperLog.path,
-    //   dev: true,
-    //   options: {
-    //     method: routes.launched.addOperLog.method as RequestMethod,
-    //     data: behaviorEvent
-    //   }
-    // })
-    return
+    // 使用新的 /logs 接口
+    return await request({
+      url: routes.launched.addOperLog.path,
+      dev: true,
+      options: {
+        method: routes.launched.addOperLog.method as RequestMethod,
+        data: {
+          eventId: behaviorEvent.eventId,
+          sessionId: behaviorEvent.sessionId,
+          eventName: behaviorEvent.eventName,
+          pagePath: behaviorEvent.pagePath,
+          elementId: behaviorEvent.elementId,
+          eventProperties: behaviorEvent.eventProperties,
+          userProperties: behaviorEvent.userProperties,
+          deviceInfo: {
+            userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
+            platform: behaviorEvent.deviceInfo?.platform || '',
+            screenResolution: `${behaviorEvent.deviceInfo?.screenWidth || 0}x${behaviorEvent.deviceInfo?.screenHeight || 0}`,
+            language: 'zh-CN',
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+          },
+          locationInfo: behaviorEvent.locationInfo ? {
+            country: 'China',
+            region: behaviorEvent.locationInfo.province || '',
+            city: behaviorEvent.locationInfo.city || '',
+            latitude: behaviorEvent.locationInfo.latitude,
+            longitude: behaviorEvent.locationInfo.longitude
+          } : undefined,
+          timestamp: behaviorEvent.timestamp
+        }
+      }
+    })
   } catch (error) {
     console.error('用户行为追踪失败:', error)
     // 追踪失败不应该影响主要功能
@@ -489,125 +455,37 @@ export async function trackUserBehavior(eventData: {
 }
 
 /**
- * 页面访问追踪
+ * 通用事件追踪函数 - 简化版本
+ * 替代之前多个专门的追踪函数
  */
-export async function trackPageView(pageName: string, pageParams?: Record<string, any>) {
-  const sessionInfo = getCurrentSessionInfo()
-  return await trackUserBehavior({
-    eventType: EventType.PAGE_VIEW,
-    eventName: '页面访问',
-    pagePath: pageName,
-    eventProperties: {
-      ...pageParams,
-      app_session_id: sessionInfo.appSessionId,
-      activity_session_id: sessionInfo.activitySessionId,
-      device_id: sessionInfo.deviceId
-    }
-  })
-}
-
-/**
- * 按钮点击追踪
- */
-export async function trackButtonClick(elementId: string, buttonText?: string, pageName?: string, customData?: Record<string, any>) {
-  const sessionInfo = getCurrentSessionInfo()
-  return await trackUserBehavior({
-    eventType: EventType.CLICK,
-    eventName: buttonText || '按钮点击',
-    pagePath: pageName,
-    elementId: elementId,
-    eventProperties: {
-      button_text: buttonText,
-      ...customData,
-      app_session_id: sessionInfo.appSessionId,
-      activity_session_id: sessionInfo.activitySessionId,
-      device_id: sessionInfo.deviceId
-    }
-  })
-}
-
-/**
- * 表单提交追踪
- */
-export async function trackFormSubmit(formName: string, pageName?: string, customData?: Record<string, any>) {
-  return await trackUserBehavior({
-    eventType: EventType.SUBMIT,
-    eventName: '表单提交',
-    pagePath: pageName,
-    elementId: formName,
-    eventProperties: {
-      form_name: formName,
-      ...customData
-    }
-  })
-}
-
-/**
- * 应用启动追踪
- */
-export async function trackAppLaunch() {
+export async function trackEvent(
+  eventName: string,
+  options: {
+    pagePath?: string
+    elementId?: string
+    eventProperties?: Record<string, any>
+    includeLocation?: boolean
+  } = {}
+) {
   const sessionInfo = getCurrentSessionInfo()
 
-  // 等待设备信息获取完成后再发送追踪事件
+  // 自动添加会话信息到事件属性中
+  const enhancedProperties = {
+    ...options.eventProperties,
+    app_session_id: sessionInfo.appSessionId,
+    activity_session_id: sessionInfo.activitySessionId,
+    device_id: sessionInfo.deviceId
+  }
+
   return await trackUserBehavior({
-    eventType: EventType.APP_LAUNCH,
-    eventName: '应用启动',
-    eventProperties: {
-      launch_count: sessionInfo.launchCount,
-      app_session_id: sessionInfo.appSessionId,
-      device_id: sessionInfo.deviceId,
-      first_launch: sessionInfo.launchCount === 1
-    }
+    eventName,
+    pagePath: options.pagePath,
+    elementId: options.elementId,
+    eventProperties: enhancedProperties,
+    includeLocation: options.includeLocation
   })
 }
 
-/**
- * 应用关闭追踪
- */
-export async function trackAppClose() {
-  const sessionInfo = getCurrentSessionInfo()
-  return await trackUserBehavior({
-    eventType: EventType.APP_CLOSE,
-    eventName: '应用关闭',
-    eventProperties: {
-      app_session_id: sessionInfo.appSessionId,
-      activity_session_id: sessionInfo.activitySessionId
-    }
-  })
-}
-
-/**
- * 应用显示追踪（从后台切回）- 使用 custom 类型
- */
-export async function trackAppShow() {
-  const sessionInfo = getCurrentSessionInfo()
-
-  return await trackUserBehavior({
-    eventType: EventType.CUSTOM,
-    eventName: '应用显示',
-    eventProperties: {
-      custom_event_type: 'app_show',
-      app_session_id: sessionInfo.appSessionId,
-      activity_session_id: sessionInfo.activitySessionId
-    }
-  })
-}
-
-/**
- * 应用隐藏追踪 - 使用 custom 类型
- */
-export async function trackAppHide() {
-  const sessionInfo = getCurrentSessionInfo()
-  return await trackUserBehavior({
-    eventType: EventType.CUSTOM,
-    eventName: '应用隐藏',
-    eventProperties: {
-      custom_event_type: 'app_hide',
-      app_session_id: sessionInfo.appSessionId,
-      activity_session_id: sessionInfo.activitySessionId
-    }
-  })
-}
 
 /**
  * 检查 token 是否需要刷新
@@ -615,11 +493,11 @@ export async function trackAppHide() {
 function shouldRefreshToken(): boolean {
   const tokenExpiry = Taro.getStorageSync('tokenExpiry')
   if (!tokenExpiry) return false
-  
+
   const now = Date.now()
   const expiryTime = parseInt(tokenExpiry)
   const timeUntilExpiry = expiryTime - now
-  
+
   // 如果 token 在 5 分钟内过期，则刷新
   return timeUntilExpiry < 5 * 60 * 1000
 }
@@ -642,11 +520,11 @@ export function checkAuthStatus() {
   const token = Taro.getStorageSync('token')
   const userInfo = Taro.getStorageSync('userInfo')
   const tokenExpiry = Taro.getStorageSync('tokenExpiry')
-  
+
   if (!token || !userInfo) {
     return { isAuthenticated: false, reason: 'no_token_or_user' }
   }
-  
+
   if (tokenExpiry) {
     const now = Date.now()
     const expiryTime = parseInt(tokenExpiry)
@@ -654,9 +532,9 @@ export function checkAuthStatus() {
       return { isAuthenticated: false, reason: 'token_expired' }
     }
   }
-  
-  return { 
-    isAuthenticated: true, 
+
+  return {
+    isAuthenticated: true,
     userInfo,
     tokenExpiry: tokenExpiry ? new Date(parseInt(tokenExpiry)).toISOString() : null
   }
@@ -674,7 +552,7 @@ async function refreshToken(): Promise<boolean> {
     }
 
     console.log('开始刷新 token...')
-    
+
     // 调用刷新 token 接口
     const response = await Taro.request<ApiResponse<{
       accessToken: string
@@ -693,11 +571,11 @@ async function refreshToken(): Promise<boolean> {
 
     if (response.data.success && response.data.data) {
       const { accessToken, refreshToken: newRefreshToken } = response.data.data
-      
+
       // 更新本地存储的 token
       Taro.setStorageSync('token', accessToken)
       Taro.setStorageSync('refreshToken', newRefreshToken)
-      
+
       console.log('Token 刷新成功')
       return true
     } else {
@@ -740,14 +618,14 @@ export async function submitTestData(testData: {
     完成题数: testData.completedQuestions,
     用户名: testData.userName || '未设置'
   })
-  
+
   if (testData.answers && testData.answers.length > 0) {
     console.log('📝 答案详情:')
     testData.answers.forEach((answer, index) => {
       console.log(`  第${index + 1}题: ${answer.question} -> ${answer.selectedOption}`)
     })
   }
-  
+
   try {
     console.log('🌐 准备发送API请求...')
     console.log('📍 请求URL:', routes.launched.aiGenerate.path)
@@ -757,33 +635,15 @@ export async function submitTestData(testData: {
       contentLength: JSON.stringify(testData).length,
       timestamp: Date.now()
     })
-    
+
     const startTime = Date.now()
-    
+
     const response = await request<{
-      warmth: number
-      mystery: number
-      vitality: number
-      healing: number
-      personality: string
-      personalityDescription: string
-      formula: {
-        name: string
-        nameEn: string
-        type: string
-        lastingTime: string
-        description: string
-        image: string
-        topNotes: string
-        topNotesDescription: string
-        middleNotes: string
-        middleNotesDescription: string
-        baseNotes: string
-        baseNotesDescription: string
-      }
+      recipeId: string
     }>({
       url: routes.launched.aiGenerate.path,
       dev: true,
+      showLoading: false,
       options: {
         method: routes.launched.aiGenerate.method as RequestMethod,
         data: {
@@ -791,49 +651,28 @@ export async function submitTestData(testData: {
         }
       }
     })
-    
+
     const endTime = Date.now()
     const duration = endTime - startTime
-    
+
     console.log('✅ API请求成功!')
     console.log('⏱️  请求耗时:', duration, 'ms')
     console.log('📥 响应数据:', response)
-    
-    // 验证响应数据格式
-    if (response) {
-      console.log('🔍 响应数据验证:')
-      console.log('  - 温暖度(warmth):', response.warmth, typeof response.warmth)
-      console.log('  - 神秘感(mystery):', response.mystery, typeof response.mystery)
-      console.log('  - 活力(vitality):', response.vitality, typeof response.vitality)
-      console.log('  - 治愈力(healing):', response.healing, typeof response.healing)
-      console.log('  - 个性(personality):', response.personality, typeof response.personality)
-      console.log('  - 个性描述:', response.personalityDescription, typeof response.personalityDescription)
-      
-      if (response.formula) {
-        console.log('  - 配方名称:', response.formula.name)
-        console.log('  - 配方类型:', response.formula.type)
-        console.log('  - 持久时间:', response.formula.lastingTime)
-      } else {
-        console.warn('⚠️  响应中缺少formula数据')
-      }
-    } else {
-      console.warn('⚠️  响应数据为空')
-    }
-    
+
     return response
   } catch (error) {
     console.error('❌ API请求失败!')
     console.error('🚨 错误详情:', error)
-    
+
     if (error instanceof Error) {
       console.error('📋 错误名称:', error.name)
       console.error('💬 错误消息:', error.message)
       console.error('📚 错误堆栈:', error.stack)
     }
-    
+
     // 记录失败时的测试数据，便于调试
     console.error('📊 失败的测试数据:', testData)
-    
+
     throw error
   }
 }

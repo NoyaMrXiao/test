@@ -72,16 +72,16 @@ function FormulaDetail() {
     error = _usePageData.error,
     refresh = _usePageData.refresh,
     reload = _usePageData.reload;
-  var deviceId = (0,_usehooks__WEBPACK_IMPORTED_MODULE_1__.useDeviceId)();
-  console.log('deviceId', deviceId);
+  var from = _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().getCurrentInstance().router.params.from;
   console.log('formulaData', formulaData);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.AppContainer, {
     showNavigation: true,
     navigationConfig: {
       title: '配方详情',
-      showBack: true
+      showBack: from === 'dev' ? false : true,
+      showHome: from === 'dev' ? true : false
     },
-    className: "h-screen",
+    className: "h-screen flex flex-col",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_pages_dev_components__WEBPACK_IMPORTED_MODULE_5__.ResultDisplay, {
       resultData: resultData,
       testResult: resultData
@@ -102,7 +102,7 @@ function FormulaDetail() {
 /* harmony import */ var _node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_packageA_formula_detail_index_index_tsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageA/formula-detail/index!./index.tsx */ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageA/formula-detail/index!./src/packageA/formula-detail/index.tsx");
 
 
-var config = {"navigationBarTitleText":"香氛详情","navigationBarBackgroundColor":"#161122","navigationBarTextStyle":"black","navigationStyle":"custom","backgroundColor":"#161122"};
+var config = {"navigationBarTitleText":"香氛详情","navigationBarBackgroundColor":"#161122","navigationBarTextStyle":"black","navigationStyle":"custom","backgroundColor":"#161122","disableScroll":true};
 
 
 var inst = Page((0,_tarojs_runtime__WEBPACK_IMPORTED_MODULE_0__.createPageConfig)(_node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_packageA_formula_detail_index_index_tsx__WEBPACK_IMPORTED_MODULE_1__["default"], 'packageA/formula-detail/index', {root:{cn:[]}}, config || {}))

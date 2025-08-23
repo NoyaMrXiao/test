@@ -40,7 +40,7 @@ export function AddressSelectModal({
         >
 
             {/* 关闭按钮 */}
-            <View className="flex justify-end mb-4 px-4">
+            <View className="flex justify-end mb-4">
                 <View
                     className="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 active:bg-gray-200"
                     onClick={() => {
@@ -57,7 +57,7 @@ export function AddressSelectModal({
             </View>
 
             {/* 地址列表 */}
-            <View className="mb-4 px-4">
+            <View className="mb-4">
                 {addresses.length > 0 ? (
                     <View className="space-y-2">
                         {addresses.map(address => {
@@ -128,15 +128,13 @@ export function AddressSelectModal({
             </View>
 
             {/* 新增地址按钮 */}
-            <View className="pb-3 px-4">
+            <View className="pb-3">
                 <Button
                     onClick={() => {
                         console.log('AddressSelectModal: 新增地址按钮被点击')
                         onAddAddress()
                     }}
                     variant="primary"
-                    size="lg"
-                    className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold text-sm py-2.5 rounded-lg"
                 >
                     新增地址
                 </Button>

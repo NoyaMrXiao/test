@@ -28,14 +28,22 @@ export default function AddressList() {
             refresh()
         }
 
+        // 监听地址删除事件
+        const handleAddressDeleted = () => {
+            // 重新获取地址列表
+            refresh()
+        }
+
         // 添加事件监听
         Taro.eventCenter.on('addressAdded', handleAddressAdded)
         Taro.eventCenter.on('addressEdited', handleAddressEdited)
+        Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
 
         return () => {
             // 清理事件监听
             Taro.eventCenter.off('addressAdded', handleAddressAdded)
             Taro.eventCenter.off('addressEdited', handleAddressEdited)
+            Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
         }
     }, [refresh])
 

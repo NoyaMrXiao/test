@@ -1,5 +1,5 @@
 import { View, Text } from '@tarojs/components'
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import ChapterContain from './ChapterContain'
 
 interface Chapter2Props {
@@ -28,16 +28,6 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 	const [isDragging, setIsDragging] = useState(false)
 	const [swipeStartY, setSwipeStartY] = useState<number | null>(null)
 	const [hasCompleted, setHasCompleted] = useState(false)
-	const [isVisible, setIsVisible] = useState(false)
-
-	// 页面载入时触发动画
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			setIsVisible(true)
-		}, 200) // 延迟200ms开始动画
-
-		return () => clearTimeout(timer)
-	}, [])
 
 	// 使用 useMemo 缓存颜色计算结果
 	const colors = useMemo(() => {
@@ -120,9 +110,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			{/* 背景圆形 */}
 			<View className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }}>
 				<View 
-					className={`absolute -top-20 -right-20 w-80 h-80 rounded-full blur-3xl transition-all duration-1000 ease-out ${
-						isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
-					}`}
+					className="absolute -top-20 -right-20 w-80 h-80 rounded-full blur-3xl"
 					style={{
 						background: colors.background,
 						border: `1px solid ${colors.border}`,
@@ -130,9 +118,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 					}}
 				/>
 				<View 
-					className={`absolute top-1/3 -left-16 w-48 h-48 rounded-full blur-2xl transition-all duration-1000 ease-out ${
-						isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
-					}`}
+					className="absolute top-1/3 -left-16 w-48 h-48 rounded-full blur-2xl"
 					style={{
 						background: colors.background,
 						border: `1px solid ${colors.border}`,
@@ -140,9 +126,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 					}}
 				/>
 				<View 
-					className={`absolute bottom-1/4 right-1/4 w-32 h-32 rounded-full blur-xl transition-all duration-1000 ease-out ${
-						isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
-					}`}
+					className="absolute bottom-1/4 right-1/4 w-32 h-32 rounded-full blur-xl"
 					style={{
 						background: colors.background,
 						border: `1px solid ${colors.border}`,
@@ -152,12 +136,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			</View>
 			
 			{/* 标题 */}
-			<View 
-				className={`space-y-4 flex flex-col items-start relative transition-all duration-1000 ease-out ${
-					isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
-				}`} 
-				style={{ zIndex: 1 }}
-			>
+			<View className="space-y-4 flex flex-col items-start relative" style={{ zIndex: 1 }}>
 				<Text className="text-center text-sm font-medium text-black">2/5</Text>
 				<Text className="text-center text-3xl font-bold text-black leading-relaxed">
 					{question.title}
@@ -165,18 +144,11 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			</View>
 
 			{/* 滑块组件 */}
-			<View 
-				className={`flex-1 flex flex-col justify-center items-center px-4 relative transition-all duration-1000 ease-out ${
-					isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
-				}`} 
-				style={{ zIndex: 1 }}
-			>
+			<View className="flex-1 flex flex-col justify-center items-center px-4 relative" style={{ zIndex: 1 }}>
 				<View className="relative w-full max-w-xs">
 					{/* 滑块轨道 */}
 					<View 
-						className={`w-full h-10 border-3 shadow-2xl border-black border-solid rounded-full relative overflow-hidden transition-all duration-1000 ease-out ${
-							isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
-						}`}
+						className="w-full h-10 border-3 shadow-2xl border-black border-solid rounded-full relative overflow-hidden"
 						style={{
 							background: `linear-gradient(135deg, ${colors.background} 0%, rgba(196, 181, 253, 0.6) 50%, ${colors.background} 100%)`,
 							backdropFilter: 'blur(20px)',
@@ -205,9 +177,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 					
 					{/* 滑块手柄 */}
 					<View 
-						className={`absolute top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full z-20 transition-all duration-1000 ease-out ${
-							isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
-						}`}
+						className="absolute top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full z-20"
 						style={{ 
 							left: `${(sliderValue / 100) * 100}%`, 
 							transform: 'translate(-50%, -50%)',
@@ -251,23 +221,14 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 				</View>
 
 				{/* 标签 */}
-				<View 
-					className={`flex justify-between w-full max-w-xs mt-2 px-2 transition-all duration-1000 ease-out ${
-						isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
-					}`} 
-				>
+				<View className="flex justify-between w-full max-w-xs mt-2 px-2">
 					<Text className="text-lg text-black font-medium">{question.options.left}</Text>
 					<Text className="text-lg text-black font-medium">{question.options.right}</Text>
 				</View>
 			</View>
 
 			{/* 导航提示 */}
-			<View 
-				className={`flex flex-col items-center pb-8 relative transition-all duration-1000 ease-out ${
-					isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
-				}`} 
-				style={{ zIndex: 1 }}
-			>
+			<View className="flex flex-col items-center pb-8 relative" style={{ zIndex: 1 }}>
 				<Text className="text-base text-black">向上滑动继续</Text>
 				<View className="flex flex-col items-center space-y-1 animate-bounce">
 					<Text className="text-2xl text-black">↑</Text>

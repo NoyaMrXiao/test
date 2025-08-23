@@ -3,5 +3,6 @@ export default definePageConfig({
   navigationBarBackgroundColor: '#161122',
   navigationBarTextStyle: 'black',
   navigationStyle: 'custom',
-  backgroundColor: '#161122'
+  backgroundColor: '#161122',
+  disableScroll: true
 }) 

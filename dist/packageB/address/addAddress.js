@@ -1,4 +1,4 @@
-"use strict";
+"use strict";require("../sub-vendors.js");
 (wx["webpackJsonp"] = wx["webpackJsonp"] || []).push([["packageB/address/addAddress"],{
 
 /***/ "./node_modules/.pnpm/@tarojs+taro-loader@3.6.37_@tarojs+runtime@3.6.37_@tarojs+shared@3.6.37__@types+react@18.3.23_postcss@8.5.6/node_modules/@tarojs/taro-loader/lib/entry-cache.js?name=packageB/address/addAddress!./src/packageB/address/addAddress.tsx":
@@ -43,7 +43,9 @@
 
 
 
+
 function AddAddress() {
+  var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_4__.useRouter)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)({
       receiverName: '',
       receiverPhone: '',
@@ -59,6 +61,19 @@ function AddAddress() {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState3, 2),
     selectedAreaIndex = _useState4[0],
     setSelectedAreaIndex = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState5, 2),
+    isFromConfirmOrder = _useState6[0],
+    setIsFromConfirmOrder = _useState6[1];
+
+  // 检查页面来源
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var _router$params;
+    var from = (_router$params = router.params) === null || _router$params === void 0 ? void 0 : _router$params.from;
+    if (from === 'confirmOrder') {
+      setIsFromConfirmOrder(true);
+    }
+  }, [router.params]);
 
   // 构建多级选择器的数据结构
   var getMultiSelectorData = function getMultiSelectorData() {
@@ -166,8 +181,17 @@ function AddAddress() {
             });
 
             // 触发地址添加事件
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.trigger('addressAdded');
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().eventCenter.trigger('addressAdded', res);
+
+            // 如果是从确认订单页面来的，自动选择新地址并返回
+            if (isFromConfirmOrder) {
+              // 延迟一下，确保事件被触发
+              setTimeout(function () {
+                _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+              }, 500);
+            } else {
+              _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateBack();
+            }
             _context.n = 4;
             break;
           case 3:
@@ -385,11 +409,13 @@ function AddAddress() {
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_14__.View, {
       className: "fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
-        variant: "primary",
-        size: "lg",
-        onClick: handleSubmit,
-        children: "\u4FDD\u5B58\u5730\u5740"
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components_layout__WEBPACK_IMPORTED_MODULE_0__.TabContain, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
+          variant: "primary",
+          size: "lg",
+          onClick: handleSubmit,
+          children: "\u4FDD\u5B58\u5730\u5740"
+        })
       })
     })]
   });

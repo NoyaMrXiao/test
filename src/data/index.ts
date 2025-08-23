@@ -15,6 +15,3 @@ export * from './myPageData'
 
 // 导出订单数据
 export * from './orderData' 
-
-// 导出问卷数据
-export * from './question'

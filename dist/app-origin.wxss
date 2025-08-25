@@ -1803,6 +1803,10 @@ view,text,::before,::after {
   --tw-border-opacity: 1;
   border-top-color: rgba(37, 99, 235, var(--tw-border-opacity, 1));
 }
+.border-t-blue-500 {
+  --tw-border-opacity: 1;
+  border-top-color: rgba(59, 130, 246, var(--tw-border-opacity, 1));
+}
 .border-opacity-30 {
   --tw-border-opacity: 0.3;
 }
@@ -2359,6 +2363,11 @@ view,text,::before,::after {
   --tw-gradient-to: rgba(0, 0, 0, 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
+.from-gray-100 {
+  --tw-gradient-from: #f3f4f6 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(243, 244, 246, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
 .via-accent-10 {
   --tw-gradient-to: rgba(249, 113, 181, 0)  var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), rgba(249, 113, 181, 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
@@ -2418,6 +2427,14 @@ view,text,::before,::after {
 .via-whites30 {
   --tw-gradient-to: rgba(255, 255, 255, 0)  var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), rgba(255, 255, 255, 0.3) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-gray-200 {
+  --tw-gradient-to: rgba(229, 231, 235, 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #e5e7eb var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-purple-50 {
+  --tw-gradient-to: rgba(250, 245, 255, 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #faf5ff var(--tw-gradient-via-position), var(--tw-gradient-to);
 }
 .to-accent-dark {
   --tw-gradient-to: #E85AA3 var(--tw-gradient-to-position);
@@ -2565,6 +2582,12 @@ view,text,::before,::after {
 }
 .to-blue-100 {
   --tw-gradient-to: #dbeafe var(--tw-gradient-to-position);
+}
+.to-gray-300 {
+  --tw-gradient-to: #d1d5db var(--tw-gradient-to-position);
+}
+.to-pink-50 {
+  --tw-gradient-to: #fdf2f8 var(--tw-gradient-to-position);
 }
 .bg-cover {
   background-size: cover;

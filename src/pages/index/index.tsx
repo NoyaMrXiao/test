@@ -184,7 +184,9 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
  
 const Index = () => {
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
-  const safeTopDistance = statusBarHeight + navBarHeight + 20 // 状态栏 + 导航栏 + 额外间距
+  const safeTopDistance = statusBarHeight + navBarHeight + 20
+  const [imageLoaded, setImageLoaded] = useState(false)
+  const [imageError, setImageError] = useState(false)
 
   useShareAppMessage(() => {
     return {
@@ -200,12 +202,34 @@ const Index = () => {
       className='h-screen flex flex-col'
     >
 
-      {/* 背景图片 */}
+      {/* 背景图片 - 添加懒加载和加载状态 */}
       <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2_N%20%283%29.gif'
-        className='w-full h-full object-cover absolute top-0 left-0 z-0'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/22.gif'
+        className={`w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ${
+          imageLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
         mode='aspectFill'
+        onLoad={() => setImageLoaded(true)}
+        onError={() => setImageError(true)}
+        lazyLoad={true}
+        showMenuByLongpress={false}
       />
+
+      {/* 加载占位符 */}
+      {!imageLoaded && !imageError && (
+        <View className='w-full h-full absolute top-0 left-0 z-0'>
+          <Image
+            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.png'
+            className='w-full h-full object-cover'
+            mode='aspectFill'
+          />
+        </View>
+      )}
+
+      {/* 错误状态占位符 */}
+      {imageError && (
+        <View className='w-full h-full absolute top-0 left-0 z-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50' />
+      )}
 
       {/* 背景遮罩 */}
       <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' />

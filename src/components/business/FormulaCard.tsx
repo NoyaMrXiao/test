@@ -114,7 +114,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
     >
       <View className="relative">
         {/* 主要内容区域 - 左右布局 */}
-        <View className="flex flex-row">
+        <View className="flex h-24 flex-row">
           {/* 左侧图片区域 */}
           <View className="relative w-24 h-24 rounded-xl overflow-hidden mr-3 flex-shrink-0">
             {/* 背景图片或渐变 */}
@@ -141,12 +141,12 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
             <View className="mb-2">
               <Text className="text-base font-bold block text-gray-900 mb-1 truncate">{recipeSummary.name || '未命名配方'}</Text>
               <Text className="text-xs text-gray-500 mb-1">{getDescription(recipeSummary)}</Text>
+            </View>
 
-              {/* 时间和地址 */}
-              <View className="flex mt-auto flex-row items-center">
-                <Image src={calendar} className="w-3 h-3 mr-1" mode="scaleToFill" />
-                <Text className="text-xs text-gray-600">{formatTime(recipeSummary.createdAt || '')}</Text>
-              </View>
+            {/* 时间和地址 */}
+            <View className="flex flex-row items-center">
+              <Image src={calendar} className="w-3 h-3 mr-1" mode="scaleToFill" />
+              <Text className="text-xs text-gray-600">{formatTime(recipeSummary.createdAt || '')}</Text>
             </View>
           </View>
         </View>
@@ -175,8 +175,8 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
               size="sm"
               onClick={handleExperience}
               className={`w-full ${experienceButtonText === '整瓶购买'
-                  ? 'bg-amber-500 active:bg-amber-600'
-                  : 'bg-emerald-500 active:bg-emerald-600'
+                ? 'bg-amber-500 active:bg-amber-600'
+                : 'bg-emerald-500 active:bg-emerald-600'
                 }`}
             >
               {experienceButtonText}

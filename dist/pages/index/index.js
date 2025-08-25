@@ -201,8 +201,15 @@ var Index = function Index() {
   var _useNavBarInfo2 = (0,_hooks_useSystemInfo__WEBPACK_IMPORTED_MODULE_5__.useNavBarInfo)(),
     statusBarHeight = _useNavBarInfo2.statusBarHeight,
     navBarHeight = _useNavBarInfo2.navBarHeight;
-  var safeTopDistance = statusBarHeight + navBarHeight + 20; // 状态栏 + 导航栏 + 额外间距
-
+  var safeTopDistance = statusBarHeight + navBarHeight + 20;
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState1, 2),
+    imageLoaded = _useState10[0],
+    setImageLoaded = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState12 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState11, 2),
+    imageError = _useState12[0],
+    setImageError = _useState12[1];
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_4__.useShareAppMessage)(function () {
     return {
       title: 'ODE - AI个性化香水定制',
@@ -214,9 +221,26 @@ var Index = function Index() {
     showTabBar: true,
     className: "h-screen flex flex-col",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Image, {
-      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2_N%20%283%29.gif",
-      className: "w-full h-full object-cover absolute top-0 left-0 z-0",
-      mode: "aspectFill"
+      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/22.gif",
+      className: "w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ".concat(imageLoaded ? 'opacity-100' : 'opacity-0'),
+      mode: "aspectFill",
+      onLoad: function onLoad() {
+        return setImageLoaded(true);
+      },
+      onError: function onError() {
+        return setImageError(true);
+      },
+      lazyLoad: true,
+      showMenuByLongpress: false
+    }), !imageLoaded && !imageError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
+      className: "w-full h-full absolute top-0 left-0 z-0",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Image, {
+        src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.png",
+        className: "w-full h-full object-cover",
+        mode: "aspectFill"
+      })
+    }), imageError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
+      className: "w-full h-full absolute top-0 left-0 z-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
       className: "absolute top-0 left-0 w-full h-full bg-blacks10 z-0"
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(MyPageButton, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {

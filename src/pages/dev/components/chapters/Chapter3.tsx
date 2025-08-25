@@ -129,30 +129,6 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 				</View>
 			</View>
 
-			{/* 点击提示 */}
-			<View className={`absolute bottom-20 left-0 right-0 z-30 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-				<View className="flex justify-center items-center">
-					<View className="flex flex-col items-center">
-						{/* 增强的点击图标 */}
-						<View className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center mb-3 shadow-lg animate-bounce">
-							<Text className="text-gray-800 text-xl">👆</Text>
-						</View>
-						
-						{/* 更明显的提示文字 */}
-						<View className="bg-white bg-opacity-90 px-4 py-2 rounded-full shadow-lg">
-							<Text className="text-gray-800 text-sm font-medium">点击图片选择</Text>
-						</View>
-						
-						{/* 额外的视觉提示 */}
-						<View className="mt-3 flex items-center gap-2">
-							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse"></View>
-							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></View>
-							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></View>
-						</View>
-					</View>
-				</View>
-			</View>
-
 			{/* 底部指示器 */}
 			<View className={`flex justify-center pb-4 relative z-10 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<View className="w-8 h-1 bg-white bg-opacity-60 rounded-full" />

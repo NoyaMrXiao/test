@@ -6,11 +6,18 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/my-formulas/index",
+          "pathName": "pages/my-formulas/index",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
           "name": "packageA/spray/index",
           "pathName": "packageA/spray/index",
           "query": "recipeId=12&machineId=19",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/my-formulas/index",

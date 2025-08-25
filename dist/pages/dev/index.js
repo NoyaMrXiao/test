@@ -86,27 +86,6 @@ function Dev() {
     }
   }, [isScan]);
 
-  // 记录页面离开事件
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    return function () {
-      // 页面卸载时记录
-      if (testResult.completedQuestions > 0) {
-        var totalDuration = Date.now() - testResult.startTime;
-        (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('离开测试页面', {
-          pagePath: '/pages/dev/index',
-          eventProperties: {
-            page_duration_ms: totalDuration,
-            page_duration_seconds: Math.round(totalDuration / 1000),
-            test_progress: testResult.completedQuestions,
-            total_questions: testResult.totalQuestions,
-            completion_rate: (testResult.completedQuestions / testResult.totalQuestions * 100).toFixed(1) + '%',
-            leave_time: new Date().toISOString()
-          }
-        });
-      }
-    };
-  }, [testResult]);
-
   // 记录单个答案
   var recordAnswer = function recordAnswer(questionId, question, answer, selectedOption) {
     var newAnswer = {

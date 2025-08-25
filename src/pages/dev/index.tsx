@@ -85,30 +85,6 @@ export default function Dev() {
 		}
 	}, [isScan])
 
-	// 记录页面离开事件
-	useEffect(() => {
-		return () => {
-			// 页面卸载时记录
-			if (testResult.completedQuestions > 0) {
-				const totalDuration = Date.now() - testResult.startTime
-				trackEvent('离开测试页面', {
-					pagePath: '/pages/dev/index',
-					eventProperties: {
-						page_duration_ms: totalDuration,
-						page_duration_seconds: Math.round(totalDuration / 1000),
-						test_progress: testResult.completedQuestions,
-						total_questions: testResult.totalQuestions,
-						completion_rate: ((testResult.completedQuestions / testResult.totalQuestions) * 100).toFixed(1) + '%',
-						leave_time: new Date().toISOString()
-					}
-				})
-			}
-		}
-	}, [testResult])
-
-
-
-
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
 		const newAnswer: AnswerResult = {

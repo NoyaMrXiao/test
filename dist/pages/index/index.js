@@ -221,7 +221,7 @@ var Index = function Index() {
     showTabBar: true,
     className: "h-screen flex flex-col",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Image, {
-      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/22.gif",
+      src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.gif",
       className: "w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ".concat(imageLoaded ? 'opacity-100' : 'opacity-0'),
       mode: "aspectFill",
       onLoad: function onLoad() {
@@ -235,7 +235,7 @@ var Index = function Index() {
     }), !imageLoaded && !imageError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
       className: "w-full h-full absolute top-0 left-0 z-0",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Image, {
-        src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.png",
+        src: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/221.png",
         className: "w-full h-full object-cover",
         mode: "aspectFill"
       })

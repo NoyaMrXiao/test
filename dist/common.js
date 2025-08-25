@@ -8486,6 +8486,7 @@ var routes = {
     }
   }
 };
+// http://localhost:30010
 var BaseUrl = 'https://hotel.ode.asia/shabi/api';
 var BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api';
 var BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi';
@@ -8776,7 +8777,8 @@ function PromotionPage(_ref) {
     var orderBody = {
       recipeId: resultData.id,
       perfumeName: resultData.formula.name,
-      price: price
+      price: price,
+      qrCodeId: deviceId
     };
     console.log('orderBody', orderBody);
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.request)({

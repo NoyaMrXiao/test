@@ -154,7 +154,8 @@ export const routes = {
         machinesQrMappings: { path: '/machines/qr-mappings', method: 'POST' },
     },
 }
-
+// http://localhost:30010
 export const BaseUrl = 'https://hotel.ode.asia/shabi/api'
 export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
 export const BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi'
+ 

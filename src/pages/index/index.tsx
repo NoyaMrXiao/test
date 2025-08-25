@@ -204,7 +204,7 @@ const Index = () => {
 
       {/* 背景图片 - 添加懒加载和加载状态 */}
       <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/22.gif'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.gif'
         className={`w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ${
           imageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
@@ -219,7 +219,7 @@ const Index = () => {
       {!imageLoaded && !imageError && (
         <View className='w-full h-full absolute top-0 left-0 z-0'>
           <Image
-            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.png'
+            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/221.png'
             className='w-full h-full object-cover'
             mode='aspectFill'
           />

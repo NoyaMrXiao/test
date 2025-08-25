@@ -183,7 +183,7 @@ function OrderDetail() {
     showNavigation: true,
     navigationConfig: {
       title: '订单详情',
-      showBack: true,
+      showHomeAndBack: true,
       textColor: '#000000'
     },
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_10__.View, {
@@ -250,7 +250,7 @@ function OrderDetail() {
                 children: "\u8BA2\u5355\u91D1\u989D"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_10__.Text, {
                 className: "text-blue-600 text-sm font-bold",
-                children: ["\xA5", formatPrice((order === null || order === void 0 ? void 0 : order.price) || 0)]
+                children: ["\xA5", formatPrice(((order === null || order === void 0 ? void 0 : order.price) || 0) / 100)]
               })]
             }), isPurchaseOrder(order) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_10__.View, {
               className: "flex justify-between",

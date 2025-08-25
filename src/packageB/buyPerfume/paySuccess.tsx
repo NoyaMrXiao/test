@@ -135,7 +135,7 @@ export default function PaySuccessPage() {
                     <Button
                         variant="primary"
                         className="w-full mb-2 py-3 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-sm font-light tracking-wide shadow-sm"
-                        onClick={() => Taro.navigateTo({ url: '/packageA/my-orders/index' })}
+                        onClick={() => Taro.navigateTo({ url: `/packageA/my-orders/order-detail?id=${router.params.id}&type=purchase` })}
                     >
                         查看订单
                     </Button>

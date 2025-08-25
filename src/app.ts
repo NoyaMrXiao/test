@@ -59,8 +59,8 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useDidShow(async () => {
 		// 📱 每次从后台切回前台时追踪
-		// const loginRes = await Taro.login()
-		// console.log('邓丽香', loginRes)
+		const loginRes = await Taro.login()
+		console.log('邓丽香', loginRes)
 
 		try {
 			await trackEvent('应用显示')

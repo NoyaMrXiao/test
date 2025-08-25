@@ -147,7 +147,7 @@ export default function OrderDetail() {
       showNavigation={true}
       navigationConfig={{
         title: '订单详情',
-        showBack: true,
+        showHomeAndBack: true,
         textColor: '#000000',
       }}
     >
@@ -194,7 +194,7 @@ export default function OrderDetail() {
               </View>
               <View className="flex justify-between">
                 <Text className="text-gray-500 text-sm">订单金额</Text>
-                <Text className="text-blue-600 text-sm font-bold">¥{formatPrice(order?.price || 0)}</Text>
+                <Text className="text-blue-600 text-sm font-bold">¥{formatPrice((order?.price || 0) / 100)}</Text>
               </View>
 
               {/* 购买订单特有信息 */}

@@ -4,7 +4,7 @@ import { AppContainer } from '@/components/layout'
 import { OrderItem, OrderEmptyState } from '@/components'
 import { routes } from '@/data/route'
 import { usePageData } from '@/usehooks/usePageData'
-import { RequestMethod, OrderInfo} from '@/types'
+import { RequestMethod} from '@/types'
 
 // 根据新的订单类型重新定义 tabOptions
 const tabOptions = [
@@ -18,7 +18,7 @@ const tabOptions = [
 type TabKey = typeof tabOptions[number]['key']
 
 export default function MyOrders() {
-  const { data: orders } = usePageData<OrderInfo[]>({
+  const { data: orders } = usePageData<any[]>({
     url: routes.launched.ordersAll.path,
     method: routes.launched.ordersAll.method as RequestMethod,
     pageName: 'my-orders'

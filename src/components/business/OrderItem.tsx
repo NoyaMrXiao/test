@@ -1,9 +1,8 @@
 import { View, Text, Image } from '@tarojs/components'
-import { OrderInfo } from '@/types'
 import Taro from '@tarojs/taro'
 
 export interface OrderItemProps {
-  order: OrderInfo
+  order: any
   onOrderDetail?: (orderId: string) => void
 }
 
@@ -107,7 +106,7 @@ export function OrderItem({ order, onOrderDetail }: OrderItemProps) {
                 订单金额：
               </Text>
               <Text className="text-orange-600 text-base font-bold">
-                ¥{order.price}
+                ¥{order.price/100}
               </Text>
             </View>
           </View>

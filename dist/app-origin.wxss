@@ -1477,6 +1477,12 @@ view,text,::before,::after {
   margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(2rem * var(--tw-space-y-reverse));
 }
+.space-x-1>view+view,.space-x-1>view+text,.space-x-1>text+view,.space-x-1>text+text {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.25rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.25rem * (1 - var(--tw-space-x-reverse)));
+  margin-left: calc(0.25rem * calc(1 - var(--tw-space-x-reverse)));
+}
 .divide-x>view+view,.divide-x>view+text,.divide-x>text+view,.divide-x>text+text {
   --tw-divide-x-reverse: 0;
   border-right-width: calc(1rpx * var(--tw-divide-x-reverse));
@@ -1789,6 +1795,17 @@ view,text,::before,::after {
 .border-t-whites70 {
   border-top-color: rgba(255, 255, 255, 0.7);
 }
+.border-t-blue-400 {
+  --tw-border-opacity: 1;
+  border-top-color: rgba(96, 165, 250, var(--tw-border-opacity, 1));
+}
+.border-t-blue-600 {
+  --tw-border-opacity: 1;
+  border-top-color: rgba(37, 99, 235, var(--tw-border-opacity, 1));
+}
+.border-opacity-30 {
+  --tw-border-opacity: 0.3;
+}
 .bg-_h02DF8B_ {
   --tw-bg-opacity: 1;
   background-color: rgba(2, 223, 139, var(--tw-bg-opacity, 1));
@@ -2100,6 +2117,12 @@ view,text,::before,::after {
 }
 .bg-opacity-60 {
   --tw-bg-opacity: 0.6;
+}
+.bg-opacity-80 {
+  --tw-bg-opacity: 0.8;
+}
+.bg-opacity-90 {
+  --tw-bg-opacity: 0.9;
 }
 .bg-gradient-to-b {
   background-image: -webkit-gradient(linear, left top, left bottom, from(var(--tw-gradient-stops)));

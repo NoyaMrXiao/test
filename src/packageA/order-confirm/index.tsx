@@ -31,7 +31,7 @@ export default function OrderConfirm() {
       "orderId": orderData?.orderNumber,
       "body": orderData?.perfumeName,
       "totalFee": orderData?.price!,
-      "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
+      "openid": orderData?.user?.openID,
       "attach": {
         "userId": orderData?.userId,
         "orderType": "EXPERIENCE_SPRAY"

@@ -48,6 +48,7 @@ export default function ConfimeOrder() {
         if (orderInfoParam) {
             try {
                 const decodedOrderInfo = JSON.parse(decodeURIComponent(orderInfoParam));
+                console.log('confimeOrder: decodedOrderInfo', decodedOrderInfo)
                 setOrderInfo(decodedOrderInfo);
                 if (decodedOrderInfo.quantity && decodedOrderInfo.quantity > 0) {
                     setQuantity(decodedOrderInfo.quantity);
@@ -165,7 +166,7 @@ export default function ConfimeOrder() {
     }
 
     // 处理微信支付
-    const handlePayment = async (payData: WechatPayParams, orderNumber: string) => {
+    const handlePayment = async (payData: WechatPayParams, orderNumber: string, orderId: string) => {
         try {
             trackEvent('调起微信支付', {
                 pagePath: '/packageB/buyPerfume/confimeOrder',
@@ -189,7 +190,7 @@ export default function ConfimeOrder() {
                 })
                 // 跳转到支付成功页面
                 Taro.navigateTo({
-                    url: `/packageB/buyPerfume/paySuccess?status=1&orderNumber=${orderNumber}`
+                    url: `/packageB/buyPerfume/paySuccess?status=1&orderNumber=${orderNumber}&id=${orderId}`
                 })
             } else {
                 // 支付失败，跳转到支付失败页面
@@ -229,14 +230,14 @@ export default function ConfimeOrder() {
         setIsProcessing(true);
 
         try {
-            const unitPrice = orderInfo.quantity ? orderInfo.price / orderInfo.quantity : orderInfo.price
-            const totalPrice = unitPrice * quantity
+            // const unitPrice = orderInfo.quantity ? orderInfo.price / orderInfo.quantity : orderInfo.price
+            // const totalPrice = unitPrice * quantity
             // 创建订单数据
             const orderPayload = {
                 recipeId: orderInfo.recipeId,
                 type: 'PURCHASE_PERFUME', // 固定为购买香水类型
                 perfumeName: orderInfo.perfumeName,
-                price: totalPrice,
+                price: orderInfo.price * 100,
                 imageUrl: orderInfo.imageUrl,
                 description: orderInfo.description,
                 quantity: quantity,
@@ -274,8 +275,8 @@ export default function ConfimeOrder() {
             const bodyData = {
                 "orderId": res.orderNumber,
                 "body": res.perfumeName,
-                "totalFee": res.price! * 100,
-                "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
+                "totalFee": res.price,
+                "openid": res.user?.openID,
                 "attach": {
                     "userId": res.userId,
                     "orderType": "PURCHASE_PERFUME"
@@ -299,7 +300,7 @@ export default function ConfimeOrder() {
             console.log('微信支付参数:', wxPayParams)
 
             // 调用支付
-            await handlePayment(wxPayParams, res.orderNumber);
+            await handlePayment(wxPayParams, res.orderNumber, res.id);
 
         } catch (error) {
             console.error('订单创建失败:', error)

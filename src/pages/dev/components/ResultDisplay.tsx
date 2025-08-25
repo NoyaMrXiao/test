@@ -111,7 +111,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
 									<View
 										className="w-full bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill"
-										style={{ 
+										style={{
 											'--target-height': `${resultData.warmth}%`,
 											height: `${resultData.warmth}%`
 										} as React.CSSProperties}
@@ -127,7 +127,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
 									<View
 										className="w-full bg-gradient-to-t from-purple-400 to-purple-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-1"
-										style={{ 
+										style={{
 											'--target-height': `${resultData.mystery}%`,
 											height: `${resultData.mystery}%`
 										} as React.CSSProperties}
@@ -143,7 +143,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
 									<View
 										className="w-full bg-gradient-to-t from-green-400 to-green-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-2"
-										style={{ 
+										style={{
 											'--target-height': `${resultData.vitality}%`,
 											height: `${resultData.vitality}%`
 										} as React.CSSProperties}
@@ -159,7 +159,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
 									<View
 										className="w-full bg-gradient-to-t from-blue-400 to-blue-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill-delay-3"
-										style={{ 
+										style={{
 											'--target-height': `${resultData.healing}%`,
 											height: `${resultData.healing}%`
 										} as React.CSSProperties}
@@ -194,8 +194,8 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 					<Text className="text-xs text-gray-400 tracking-wide animate-bounce-subtle">
 						向上滑动体验你的专属香水
 					</Text>
-					<View className="w-4 h-4 mt-2 animate-arrow-bounce">
-						<View className="w-2 h-2 border-t-2 border-r-2 border-gray-400 transform rotate-[45deg]"></View>
+					<View className="flex flex-col items-center space-y-1 animate-bounce">
+						<Text className="text-2xl text-black">↑</Text>
 					</View>
 				</View>
 			</View>

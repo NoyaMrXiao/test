@@ -47,11 +47,15 @@ function Spray() {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState3, 2),
     countdown = _useState4[0],
     setCountdown = _useState4[1];
-  var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useRouter)();
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_device__WEBPACK_IMPORTED_MODULE_6__.getCache)('deviceId')),
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState5, 2),
-    deviceId = _useState6[0],
-    setDeviceId = _useState6[1];
+    isProcessing = _useState6[0],
+    setIsProcessing = _useState6[1];
+  var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useRouter)();
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_device__WEBPACK_IMPORTED_MODULE_6__.getCache)('deviceId')),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState7, 2),
+    deviceId = _useState8[0],
+    setDeviceId = _useState8[1];
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -75,20 +79,69 @@ function Spray() {
   //   return () => clearTimeout(timer)
   // }, [countdown])
 
+  // 监听喷香状态变化，管理处理状态
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if (sprayStage === 'idle') {
+      setIsProcessing(false);
+    }
+  }, [sprayStage]);
+
+  // 倒计时效果
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    var timer;
+    if (sprayStage === 'preparing' && countdown > 0) {
+      timer = setTimeout(function () {
+        setCountdown(countdown - 1);
+        if (countdown === 1) {
+          // 调香完成，进入喷香阶段
+          setSprayStage('spraying');
+          setCountdown(15); // 喷香阶段15秒
+        }
+      }, 1000);
+    } else if (sprayStage === 'spraying' && countdown > 0) {
+      timer = setTimeout(function () {
+        setCountdown(countdown - 1);
+        if (countdown === 1) {
+          // 喷香完成
+          setSprayStage('completed');
+          setCountdown(0);
+          // 延迟跳转到成功页面
+          setTimeout(function () {
+            var urlParams = "?recipeId=".concat(router.params.recipeId);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
+              url: "/packageA/spray/spray-success".concat(urlParams)
+            });
+          }, 2000); // 显示完成状态2秒后跳转
+        }
+      }, 1000);
+    }
+    return function () {
+      if (timer) clearTimeout(timer);
+    };
+  }, [sprayStage, countdown, router.params.recipeId]);
   var handleClickSpray = /*#__PURE__*/function () {
     var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee() {
-      var res, urlParams, _t;
+      var res, _t;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
+            if (!isProcessing) {
+              _context.n = 1;
+              break;
+            }
+            return _context.a(2);
+          case 1:
+            // 防止重复点击
+
+            setIsProcessing(true);
             (0,_actions_api__WEBPACK_IMPORTED_MODULE_5__.trackEvent)('点击喷香', {
               pagePath: '/packageA/spray/index',
               eventProperties: {
                 recipeId: router.params.recipeId
               }
             });
-            _context.p = 1;
-            _context.n = 2;
+            _context.p = 2;
+            _context.n = 3;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_5__.request)({
               url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.clickSpray.path,
               options: {
@@ -99,40 +152,38 @@ function Spray() {
                 }
               }
             });
-          case 2:
+          case 3:
             res = _context.v;
             console.log('res', res);
             if (res) {
               setSprayStage('preparing');
-              // 先触发事件传递数据
-              // 同时通过URL参数传递关键数据作为备用方案
-              urlParams = "?recipeId=".concat(router.params.recipeId); // 延迟跳转，确保事件被正确触发
-              setTimeout(function () {
-                _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
-                  url: "/packageA/spray/spray-success".concat(urlParams)
-                });
-              }, 500); // 减少延迟时间
+              setCountdown(2); // 调香阶段10秒
+              // 不再立即跳转，让倒计时和状态管理处理
             }
-            _context.n = 4;
+            _context.n = 5;
             break;
-          case 3:
-            _context.p = 3;
+          case 4:
+            _context.p = 4;
             _t = _context.v;
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
               title: '机器正在使用中，请稍后再试',
               icon: 'none'
             });
             console.error(_t);
-          case 4:
+            setIsProcessing(false); // 错误时重置状态
+          case 5:
             return _context.a(2);
         }
-      }, _callee, null, [[1, 3]]);
+      }, _callee, null, [[2, 4]]);
     }));
     return function handleClickSpray() {
       return _ref.apply(this, arguments);
     };
   }();
   var onScanDevice = function onScanDevice() {
+    if (isProcessing) return; // 防止重复点击
+
+    setIsProcessing(true);
     // 扫码绑定设备
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().scanCode({
       success: function success(res) {
@@ -155,10 +206,13 @@ function Spray() {
           title: '扫码失败',
           icon: 'none'
         });
+        setIsProcessing(false); // 扫码失败时重置状态
       }
     });
   };
   var handleSpray = function handleSpray() {
+    if (isProcessing) return; // 防止重复点击
+
     if (!deviceId) {
       onScanDevice();
       return;
@@ -179,16 +233,16 @@ function Spray() {
       case 'preparing':
         return {
           title: '机器正在调香',
-          subtitle: '请将手伸进喷香口准备',
+          subtitle: "\u8BF7\u5C06\u624B\u4F38\u8FDB\u55B7\u9999\u53E3\u51C6\u5907 (".concat(countdown, "s)"),
           buttonText: "\u8C03\u9999\u4E2D... ".concat(countdown, "s"),
-          tipText: '🤖 正在为您调制专属香氛，请稍等片刻'
+          tipText: '🤖 正在为您调制专属香氛，请耐心等待'
         };
       case 'spraying':
         return {
           title: '机器正在喷香',
-          subtitle: '请保持手部稳定',
+          subtitle: "\u8BF7\u4FDD\u6301\u624B\u90E8\u7A33\u5B9A (".concat(countdown, "s)"),
           buttonText: "\u55B7\u9999\u4E2D... ".concat(countdown, "s"),
-          tipText: '💨 香氛正在喷洒，请勿移动手部'
+          tipText: '💨 香氛正在喷洒，请勿移动手部，保持稳定'
         };
       case 'completed':
         return {
@@ -221,13 +275,13 @@ function Spray() {
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
             className: "text-center",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-              className: "text-lg font-semibold mb-2 ".concat(sprayStage === 'preparing' ? 'text-orange-800' : sprayStage === 'spraying' ? 'text-blue-800' : 'text-green-800'),
+              className: "text-lg block font-semibold mb-2 ".concat(sprayStage === 'preparing' ? 'text-orange-800' : sprayStage === 'spraying' ? 'text-blue-800' : 'text-green-800'),
               children: stageInfo.title
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-              className: "text-sm ".concat(sprayStage === 'preparing' ? 'text-orange-600' : sprayStage === 'spraying' ? 'text-blue-600' : 'text-green-600'),
+              className: "text-sm block ".concat(sprayStage === 'preparing' ? 'text-orange-600' : sprayStage === 'spraying' ? 'text-blue-600' : 'text-green-600'),
               children: stageInfo.subtitle
             }), countdown > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
-              className: "text-2xl font-bold mt-2 ".concat(sprayStage === 'preparing' ? 'text-orange-700' : 'text-blue-700'),
+              className: "text-2xl block font-bold mt-2 ".concat(sprayStage === 'preparing' ? 'text-orange-700' : 'text-blue-700'),
               children: [countdown, "s"]
             })]
           })
@@ -257,9 +311,17 @@ function Spray() {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
           size: "lg",
           onClick: handleSpray,
-          className: "w-full",
+          className: "w-full transition-all duration-200 ".concat(isProcessing || sprayStage !== 'idle' ? 'opacity-60 cursor-not-allowed' : 'hovercscale-105 activecscale-95'),
           variant: "primary",
-          children: "\u70B9\u51FB\u55B7\u9999"
+          disabled: isProcessing || sprayStage !== 'idle',
+          children: isProcessing ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
+            className: "flex items-center justify-center gap-2",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
+              className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {
+              children: "\u5904\u7406\u4E2D..."
+            })]
+          }) : sprayStage === 'preparing' ? '调香中...' : sprayStage === 'spraying' ? '喷香中...' : sprayStage === 'completed' ? '已完成' : '点击喷香'
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.View, {
           className: "text-center mt-3",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_11__.Text, {

@@ -87,7 +87,6 @@ export default function My() {
                   <Button
                     openType="contact"
                     className="flex items-center justify-between w-full px-0 py-0 bg-transparent border-none text-left"
-                    hoverClass="none"
                   >
                     <View className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200">
                       <View className="flex items-center gap-3">

@@ -87,6 +87,7 @@ function ConfimeOrder() {
     if (orderInfoParam) {
       try {
         var decodedOrderInfo = JSON.parse(decodeURIComponent(orderInfoParam));
+        console.log('confimeOrder: decodedOrderInfo', decodedOrderInfo);
         setOrderInfo(decodedOrderInfo);
         if (decodedOrderInfo.quantity && decodedOrderInfo.quantity > 0) {
           setQuantity(decodedOrderInfo.quantity);
@@ -207,7 +208,7 @@ function ConfimeOrder() {
 
   // 处理微信支付
   var handlePayment = /*#__PURE__*/function () {
-    var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().m(function _callee(payData, orderNumber) {
+    var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().m(function _callee(payData, orderNumber, orderId) {
       var res, errorMsg, _errorMsg, _t;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
@@ -237,7 +238,7 @@ function ConfimeOrder() {
               });
               // 跳转到支付成功页面
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
-                url: "/packageB/buyPerfume/paySuccess?status=1&orderNumber=".concat(orderNumber)
+                url: "/packageB/buyPerfume/paySuccess?status=1&orderNumber=".concat(orderNumber, "&id=").concat(orderId)
               });
             } else {
               // 支付失败，跳转到支付失败页面
@@ -262,7 +263,7 @@ function ConfimeOrder() {
         }
       }, _callee, null, [[0, 2]]);
     }));
-    return function handlePayment(_x, _x2) {
+    return function handlePayment(_x, _x2, _x3) {
       return _ref.apply(this, arguments);
     };
   }();
@@ -270,7 +271,7 @@ function ConfimeOrder() {
   // 创建订单并支付
   var createOrderAndPay = /*#__PURE__*/function () {
     var _ref2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().m(function _callee2() {
-      var unitPrice, totalPrice, orderPayload, res, bodyData, wxPayParams, _t2;
+      var _res$user, orderPayload, res, bodyData, wxPayParams, _t2;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_12__["default"])().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
@@ -296,14 +297,15 @@ function ConfimeOrder() {
           case 2:
             setIsProcessing(true);
             _context2.p = 3;
-            unitPrice = orderInfo.quantity ? orderInfo.price / orderInfo.quantity : orderInfo.price;
-            totalPrice = unitPrice * quantity; // 创建订单数据
+            // const unitPrice = orderInfo.quantity ? orderInfo.price / orderInfo.quantity : orderInfo.price
+            // const totalPrice = unitPrice * quantity
+            // 创建订单数据
             orderPayload = {
               recipeId: orderInfo.recipeId,
               type: 'PURCHASE_PERFUME',
               // 固定为购买香水类型
               perfumeName: orderInfo.perfumeName,
-              price: totalPrice,
+              price: orderInfo.price * 100,
               imageUrl: orderInfo.imageUrl,
               description: orderInfo.description,
               quantity: quantity,
@@ -344,8 +346,8 @@ function ConfimeOrder() {
             bodyData = {
               "orderId": res.orderNumber,
               "body": res.perfumeName,
-              "totalFee": res.price * 100,
-              "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
+              "totalFee": res.price,
+              "openid": (_res$user = res.user) === null || _res$user === void 0 ? void 0 : _res$user.openID,
               "attach": {
                 "userId": res.userId,
                 "orderType": "PURCHASE_PERFUME"
@@ -372,7 +374,7 @@ function ConfimeOrder() {
 
             // 调用支付
             _context2.n = 8;
-            return handlePayment(wxPayParams, res.orderNumber);
+            return handlePayment(wxPayParams, res.orderNumber, res.id);
           case 8:
             _context2.n = 10;
             break;

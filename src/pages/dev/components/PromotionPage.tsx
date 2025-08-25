@@ -3,7 +3,7 @@ import { Button } from '@/components'
 import { useState, useEffect } from 'react'
 import { IResultData } from '../index'
 import { routes } from '@/data'
-import { request } from '@/actions/api'
+import { request, trackEvent } from '@/actions/api'
 import Taro from '@tarojs/taro'
 import { getCache, setCache } from '@/actions/device'
 
@@ -79,6 +79,13 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [deviceId, setDeviceId] = useState<string | null>(getCache<string>('deviceId'))
 
 	useEffect(() => {
+		trackEvent('配方详情促销页面', {
+			pagePath: '/pages/dev/components/PromotionPage',
+			elementId: 'promotion_page_viewed',
+			eventProperties: {
+				customName: resultData.formula.name,
+			},
+		})
 		// 页面加载时的动画序列
 		setIsVisible(true)
 
@@ -121,6 +128,13 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 
 
 	const onPurchase = () => {
+		trackEvent('点击购买体验喷香', {
+			pagePath: '/pages/dev/components/PromotionPage',
+			elementId: 'click_purchase_experience_spray',
+			eventProperties: {
+				customName: resultData.formula.name,
+			},
+		})	
 		const orderBody = {
 			recipeId: resultData.id,
 			perfumeName: resultData.formula.name,
@@ -172,11 +186,18 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const onUseExperience = () => {
 		// 跳转到喷香页面
 		Taro.navigateTo({
-			url: `/packageA/spray/index?id=${resultData.id}&machineId=${deviceId}`,
+			url: `/packageA/spray/index?recipeId=${resultData.id}&machineId=${deviceId}`,
 		})
 	}
 
 	const onBuyBottle = () => {
+		trackEvent('点击整瓶购买', {
+			pagePath: '/pages/dev/components/PromotionPage',
+			elementId: 'click_purchase_bottle',
+			eventProperties: {
+				customName: resultData.formula.name,
+			},
+		})
 		// 跳转到整瓶购买页面
 		Taro.navigateTo({
 			url: `/packageB/buyPerfume/buyPerfume?recipeId=${resultData.id}`,

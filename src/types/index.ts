@@ -156,13 +156,6 @@ export interface RecipeIngredientInfo {
   position?: number;
 }
 
-// 配方类别信息
-export interface RecipeCategoryInfo {
-  id: string;
-  name: string;
-  imageUrl?: string;
-  description?: string;
-}
 
 // 简化版配方信息（用于列表展示）
 export interface RecipeSummary {
@@ -177,7 +170,6 @@ export interface RecipeSummary {
   remainingUses?: number;
   creatorId?: string;
   creatorName?: string;
-  category?: RecipeCategoryInfo; // 配方类别信息
   notes?: string;
   formula?: {
     name: string; 
@@ -417,6 +409,7 @@ export interface ExperienceOrderInfo {
     name?: string;
     username?: string;
     email: string;
+    openID: string;
   };
   recipe?: {
     id: string;

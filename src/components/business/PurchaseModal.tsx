@@ -59,7 +59,7 @@ export function   PurchaseModal({
             </View>
             <View className="flex items-center gap-2">
               <Text className="text-amber-500">📦</Text>
-              <Text className="text-sm text-gray-700">50ml 精装瓶，随身携带</Text>
+              <Text className="text-sm text-gray-700">30ml 精装瓶，随身携带</Text>
             </View>
           </View>
         </View>

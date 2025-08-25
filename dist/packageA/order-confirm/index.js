@@ -60,7 +60,7 @@ function OrderConfirm() {
   // 获取微信支付参数
   var getWechatPayParamsAndHandlePayment = /*#__PURE__*/function () {
     var _ref = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])().m(function _callee() {
-      var _orderData$recipe;
+      var _orderData$user, _orderData$recipe;
       var bodyData, res;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_11__["default"])().w(function (_context) {
         while (1) switch (_context.n) {
@@ -69,7 +69,7 @@ function OrderConfirm() {
               "orderId": orderData === null || orderData === void 0 ? void 0 : orderData.orderNumber,
               "body": orderData === null || orderData === void 0 ? void 0 : orderData.perfumeName,
               "totalFee": orderData === null || orderData === void 0 ? void 0 : orderData.price,
-              "openid": "oiZQE7UjAYhJBP4A_zBVbGkJ6Ie4",
+              "openid": orderData === null || orderData === void 0 || (_orderData$user = orderData.user) === null || _orderData$user === void 0 ? void 0 : _orderData$user.openID,
               "attach": {
                 "userId": orderData === null || orderData === void 0 ? void 0 : orderData.userId,
                 "orderType": "EXPERIENCE_SPRAY"

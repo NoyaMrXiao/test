@@ -81,15 +81,25 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 				<View className="absolute inset-0 z-40">
 					{/* 左侧点击区域 */}
 					<View 
-						className="absolute left-0 top-0 h-full w-1/2"
+						className="absolute left-0 top-0 h-full w-1/2 flex items-center justify-center"
 						onTap={() => handleAnswer(0)}
-					/>
+					>
+						{/* 左侧点击提示 */}
+						<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30">
+							<Text className="text-white text-sm font-medium">点击左侧图片</Text>
+						</View>
+					</View>
 					
 					{/* 右侧点击区域 */}
 					<View 
-						className="absolute right-0 top-0 h-full w-1/2"
+						className="absolute right-0 top-0 h-full w-1/2 flex items-center justify-center"
 						onTap={() => handleAnswer(1)}
-					/>
+					>
+						{/* 右侧点击提示 */}
+						<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30">
+							<Text className="text-white text-sm font-medium">点击右侧图片</Text>
+						</View>
+					</View>
 				</View>
 			)}
 
@@ -103,12 +113,19 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			{/* 故事文本 */}
 			<View className="flex flex-col justify-center relative z-10 px-6">
 				<View className={`text-center mb-16 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-					<Text className="text-white text-xl font-light leading-relaxed">
+					<Text className="text-white text-2xl font-medium leading-relaxed drop-shadow-lg">
 						当你走进一片未知的花园时
 					</Text>
-					<Text className="text-white text-xl font-light leading-relaxed block mt-3">
+					<Text className="text-white text-2xl font-medium leading-relaxed block mt-3 drop-shadow-lg">
 						你更愿意追随哪一条小径？
 					</Text>
+					
+					{/* 操作提示 */}
+					<View className="mt-6 bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full border border-white border-opacity-30 inline-block mx-auto">
+						<Text className="text-white text-sm font-medium">
+							💡 点击下方图片做出选择
+						</Text>
+					</View>
 				</View>
 			</View>
 
@@ -116,10 +133,22 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			<View className={`absolute bottom-20 left-0 right-0 z-30 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<View className="flex justify-center items-center">
 					<View className="flex flex-col items-center">
-						<View className="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-2">
-							<Text className="text-white text-lg">👆</Text>
+						{/* 增强的点击图标 */}
+						<View className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center mb-3 shadow-lg animate-bounce">
+							<Text className="text-gray-800 text-xl">👆</Text>
 						</View>
-						<Text className="text-white text-xs opacity-80">点击图片选择</Text>
+						
+						{/* 更明显的提示文字 */}
+						<View className="bg-white bg-opacity-90 px-4 py-2 rounded-full shadow-lg">
+							<Text className="text-gray-800 text-sm font-medium">点击图片选择</Text>
+						</View>
+						
+						{/* 额外的视觉提示 */}
+						<View className="mt-3 flex items-center gap-2">
+							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse"></View>
+							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></View>
+							<View className="w-2 h-2 bg-white bg-opacity-80 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></View>
+						</View>
 					</View>
 				</View>
 			</View>

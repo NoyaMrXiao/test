@@ -106,24 +106,29 @@ function App(_ref) {
     }, _callee, null, [[4, 6]]);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2() {
-    var _t2;
+    var loginRes, _t2;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
-          _context2.p = 0;
           _context2.n = 1;
-          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
+          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
         case 1:
-          _context2.n = 3;
-          break;
-        case 2:
+          loginRes = _context2.v;
+          console.log('邓丽香', loginRes);
           _context2.p = 2;
+          _context2.n = 3;
+          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
+        case 3:
+          _context2.n = 5;
+          break;
+        case 4:
+          _context2.p = 4;
           _t2 = _context2.v;
           console.error('应用显示追踪失败:', _t2);
-        case 3:
+        case 5:
           return _context2.a(2);
       }
-    }, _callee2, null, [[0, 2]]);
+    }, _callee2, null, [[2, 4]]);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3() {
     var _t3;

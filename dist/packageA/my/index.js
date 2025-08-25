@@ -100,7 +100,6 @@ function My() {
               (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.Button, {
                 openType: "contact",
                 className: "flex items-center justify-between w-full px-0 py-0 bg-transparent border-none text-left",
-                hoverClass: "none",
                 children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {
                   className: "flex items-center justify-between w-full px-4 py-4 activecbg-gray-50 transition-colors duration-200",
                   children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_9__.View, {

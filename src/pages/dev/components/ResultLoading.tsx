@@ -418,9 +418,19 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 					<Text className="block text-2xl font-light text-gray-900 tracking-wide">
 						{userName || '@张三'}
 					</Text>
-					<Text className="block text-base text-gray-600 tracking-wide">
-						{isLoading ? '正在分析你的结果...' : '正在推演你的结果'}
-					</Text>
+					<View className="flex flex-col items-center space-y-2">
+						<Text className="block text-base text-gray-600 tracking-wide">
+							{isLoading ? '正在分析你的结果...' : '正在推演你的结果'}
+						</Text>
+						{/* 分析状态的加载动画 */}
+						{isLoading && (
+							<View className="flex items-center space-x-2">
+								<View className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></View>
+								<View className="w-3 h-3 bg-blue-500 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></View>
+								<View className="w-3 h-3 bg-blue-500 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></View>
+							</View>
+						)}
+					</View>
 				</View>
 
 				{/* 错误提示 */}
@@ -466,30 +476,49 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 				{/* 连贯的探索提示 */}
 				<View className={`text-center transition-all duration-500 ease-out ${showMBTI ? 'opacity-0' : 'opacity-100'
 					}`}>
-					<Text className="text-xs text-gray-400 tracking-wider">
-						探索中...
-					</Text>
+					<View className="flex flex-col items-center space-y-2">
+						{/* 探索中的加载动画 */}
+						<View className="flex space-x-1">
+							<View className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></View>
+							<View className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></View>
+							<View className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></View>
+						</View>
+						<Text className="text-xs text-gray-400 tracking-wider">
+							探索中...
+						</Text>
+					</View>
 				</View>
 
 				{/* API状态显示 */}
 				<View className="text-center space-y-2">
 					{isLoading && (
-						<Text className="text-sm text-blue-600">正在获取个性化结果...</Text>
+						<View className="flex flex-col items-center space-y-3">
+							{/* 加载圈圈 */}
+							<View className="relative">
+								<View className="w-8 h-8 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin"></View>
+								<View className="absolute inset-0 w-8 h-8 border-2 border-transparent border-t-blue-400 rounded-full animate-spin" style={{ animationDuration: '1.5s', animationDirection: 'reverse' }}></View>
+							</View>
+							<Text className="text-sm text-blue-600">正在获取个性化结果...</Text>
+						</View>
 					)}
 					{apiResult && (
 						<View className="space-y-2">
-							<Text className="text-sm text-green-600">✅ 结果已准备就绪</Text>
+							<Text className="text-sm block text-green-600">✅ 结果已准备就绪</Text>
 							<Text className="text-xs text-gray-500">即将跳转到配方详情页面...</Text>
 						</View>
 					)}
 					{error && (
 						<View className="space-y-2">
-							<Text className="text-sm text-red-600">⚠️ 获取结果失败</Text>
+							<Text className="text-sm block text-red-600">⚠️ 获取结果失败</Text>
 							<Text className="text-xs text-gray-500">请检查网络连接或稍后重试</Text>
 						</View>
 					)}
 					{!isLoading && !apiResult && !error && (
-						<Text className="text-sm text-gray-600">等待API响应中...</Text>
+						<View className="flex flex-col items-center space-y-3">
+							{/* 等待状态的脉冲圈圈 */}
+							<View className="w-8 h-8 border-2 border-gray-300 rounded-full animate-pulse"></View>
+							<Text className="text-sm text-gray-600">等待API响应中...</Text>
+						</View>
 					)}
 				</View>
 			</View>

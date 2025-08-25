@@ -192,7 +192,7 @@ function PaySuccessPage() {
           className: "w-full mb-2 py-3 bg-gray-900 hovercbg-gray-800 text-white rounded-xl text-sm font-light tracking-wide shadow-sm",
           onClick: function onClick() {
             return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
-              url: '/packageA/my-orders/index'
+              url: "/packageA/my-orders/order-detail?id=".concat(router.params.id, "&type=purchase")
             });
           },
           children: "\u67E5\u770B\u8BA2\u5355"

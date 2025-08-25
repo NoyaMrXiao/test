@@ -108,7 +108,7 @@ export function generateAppSession(): string {
 function getActivitySession(): string {
   const stored = Taro.getStorageSync('activity_session')
   const now = Date.now()
-  const ACTIVITY_TIMEOUT = 30 * 60 * 1000 // 30分钟
+  const ACTIVITY_TIMEOUT = 10 * 60 * 1000 // 30分钟
 
   if (stored && (now - stored.lastActivity < ACTIVITY_TIMEOUT)) {
     // 更新最后活动时间
@@ -253,12 +253,23 @@ export async function request<T>({
       return Promise.reject(new Error('请先登录'))
     }
 
-    // 检查是否需要刷新 token
+    // 如果需要认证，验证 token 有效性
+    if (isAuthRequired && !validateToken()) {
+      console.warn('Token 已过期，需要刷新或重新登录')
+      Taro.showToast({
+        title: '登录已过期，请重新登录',
+        icon: 'none',
+      })
+      return Promise.reject(new Error('登录已过期，请重新登录'))
+    }
+
+    // 检查是否需要刷新 token（只有在有 token 的情况下才检查）
     if (token && shouldRefreshToken()) {
       console.log('Token 即将过期，提前刷新...')
       const refreshResult = await refreshToken()
       if (!refreshResult) {
-        console.warn('Token 刷新失败，继续使用当前 token')
+        console.warn('Token 刷新失败，但继续使用当前 token 尝试请求')
+        // 不要在这里清理认证信息，让请求先尝试
       }
     }
 
@@ -273,6 +284,9 @@ export async function request<T>({
       })
     }
 
+    // 重新获取 token（可能在刷新过程中被更新）
+    const currentToken = Taro.getStorageSync('token')
+
     // 构建请求头
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -280,9 +294,16 @@ export async function request<T>({
     }
 
     // 添加 Bearer token 认证
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`
+    if (currentToken) {
+      headers['Authorization'] = `Bearer ${currentToken}`
       console.log('已添加 Bearer token 到请求头')
+    } else if (isAuthRequired) {
+      console.warn('请求需要认证但未找到有效 token')
+      Taro.showToast({
+        title: '登录已过期，请重新登录',
+        icon: 'none',
+      })
+      return Promise.reject(new Error('登录已过期，请重新登录'))
     }
 
     const res = await Taro.request<ApiResponse<T>>({
@@ -304,7 +325,19 @@ export async function request<T>({
         if (refreshResult) {
           // 重新发起原请求
           console.log('Token 刷新成功，重新发起请求')
-          return await request<T>({ url, isAuthRequired, dev, options })
+          return await request<T>({ url, isAuthRequired, dev, options, showLoading: false }) // 避免重复显示loading
+        } else {
+          // 刷新失败，但不要立即清理认证信息，给用户一个友好的提示
+          console.warn('Token 刷新失败，需要重新登录')
+          Taro.showToast({
+            title: '登录已过期，请重新登录',
+            icon: 'none',
+          })
+          // 延迟清理认证信息，避免影响其他可能的请求
+          setTimeout(() => {
+            clearAuthInfo()
+          }, 1000)
+          return Promise.reject(new Error('登录已过期，请重新登录'))
         }
       }
 
@@ -315,6 +348,7 @@ export async function request<T>({
         })
         return Promise.reject(new Error('请求过于频繁，请稍后再试'))
       }
+      
       // 后端接口返回错误
       Taro.showToast({
         title: `网络错误，请稍后重试`,
@@ -492,14 +526,42 @@ export async function trackEvent(
  */
 function shouldRefreshToken(): boolean {
   const tokenExpiry = Taro.getStorageSync('tokenExpiry')
-  if (!tokenExpiry) return false
+  const token = Taro.getStorageSync('token')
+  
+  // 如果没有 token，不需要刷新
+  if (!token) {
+    return false
+  }
+  
+  // 如果没有过期时间，设置一个默认值（2小时后过期）
+  if (!tokenExpiry) {
+    console.warn('未找到 token 过期时间，设置默认过期时间')
+    const defaultExpiry = Date.now() + (2 * 60 * 60 * 1000) // 2小时后
+    Taro.setStorageSync('tokenExpiry', defaultExpiry.toString())
+    return false // 刚设置，不需要立即刷新
+  }
 
   const now = Date.now()
   const expiryTime = parseInt(tokenExpiry)
+  
+  // 检查过期时间是否有效
+  if (isNaN(expiryTime) || expiryTime <= 0) {
+    console.warn('Token 过期时间无效，重新设置')
+    const defaultExpiry = Date.now() + (2 * 60 * 60 * 1000) // 2小时后
+    Taro.setStorageSync('tokenExpiry', defaultExpiry.toString())
+    return false
+  }
+  
   const timeUntilExpiry = expiryTime - now
 
   // 如果 token 在 5 分钟内过期，则刷新
-  return timeUntilExpiry < 5 * 60 * 1000
+  const shouldRefresh = timeUntilExpiry < 5 * 60 * 1000
+  
+  if (shouldRefresh) {
+    console.log(`Token 将在 ${Math.round(timeUntilExpiry / 1000 / 60)} 分钟后过期，需要刷新`)
+  }
+  
+  return shouldRefresh
 }
 
 /**
@@ -541,6 +603,35 @@ export function checkAuthStatus() {
 }
 
 /**
+ * 验证 token 是否有效（用于请求前的快速检查）
+ */
+function validateToken(): boolean {
+  const token = Taro.getStorageSync('token')
+  const tokenExpiry = Taro.getStorageSync('tokenExpiry')
+  
+  if (!token) {
+    return false
+  }
+  
+  if (tokenExpiry) {
+    const now = Date.now()
+    const expiryTime = parseInt(tokenExpiry)
+    
+    // 如果过期时间无效，认为 token 有效（让服务器端判断）
+    if (isNaN(expiryTime) || expiryTime <= 0) {
+      return true
+    }
+    
+    // 如果已经过期，返回 false
+    if (now >= expiryTime) {
+      return false
+    }
+  }
+  
+  return true
+}
+
+/**
  * 刷新访问令牌
  */
 async function refreshToken(): Promise<boolean> {
@@ -570,24 +661,43 @@ async function refreshToken(): Promise<boolean> {
     })
 
     if (response.data.success && response.data.data) {
-      const { accessToken, refreshToken: newRefreshToken } = response.data.data
+      const { accessToken, refreshToken: newRefreshToken, expiresIn } = response.data.data
 
       // 更新本地存储的 token
       Taro.setStorageSync('token', accessToken)
       Taro.setStorageSync('refreshToken', newRefreshToken)
+      
+      // 更新过期时间
+      if (expiresIn) {
+        const expiryTime = Date.now() + (expiresIn * 1000)
+        Taro.setStorageSync('tokenExpiry', expiryTime.toString())
+        console.log(`Token 过期时间已更新: ${new Date(expiryTime).toLocaleString()}`)
+      }
 
       console.log('Token 刷新成功')
       return true
     } else {
       console.error('Token 刷新失败:', response.data.message)
-      // 刷新失败时清理认证信息
-      clearAuthInfo()
+      
+      // 只有在明确是认证相关错误时才清理认证信息
+      if (response.statusCode === 401 || response.statusCode === 403) {
+        console.warn('认证失败，清理认证信息')
+        clearAuthInfo()
+      }
       return false
     }
   } catch (error) {
     console.error('Token 刷新异常:', error)
-    // 刷新异常时清理认证信息
-    clearAuthInfo()
+    
+    // 只有在网络错误或明确的认证错误时才清理认证信息
+    if (error instanceof Error) {
+      const errorMessage = error.message.toLowerCase()
+      if (errorMessage.includes('unauthorized') || errorMessage.includes('forbidden') || errorMessage.includes('401') || errorMessage.includes('403')) {
+        console.warn('认证错误，清理认证信息')
+        clearAuthInfo()
+      }
+    }
+    
     return false
   }
 }
@@ -674,5 +784,39 @@ export async function submitTestData(testData: {
     console.error('📊 失败的测试数据:', testData)
 
     throw error
+  }
+}
+
+/**
+ * 调试函数：打印当前认证状态信息
+ */
+export function debugAuthStatus() {
+  const token = Taro.getStorageSync('token')
+  const refreshToken = Taro.getStorageSync('refreshToken')
+  const tokenExpiry = Taro.getStorageSync('tokenExpiry')
+  const userInfo = Taro.getStorageSync('userInfo')
+  
+  console.log('🔍 当前认证状态调试信息:')
+  console.log('  Token 存在:', !!token)
+  console.log('  Token 长度:', token ? token.length : 0)
+  console.log('  RefreshToken 存在:', !!refreshToken)
+  console.log('  RefreshToken 长度:', refreshToken ? refreshToken.length : 0)
+  console.log('  Token 过期时间:', tokenExpiry ? new Date(parseInt(tokenExpiry)).toLocaleString() : '未设置')
+  console.log('  用户信息存在:', !!userInfo)
+  
+  if (tokenExpiry) {
+    const now = Date.now()
+    const expiryTime = parseInt(tokenExpiry)
+    const timeUntilExpiry = expiryTime - now
+    console.log('  Token 剩余时间:', Math.round(timeUntilExpiry / 1000 / 60), '分钟')
+    console.log('  是否需要刷新:', shouldRefreshToken())
+  }
+  
+  return {
+    hasToken: !!token,
+    hasRefreshToken: !!refreshToken,
+    hasExpiry: !!tokenExpiry,
+    hasUserInfo: !!userInfo,
+    isValid: validateToken()
   }
 }

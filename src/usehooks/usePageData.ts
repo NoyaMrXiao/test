@@ -148,7 +148,7 @@ export function usePageData<T = any>(options: UsePageDataOptions): UsePageDataRe
       })
       console.log('response', response)
 
-      trackEvent(url, {
+      trackEvent('获取页面数据', {
         pagePath: pageName,
         eventProperties: {
           method: method,

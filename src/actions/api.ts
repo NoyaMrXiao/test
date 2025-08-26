@@ -165,6 +165,7 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
     const systemInfo = await Taro.getWindowInfo()
     const deviceInfo = await Taro.getDeviceInfo()
     const appInfo = Taro.getAppBaseInfo()
+    console.log('appInfo', appInfo)
 
     const deviceInfoResult = {
       platform: 'miniprogram',
@@ -449,6 +450,25 @@ export async function trackUserBehavior(eventData: {
   try {
     const behaviorEvent = await createUserBehaviorEvent(eventData)
     console.log('发送用户行为事件:', behaviorEvent)
+    
+    // 构建发送给服务器的设备信息
+    const serverDeviceInfo = {
+      // 完整的设备信息
+      platform: behaviorEvent.deviceInfo?.platform || 'unknown',
+      version: behaviorEvent.deviceInfo?.version || 'unknown',
+      system: behaviorEvent.deviceInfo?.system || 'unknown',
+      model: behaviorEvent.deviceInfo?.model || 'unknown',
+      brand: behaviorEvent.deviceInfo?.brand || 'unknown',
+      screenWidth: behaviorEvent.deviceInfo?.screenWidth || 0,
+      screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0,
+      // 兼容性字段
+      userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
+      screenResolution: `${behaviorEvent.deviceInfo?.screenWidth || 0}x${behaviorEvent.deviceInfo?.screenHeight || 0}`,
+      language: 'zh-CN',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+    }
+    
+    console.log('发送给服务器的设备信息:', serverDeviceInfo)
 
     // 使用新的 /logs 接口
     return await request({
@@ -464,13 +484,7 @@ export async function trackUserBehavior(eventData: {
           elementId: behaviorEvent.elementId,
           eventProperties: behaviorEvent.eventProperties,
           userProperties: behaviorEvent.userProperties,
-          deviceInfo: {
-            userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
-            platform: behaviorEvent.deviceInfo?.platform || '',
-            screenResolution: `${behaviorEvent.deviceInfo?.screenWidth || 0}x${behaviorEvent.deviceInfo?.screenHeight || 0}`,
-            language: 'zh-CN',
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
-          },
+          deviceInfo: serverDeviceInfo,
           locationInfo: behaviorEvent.locationInfo ? {
             country: 'China',
             region: behaviorEvent.locationInfo.province || '',

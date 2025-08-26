@@ -158,6 +158,7 @@ function _getDeviceInfoNew() {
         case 2:
           deviceInfo = _context.v;
           appInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getAppBaseInfo();
+          console.log('appInfo', appInfo);
           deviceInfoResult = {
             platform: 'miniprogram',
             version: appInfo.version || '1.0.0',
@@ -479,7 +480,7 @@ function trackUserBehavior(_x3) {
  */
 function _trackUserBehavior() {
   _trackUserBehavior = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_2__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])().m(function _callee4(eventData) {
-    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, behaviorEvent, _t4;
+    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, _behaviorEvent$device8, _behaviorEvent$device9, _behaviorEvent$device0, behaviorEvent, serverDeviceInfo, _t4;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
@@ -489,6 +490,24 @@ function _trackUserBehavior() {
         case 1:
           behaviorEvent = _context4.v;
           console.log('发送用户行为事件:', behaviorEvent);
+
+          // 构建发送给服务器的设备信息
+          serverDeviceInfo = {
+            // 完整的设备信息
+            platform: ((_behaviorEvent$device = behaviorEvent.deviceInfo) === null || _behaviorEvent$device === void 0 ? void 0 : _behaviorEvent$device.platform) || 'unknown',
+            version: ((_behaviorEvent$device2 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device2 === void 0 ? void 0 : _behaviorEvent$device2.version) || 'unknown',
+            system: ((_behaviorEvent$device3 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device3 === void 0 ? void 0 : _behaviorEvent$device3.system) || 'unknown',
+            model: ((_behaviorEvent$device4 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device4 === void 0 ? void 0 : _behaviorEvent$device4.model) || 'unknown',
+            brand: ((_behaviorEvent$device5 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device5 === void 0 ? void 0 : _behaviorEvent$device5.brand) || 'unknown',
+            screenWidth: ((_behaviorEvent$device6 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device6 === void 0 ? void 0 : _behaviorEvent$device6.screenWidth) || 0,
+            screenHeight: ((_behaviorEvent$device7 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device7 === void 0 ? void 0 : _behaviorEvent$device7.screenHeight) || 0,
+            // 兼容性字段
+            userAgent: "Taro/".concat(((_behaviorEvent$device8 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device8 === void 0 ? void 0 : _behaviorEvent$device8.platform) || 'unknown'),
+            screenResolution: "".concat(((_behaviorEvent$device9 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device9 === void 0 ? void 0 : _behaviorEvent$device9.screenWidth) || 0, "x").concat(((_behaviorEvent$device0 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device0 === void 0 ? void 0 : _behaviorEvent$device0.screenHeight) || 0),
+            language: 'zh-CN',
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+          };
+          console.log('发送给服务器的设备信息:', serverDeviceInfo);
 
           // 使用新的 /logs 接口
           _context4.n = 2;
@@ -505,13 +524,7 @@ function _trackUserBehavior() {
                 elementId: behaviorEvent.elementId,
                 eventProperties: behaviorEvent.eventProperties,
                 userProperties: behaviorEvent.userProperties,
-                deviceInfo: {
-                  userAgent: "Taro/".concat(((_behaviorEvent$device = behaviorEvent.deviceInfo) === null || _behaviorEvent$device === void 0 ? void 0 : _behaviorEvent$device.platform) || 'unknown'),
-                  platform: ((_behaviorEvent$device2 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device2 === void 0 ? void 0 : _behaviorEvent$device2.platform) || '',
-                  screenResolution: "".concat(((_behaviorEvent$device3 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device3 === void 0 ? void 0 : _behaviorEvent$device3.screenWidth) || 0, "x").concat(((_behaviorEvent$device4 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device4 === void 0 ? void 0 : _behaviorEvent$device4.screenHeight) || 0),
-                  language: 'zh-CN',
-                  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
-                },
+                deviceInfo: serverDeviceInfo,
                 locationInfo: behaviorEvent.locationInfo ? {
                   country: 'China',
                   region: behaviorEvent.locationInfo.province || '',
@@ -3569,7 +3582,7 @@ var CustomNavigationBar = function CustomNavigationBar(_ref) {
   }
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-      className: (0,_actions_util__WEBPACK_IMPORTED_MODULE_4__.cn)('fixed bg-bg-secondary top-0 left-0 right-0 z-50', backgroundColor),
+      className: (0,_actions_util__WEBPACK_IMPORTED_MODULE_4__.cn)('fixed bg-bg-secondary top-0 left-0 right-0 z-highest', backgroundColor),
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
         style: {
           height: "".concat(statusBarHeight, "px")
@@ -12175,7 +12188,7 @@ function usePageData(options) {
         case 4:
           response = _context.v;
           console.log('response', response);
-          (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)(url, {
+          (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('获取页面数据', {
             pagePath: pageName,
             eventProperties: {
               method: method,

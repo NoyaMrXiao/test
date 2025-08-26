@@ -6,6 +6,8 @@ export interface UserInfo {
     nickName: string
     avatar: string
     token: string
+    phone?: string
+    signature?: string
     [key: string]: any
 }
 

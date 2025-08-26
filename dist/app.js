@@ -41,7 +41,6 @@ require("./runtime");
 
 
 
-
 // 微信登录响应接口
 
 function App(_ref) {
@@ -212,11 +211,11 @@ function App(_ref) {
               console.log('是否新用户:', user.isNewUser);
 
               // 追踪登录成功事件
-              (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.createUserBehaviorEvent)({
-                eventName: '用户登录成功',
+              (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('用户登录成功', {
+                includeLocation: true,
                 eventProperties: {
-                  isNewUser: user.isNewUser,
-                  loginMethod: 'wechat'
+                  loginMethod: 'wechat',
+                  userInfo: user
                 }
               });
             } else {

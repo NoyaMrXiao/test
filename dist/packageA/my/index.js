@@ -75,7 +75,7 @@ function My() {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.UserProfileCard, {
           userInfo: {
             name: (user === null || user === void 0 ? void 0 : user.name) || '',
-            status: '今日已使用香氛 ✅',
+            signature: (user === null || user === void 0 ? void 0 : user.signature) || '',
             avatarUrl: (user === null || user === void 0 ? void 0 : user.avatar) || '',
             level: (user === null || user === void 0 ? void 0 : user.level) || 1
           }

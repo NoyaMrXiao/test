@@ -248,7 +248,7 @@ const Index = () => {
         <BrandLogo />
         <CoreValue />
         <BottomSection onStartTest={() => {
-          trackEvent('开始测试', {
+          trackEvent('点击开始定制', {
             pagePath: '/pages/index/index',
             eventProperties: {
               entry_method: 'direct'

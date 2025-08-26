@@ -1448,6 +1448,32 @@ export interface CreatePermissionRequest {
   action: string;
 }
 
+// 更新用户信息请求接口
+export interface UpdateUserInfoRequest {
+  username?: string;    // 用户名（可选）
+  name?: string;        // 姓名（可选）
+  avatar?: string;      // 头像URL（可选）
+  email?: string;       // 邮箱（可选）
+  phone?: string;       // 手机号（可选）
+  signature?: string;   // 个性签名（可选）
+}
+
+// 更新用户信息响应接口
+export interface UpdateUserInfoResponse {
+  success: boolean;
+  message?: string;
+  data?: {
+    id: string;
+    username?: string;
+    name?: string;
+    avatar?: string;
+    email?: string;
+    phone?: string;
+    signature?: string;
+    updatedAt: string;
+  };
+}
+
 // 更新权限请求接口
 export interface UpdatePermissionRequest {
   name?: string;

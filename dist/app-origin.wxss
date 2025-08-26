@@ -2094,6 +2094,9 @@ view,text,::before,::after {
   --tw-bg-opacity: 1;
   background-color: rgba(234, 179, 8, var(--tw-bg-opacity, 1));
 }
+.bg-whites95 {
+  background-color: rgba(255, 255, 255, 0.95);
+}
 .bg-opacity-20 {
   --tw-bg-opacity: 0.2;
 }

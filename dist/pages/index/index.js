@@ -251,7 +251,7 @@ var Index = function Index() {
       },
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(BrandLogo, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(CoreValue, {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(BottomSection, {
         onStartTest: function onStartTest() {
-          (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('开始测试', {
+          (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('点击开始定制', {
             pagePath: '/pages/index/index',
             eventProperties: {
               entry_method: 'direct'

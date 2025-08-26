@@ -58,7 +58,7 @@ export default function My() {
             userInfo={
               {
                 name: user?.name || '',
-                status: '今日已使用香氛 ✅',
+                signature: user?.signature || '',
                 avatarUrl: user?.avatar || '',
                 level: user?.level || 1
               }

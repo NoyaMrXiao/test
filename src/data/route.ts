@@ -26,7 +26,7 @@ export const routes = {
         createUserCardRecord: { path: '/recipes', method: 'POST' },
         cardFavorited: { path: '/recipes/my', method: 'GET' },
         getUserInfo: { path: '/auth/wechat/login', method: 'POST' },
-        updateUserInfo: { path: '/auth/wechat/login', method: 'POST' },
+        updateUserInfo: { path: '/auth/update-profile', method: 'PUT' },
         getUnlimitedQRCode: { path: '/machines/qr-mappings', method: 'POST' },
         getMessages: { path: '/logs', method: 'GET' },
         getMessageDetail: { path: '/logs/:id', method: 'GET' },
@@ -156,6 +156,6 @@ export const routes = {
 }
 // http://localhost:30010
 export const BaseUrl = 'https://hotel.ode.asia/shabi/api'
-export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
+export const BASE_URL_DEV = 'http://localhost:30010'
 export const BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi'
  

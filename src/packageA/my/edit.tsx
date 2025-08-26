@@ -3,31 +3,30 @@ import { View, Text, Image, } from '@tarojs/components'
 import Taro, { useLoad, showToast, navigateBack } from '@tarojs/taro'
 import { Button, Input } from '../../components'
 import { AppContainer } from '../../components/layout'
+import { request } from '../../actions/api'
+import { routes } from '../../data/route'
+import { UpdateUserInfoRequest, UpdateUserInfoResponse } from '../../types'
 
 interface UserEditInfo {
     name: string
-    status: string
     avatarUrl?: string
-    phone: string
-    email: string
-    bio: string
+    phone?: string
+    signature?: string
 }
 
 export default function Edit() {
+    const user = Taro.getStorageSync('userInfo')
+    console.log('从存储获取的用户信息:', user)
+    
     const [userInfo, setUserInfo] = useState<UserEditInfo>({
-        name: 'Sophia',
-        status: '今日已使用香氛 ✅',
-        avatarUrl: '/assets/images/user-avatar.jpg',
-        phone: '138****8888',
-        email: 'sophia@example.com',
-        bio: '热爱香氛的生活美学家'
-    })
+        name: user?.name || '',
+        avatarUrl: user?.avatar || user?.avatarUrl || '',
+        phone: user?.phone || '',
+        signature: user?.signature || '',
+    }) 
+
 
     const [isEditing, setIsEditing] = useState(false)
-
-    useLoad(() => {
-        console.log('编辑页面加载')
-    })
 
     const handleInputChange = (field: keyof UserEditInfo, value: string) => {
         setUserInfo(prev => ({
@@ -42,13 +41,47 @@ export default function Edit() {
             count: 1,
             sizeType: ['compressed'],
             sourceType: ['album', 'camera'],
-            success: (res) => {
+            success: async (res) => {
                 const tempFilePath = res.tempFilePaths[0]
-                setUserInfo(prev => ({
-                    ...prev,
-                    avatarUrl: tempFilePath
-                }))
-                setIsEditing(true)
+                
+                try {
+                    Taro.showLoading({ title: '上传中...' })
+                    
+                    // 上传头像文件
+                    const uploadRes = await Taro.uploadFile({
+                        url: (process.env.NODE_ENV === 'development' ? 'http://localhost:30010' : 'https://www.ode.asia/api/ode_mini_new/wxApi') + routes.launched.uploadAvatar.path,
+                        filePath: tempFilePath,
+                        name: 'file',
+                        header: {
+                            'Authorization': `Bearer ${Taro.getStorageSync('token')}`
+                        }
+                    })
+                    
+                    const uploadData = JSON.parse(uploadRes.data)
+                    
+                    if (uploadData.success && uploadData.data?.url) {
+                        setUserInfo(prev => ({
+                            ...prev,
+                            avatarUrl: uploadData.data.url
+                        }))
+                        setIsEditing(true)
+                        
+                        Taro.showToast({
+                            title: '头像上传成功',
+                            icon: 'success'
+                        })
+                    } else {
+                        throw new Error(uploadData.message || '上传失败')
+                    }
+                } catch (error) {
+                    console.error('头像上传失败:', error)
+                    Taro.showToast({
+                        title: '头像上传失败',
+                        icon: 'error'
+                    })
+                } finally {
+                    Taro.hideLoading()
+                }
             }
         })
     }
@@ -57,28 +90,80 @@ export default function Edit() {
         try {
             Taro.showLoading({ title: '保存中...' })
 
-            // 这里应该调用API保存用户信息
-            // await saveUserInfo(userInfo)
+            // 构建更新请求参数
+            const updateData: UpdateUserInfoRequest = {}
+            
+            // 只包含有变化的字段
+            if (userInfo.name !== user?.name) {
+                updateData.name = userInfo.name
+            }
+            if (userInfo.avatarUrl !== user?.avatar) {
+                updateData.avatar = userInfo.avatarUrl
+            }
+            if (userInfo.phone !== user?.phone) {
+                updateData.phone = userInfo.phone
+            }
+            if (userInfo.signature !== user?.signature) {
+                updateData.signature = userInfo.signature
+            }
 
-            // 模拟保存过程
-            await new Promise(resolve => setTimeout(resolve, 800))
+            // 如果没有变化，直接返回
+            if (Object.keys(updateData).length === 0) {
+                showToast({
+                    title: '没有需要保存的更改',
+                    icon: 'none',
+                    duration: 1000
+                })
+                return
+            }
 
-            showToast({
-                title: '已保存',
-                icon: 'success',
-                duration: 1000
+            console.log('提交的用户信息更新数据:', updateData)
+
+            // 调用API保存用户信息
+            const response = await request<UpdateUserInfoResponse>({
+                url: routes.launched.updateUserInfo.path,
+                isAuthRequired: true,
+                options: {
+                    method: routes.launched.updateUserInfo.method as any,
+                    data: updateData
+                }
             })
+            console.log('response', response)
 
-            setIsEditing(false)
+            if (response) {
+                // 更新本地存储的用户信息
+                const updatedUserInfo = {
+                    ...user,
+                    ...updateData,
+                    // 确保字段名称一致
+                    avatar: updateData.avatar || user?.avatar,
+                    avatarUrl: updateData.avatar || user?.avatarUrl || user?.avatar
+                }
+                console.log('更新前的用户信息:', user)
+                console.log('更新数据:', updateData)
+                console.log('更新后的用户信息:', updatedUserInfo)
+                Taro.setStorageSync('userInfo', updatedUserInfo)
 
-            // 延迟返回上一页
-            setTimeout(() => {
-                navigateBack()
-            }, 1000)
+                showToast({
+                    title: '保存成功',
+                    icon: 'success',
+                    duration: 1000
+                })
+
+                setIsEditing(false)
+
+                // 延迟返回上一页
+                setTimeout(() => {
+                    navigateBack()
+                }, 1000)
+            } else {
+                throw new Error('保存失败')
+            }
 
         } catch (error) {
+            console.error('保存用户信息失败:', error)
             showToast({
-                title: '保存失败',
+                title: error instanceof Error ? error.message : '保存失败',
                 icon: 'error'
             })
         } finally {
@@ -126,31 +211,13 @@ export default function Edit() {
             {/* 表单区域 */}
             <View className="px-6 space-y-4">
 
-                {/* 用户名 */}
+                {/* 姓名 */}
                 <Input
-                    label="用户名"
+                    label="姓名"
                     value={userInfo.name}
                     onInput={(e) => handleInputChange('name', e.detail.value)}
-                    placeholder="请输入用户名"
+                    placeholder="请输入姓名"
                     maxlength={20}
-                />
-
-                {/* 个性签名 */}
-                <Input
-                    label="个性签名"
-                    value={userInfo.status}
-                    onInput={(e) => handleInputChange('status', e.detail.value)}
-                    placeholder="写点什么介绍一下自己..."
-                    maxlength={50}
-                />
-
-                {/* 个人简介 */}
-                <Input
-                    label="个人简介"
-                    value={userInfo.bio}
-                    onInput={(e) => handleInputChange('bio', e.detail.value)}
-                    placeholder="分享你的香氛故事..."
-                    maxlength={100}
                 />
 
                 {/* 手机号 */}
@@ -163,12 +230,12 @@ export default function Edit() {
                     maxlength={11}
                 />
 
-                {/* 邮箱 */}
+                {/* 个性签名 */}
                 <Input
-                    label="邮箱"
-                    value={userInfo.email}
-                    onInput={(e) => handleInputChange('email', e.detail.value)}
-                    placeholder="请输入邮箱地址"
+                    label="个性签名"
+                    value={userInfo.signature}
+                    onInput={(e) => handleInputChange('signature', e.detail.value)}
+                    placeholder="写点什么介绍一下自己..."
                     maxlength={50}
                 />
 

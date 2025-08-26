@@ -474,6 +474,7 @@ export async function trackUserBehavior(eventData: {
     return await request({
       url: routes.launched.addOperLog.path,
       dev: true,
+      showLoading: false,
       options: {
         method: routes.launched.addOperLog.method as RequestMethod,
         data: {

@@ -5,7 +5,6 @@ import './app.css'
 import Taro from '@tarojs/taro'
 import { routes } from './data/route'
 import { request } from './actions/api'
-import { createUserBehaviorEvent } from './actions/api'
 import { UserInfo, RequestMethod } from './types'
 
 // 微信登录响应接口
@@ -130,12 +129,13 @@ function App({ children }: PropsWithChildren<any>) {
 				console.log('用户邮箱:', user.email)
 				console.log('是否新用户:', user.isNewUser)
 
-				// 追踪登录成功事件
-				createUserBehaviorEvent({
-					eventName: '用户登录成功',
+				
+						// 追踪登录成功事件
+				trackEvent('用户登录成功', {
+					includeLocation: true,
 					eventProperties: {
-						isNewUser: user.isNewUser,
-						loginMethod: 'wechat'
+						loginMethod: 'wechat',
+						userInfo: user,
 					}
 				})
 

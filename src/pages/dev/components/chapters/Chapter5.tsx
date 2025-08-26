@@ -9,6 +9,40 @@ interface Chapter5Props {
 	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
 }
 
+// 音量提示组件
+const VolumeTip = ({ isVisible, onClose }: { isVisible: boolean; onClose: () => void }) => {
+	if (!isVisible) return null
+
+	return (
+		<View className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50">
+			<View className="flex items-center space-x-3 p-3">
+				{/* 音量图标 */}
+				<View className="w-6 h-6 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+					<Text className="text-white text-xs font-bold">🔊</Text>
+				</View>
+				
+				{/* 提示文字 */}
+				<View className="flex-1">
+					<Text className="text-sm font-medium text-gray-800">
+						请打开声音并调高音量
+					</Text>
+					<Text className="text-xs text-gray-600">
+						获得最佳体验
+					</Text>
+				</View>
+				
+				{/* 关闭按钮 */}
+				<View 
+					className="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer"
+					onClick={onClose}
+				>
+					<Text className="text-gray-600 text-xs">×</Text>
+				</View>
+			</View>
+		</View>
+	)
+}
+
 // 优化的音频波形组件
 const AudioWaveform = ({ isPlaying, onClick }: { isPlaying: boolean; onClick: () => void }) => {
 	const [bars, setBars] = useState<number[]>([])
@@ -156,12 +190,19 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 	const [isPlaying, setIsPlaying] = useState(false)
 	const audioContextRef = useRef<Taro.InnerAudioContext | null>(null)
 	const [isSubmitting, setIsSubmitting] = useState(false)
+	const [showVolumeTip, setShowVolumeTip] = useState(true)
 
 	// 初始化音频上下文并自动播放
 	useEffect(() => {
+		// 防止重复初始化
+		if (audioContextRef.current) {
+			return
+		}
+
 		// 延迟初始化音频，避免页面加载时的卡顿
 		const audioInitTimer = setTimeout(() => {
 			let audio: Taro.InnerAudioContext | null = null
+			let hasStartedPlaying = false // 防止重复播放
 			
 			try {
 				// 使用Taro的音频API
@@ -175,21 +216,27 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 				
 				// 添加加载状态监听
 				audio.onCanplay(() => {
-					console.log('音频加载完成，开始播放')
-					// 延迟播放，确保页面完全加载
-					setTimeout(() => {
-						try {
-							audio?.play()
-							setIsPlaying(true)
-						} catch (error) {
-							console.error('音频播放失败:', error)
-						}
-					}, 500)
+					console.log('音频加载完成')
+					// 只在第一次加载完成时播放
+					if (!hasStartedPlaying) {
+						hasStartedPlaying = true
+						setTimeout(() => {
+							try {
+								if (audio && audioContextRef.current === audio) {
+									audio.play()
+								}
+							} catch (error) {
+								console.error('音频播放失败:', error)
+							}
+						}, 300)
+					}
 				})
 				
 				audio.onPlay(() => {
 					console.log('音频开始播放')
 					setIsPlaying(true)
+					// 音频开始播放时隐藏音量提示
+					setShowVolumeTip(false)
 				})
 				
 				audio.onPause(() => {
@@ -271,9 +318,13 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 				audioContextRef.current === audio && // 确保引用仍然有效
 				typeof audio.pause === 'function' && 
 				typeof audio.play === 'function') {
+				
+				// 防止快速点击导致的重复操作
 				if (isPlaying) {
+					console.log('暂停音频')
 					audio.pause()
 				} else {
+					console.log('播放音频')
 					audio.play()
 				}
 			}
@@ -308,8 +359,10 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 				if (audio && 
 					typeof audio === 'object' && 
 					audio !== null && 
+					audioContextRef.current === audio && // 确保引用仍然有效
 					typeof audio.pause === 'function' && 
 					isPlaying) {
+					console.log('答题完成，停止音频')
 					audio.pause()
 				}
 			} catch (error) {
@@ -360,10 +413,16 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 
 	return (
 		<ChapterContain className="bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
+			{/* 音量提示 */}
+			<VolumeTip 
+				isVisible={showVolumeTip} 
+				onClose={() => setShowVolumeTip(false)} 
+			/>
+			
 			{/* 主要内容容器 */}
 			<View className="max-w-md mx-auto space-y-12">
 				{/* 头部区域 */}
-				<View className="space-y-8 flex flex-col items-center relative">
+				<View className="space-y-2 flex flex-col items-start relative">
 					{/* 指示器和音乐控制按钮行 */}
 					<View className="w-full flex justify-between items-center">
 						<Text className="text-center text-sm font-medium text-black">
@@ -377,7 +436,7 @@ export default function Chapter5({ onComplete, data, onAnswerRecord }: Chapter5P
 					</View>
 					
 					{/* 标题区域 */}
-					<View className="text-center space-y-4">
+					<View className="text-left space-y-4">
 						<Text className="text-3xl font-bold text-gray-800 leading-relaxed">
 							{question.title}
 						</Text>

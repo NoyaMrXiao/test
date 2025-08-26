@@ -2,6 +2,7 @@ import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components'
 import { imgUrl } from '@/data/imgUrl'
 import './TestEntry.css'
+import { trackEvent } from '@/actions/api'
 
 interface TestEntryProps {
 	onStart: () => void
@@ -9,6 +10,12 @@ interface TestEntryProps {
 
 export default function TestEntry({ onStart }: TestEntryProps) {
 	const handleStart = () => {
+		trackEvent('点击测出我的香调', {
+			pagePath: '/pages/dev/index',
+			eventProperties: {
+				entry_method: 'direct'
+			}
+		})
 		onStart()
 	}
 

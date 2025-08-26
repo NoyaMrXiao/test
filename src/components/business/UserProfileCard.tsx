@@ -4,7 +4,7 @@ import { edit } from '@/assets'
 
 export interface UserInfo {
   name: string
-  status: string
+  signature: string
   avatarUrl?: string
   level: number
 }
@@ -47,7 +47,7 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
           <View className="flex items-center gap-2 mb-1">
             <Text className="text-xl font-semibold text-gray-900">{userInfo.name}</Text>
           </View>
-          <Text className="text-gray-600 text-sm mb-2">{userInfo.status}</Text>
+          <Text className="text-gray-600 text-sm mb-2">{userInfo.signature}</Text>
           
           {/* 成就标签 */}
           <View className="flex gap-2">

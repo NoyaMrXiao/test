@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components'
 import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
+import { trackEvent } from '@/actions/api'
 
 interface CustomNameProps {
 	onComplete: (data: { name: string; testData?: any }) => void
@@ -26,6 +27,12 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 
 	const handleSubmit = () => {
 		if (name.trim()) {
+			trackEvent('点击提交姓名', {
+				pagePath: '/pages/dev/index',
+				eventProperties: {
+					entry_method: 'direct'
+				}
+			})
 			// 传递姓名和测试数据
 			onComplete({
 				name: name.trim(),

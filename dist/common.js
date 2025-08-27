@@ -244,10 +244,10 @@ function _request() {
             break;
           }
           console.warn('需要认证但未找到 token');
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-            title: '请先登录',
-            icon: 'none'
-          });
+          // Taro.showToast({
+          //   title: '请先登录',
+          //   icon: 'none',
+          // })
           return _context2.a(2, Promise.reject(new Error('请先登录')));
         case 2:
           if (!(isAuthRequired && !validateToken())) {
@@ -418,7 +418,7 @@ function createUserBehaviorEvent(_x2) {
  */
 function _createUserBehaviorEvent() {
   _createUserBehaviorEvent = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3(params) {
-    var deviceInfo, pageInfo, sessionInfo, isDeviceInfoComplete, event, location, _t3;
+    var deviceInfo, pageInfo, sessionInfo, isDeviceInfoComplete, event;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context3) {
       while (1) switch (_context3.n) {
         case 0:
@@ -444,30 +444,10 @@ function _createUserBehaviorEvent() {
             userProperties: getUserProperties(),
             deviceInfo: deviceInfo,
             timestamp: Date.now()
-          }; // 可选：获取位置信息
-          if (!params.includeLocation) {
-            _context3.n = 5;
-            break;
-          }
-          _context3.p = 2;
-          _context3.n = 3;
-          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getLocation({
-            type: 'gcj02'
-          });
-        case 3:
-          location = _context3.v;
-          event.locationInfo = {
-            latitude: location.latitude,
-            longitude: location.longitude
-            // province 和 city 需要通过地理编码获取，这里暂时省略
-          };
-          _context3.n = 5;
-          break;
-        case 4:
-          _context3.p = 4;
-          _t3 = _context3.v;
-          console.log('获取位置信息失败:', _t3);
-        case 5:
+          }; // 位置信息获取已禁用
+          // if (params.includeLocation) {
+          //   // 位置信息获取功能已移除
+          // }
           console.log('创建用户行为事件:', {
             eventName: event.eventName,
             deviceInfoComplete: isDeviceInfoComplete,
@@ -476,7 +456,7 @@ function _createUserBehaviorEvent() {
           });
           return _context3.a(2, event);
       }
-    }, _callee3, null, [[2, 4]]);
+    }, _callee3);
   }));
   return _createUserBehaviorEvent.apply(this, arguments);
 }
@@ -490,7 +470,7 @@ function trackUserBehavior(_x3) {
  */
 function _trackUserBehavior() {
   _trackUserBehavior = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4(eventData) {
-    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, _behaviorEvent$device8, _behaviorEvent$device9, _behaviorEvent$device0, behaviorEvent, serverDeviceInfo, _t4;
+    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, _behaviorEvent$device8, _behaviorEvent$device9, _behaviorEvent$device0, behaviorEvent, serverDeviceInfo, _t3;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
@@ -536,13 +516,13 @@ function _trackUserBehavior() {
                 eventProperties: behaviorEvent.eventProperties,
                 userProperties: behaviorEvent.userProperties,
                 deviceInfo: serverDeviceInfo,
-                locationInfo: behaviorEvent.locationInfo ? {
-                  country: 'China',
-                  region: behaviorEvent.locationInfo.province || '',
-                  city: behaviorEvent.locationInfo.city || '',
-                  latitude: behaviorEvent.locationInfo.latitude,
-                  longitude: behaviorEvent.locationInfo.longitude
-                } : undefined,
+                // locationInfo: behaviorEvent.locationInfo ? {
+                //   country: 'China',
+                //   region: behaviorEvent.locationInfo.province || '',
+                //   city: behaviorEvent.locationInfo.city || '',
+                //   latitude: behaviorEvent.locationInfo.latitude,
+                //   longitude: behaviorEvent.locationInfo.longitude
+                // } : undefined,
                 timestamp: behaviorEvent.timestamp
               }
             }
@@ -551,8 +531,8 @@ function _trackUserBehavior() {
           return _context4.a(2, _context4.v);
         case 3:
           _context4.p = 3;
-          _t4 = _context4.v;
-          console.error('用户行为追踪失败:', _t4);
+          _t3 = _context4.v;
+          console.error('用户行为追踪失败:', _t3);
           // 追踪失败不应该影响主要功能
         case 4:
           return _context4.a(2);
@@ -595,8 +575,7 @@ function _trackEvent() {
             eventName: eventName,
             pagePath: options.pagePath,
             elementId: options.elementId,
-            eventProperties: enhancedProperties,
-            includeLocation: options.includeLocation
+            eventProperties: enhancedProperties
           });
         case 1:
           return _context5.a(2, _context5.v);
@@ -719,7 +698,7 @@ function refreshToken() {
  */
 function _refreshToken() {
   _refreshToken = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee6() {
-    var _refreshToken2, response, _response$data$data, accessToken, newRefreshToken, expiresIn, expiryTime, errorMessage, _t5;
+    var _refreshToken2, response, _response$data$data, accessToken, newRefreshToken, expiresIn, expiryTime, errorMessage, _t4;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context6) {
       while (1) switch (_context6.n) {
         case 0:
@@ -778,12 +757,12 @@ function _refreshToken() {
           break;
         case 5:
           _context6.p = 5;
-          _t5 = _context6.v;
-          console.error('Token 刷新异常:', _t5);
+          _t4 = _context6.v;
+          console.error('Token 刷新异常:', _t4);
 
           // 只有在网络错误或明确的认证错误时才清理认证信息
-          if (_t5 instanceof Error) {
-            errorMessage = _t5.message.toLowerCase();
+          if (_t4 instanceof Error) {
+            errorMessage = _t4.message.toLowerCase();
             if (errorMessage.includes('unauthorized') || errorMessage.includes('forbidden') || errorMessage.includes('401') || errorMessage.includes('403')) {
               console.warn('认证错误，清理认证信息');
               clearAuthInfo();
@@ -807,7 +786,7 @@ function submitTestData(_x5) {
 function _submitTestData() {
   _submitTestData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee7(testData) {
     var _testData$answers;
-    var startTime, response, endTime, duration, _t6;
+    var startTime, response, endTime, duration, _t5;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context7) {
       while (1) switch (_context7.n) {
         case 0:
@@ -858,18 +837,18 @@ function _submitTestData() {
           return _context7.a(2, response);
         case 3:
           _context7.p = 3;
-          _t6 = _context7.v;
+          _t5 = _context7.v;
           console.error('❌ API请求失败!');
-          console.error('🚨 错误详情:', _t6);
-          if (_t6 instanceof Error) {
-            console.error('📋 错误名称:', _t6.name);
-            console.error('💬 错误消息:', _t6.message);
-            console.error('📚 错误堆栈:', _t6.stack);
+          console.error('🚨 错误详情:', _t5);
+          if (_t5 instanceof Error) {
+            console.error('📋 错误名称:', _t5.name);
+            console.error('💬 错误消息:', _t5.message);
+            console.error('📚 错误堆栈:', _t5.stack);
           }
 
           // 记录失败时的测试数据，便于调试
           console.error('📊 失败的测试数据:', testData);
-          throw _t6;
+          throw _t5;
         case 4:
           return _context7.a(2);
       }

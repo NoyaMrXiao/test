@@ -58,9 +58,6 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useDidShow(async () => {
 		// 📱 每次从后台切回前台时追踪
-		const loginRes = await Taro.login()
-		console.log('邓丽香', loginRes)
-
 		try {
 			await trackEvent('应用显示')
 		} catch (error) {
@@ -86,10 +83,10 @@ function App({ children }: PropsWithChildren<any>) {
 
 			if (!loginRes.code) {
 				console.error('获取微信登录凭证失败')
-				Taro.showToast({
-					title: '登录失败，请重试',
-					icon: 'none'
-				})
+				// Taro.showToast({
+				// 	title: '登录失败，请重试',
+				// 	icon: 'none'
+				// })
 				return
 			}
 
@@ -132,7 +129,6 @@ function App({ children }: PropsWithChildren<any>) {
 				
 						// 追踪登录成功事件
 				trackEvent('用户登录成功', {
-					includeLocation: true,
 					eventProperties: {
 						loginMethod: 'wechat',
 						userInfo: user,
@@ -141,10 +137,10 @@ function App({ children }: PropsWithChildren<any>) {
 
 			} else {
 				console.error('登录响应数据格式错误')
-				Taro.showToast({
-					title: '登录失败，请重试',
-					icon: 'none'
-				})
+				// Taro.showToast({
+				// 	title: '登录失败，请重试',
+				// 	icon: 'none'
+				// })
 			}
 
 		} catch (error) {

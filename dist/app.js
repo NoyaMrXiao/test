@@ -105,29 +105,24 @@ function App(_ref) {
     }, _callee, null, [[4, 6]]);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2() {
-    var loginRes, _t2;
+    var _t2;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
+          _context2.p = 0;
           _context2.n = 1;
-          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
-        case 1:
-          loginRes = _context2.v;
-          console.log('邓丽香', loginRes);
-          _context2.p = 2;
-          _context2.n = 3;
           return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
-        case 3:
-          _context2.n = 5;
+        case 1:
+          _context2.n = 3;
           break;
-        case 4:
-          _context2.p = 4;
+        case 2:
+          _context2.p = 2;
           _t2 = _context2.v;
           console.error('应用显示追踪失败:', _t2);
-        case 5:
+        case 3:
           return _context2.a(2);
       }
-    }, _callee2, null, [[2, 4]]);
+    }, _callee2, null, [[0, 2]]);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3() {
     var _t3;
@@ -171,10 +166,10 @@ function App(_ref) {
               break;
             }
             console.error('获取微信登录凭证失败');
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-              title: '登录失败，请重试',
-              icon: 'none'
-            });
+            // Taro.showToast({
+            // 	title: '登录失败，请重试',
+            // 	icon: 'none'
+            // })
             return _context4.a(2);
           case 2:
             _context4.n = 3;
@@ -212,7 +207,6 @@ function App(_ref) {
 
               // 追踪登录成功事件
               (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('用户登录成功', {
-                includeLocation: true,
                 eventProperties: {
                   loginMethod: 'wechat',
                   userInfo: user
@@ -220,10 +214,10 @@ function App(_ref) {
               });
             } else {
               console.error('登录响应数据格式错误');
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-                title: '登录失败，请重试',
-                icon: 'none'
-              });
+              // Taro.showToast({
+              // 	title: '登录失败，请重试',
+              // 	icon: 'none'
+              // })
             }
             _context4.n = 5;
             break;
@@ -278,7 +272,7 @@ function App(_ref) {
 
 
 
-var config = {"pages":["pages/index/index","pages/my-formulas/index","pages/dev/index"],"subPackages":[{"root":"packageA","pages":["login/index","spray/index","recommend/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","buyPerfume/confimeOrder","buyPerfume/payFailed","others/privacy-policy","others/user-agreement","others/service-terms","others/test"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{"scope.userLocation":{"desc":"用于获取当前位置以生成地址"}}};
+var config = {"pages":["pages/index/index","pages/my-formulas/index","pages/dev/index"],"subPackages":[{"root":"packageA","pages":["login/index","spray/index","recommend/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","buyPerfume/confimeOrder","buyPerfume/payFailed","others/privacy-policy","others/user-agreement","others/service-terms","others/test"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{}};
 _tarojs_runtime__WEBPACK_IMPORTED_MODULE_1__.window.__taroAppConfig = config
 var inst = App((0,_tarojs_plugin_framework_react_dist_runtime__WEBPACK_IMPORTED_MODULE_2__.createReactApp)(_node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_app_app_ts__WEBPACK_IMPORTED_MODULE_4__["default"], react__WEBPACK_IMPORTED_MODULE_5__, (react_dom__WEBPACK_IMPORTED_MODULE_6___default()), config))
 

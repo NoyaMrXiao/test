@@ -26,12 +26,12 @@ interface UserBehaviorEvent {
     scannedDeviceId?: string | null      // 扫码绑定的设备ID
     deviceFingerprint?: string           // 设备指纹ID
   }
-  locationInfo?: {                       // 位置信息，可选
-    province?: string
-    city?: string
-    latitude?: number
-    longitude?: number
-  }
+  // locationInfo?: {                       // 位置信息，可选
+  //   province?: string
+  //   city?: string
+  //   latitude?: number
+  //   longitude?: number
+  // }
   timestamp: number                      // 时间戳(毫秒)，必填
 }
 
@@ -259,10 +259,10 @@ export async function request<T>({
     // 如果需要认证但没有 token，则提示登录
     if (isAuthRequired && !token) {
       console.warn('需要认证但未找到 token')
-      Taro.showToast({
-        title: '请先登录',
-        icon: 'none',
-      })
+      // Taro.showToast({
+      //   title: '请先登录',
+      //   icon: 'none',
+      // })
       return Promise.reject(new Error('请先登录'))
     }
 
@@ -397,7 +397,6 @@ export async function createUserBehaviorEvent(params: {
   pagePath?: string
   elementId?: string
   eventProperties?: Record<string, any>
-  includeLocation?: boolean
 }): Promise<UserBehaviorEvent> {
   const deviceInfo = await getDeviceInfoNew()
   const pageInfo = getCurrentPageInfo()
@@ -424,19 +423,10 @@ export async function createUserBehaviorEvent(params: {
     timestamp: Date.now()
   }
 
-  // 可选：获取位置信息
-  if (params.includeLocation) {
-    try {
-      const location = await Taro.getLocation({ type: 'gcj02' })
-      event.locationInfo = {
-        latitude: location.latitude,
-        longitude: location.longitude
-        // province 和 city 需要通过地理编码获取，这里暂时省略
-      }
-    } catch (error) {
-      console.log('获取位置信息失败:', error)
-    }
-  }
+  // 位置信息获取已禁用
+  // if (params.includeLocation) {
+  //   // 位置信息获取功能已移除
+  // }
 
   console.log('创建用户行为事件:', {
     eventName: event.eventName,
@@ -457,7 +447,6 @@ export async function trackUserBehavior(eventData: {
   pagePath?: string
   elementId?: string
   eventProperties?: Record<string, any>
-  includeLocation?: boolean
 }) {
   try {
     const behaviorEvent = await createUserBehaviorEvent(eventData)
@@ -498,13 +487,13 @@ export async function trackUserBehavior(eventData: {
           eventProperties: behaviorEvent.eventProperties,
           userProperties: behaviorEvent.userProperties,
           deviceInfo: serverDeviceInfo,
-          locationInfo: behaviorEvent.locationInfo ? {
-            country: 'China',
-            region: behaviorEvent.locationInfo.province || '',
-            city: behaviorEvent.locationInfo.city || '',
-            latitude: behaviorEvent.locationInfo.latitude,
-            longitude: behaviorEvent.locationInfo.longitude
-          } : undefined,
+          // locationInfo: behaviorEvent.locationInfo ? {
+          //   country: 'China',
+          //   region: behaviorEvent.locationInfo.province || '',
+          //   city: behaviorEvent.locationInfo.city || '',
+          //   latitude: behaviorEvent.locationInfo.latitude,
+          //   longitude: behaviorEvent.locationInfo.longitude
+          // } : undefined,
           timestamp: behaviorEvent.timestamp
         }
       }
@@ -525,7 +514,6 @@ export async function trackEvent(
     pagePath?: string
     elementId?: string
     eventProperties?: Record<string, any>
-    includeLocation?: boolean
   } = {}
 ) {
   const sessionInfo = getCurrentSessionInfo()
@@ -549,8 +537,7 @@ export async function trackEvent(
     eventName,
     pagePath: options.pagePath,
     elementId: options.elementId,
-    eventProperties: enhancedProperties,
-    includeLocation: options.includeLocation
+    eventProperties: enhancedProperties
   })
 }
 

@@ -164,7 +164,7 @@ function BuyPerfume() {
       });
       return;
     }
-    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('生成购买香水订单', {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('点击立即购买', {
       pagePath: '/packageB/buyPerfume/buyPerfume',
       eventProperties: {
         recipeId: perfumeData === null || perfumeData === void 0 ? void 0 : perfumeData.id,

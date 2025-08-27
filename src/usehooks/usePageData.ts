@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from 'react'
 import Taro, { useLoad as taroUseLoad } from '@tarojs/taro'
 import { routes } from '@/data/route'
-import { request, trackEvent } from '@/actions/api'
+import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
 
 /**
@@ -148,14 +148,6 @@ export function usePageData<T = any>(options: UsePageDataOptions): UsePageDataRe
       })
       console.log('response', response)
 
-      trackEvent('获取页面数据', {
-        pagePath: pageName,
-        eventProperties: {
-          method: method,
-          data: postData,
-          response: response
-        },
-      })
       // 处理响应数据
       const processedData = processResponseData(response)
       

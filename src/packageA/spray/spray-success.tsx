@@ -24,9 +24,6 @@ export default function SpraySuccess() {
   })
 
   const [showPurchaseModal, setShowPurchaseModal] = useState(false)
-  const [showShareModal, setShowShareModal] = useState(false)
-  const [isGeneratingImage, setIsGeneratingImage] = useState(false)
-  const [shareImageUrl, setShareImageUrl] = useState('')
 
   useLoad(async () => {
     console.log('spray-success 页面加载')
@@ -46,7 +43,7 @@ export default function SpraySuccess() {
 
     // 追踪页面访问
     try {
-      await trackEvent('/packageA/spray/spray-success', {
+       trackEvent('进入到喷香成功页', {
         eventProperties: {
           recipeName: sprayInfo.recipeName,
           timestamp: Date.now()
@@ -91,7 +88,7 @@ export default function SpraySuccess() {
   const handleClose = async () => {
     // 追踪关闭按钮点击
     try {
-      await trackEvent('/packageA/spray/spray-success', {
+      trackEvent('喷香成功页关闭按钮点击', {
         eventProperties: {
           action: 'close_success_page',
         }
@@ -106,25 +103,26 @@ export default function SpraySuccess() {
   const handlePurchase = async () => {
     // 追踪购买按钮点击
     try {
-      await trackEvent('/packageA/spray/spray-success', {
+      trackEvent('喷香成功页购买按钮点击', {
         eventProperties: {
           recipeName: sprayInfo.recipeName,
-          action: 'show_purchase_modal',
+          action: 'click_purchase_button',
         }
+      })
+      navigateTo({
+        url: `/packageB/buyPerfume/buyPerfume?recipeId=${sprayInfo.recipeId}`
       })
     } catch (error) {
       console.error('购买按钮追踪失败:', error)
     }
 
-    navigateTo({
-      url: `/packageB/buyPerfume/buyPerfume?recipeId=${sprayInfo.recipeId}`
-    })
+
   }
 
   const handleConfirmPurchase = async () => {
     // 追踪确认购买
     try {
-      await trackEvent('/packageA/spray/spray-success', {
+      await trackEvent('喷香成功页确认购买按钮点击', {
         eventProperties: {
           recipeName: sprayInfo.recipeName,
           action: 'confirm_purchase',
@@ -141,51 +139,57 @@ export default function SpraySuccess() {
   }
 
   const handleClosePurchaseModal = () => {
+    trackEvent('喷香成功页关闭购买弹窗', {
+      eventProperties: {
+        recipeName: sprayInfo.recipeName,
+        action: 'close_purchase_modal',
+      }
+    })
     setShowPurchaseModal(false)
   }
 
-  const handleShare = async () => {
-    // 追踪分享按钮点击
-    try {
-      await trackEvent('/packageA/spray/spray-success', {
-        eventProperties: {
-          recipeName: sprayInfo.recipeName,
-          action: 'show_share_modal',
-        }
-      })
-    } catch (error) {
-      console.error('分享按钮追踪失败:', error)
-    }
+  // const handleShare = async () => {
+  //   // 追踪分享按钮点击
+  //   try {
+  //     await trackEvent('喷香成功页分享按钮点击', {
+  //       eventProperties: {
+  //         recipeName: sprayInfo.recipeName,
+  //         action: 'show_share_modal',
+  //       }
+  //     })
+  //   } catch (error) {
+  //     console.error('分享按钮追踪失败:', error)
+  //   }
 
-    setShowShareModal(true)
-  }
+  //   // setShowShareModal(true)
+  // }
 
-  const handleGenerateShareImage = async () => {
-    setIsGeneratingImage(true)
+  // const handleGenerateShareImage = async () => {
+  //   setIsGeneratingImage(true)
 
-    // 模拟生成分享图片
-    setTimeout(() => {
-      const imageUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/share-card-sample.jpg'
-      setShareImageUrl(imageUrl)
-      setIsGeneratingImage(false)
-      showToast({ title: '分享图片已生成', icon: 'success' })
-    }, 2000)
-  }
+  //   // 模拟生成分享图片
+  //   setTimeout(() => {
+  //     const imageUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/share-card-sample.jpg'
+  //     setShareImageUrl(imageUrl)
+  //     setIsGeneratingImage(false)
+  //     showToast({ title: '分享图片已生成', icon: 'success' })
+  //   }, 2000)
+  // }
 
-  const handleSaveToAlbum = async () => {
-    // 保存图片到相册
-    showToast({ title: '已保存到相册', icon: 'success' })
-    try {
-      await trackEvent('/packageA/spray/spray-success', {
-        eventProperties: {
-          recipeName: sprayInfo.recipeName,
-          action: 'save_share_image'
-        }
-      })
-    } catch (error) {
-      console.error('保存相册追踪失败:', error)
-    }
-  }
+  // const handleSaveToAlbum = async () => {
+  //   // 保存图片到相册
+  //   showToast({ title: '已保存到相册', icon: 'success' })
+  //   try {
+  //     await trackEvent('/packageA/spray/spray-success', {
+  //       eventProperties: {
+  //         recipeName: sprayInfo.recipeName,
+  //         action: 'save_share_image'
+  //       }
+  //     })
+  //   } catch (error) {
+  //     console.error('保存相册追踪失败:', error)
+  //   }
+  // }
 
   const navigationConfig = {
     title: '体验成功',

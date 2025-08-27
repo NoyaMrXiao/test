@@ -121,7 +121,7 @@ export default function BuyPerfume() {
             return
         }
 
-        trackEvent('生成购买香水订单', {
+        trackEvent('点击立即购买', {
             pagePath: '/packageB/buyPerfume/buyPerfume',
             eventProperties: {
                 recipeId: perfumeData?.id,

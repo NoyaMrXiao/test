@@ -83,6 +83,7 @@ function ConfimeOrder() {
   // 页面加载时从URL参数获取订单信息
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
     var _router$params;
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('进入到确认订单页');
     var orderInfoParam = (_router$params = router.params) === null || _router$params === void 0 ? void 0 : _router$params.orderInfo;
     if (orderInfoParam) {
       try {
@@ -189,6 +190,7 @@ function ConfimeOrder() {
 
   // 添加地址
   var addAddress = function addAddress() {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('点击添加地址');
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
       url: '/packageB/address/addAddress?from=confirmOrder'
     });
@@ -414,6 +416,7 @@ function ConfimeOrder() {
 
   // 处理编辑地址
   var handleEditAddress = function handleEditAddress(address) {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('点击编辑地址');
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_2___default().navigateTo({
       url: "/packageB/address/editAddress?id=".concat(address.id)
     });

@@ -196,6 +196,10 @@ const Index = () => {
     }
   })
 
+  useEffect(() => {
+    trackEvent('进入到首页')
+  }, [])
+
   return (
     <AppContainer
       showTabBar={true}

@@ -2,6 +2,7 @@ import Taro from '@tarojs/taro'
 import { BASE_URL_DEV, BASE_URL_PROD } from '@/data/route'
 import { routes } from '@/data/route'
 import { ApiResponse, RequestMethod } from '@/types'
+import { getCache } from './device'
 
 /**
  * 用户行为追踪事件接口
@@ -22,6 +23,8 @@ interface UserBehaviorEvent {
     brand?: string
     screenWidth?: number
     screenHeight?: number
+    scannedDeviceId?: string | null      // 扫码绑定的设备ID
+    deviceFingerprint?: string           // 设备指纹ID
   }
   locationInfo?: {                       // 位置信息，可选
     province?: string
@@ -167,6 +170,9 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
     const appInfo = Taro.getAppBaseInfo()
     console.log('appInfo', appInfo)
 
+    // 获取扫码绑定的设备ID（如果有的话）
+    const scannedDeviceId = getCache<string>('deviceId')
+    
     const deviceInfoResult = {
       platform: 'miniprogram',
       version: appInfo.version || '1.0.0',
@@ -174,7 +180,11 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
       model: deviceInfo.model,
       brand: deviceInfo.brand,
       screenWidth: systemInfo.screenWidth,
-      screenHeight: systemInfo.screenHeight
+      screenHeight: systemInfo.screenHeight,
+      // 添加扫码绑定的设备ID
+      scannedDeviceId: scannedDeviceId || null,
+      // 添加设备指纹ID
+      deviceFingerprint: getDeviceId()
     }
 
     console.log('设备信息获取成功:', deviceInfoResult)
@@ -185,7 +195,9 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
       platform: 'miniprogram',
       version: '1.0.0',
       system: 'unknown',
-      model: 'unknown'
+      model: 'unknown',
+      scannedDeviceId: null,
+      deviceFingerprint: getDeviceId()
     }
   }
 }
@@ -517,13 +529,20 @@ export async function trackEvent(
   } = {}
 ) {
   const sessionInfo = getCurrentSessionInfo()
+  
+  // 获取扫码绑定的设备ID（如果有的话）
+  const scannedDeviceId = getCache<string>('deviceId')
 
-  // 自动添加会话信息到事件属性中
+  // 自动添加会话信息和设备信息到事件属性中
   const enhancedProperties = {
     ...options.eventProperties,
     app_session_id: sessionInfo.appSessionId,
     activity_session_id: sessionInfo.activitySessionId,
-    device_id: sessionInfo.deviceId
+    device_id: sessionInfo.deviceId,
+    // 添加设备相关信息
+    qrcode_id: scannedDeviceId || null,
+    device_fingerprint: sessionInfo.deviceId,
+    has_scanned_device: !!scannedDeviceId
   }
 
   return await trackUserBehavior({

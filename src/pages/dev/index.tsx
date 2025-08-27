@@ -74,8 +74,9 @@ export default function Dev() {
 
 	// 记录扫码进入事件
 	useEffect(() => {
+		trackEvent('进入到定制页')
 		if (isScan) {
-			trackEvent('扫码进入测试页面', {
+			trackEvent('扫码进入定制页', {
 				pagePath: '/pages/dev/index',
 				eventProperties: {
 					entry_method: 'scan',
@@ -101,22 +102,6 @@ export default function Dev() {
 			completedQuestions: prev.completedQuestions + 1
 		}))
 
-		// 记录答题日志
-		trackEvent('答题记录', {
-			pagePath: '/pages/dev/index',
-			elementId: `question_${questionId}`,
-			eventProperties: {
-				question_id: questionId,
-				question_text: question,
-				selected_answer: answer,
-				selected_option: selectedOption,
-				answer_timestamp: new Date().toISOString(),
-				question_number: testResult.completedQuestions + 1,
-				total_questions: testResult.totalQuestions,
-				completion_rate: ((testResult.completedQuestions + 1) / testResult.totalQuestions * 100).toFixed(1) + '%'
-			}
-		})
-
 		console.log('记录答案:', newAnswer)
 	}
 
@@ -132,7 +117,7 @@ export default function Dev() {
 		}))
 
 		// 记录开始测试日志
-		trackEvent('开始测试', {
+		trackEvent('点击开始测试', {
 			pagePath: '/pages/dev/index',
 			eventProperties: {
 				total_questions: totalQuestions,

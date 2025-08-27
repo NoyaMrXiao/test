@@ -52,20 +52,8 @@ function SpraySuccess() {
     _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState3, 2),
     showPurchaseModal = _useState4[0],
     setShowPurchaseModal = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState5, 2),
-    showShareModal = _useState6[0],
-    setShowShareModal = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState7, 2),
-    isGeneratingImage = _useState8[0],
-    setIsGeneratingImage = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(''),
-    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState9, 2),
-    shareImageUrl = _useState0[0],
-    setShareImageUrl = _useState0[1];
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLoad)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee() {
-    var urlData, _t;
+    var urlData;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context) {
       while (1) switch (_context.n) {
         case 0:
@@ -84,30 +72,25 @@ function SpraySuccess() {
           }
 
           // 追踪页面访问
-          _context.p = 1;
-          _context.n = 2;
-          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
-            eventProperties: {
-              recipeName: sprayInfo.recipeName,
-              timestamp: Date.now()
-            }
-          });
-        case 2:
-          _context.n = 4;
-          break;
-        case 3:
-          _context.p = 3;
-          _t = _context.v;
-          console.error('页面访问追踪失败:', _t);
-        case 4:
+          try {
+            (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('进入到喷香成功页', {
+              eventProperties: {
+                recipeName: sprayInfo.recipeName,
+                timestamp: Date.now()
+              }
+            });
+          } catch (error) {
+            console.error('页面访问追踪失败:', error);
+          }
+
           // 自动显示购买弹窗
           setTimeout(function () {
             setShowPurchaseModal(true);
           }, 800);
-        case 5:
+        case 1:
           return _context.a(2);
       }
-    }, _callee, null, [[1, 3]]);
+    }, _callee);
   })));
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
     console.log('设置 spray 事件监听');
@@ -135,32 +118,26 @@ function SpraySuccess() {
   }, [sprayInfo.recipeName]);
   var handleClose = /*#__PURE__*/function () {
     var _ref2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee2() {
-      var _t2;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
-            _context2.p = 0;
-            _context2.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
-              eventProperties: {
-                action: 'close_success_page'
-              }
-            });
-          case 1:
-            _context2.n = 3;
-            break;
-          case 2:
-            _context2.p = 2;
-            _t2 = _context2.v;
-            console.error('关闭按钮追踪失败:', _t2);
-          case 3:
+            // 追踪关闭按钮点击
+            try {
+              (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('喷香成功页关闭按钮点击', {
+                eventProperties: {
+                  action: 'close_success_page'
+                }
+              });
+            } catch (error) {
+              console.error('关闭按钮追踪失败:', error);
+            }
             (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.navigateTo)({
               url: '/pages/index/index'
             });
-          case 4:
+          case 1:
             return _context2.a(2);
         }
-      }, _callee2, null, [[0, 2]]);
+      }, _callee2);
     }));
     return function handleClose() {
       return _ref2.apply(this, arguments);
@@ -168,33 +145,27 @@ function SpraySuccess() {
   }();
   var handlePurchase = /*#__PURE__*/function () {
     var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee3() {
-      var _t3;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context3) {
         while (1) switch (_context3.n) {
           case 0:
-            _context3.p = 0;
-            _context3.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
-              eventProperties: {
-                recipeName: sprayInfo.recipeName,
-                action: 'show_purchase_modal'
-              }
-            });
+            // 追踪购买按钮点击
+            try {
+              (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('喷香成功页购买按钮点击', {
+                eventProperties: {
+                  recipeName: sprayInfo.recipeName,
+                  action: 'click_purchase_button'
+                }
+              });
+              (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.navigateTo)({
+                url: "/packageB/buyPerfume/buyPerfume?recipeId=".concat(sprayInfo.recipeId)
+              });
+            } catch (error) {
+              console.error('购买按钮追踪失败:', error);
+            }
           case 1:
-            _context3.n = 3;
-            break;
-          case 2:
-            _context3.p = 2;
-            _t3 = _context3.v;
-            console.error('购买按钮追踪失败:', _t3);
-          case 3:
-            (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.navigateTo)({
-              url: "/packageB/buyPerfume/buyPerfume?recipeId=".concat(sprayInfo.recipeId)
-            });
-          case 4:
             return _context3.a(2);
         }
-      }, _callee3, null, [[0, 2]]);
+      }, _callee3);
     }));
     return function handlePurchase() {
       return _ref3.apply(this, arguments);
@@ -202,13 +173,13 @@ function SpraySuccess() {
   }();
   var handleConfirmPurchase = /*#__PURE__*/function () {
     var _ref4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee4() {
-      var _t4;
+      var _t;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context4) {
         while (1) switch (_context4.n) {
           case 0:
             _context4.p = 0;
             _context4.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('喷香成功页确认购买按钮点击', {
               eventProperties: {
                 recipeName: sprayInfo.recipeName,
                 action: 'confirm_purchase'
@@ -219,8 +190,8 @@ function SpraySuccess() {
             break;
           case 2:
             _context4.p = 2;
-            _t4 = _context4.v;
-            console.error('确认购买追踪失败:', _t4);
+            _t = _context4.v;
+            console.error('确认购买追踪失败:', _t);
           case 3:
             setShowPurchaseModal(false);
             (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.navigateTo)({
@@ -236,101 +207,58 @@ function SpraySuccess() {
     };
   }();
   var handleClosePurchaseModal = function handleClosePurchaseModal() {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('喷香成功页关闭购买弹窗', {
+      eventProperties: {
+        recipeName: sprayInfo.recipeName,
+        action: 'close_purchase_modal'
+      }
+    });
     setShowPurchaseModal(false);
   };
-  var handleShare = /*#__PURE__*/function () {
-    var _ref5 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee5() {
-      var _t5;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context5) {
-        while (1) switch (_context5.n) {
-          case 0:
-            _context5.p = 0;
-            _context5.n = 1;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
-              eventProperties: {
-                recipeName: sprayInfo.recipeName,
-                action: 'show_share_modal'
-              }
-            });
-          case 1:
-            _context5.n = 3;
-            break;
-          case 2:
-            _context5.p = 2;
-            _t5 = _context5.v;
-            console.error('分享按钮追踪失败:', _t5);
-          case 3:
-            setShowShareModal(true);
-          case 4:
-            return _context5.a(2);
-        }
-      }, _callee5, null, [[0, 2]]);
-    }));
-    return function handleShare() {
-      return _ref5.apply(this, arguments);
-    };
-  }();
-  var handleGenerateShareImage = /*#__PURE__*/function () {
-    var _ref6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee6() {
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context6) {
-        while (1) switch (_context6.n) {
-          case 0:
-            setIsGeneratingImage(true);
 
-            // 模拟生成分享图片
-            setTimeout(function () {
-              var imageUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/share-card-sample.jpg';
-              setShareImageUrl(imageUrl);
-              setIsGeneratingImage(false);
-              (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.showToast)({
-                title: '分享图片已生成',
-                icon: 'success'
-              });
-            }, 2000);
-          case 1:
-            return _context6.a(2);
-        }
-      }, _callee6);
-    }));
-    return function handleGenerateShareImage() {
-      return _ref6.apply(this, arguments);
-    };
-  }();
-  var handleSaveToAlbum = /*#__PURE__*/function () {
-    var _ref7 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_9__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().m(function _callee7() {
-      var _t6;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_10__["default"])().w(function (_context7) {
-        while (1) switch (_context7.n) {
-          case 0:
-            // 保存图片到相册
-            (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.showToast)({
-              title: '已保存到相册',
-              icon: 'success'
-            });
-            _context7.p = 1;
-            _context7.n = 2;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('/packageA/spray/spray-success', {
-              eventProperties: {
-                recipeName: sprayInfo.recipeName,
-                action: 'save_share_image'
-              }
-            });
-          case 2:
-            _context7.n = 4;
-            break;
-          case 3:
-            _context7.p = 3;
-            _t6 = _context7.v;
-            console.error('保存相册追踪失败:', _t6);
-          case 4:
-            return _context7.a(2);
-        }
-      }, _callee7, null, [[1, 3]]);
-    }));
-    return function handleSaveToAlbum() {
-      return _ref7.apply(this, arguments);
-    };
-  }();
+  // const handleShare = async () => {
+  //   // 追踪分享按钮点击
+  //   try {
+  //     await trackEvent('喷香成功页分享按钮点击', {
+  //       eventProperties: {
+  //         recipeName: sprayInfo.recipeName,
+  //         action: 'show_share_modal',
+  //       }
+  //     })
+  //   } catch (error) {
+  //     console.error('分享按钮追踪失败:', error)
+  //   }
+
+  //   // setShowShareModal(true)
+  // }
+
+  // const handleGenerateShareImage = async () => {
+  //   setIsGeneratingImage(true)
+
+  //   // 模拟生成分享图片
+  //   setTimeout(() => {
+  //     const imageUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/share-card-sample.jpg'
+  //     setShareImageUrl(imageUrl)
+  //     setIsGeneratingImage(false)
+  //     showToast({ title: '分享图片已生成', icon: 'success' })
+  //   }, 2000)
+  // }
+
+  // const handleSaveToAlbum = async () => {
+  //   // 保存图片到相册
+  //   showToast({ title: '已保存到相册', icon: 'success' })
+  //   try {
+  //     await trackEvent('/packageA/spray/spray-success', {
+  //       eventProperties: {
+  //         recipeName: sprayInfo.recipeName,
+  //         action: 'save_share_image'
+  //       }
+  //     })
+  //   } catch (error) {
+  //     console.error('保存相册追踪失败:', error)
+  //   }
+  // }
+
   var navigationConfig = {
     title: '体验成功',
     showBack: false,

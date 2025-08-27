@@ -75,8 +75,9 @@ function Dev() {
 
   // 记录扫码进入事件
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('进入到定制页');
     if (isScan) {
-      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('扫码进入测试页面', {
+      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('扫码进入定制页', {
         pagePath: '/pages/dev/index',
         eventProperties: {
           entry_method: 'scan',
@@ -101,22 +102,6 @@ function Dev() {
         completedQuestions: prev.completedQuestions + 1
       });
     });
-
-    // 记录答题日志
-    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('答题记录', {
-      pagePath: '/pages/dev/index',
-      elementId: "question_".concat(questionId),
-      eventProperties: {
-        question_id: questionId,
-        question_text: question,
-        selected_answer: answer,
-        selected_option: selectedOption,
-        answer_timestamp: new Date().toISOString(),
-        question_number: testResult.completedQuestions + 1,
-        total_questions: testResult.totalQuestions,
-        completion_rate: ((testResult.completedQuestions + 1) / testResult.totalQuestions * 100).toFixed(1) + '%'
-      }
-    });
     console.log('记录答案:', newAnswer);
   };
 
@@ -133,7 +118,7 @@ function Dev() {
     });
 
     // 记录开始测试日志
-    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('开始测试', {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('点击开始测试', {
       pagePath: '/pages/dev/index',
       eventProperties: {
         total_questions: totalQuestions,

@@ -5,6 +5,7 @@ import React from 'react'
 import PromotionPage from './PromotionPage'
 import './ResultDisplay.css'
 import { IResultData } from '../index'
+import { trackEvent } from '@/actions/api'
 
 interface ResultDisplayProps {
 	resultData: IResultData
@@ -21,6 +22,7 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 
 	// 页面加载动画
 	useEffect(() => {
+		trackEvent('进入到结果页')
 		const timer = setTimeout(() => {
 			setIsLoaded(true)
 		}, 100)

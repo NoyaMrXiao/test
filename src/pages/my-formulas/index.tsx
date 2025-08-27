@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useEffect } from 'react'
 import { View, Text, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
@@ -8,6 +8,7 @@ import { routes } from '@/data/route'
 import { RecipeSummary } from '@/types'
 import { useTabHeight } from '@/usehooks/useTabHeight'
 import { useNavBarInfo } from '@/usehooks/useNavHeight'
+import { trackEvent } from '@/actions/api'
 
 export default function MyFormulas() {
   const { data: recipes, error, refresh } = usePageData<RecipeSummary[]>({
@@ -19,6 +20,9 @@ export default function MyFormulas() {
   // 获取tab栏高度和导航栏信息
   const tabBarHeight = useTabHeight()
   const { statusBarHeight } = useNavBarInfo()
+  useEffect(() => {
+    trackEvent('进入到我的配方页')
+  }, [])
 
   // 计算ScrollView的高度：100vh - 状态栏高度 - tab栏高度 - 分类区域高度(140px)
   const scrollViewHeight = `calc(100vh - ${statusBarHeight}px - ${tabBarHeight}px - 140px)`

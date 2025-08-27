@@ -351,6 +351,234 @@ function FixedNav() {
 
 /***/ }),
 
+/***/ "./src/components/ui/Slider.tsx":
+/*!**************************************!*\
+  !*** ./src/components/ui/Slider.tsx ***!
+  \**************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export default */
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+
+function Slider(_ref) {
+  var value = _ref.value,
+    onChange = _ref.onChange,
+    onComplete = _ref.onComplete,
+    _ref$min = _ref.min,
+    min = _ref$min === void 0 ? 0 : _ref$min,
+    _ref$max = _ref.max,
+    max = _ref$max === void 0 ? 100 : _ref$max,
+    _ref$step = _ref.step,
+    step = _ref$step === void 0 ? 1 : _ref$step,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$showLabels = _ref.showLabels,
+    showLabels = _ref$showLabels === void 0 ? true : _ref$showLabels,
+    _ref$leftLabel = _ref.leftLabel,
+    leftLabel = _ref$leftLabel === void 0 ? '' : _ref$leftLabel,
+    _ref$rightLabel = _ref.rightLabel,
+    rightLabel = _ref$rightLabel === void 0 ? '' : _ref$rightLabel,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    colors = _ref.colors,
+    _ref$showValue = _ref.showValue,
+    showValue = _ref$showValue === void 0 ? false : _ref$showValue;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    sliderPosition = _useState2[0],
+    setSliderPosition = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState3, 2),
+    isDragging = _useState4[0],
+    setIsDragging = _useState4[1];
+
+  // 计算颜色
+  var sliderColors = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    if (colors) return colors;
+
+    // 默认颜色配置
+    var ratio = (value - min) / (max - min);
+    var leftColor = {
+      r: 37,
+      g: 99,
+      b: 235
+    }; // 深蓝色
+    var rightColor = {
+      r: 219,
+      g: 39,
+      b: 119
+    }; // 玫红色
+
+    var r = Math.round(leftColor.r + (rightColor.r - leftColor.r) * ratio);
+    var g = Math.round(leftColor.g + (rightColor.g - leftColor.g) * ratio);
+    var b = Math.round(leftColor.b + (rightColor.b - leftColor.b) * ratio);
+    return {
+      background: "rgba(".concat(r, ", ").concat(g, ", ").concat(b, ", 0.3)"),
+      border: "rgba(".concat(r, ", ").concat(g, ", ").concat(b, ", 0.8)")
+    };
+  }, [value, min, max, colors]);
+
+  // 初始化滑块位置
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var containerWidth = 300; // 滑块容器的宽度
+    var ratio = (value - min) / (max - min);
+    var initialPosition = ratio * containerWidth;
+    setSliderPosition(initialPosition);
+  }, [value, min, max]);
+
+  // 触摸处理 - 确保手指与滑块中心完全对齐
+  var handleTouch = function handleTouch(e) {
+    var _e$preventDefault, _e$stopPropagation, _e$touches, _touchContainer$getBo;
+    if (disabled) return;
+    (_e$preventDefault = e.preventDefault) === null || _e$preventDefault === void 0 || _e$preventDefault.call(e);
+    (_e$stopPropagation = e.stopPropagation) === null || _e$stopPropagation === void 0 || _e$stopPropagation.call(e);
+    var touch = ((_e$touches = e.touches) === null || _e$touches === void 0 ? void 0 : _e$touches[0]) || e.detail;
+    if (!touch) return;
+
+    // 获取触摸容器的位置信息
+    var touchContainer = e.currentTarget;
+    var rect = ((_touchContainer$getBo = touchContainer.getBoundingClientRect) === null || _touchContainer$getBo === void 0 ? void 0 : _touchContainer$getBo.call(touchContainer)) || {
+      left: 0,
+      width: 300
+    };
+
+    // 计算触摸位置相对于容器的坐标
+    var touchX = (touch.clientX || touch.x) - rect.left;
+
+    // 确保触摸位置在有效范围内
+    var clampedTouchX = Math.max(0, Math.min(rect.width, touchX));
+
+    // 计算新值
+    var ratio = clampedTouchX / rect.width;
+    var newValue = min + ratio * (max - min);
+    var steppedValue = Math.round(newValue / step) * step;
+    var finalValue = Math.max(min, Math.min(max, steppedValue));
+
+    // 设置滑块值和位置 - 直接使用触摸位置，确保手指与滑块中心对齐
+    onChange(finalValue);
+    setSliderPosition(clampedTouchX);
+
+    // 调试信息（开发时可以启用）
+    if (true) {
+      var _e$touches2;
+      console.log('滑块触摸位置:', {
+        rawTouchX: Math.round(touchX),
+        clampedTouchX: Math.round(clampedTouchX),
+        sliderWidth: Math.round(rect.width),
+        ratio: Math.round(ratio * 1000) / 1000,
+        newValue: Math.round(newValue * 1000) / 1000,
+        finalValue: Math.round(finalValue * 1000) / 1000,
+        sliderPosition: Math.round(clampedTouchX),
+        rect: {
+          left: Math.round(rect.left),
+          width: Math.round(rect.width)
+        },
+        clientX: touch.clientX || touch.x,
+        containerLeft: rect.left,
+        handleLeft: "".concat(clampedTouchX, "px"),
+        expectedCenter: "".concat(clampedTouchX, "px"),
+        touchEvent: e.type,
+        // 添加更多调试信息
+        touchType: e.touches ? 'touch' : 'mouse',
+        touchCount: ((_e$touches2 = e.touches) === null || _e$touches2 === void 0 ? void 0 : _e$touches2.length) || 0
+      });
+    }
+  };
+
+  // 触摸结束处理
+  var handleTouchEnd = function handleTouchEnd() {
+    if (isDragging && onComplete) {
+      onComplete(value);
+    }
+    setIsDragging(false);
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+    className: "relative w-full max-w-xs ".concat(className),
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "w-full h-10 border-3 shadow-2xl border-black border-solid rounded-full relative ".concat(disabled ? 'opacity-50' : ''),
+      style: {
+        background: "linear-gradient(135deg, ".concat(sliderColors.background, " 0%, rgba(196, 181, 253, 0.6) 50%, ").concat(sliderColors.background, " 100%)"),
+        backdropFilter: 'blur(20px)',
+        boxShadow: '0 15px 50px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 255, 255, 0.1)'
+      },
+      onTouchStart: function onTouchStart(e) {
+        if (!disabled) {
+          setIsDragging(true);
+          handleTouch(e);
+        }
+      },
+      onTouchMove: function onTouchMove(e) {
+        if (!disabled && isDragging) {
+          handleTouch(e);
+        }
+      },
+      onTouchEnd: disabled ? undefined : handleTouchEnd,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "absolute inset-0 opacity-50",
+        style: {
+          background: 'radial-gradient(circle at 30% 50%, rgba(0, 0, 0, 0.6) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 50%)'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "absolute top-0 left-0 w-full h-1s2 rounded-t-full opacity-40",
+        style: {
+          background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent)'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "absolute top-1s2 left-0 w-full h-0d5 transform -translate-y-1s2 opacity-60",
+        style: {
+          background: 'linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%)'
+        }
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "absolute top-1s2 transform -translate-y-1s2 w-12 h-12 rounded-full z-50 pointer-events-none",
+      style: {
+        left: "".concat(sliderPosition, "px"),
+        transform: 'translate(-50%, -50%)',
+        background: isDragging ? 'linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.95) 100%)' : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%)',
+        backdropFilter: 'blur(15px)',
+        border: '4px solid rgba(255, 255, 255, 0.6)',
+        boxShadow: isDragging ? '0 10px 35px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 25px rgba(255, 255, 255, 0.4)' : '0 8px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.3)'
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "absolute top-1d5 left-1d5 w-3 h-3 rounded-full opacity-70",
+        style: {
+          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%)'
+        }
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+        className: "absolute top-1s2 left-1s2 transform -translate-x-1s2 -translate-y-1s2 w-5 h-5 rounded-full opacity-30",
+        style: {
+          background: "radial-gradient(circle, ".concat(sliderColors.border, " 0%, transparent 70%)")
+        }
+      })]
+    }), showLabels && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "flex justify-between w-full max-w-xs mt-2 px-2",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        className: "text-lg text-black font-medium",
+        children: leftLabel
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        className: "text-lg text-black font-medium",
+        children: rightLabel
+      })]
+    }), showValue && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.View, {
+      className: "flex justify-center mt-2",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
+        className: "text-sm text-black font-medium",
+        children: value
+      })
+    })]
+  });
+}
+
+/***/ }),
+
 /***/ "./src/components/ui/index.ts":
 /*!************************************!*\
   !*** ./src/components/ui/index.ts ***!
@@ -387,6 +615,8 @@ function FixedNav() {
 /* harmony import */ var _Switch__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./Switch */ "./src/components/ui/Switch.tsx");
 /* harmony import */ var _TabBar__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./TabBar */ "./src/components/ui/TabBar.tsx");
 /* harmony import */ var _Typography__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./Typography */ "./src/components/ui/Typography.tsx");
+/* harmony import */ var _Slider__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./Slider */ "./src/components/ui/Slider.tsx");
+
 
 
 

@@ -81,6 +81,7 @@ function Spray() {
 
   // 监听喷香状态变化，管理处理状态
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_5__.trackEvent)('进入到喷香页');
     if (sprayStage === 'idle') {
       setIsProcessing(false);
     }

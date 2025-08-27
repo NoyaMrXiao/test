@@ -217,6 +217,9 @@ var Index = function Index() {
       imageUrl: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/%E6%88%AA%E5%B1%8F2025-08-19%2011.51.06.png'
     };
   });
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_6__.trackEvent)('进入到首页');
+  }, []);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_1__.AppContainer, {
     showTabBar: true,
     className: "h-screen flex flex-col",

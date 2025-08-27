@@ -44,6 +44,7 @@ export default function ConfimeOrder() {
 
     // 页面加载时从URL参数获取订单信息
     useEffect(() => {
+        trackEvent('进入到确认订单页')
         const orderInfoParam = router.params?.orderInfo;
         if (orderInfoParam) {
             try {
@@ -151,6 +152,7 @@ export default function ConfimeOrder() {
 
     // 添加地址
     const addAddress = () => {
+        trackEvent('点击添加地址')
         Taro.navigateTo({
             url: '/packageB/address/addAddress?from=confirmOrder'
         })
@@ -329,6 +331,7 @@ export default function ConfimeOrder() {
 
     // 处理编辑地址
     const handleEditAddress = (address: UserAddressInfo) => {
+        trackEvent('点击编辑地址')
         Taro.navigateTo({
             url: `/packageB/address/editAddress?id=${address.id}`
         })

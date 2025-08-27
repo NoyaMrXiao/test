@@ -79,7 +79,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [deviceId, setDeviceId] = useState<string | null>(getCache<string>('deviceId'))
 
 	useEffect(() => {
-		trackEvent('配方详情促销页面', {
+		trackEvent('进入到配方详情促销页', {
 			pagePath: '/pages/dev/components/PromotionPage',
 			elementId: 'promotion_page_viewed',
 			eventProperties: {
@@ -162,6 +162,13 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 
 	const onScanDevice = () => {
 		// 扫码绑定设备
+		trackEvent('促销页面扫码绑定设备', {
+			pagePath: '/pages/dev/components/PromotionPage',
+			elementId: 'promotion_page_scan_device',
+			eventProperties: {
+				customName: resultData.formula.name,
+			},
+		})
 		Taro.scanCode({
 			success: (res) => {
 				console.log('扫码结果:', res)
@@ -188,6 +195,13 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 		// 跳转到喷香页面
 		Taro.navigateTo({
 			url: `/packageA/spray/index?recipeId=${resultData.id}&machineId=${deviceId}`,
+		})
+		trackEvent('点击去使用', {
+			pagePath: '/pages/dev/components/PromotionPage',
+			elementId: 'click_use_experience',
+			eventProperties: {
+				customName: resultData.formula.name,
+			},
 		})
 	}
 

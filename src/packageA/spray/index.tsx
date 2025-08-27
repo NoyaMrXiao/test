@@ -40,6 +40,7 @@ export default function Spray() {
 
   // 监听喷香状态变化，管理处理状态
   useEffect(() => {
+    trackEvent('进入到喷香页')
     if (sprayStage === 'idle') {
       setIsProcessing(false);
     }

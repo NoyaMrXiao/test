@@ -8009,7 +8009,6 @@ var tabOptions = [{
 /* harmony export */   "BASE_URL_PROD": function() { return /* binding */ BASE_URL_PROD; },
 /* harmony export */   "routes": function() { return /* binding */ routes; }
 /* harmony export */ });
-/* unused harmony export BaseUrl */
 var routes = {
   launched: {
     // 用户授权
@@ -8474,8 +8473,8 @@ var routes = {
   }
 };
 // http://localhost:30010
-var BaseUrl = 'https://hotel.ode.asia/shabi/api';
-var BASE_URL_DEV = 'http://localhost:30010';
+var BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api';
+// export const BASE_URL_DEV = 'http://localhost:30010'
 var BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi';
 
 /***/ }),

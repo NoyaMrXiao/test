@@ -76,7 +76,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [showButtons, setShowButtons] = useState(false)
 	const [price, setPrice] = useState<number | null>(null)
 	const formulaData = resultData.formula
-	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache<string>('qrcodeId'))
+	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache<string>('qrCodeId'))
 
 	useEffect(() => {
 		trackEvent('进入到配方详情促销页', {
@@ -178,7 +178,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				const id = res.result.split('?id=')[1]
 				console.log('id', id)
 				// 调用绑定设备接口
-				setCache('qrcodeId', id)
+				setCache('qrCodeId', id)
 				setQrcodeId(id)
 			},
 			fail: (err) => {

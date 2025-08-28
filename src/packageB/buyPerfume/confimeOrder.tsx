@@ -10,6 +10,7 @@ import { request, trackEvent } from "@/actions/api"
 import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
 import { arrowRight } from "@/assets"
 import { TabContain } from "@/components/layout"
+import { getCache } from "@/actions/qrcode"
 
 // 订单信息接口
 interface OrderInfo {
@@ -232,8 +233,10 @@ export default function ConfimeOrder() {
         setIsProcessing(true);
 
         try {
-            // const unitPrice = orderInfo.quantity ? orderInfo.price / orderInfo.quantity : orderInfo.price
-            // const totalPrice = unitPrice * quantity
+            // 获取qrCodeId
+            			const qrCodeId = getCache('qrCodeId')
+            console.log('创建订单时的qrCodeId:', qrCodeId)
+            
             // 创建订单数据
             const orderPayload = {
                 recipeId: orderInfo.recipeId,
@@ -253,10 +256,24 @@ export default function ConfimeOrder() {
                 district: selectedAddress.district,
                 detailAddress: selectedAddress.detailAddress,
                 postalCode: selectedAddress.postalCode,
-                remark: remark
+                remark: remark,
+                qrCodeId: qrCodeId // 添加qrCodeId参数
             }
 
             console.log('创建订单数据:', orderPayload)
+
+            // 记录创建订单日志
+            trackEvent('创建购买订单', {
+                pagePath: '/packageB/buyPerfume/confimeOrder',
+                eventProperties: {
+                    recipeId: orderInfo.recipeId,
+                    perfumeName: orderInfo.perfumeName,
+                    quantity: quantity,
+                    totalPrice: orderInfo.price * quantity,
+                    qrCodeId: qrCodeId || 'unknown',
+                    hasAddress: !!selectedAddress
+                }
+            })
 
             // 调用创建订单API
             const res = await request<any>({

@@ -14,7 +14,7 @@ export default function Spray() {
   const [countdown, setCountdown] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
   const router = useRouter()
-  const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrcodeId'))
+  	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrCodeId'))
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -135,7 +135,7 @@ export default function Spray() {
         const id = res.result.split('?id=')[1]
         console.log('id', id)
         // 调用绑定设备接口
-        setCache('qrcodeId', id)
+        		setCache('qrCodeId', id)
         setQrcodeId(id)
         setTimeout(() => {
           handleClickSpray()

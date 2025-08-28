@@ -8,7 +8,7 @@ export const useQrcodeId = () => {
 
     useEffect(() => {
 
-        const qrcodeId = getCache('qrcodeId')
+        	const qrcodeId = getCache('qrCodeId')
         if (!qrcodeId) {
                 // onScanQrcode()
                 

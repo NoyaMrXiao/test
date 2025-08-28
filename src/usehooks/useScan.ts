@@ -15,7 +15,7 @@ export const useScan = () => {
 			const id = decodedUrl.split('?id=')[1]
 			console.log('id', id)
 			// 追踪日志，从二维码进入
-			setCache('qrcodeId', id)
+			setCache('qrCodeId', id)
 			setIsScan(true)
 		}
 	})

@@ -162,7 +162,7 @@ function _getDeviceInfoNew() {
           console.log('appInfo', appInfo);
 
           // 获取扫码绑定的设备ID（如果有的话）
-          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId');
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrCodeId');
           qrcodeInfoResult = {
             platform: 'miniprogram',
             version: appInfo.version || '1.0.0',
@@ -500,7 +500,7 @@ function _trackUserBehavior() {
           console.log('发送用户行为事件:', behaviorEvent);
 
           // 获取扫码绑定的二维码ID（如果有的话）
-          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId'); // 构建发送给服务器的设备信息
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrCodeId'); // 构建发送给服务器的设备信息
           serverDeviceInfo = {
             userAgent: "Taro/".concat(((_behaviorEvent$device = behaviorEvent.deviceInfo) === null || _behaviorEvent$device === void 0 ? void 0 : _behaviorEvent$device.platform) || 'unknown'),
             platform: ((_behaviorEvent$device2 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device2 === void 0 ? void 0 : _behaviorEvent$device2.platform) || 'unknown',
@@ -576,7 +576,7 @@ function _trackEvent() {
         case 0:
           options = _args5.length > 1 && _args5[1] !== undefined ? _args5[1] : {};
           sessionInfo = getCurrentSessionInfo(); // 获取扫码绑定的二维码ID（如果有的话）
-          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId'); // 自动添加会话信息和设备信息到事件属性中
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrCodeId'); // 自动添加会话信息和设备信息到事件属性中
           enhancedProperties = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, options.eventProperties), {}, {
             app_session_id: sessionInfo.appSessionId,
             activity_session_id: sessionInfo.activitySessionId,
@@ -3744,7 +3744,7 @@ function BottomTabBar() {
                         title: '扫码成功！',
                         icon: 'success'
                       });
-                      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_3__.setCache)('qrcodeId', result.result.split('?id=')[1]);
+                      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_3__.setCache)('qrCodeId', result.result.split('?id=')[1]);
                       // 可以根据扫码结果跳转到相应页面
                       _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
                         url: "/pages/dev/index"
@@ -8707,7 +8707,7 @@ function PromotionPage(_ref) {
     price = _useState0[0],
     setPrice = _useState0[1];
   var formulaData = resultData.formula;
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.getCache)('qrcodeId')),
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.getCache)('qrCodeId')),
     _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState1, 2),
     qrcodeId = _useState10[0],
     setQrcodeId = _useState10[1];
@@ -8803,7 +8803,7 @@ function PromotionPage(_ref) {
         var id = res.result.split('?id=')[1];
         console.log('id', id);
         // 调用绑定设备接口
-        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.setCache)('qrcodeId', id);
+        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.setCache)('qrCodeId', id);
         setQrcodeId(id);
       },
       fail: function fail(err) {
@@ -12353,7 +12353,7 @@ var useQrcodeId = function useQrcodeId() {
     qrcodeId = _useState2[0],
     setQrcodeId = _useState2[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var qrcodeId = (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.getCache)('qrcodeId');
+    var qrcodeId = (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.getCache)('qrCodeId');
     if (!qrcodeId) {
       // onScanQrcode()
     } else {

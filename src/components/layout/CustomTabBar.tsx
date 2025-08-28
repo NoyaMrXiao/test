@@ -67,7 +67,7 @@ export default function BottomTabBar() {
                           title: '扫码成功！',
                           icon: 'success'
                         })
-                        setCache('qrcodeId', result.result.split('?id=')[1])
+                        						setCache('qrCodeId', result.result.split('?id=')[1])
                         // 可以根据扫码结果跳转到相应页面
                         Taro.navigateTo({
                           url: `/pages/dev/index`

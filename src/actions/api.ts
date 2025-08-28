@@ -171,7 +171,7 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
     console.log('appInfo', appInfo)
 
     // 获取扫码绑定的设备ID（如果有的话）
-    const scannedQrcodeId = getCache<string>('qrcodeId')
+    const scannedQrcodeId = getCache<string>('qrCodeId')
     
     const qrcodeInfoResult = {
       platform: 'miniprogram',
@@ -471,7 +471,7 @@ export async function trackUserBehavior(eventData: {
     console.log('发送用户行为事件:', behaviorEvent)
     
     // 获取扫码绑定的二维码ID（如果有的话）
-    const scannedQrcodeId = getCache<string>('qrcodeId')
+    const scannedQrcodeId = getCache<string>('qrCodeId')
     
     // 构建发送给服务器的设备信息
     const serverDeviceInfo = {
@@ -536,7 +536,7 @@ export async function trackEvent(
   const sessionInfo = getCurrentSessionInfo()
   
   // 获取扫码绑定的二维码ID（如果有的话）
-  const scannedQrcodeId = getCache<string>('qrcodeId')
+  const scannedQrcodeId = getCache<string>('qrCodeId')
 
   // 自动添加会话信息和设备信息到事件属性中
   const enhancedProperties = {

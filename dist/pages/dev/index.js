@@ -407,7 +407,7 @@ var useScan = function useScan() {
       var id = decodedUrl.split('?id=')[1];
       console.log('id', id);
       // 追踪日志，从二维码进入
-      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.setCache)('qrcodeId', id);
+      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.setCache)('qrCodeId', id);
       setIsScan(true);
     }
   });

@@ -52,7 +52,7 @@ function Spray() {
     isProcessing = _useState6[0],
     setIsProcessing = _useState6[1];
   var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useRouter)();
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.getCache)('qrcodeId')),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.getCache)('qrCodeId')),
     _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState7, 2),
     qrcodeId = _useState8[0],
     setQrcodeId = _useState8[1];
@@ -195,7 +195,7 @@ function Spray() {
         var id = res.result.split('?id=')[1];
         console.log('id', id);
         // 调用绑定设备接口
-        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.setCache)('qrcodeId', id);
+        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.setCache)('qrCodeId', id);
         setQrcodeId(id);
         setTimeout(function () {
           handleClickSpray();

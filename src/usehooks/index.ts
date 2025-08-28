@@ -1,7 +1,7 @@
 // 导出所有自定义 hooks
 export { useCountdown } from './useCountdown'
-export { useDeviceId } from './useDeviceId'
-export { getFingerprint } from './useDeviceModel'
+export { useQrcodeId } from './useQrcodeId'
+export { getFingerprint } from './useQrcodeModel'
 export { useFetch } from './useFetch'
 export { usePageData, useListData } from './usePageData'
 export { useLoadingHandler } from './useLoadingHandler'

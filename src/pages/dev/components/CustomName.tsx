@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components'
 import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
-import { trackEvent } from '@/actions/api'
 
 interface CustomNameProps {
 	onComplete: (data: { name: string; testData?: any }) => void

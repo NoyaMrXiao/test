@@ -19,7 +19,6 @@ function App({ children }: PropsWithChildren<any>) {
 	
 
 	useLaunch(async () => {
-		console.log('App launched.')
 
 		// 加载字体
 		Taro.loadFontFace({
@@ -47,13 +46,6 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 🎯 每次启动小程序都生成新的App会话
 		generateAppSession()
-
-		// 📊 追踪应用启动事件（等待设备信息获取完成）
-		try {
-			await trackEvent('应用启动')
-		} catch (error) {
-			console.error('应用启动追踪失败:', error)
-		}
 	})
 
 	useDidShow(async () => {
@@ -110,6 +102,7 @@ function App({ children }: PropsWithChildren<any>) {
 			if (response) {
 				console.log('邓丽香', response)
 				const { user, accessToken, refreshToken } = response
+				console.log('response', response)
 
 				// 保存用户信息和令牌
 				Taro.setStorageSync('userInfo', user)

@@ -20,9 +20,11 @@ export default function MyFormulas() {
   // 获取tab栏高度和导航栏信息
   const tabBarHeight = useTabHeight()
   const { statusBarHeight } = useNavBarInfo()
-  useEffect(() => {
+  
+  Taro.useDidShow(() => {
+    refresh()
     trackEvent('进入到我的配方页')
-  }, [])
+  })
 
   // 计算ScrollView的高度：100vh - 状态栏高度 - tab栏高度 - 分类区域高度(140px)
   const scrollViewHeight = `calc(100vh - ${statusBarHeight}px - ${tabBarHeight}px - 140px)`
@@ -104,8 +106,6 @@ export default function MyFormulas() {
   const handleRefresherRestore = useCallback(() => {
     setShowRefreshHint(false)
   }, [])
-
-
 
   const handleExperience = useCallback((formulaId: number) => {
     const formula = recipes?.find(f => parseInt(f.id) === formulaId)
@@ -230,6 +230,7 @@ export default function MyFormulas() {
       showTabBar={true}
       className='h-screen flex flex-col'
     >
+      
       {/* 分类标签区域 */}
       <View
         className="px-4 py-4 bg-white border-b border-slate-100 flex-shrink-0"

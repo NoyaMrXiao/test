@@ -22,7 +22,7 @@
 /* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/data/route */ "./src/data/route.ts");
 /* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/components */ "./src/components/index.ts");
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
-/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
 
@@ -52,10 +52,10 @@ function Spray() {
     isProcessing = _useState6[0],
     setIsProcessing = _useState6[1];
   var router = (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useRouter)();
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_device__WEBPACK_IMPORTED_MODULE_6__.getCache)('deviceId')),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.getCache)('qrcodeId')),
     _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_8__["default"])(_useState7, 2),
-    deviceId = _useState8[0],
-    setDeviceId = _useState8[1];
+    qrcodeId = _useState8[0],
+    setQrcodeId = _useState8[1];
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -149,7 +149,7 @@ function Spray() {
                 method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.clickSpray.method,
                 data: {
                   recipeId: router.params.recipeId,
-                  machineId: deviceId
+                  machineId: qrcodeId
                 }
               }
             });
@@ -195,8 +195,8 @@ function Spray() {
         var id = res.result.split('?id=')[1];
         console.log('id', id);
         // 调用绑定设备接口
-        (0,_actions_device__WEBPACK_IMPORTED_MODULE_6__.setCache)('deviceId', id);
-        setDeviceId(id);
+        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_6__.setCache)('qrcodeId', id);
+        setQrcodeId(id);
         setTimeout(function () {
           handleClickSpray();
         }, 500);
@@ -214,7 +214,7 @@ function Spray() {
   var handleSpray = function handleSpray() {
     if (isProcessing) return; // 防止重复点击
 
-    if (!deviceId) {
+    if (!qrcodeId) {
       onScanDevice();
       return;
     }

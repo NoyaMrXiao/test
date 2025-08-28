@@ -542,10 +542,6 @@ view,text,::before,::after {
   margin-left: auto;
   margin-right: auto;
 }
-.my-2 {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
 .my-4 {
   margin-top: 1rem;
   margin-bottom: 1rem;
@@ -594,9 +590,6 @@ view,text,::before,::after {
 }
 .ml-3 {
   margin-left: 0.75rem;
-}
-.ml-4 {
-  margin-left: 1rem;
 }
 .mr-1 {
   margin-right: 0.25rem;
@@ -1487,18 +1480,12 @@ view,text,::before,::after {
 .overflow-hidden {
   overflow: hidden;
 }
-.overflow-x-auto {
-  overflow-x: auto;
-}
 .overflow-y-auto {
   overflow-y: auto;
 }
 .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.whitespace-nowrap {
   white-space: nowrap;
 }
 .rounded {
@@ -1900,12 +1887,6 @@ view,text,::before,::after {
 .bg-current {
   background-color: currentColor;
 }
-.bg-cyan-100s40 {
-  background-color: rgba(207, 250, 254, 0.4);
-}
-.bg-emerald-100s30 {
-  background-color: rgba(209, 250, 229, 0.3);
-}
 .bg-emerald-200 {
   --tw-bg-opacity: 1;
   background-color: rgba(167, 243, 208, var(--tw-bg-opacity, 1));
@@ -2224,11 +2205,6 @@ view,text,::before,::after {
 .from-emerald-400 {
   --tw-gradient-from: #34d399 var(--tw-gradient-from-position);
   --tw-gradient-to: rgba(52, 211, 153, 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-.from-emerald-50 {
-  --tw-gradient-from: #ecfdf5 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgba(236, 253, 245, 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 .from-emerald-500 {

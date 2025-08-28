@@ -46,12 +46,10 @@ require("./runtime");
 function App(_ref) {
   var children = _ref.children;
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLaunch)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee() {
-    var localUserInfo, _t;
+    var localUserInfo;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context) {
       while (1) switch (_context.n) {
         case 0:
-          console.log('App launched.');
-
           // 加载字体
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().loadFontFace({
             global: true,
@@ -87,25 +85,13 @@ function App(_ref) {
         case 3:
           // 🎯 每次启动小程序都生成新的App会话
           (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.generateAppSession)();
-
-          // 📊 追踪应用启动事件（等待设备信息获取完成）
-          _context.p = 4;
-          _context.n = 5;
-          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用启动');
-        case 5:
-          _context.n = 7;
-          break;
-        case 6:
-          _context.p = 6;
-          _t = _context.v;
-          console.error('应用启动追踪失败:', _t);
-        case 7:
+        case 4:
           return _context.a(2);
       }
-    }, _callee, null, [[4, 6]]);
+    }, _callee);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2() {
-    var _t2;
+    var _t;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
@@ -117,15 +103,15 @@ function App(_ref) {
           break;
         case 2:
           _context2.p = 2;
-          _t2 = _context2.v;
-          console.error('应用显示追踪失败:', _t2);
+          _t = _context2.v;
+          console.error('应用显示追踪失败:', _t);
         case 3:
           return _context2.a(2);
       }
     }, _callee2, null, [[0, 2]]);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3() {
-    var _t3;
+    var _t2;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context3) {
       while (1) switch (_context3.n) {
         case 0:
@@ -137,8 +123,8 @@ function App(_ref) {
           break;
         case 2:
           _context3.p = 2;
-          _t3 = _context3.v;
-          console.error('应用隐藏追踪失败:', _t3);
+          _t2 = _context3.v;
+          console.error('应用隐藏追踪失败:', _t2);
         case 3:
           return _context3.a(2);
       }
@@ -151,7 +137,7 @@ function App(_ref) {
   } // children 是将要会渲染的页面
   function _performLogin() {
     _performLogin = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4() {
-      var loginRes, response, user, accessToken, refreshToken, expiresIn, expiryTime, _t4;
+      var loginRes, response, user, accessToken, refreshToken, expiresIn, expiryTime, _t3;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
         while (1) switch (_context4.n) {
           case 0:
@@ -191,7 +177,10 @@ function App(_ref) {
             // 检查响应数据
             if (response) {
               console.log('邓丽香', response);
-              user = response.user, accessToken = response.accessToken, refreshToken = response.refreshToken; // 保存用户信息和令牌
+              user = response.user, accessToken = response.accessToken, refreshToken = response.refreshToken;
+              console.log('response', response);
+
+              // 保存用户信息和令牌
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('userInfo', user);
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('token', accessToken);
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('refreshToken', refreshToken);
@@ -223,8 +212,8 @@ function App(_ref) {
             break;
           case 4:
             _context4.p = 4;
-            _t4 = _context4.v;
-            console.error('登录请求失败:', _t4);
+            _t3 = _context4.v;
+            console.error('登录请求失败:', _t3);
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
               title: '网络异常，请检查网络连接',
               icon: 'none'
@@ -272,7 +261,7 @@ function App(_ref) {
 
 
 
-var config = {"pages":["pages/index/index","pages/my-formulas/index","pages/dev/index"],"subPackages":[{"root":"packageA","pages":["login/index","spray/index","recommend/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","buyPerfume/confimeOrder","buyPerfume/payFailed","others/privacy-policy","others/user-agreement","others/service-terms","others/test"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{}};
+var config = {"pages":["pages/index/index","pages/my-formulas/index","pages/dev/index"],"subPackages":[{"root":"packageA","pages":["login/index","spray/index","spray/spray-success","share/index","formula-detail/index","my-orders/index","my-orders/order-detail","my/index","my/edit","order-confirm/index"]},{"root":"packageB","pages":["buyPerfume/buyPerfume","buyPerfume/paySuccess","address/addressList","address/addAddress","address/editAddress","buyPerfume/confimeOrder","buyPerfume/payFailed","others/privacy-policy","others/user-agreement","others/service-terms","others/test"]}],"window":{"backgroundTextStyle":"light","navigationBarBackgroundColor":"#000000","navigationBarTitleText":"AI定制香水","navigationBarTextStyle":"black","navigationStyle":"custom"},"tabBar":{"custom":true,"color":"#999999","selectedColor":"#00ffff","backgroundColor":"#000000","borderStyle":"black","list":[{"pagePath":"pages/index/index","text":"首页"},{"pagePath":"pages/my-formulas/index","text":"我的配方"}]},"permission":{}};
 _tarojs_runtime__WEBPACK_IMPORTED_MODULE_1__.window.__taroAppConfig = config
 var inst = App((0,_tarojs_plugin_framework_react_dist_runtime__WEBPACK_IMPORTED_MODULE_2__.createReactApp)(_node_modules_pnpm_tarojs_taro_loader_3_6_37_tarojs_runtime_3_6_37_tarojs_shared_3_6_37_types_react_18_3_23_postcss_8_5_6_node_modules_tarojs_taro_loader_lib_entry_cache_js_name_app_app_ts__WEBPACK_IMPORTED_MODULE_4__["default"], react__WEBPACK_IMPORTED_MODULE_5__, (react_dom__WEBPACK_IMPORTED_MODULE_6___default()), config))
 

@@ -55,9 +55,10 @@ function MyFormulas() {
   var tabBarHeight = (0,_usehooks_useTabHeight__WEBPACK_IMPORTED_MODULE_6__.useTabHeight)();
   var _useNavBarInfo = (0,_usehooks_useNavHeight__WEBPACK_IMPORTED_MODULE_7__.useNavBarInfo)(),
     statusBarHeight = _useNavBarInfo.statusBarHeight;
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+  _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().useDidShow(function () {
+    refresh();
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_8__.trackEvent)('进入到我的配方页');
-  }, []);
+  });
 
   // 计算ScrollView的高度：100vh - 状态栏高度 - tab栏高度 - 分类区域高度(140px)
   var scrollViewHeight = "calc(100vh - ".concat(statusBarHeight, "px - ").concat(tabBarHeight, "px - 140px)");

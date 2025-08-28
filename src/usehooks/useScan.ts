@@ -1,5 +1,5 @@
 import { useLoad } from "@tarojs/taro"
-import { setCache } from "@/actions/device"
+import { setCache } from '@/actions/qrcode'
 import { useState } from "react"
 
 export const useScan = () => {
@@ -15,7 +15,7 @@ export const useScan = () => {
 			const id = decodedUrl.split('?id=')[1]
 			console.log('id', id)
 			// 追踪日志，从二维码进入
-			setCache('deviceId', id)
+			setCache('qrcodeId', id)
 			setIsScan(true)
 		}
 	})

@@ -3,7 +3,7 @@ import { View, Text, Navigator, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { homeIcon, perfumeIcon, homeIconActive, perfumeIconActive, codeIcon } from '@/assets'
 import { useTabHeight } from '@/usehooks/useTabHeight'
-import { setCache } from '@/actions/device'
+import { setCache } from '@/actions/qrcode'
 import { trackEvent } from '@/actions/api'
 
 const tabs = [
@@ -67,7 +67,7 @@ export default function BottomTabBar() {
                           title: '扫码成功！',
                           icon: 'success'
                         })
-                        setCache('deviceId', result.result.split('?id=')[1])
+                        setCache('qrcodeId', result.result.split('?id=')[1])
                         // 可以根据扫码结果跳转到相应页面
                         Taro.navigateTo({
                           url: `/pages/dev/index`

@@ -2,7 +2,7 @@ import Taro from '@tarojs/taro'
 import { BASE_URL_DEV, BASE_URL_PROD } from '@/data/route'
 import { routes } from '@/data/route'
 import { ApiResponse, RequestMethod } from '@/types'
-import { getCache } from './device'
+import { getCache } from './qrcode'
 
 /**
  * 用户行为追踪事件接口
@@ -23,8 +23,8 @@ interface UserBehaviorEvent {
     brand?: string
     screenWidth?: number
     screenHeight?: number
-    scannedDeviceId?: string | null      // 扫码绑定的设备ID
-    deviceFingerprint?: string           // 设备指纹ID
+    scannedQrcodeId?: string | null      // 扫码绑定的二维码ID
+    qrcodeFingerprint?: string           // 二维码指纹ID
   }
   // locationInfo?: {                       // 位置信息，可选
   //   province?: string
@@ -78,13 +78,13 @@ function generateEventId(): string {
 /**
  * 设备ID - 永久标识符（用于用户识别）
  */
-function getDeviceId(): string {
-  let deviceId = Taro.getStorageSync('device_id')
-  if (!deviceId) {
-    deviceId = `device_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-    Taro.setStorageSync('device_id', deviceId)
+function getQrcodeId(): string {
+  let qrcodeId = Taro.getStorageSync('qrcode_id')
+  if (!qrcodeId) {
+    qrcodeId = `qrcode_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    Taro.setStorageSync('qrcode_id', qrcodeId)
   }
-  return deviceId
+  return qrcodeId
 }
 
 /**
@@ -136,7 +136,7 @@ function getActivitySession(): string {
  */
 export function getCurrentSessionInfo() {
   return {
-    deviceId: getDeviceId(),
+    deviceId: getQrcodeId(),
     appSessionId: Taro.getStorageSync('current_app_session')?.sessionId || 'unknown',
     activitySessionId: getActivitySession(),
     launchCount: Taro.getStorageSync('launch_count') || 0
@@ -166,29 +166,29 @@ function getUserProperties(): Record<string, any> {
 async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
   try {
     const systemInfo = await Taro.getWindowInfo()
-    const deviceInfo = await Taro.getDeviceInfo()
+    const qrcodeInfo = await Taro.getDeviceInfo()
     const appInfo = Taro.getAppBaseInfo()
     console.log('appInfo', appInfo)
 
     // 获取扫码绑定的设备ID（如果有的话）
-    const scannedDeviceId = getCache<string>('deviceId')
+    const scannedQrcodeId = getCache<string>('qrcodeId')
     
-    const deviceInfoResult = {
+    const qrcodeInfoResult = {
       platform: 'miniprogram',
       version: appInfo.version || '1.0.0',
-      system: deviceInfo.system,
-      model: deviceInfo.model,
-      brand: deviceInfo.brand,
+      system: qrcodeInfo.system,
+      model: qrcodeInfo.model,
+      brand: qrcodeInfo.brand,
       screenWidth: systemInfo.screenWidth,
       screenHeight: systemInfo.screenHeight,
-      // 添加扫码绑定的设备ID
-      scannedDeviceId: scannedDeviceId || null,
-      // 添加设备指纹ID
-      deviceFingerprint: getDeviceId()
+      // 添加扫码绑定的二维码ID
+      scannedQrcodeId: scannedQrcodeId || null,
+      // 添加二维码指纹ID
+      qrcodeFingerprint: getQrcodeId()
     }
 
-    console.log('设备信息获取成功:', deviceInfoResult)
-    return deviceInfoResult
+    console.log('二维码信息获取成功:', qrcodeInfoResult)
+    return qrcodeInfoResult
   } catch (error) {
     console.error('获取设备信息失败:', error)
     return {
@@ -196,8 +196,8 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
       version: '1.0.0',
       system: 'unknown',
       model: 'unknown',
-      scannedDeviceId: null,
-      deviceFingerprint: getDeviceId()
+      scannedQrcodeId: null,
+      qrcodeFingerprint: getQrcodeId()
     }
   }
 }
@@ -269,10 +269,10 @@ export async function request<T>({
     // 如果需要认证，验证 token 有效性
     if (isAuthRequired && !validateToken()) {
       console.warn('Token 已过期，需要刷新或重新登录')
-      Taro.showToast({
-        title: '登录已过期，请重新登录',
-        icon: 'none',
-      })
+      // Taro.showToast({
+      //   title: '登录已过期，请重新登录',
+      //   icon: 'none',
+      // })
       return Promise.reject(new Error('登录已过期，请重新登录'))
     }
 
@@ -312,10 +312,10 @@ export async function request<T>({
       console.log('已添加 Bearer token 到请求头')
     } else if (isAuthRequired) {
       console.warn('请求需要认证但未找到有效 token')
-      Taro.showToast({
-        title: '登录已过期，请重新登录',
-        icon: 'none',
-      })
+      // Taro.showToast({
+      //   title: '登录已过期，请重新登录',
+      //   icon: 'none',
+      // })
       return Promise.reject(new Error('登录已过期，请重新登录'))
     }
 
@@ -342,10 +342,10 @@ export async function request<T>({
         } else {
           // 刷新失败，但不要立即清理认证信息，给用户一个友好的提示
           console.warn('Token 刷新失败，需要重新登录')
-          Taro.showToast({
-            title: '登录已过期，请重新登录',
-            icon: 'none',
-          })
+          // Taro.showToast({
+          //   title: '登录已过期，请重新登录',
+          //   icon: 'none',
+          // })
           // 延迟清理认证信息，避免影响其他可能的请求
           setTimeout(() => {
             clearAuthInfo()
@@ -398,15 +398,15 @@ export async function createUserBehaviorEvent(params: {
   elementId?: string
   eventProperties?: Record<string, any>
 }): Promise<UserBehaviorEvent> {
-  const deviceInfo = await getDeviceInfoNew()
+      const deviceInfo = await getDeviceInfoNew()
   const pageInfo = getCurrentPageInfo()
   const sessionInfo = getCurrentSessionInfo()
 
-  // 验证设备信息是否完整
-  const isDeviceInfoComplete = validateDeviceInfo(deviceInfo)
-  if (!isDeviceInfoComplete) {
-    console.warn('设备信息获取不完整:', deviceInfo)
-  }
+      // 验证设备信息是否完整
+    const isDeviceInfoComplete = validateDeviceInfo(deviceInfo)
+    if (!isDeviceInfoComplete) {
+      console.warn('设备信息获取不完整:', deviceInfo)
+    }
 
   const event: UserBehaviorEvent = {
     eventId: generateEventId(),
@@ -441,6 +441,24 @@ export async function createUserBehaviorEvent(params: {
 /**
  * 专门的追踪请求函数，用于发送用户行为数据（新版本）
  * 使用新的 /logs 接口
+ * 
+ * 请求体结构：
+ * {
+ *   "eventId": "unique_event_id",
+ *   "sessionId": "session_id", 
+ *   "eventName": "page_view",
+ *   "qrCodeId": "qr_code_string", // 可选：QR码ID，用于关联机器
+ *   "pagePath": "/recipes",
+ *   "deviceInfo": {
+ *     "userAgent": "Taro/...",
+ *     "platform": "miniprogram",
+ *     "language": "zh-CN"
+ *   },
+ *   "locationInfo": {
+ *     "country": "China",
+ *     "region": "Shanghai"
+ *   }
+ * }
  */
 export async function trackUserBehavior(eventData: {
   eventName: string
@@ -452,21 +470,21 @@ export async function trackUserBehavior(eventData: {
     const behaviorEvent = await createUserBehaviorEvent(eventData)
     console.log('发送用户行为事件:', behaviorEvent)
     
+    // 获取扫码绑定的二维码ID（如果有的话）
+    const scannedQrcodeId = getCache<string>('qrcodeId')
+    
     // 构建发送给服务器的设备信息
     const serverDeviceInfo = {
-      // 完整的设备信息
+      userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
       platform: behaviorEvent.deviceInfo?.platform || 'unknown',
-      version: behaviorEvent.deviceInfo?.version || 'unknown',
+      language: 'zh-CN',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      // 额外的设备信息
       system: behaviorEvent.deviceInfo?.system || 'unknown',
       model: behaviorEvent.deviceInfo?.model || 'unknown',
       brand: behaviorEvent.deviceInfo?.brand || 'unknown',
       screenWidth: behaviorEvent.deviceInfo?.screenWidth || 0,
-      screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0,
-      // 兼容性字段
-      userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
-      screenResolution: `${behaviorEvent.deviceInfo?.screenWidth || 0}x${behaviorEvent.deviceInfo?.screenHeight || 0}`,
-      language: 'zh-CN',
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+      screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0
     }
     
     console.log('发送给服务器的设备信息:', serverDeviceInfo)
@@ -482,18 +500,17 @@ export async function trackUserBehavior(eventData: {
           eventId: behaviorEvent.eventId,
           sessionId: behaviorEvent.sessionId,
           eventName: behaviorEvent.eventName,
+          qrCodeId: scannedQrcodeId || undefined, // 可选：QR码ID，用于关联机器
           pagePath: behaviorEvent.pagePath,
           elementId: behaviorEvent.elementId,
           eventProperties: behaviorEvent.eventProperties,
           userProperties: behaviorEvent.userProperties,
           deviceInfo: serverDeviceInfo,
-          // locationInfo: behaviorEvent.locationInfo ? {
-          //   country: 'China',
-          //   region: behaviorEvent.locationInfo.province || '',
-          //   city: behaviorEvent.locationInfo.city || '',
-          //   latitude: behaviorEvent.locationInfo.latitude,
-          //   longitude: behaviorEvent.locationInfo.longitude
-          // } : undefined,
+          // 位置信息（可选）
+          locationInfo: {
+            country: 'China',
+            region: 'Shanghai'
+          },
           timestamp: behaviorEvent.timestamp
         }
       }
@@ -518,8 +535,8 @@ export async function trackEvent(
 ) {
   const sessionInfo = getCurrentSessionInfo()
   
-  // 获取扫码绑定的设备ID（如果有的话）
-  const scannedDeviceId = getCache<string>('deviceId')
+  // 获取扫码绑定的二维码ID（如果有的话）
+  const scannedQrcodeId = getCache<string>('qrcodeId')
 
   // 自动添加会话信息和设备信息到事件属性中
   const enhancedProperties = {
@@ -527,10 +544,9 @@ export async function trackEvent(
     app_session_id: sessionInfo.appSessionId,
     activity_session_id: sessionInfo.activitySessionId,
     device_id: sessionInfo.deviceId,
-    // 添加设备相关信息
-    qrcode_id: scannedDeviceId || null,
-    device_fingerprint: sessionInfo.deviceId,
-    has_scanned_device: !!scannedDeviceId
+    // 添加二维码相关信息
+    qrcode_id: scannedQrcodeId || null,
+    has_scanned_qrcode: !!scannedQrcodeId
   }
 
   return await trackUserBehavior({
@@ -805,39 +821,5 @@ export async function submitTestData(testData: {
     console.error('📊 失败的测试数据:', testData)
 
     throw error
-  }
-}
-
-/**
- * 调试函数：打印当前认证状态信息
- */
-export function debugAuthStatus() {
-  const token = Taro.getStorageSync('token')
-  const refreshToken = Taro.getStorageSync('refreshToken')
-  const tokenExpiry = Taro.getStorageSync('tokenExpiry')
-  const userInfo = Taro.getStorageSync('userInfo')
-  
-  console.log('🔍 当前认证状态调试信息:')
-  console.log('  Token 存在:', !!token)
-  console.log('  Token 长度:', token ? token.length : 0)
-  console.log('  RefreshToken 存在:', !!refreshToken)
-  console.log('  RefreshToken 长度:', refreshToken ? refreshToken.length : 0)
-  console.log('  Token 过期时间:', tokenExpiry ? new Date(parseInt(tokenExpiry)).toLocaleString() : '未设置')
-  console.log('  用户信息存在:', !!userInfo)
-  
-  if (tokenExpiry) {
-    const now = Date.now()
-    const expiryTime = parseInt(tokenExpiry)
-    const timeUntilExpiry = expiryTime - now
-    console.log('  Token 剩余时间:', Math.round(timeUntilExpiry / 1000 / 60), '分钟')
-    console.log('  是否需要刷新:', shouldRefreshToken())
-  }
-  
-  return {
-    hasToken: !!token,
-    hasRefreshToken: !!refreshToken,
-    hasExpiry: !!tokenExpiry,
-    hasUserInfo: !!userInfo,
-    isValid: validateToken()
   }
 }

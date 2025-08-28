@@ -56,7 +56,6 @@ export interface IResultData {
 
 export default function Dev() {
 	const { isScan } = useScan()
-	console.log('isScan', isScan)
 
 	// 状态管理
 	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
@@ -74,7 +73,6 @@ export default function Dev() {
 
 	// 记录扫码进入事件
 	useEffect(() => {
-		trackEvent('进入到定制页')
 		if (isScan) {
 			trackEvent('扫码进入定制页', {
 				pagePath: '/pages/dev/index',
@@ -83,7 +81,9 @@ export default function Dev() {
 					scan_time: new Date().toISOString()
 				}
 			})
-		}
+		} else {
+			trackEvent('进入到定制页')
+		} 
 	}, [isScan])
 
 	// 记录单个答案
@@ -133,7 +133,7 @@ export default function Dev() {
 	const completeTest = () => {
 		const endTime = Date.now()
 		const totalDuration = endTime - testResult.startTime
-		
+
 		setTestResult(prev => ({
 			...prev,
 			endTime
@@ -182,16 +182,56 @@ export default function Dev() {
 		// 记录步骤切换日志
 		const previousStep = currentStep
 		const stepDuration = Date.now() - stepStartTime
-		
+
 		if (previousStep !== 'scan-loading') {
-			trackEvent('测试步骤切换', {
+			// 根据步骤类型生成具体的事件名称
+			let eventName = '测试步骤切换'
+			if (step === 'test-entry') {
+				eventName = '进入测试入口'
+			} else if (step === 'test-chapters') {
+				// 获取当前题目信息
+				let questionInfo = ''
+				// 从testData中获取当前章节信息，或者从testResult中推断
+				const currentChapter = testData?.currentChapter ||
+					(testResult.completedQuestions + 1) || 1
+
+				const chapterNames = ['第一题', '第二题', '第三题', '第四题', '第五题']
+				const chapterIndex = Math.min(currentChapter - 1, chapterNames.length - 1)
+				if (chapterIndex >= 0) {
+					questionInfo = `-${chapterNames[chapterIndex]}`
+				}
+				eventName = `开始答题测试${questionInfo}`
+			} else if (step === 'custom-name') {
+				eventName = '填写用户姓名'
+			} else if (step === 'result-loading') {
+				eventName = '生成测试结果'
+			} else if (step === 'result-display') {
+				eventName = '显示测试结果'
+			}
+
+			trackEvent(eventName, {
 				pagePath: '/pages/dev/index',
 				eventProperties: {
+					// 环境信息
+					environment: process.env.NODE_ENV || 'unknown',
+					platform: process.env.TARO_ENV || 'unknown',
+
+					// 步骤信息
 					from_step: previousStep,
 					to_step: step,
 					step_duration_ms: stepDuration,
 					step_start_time: new Date(stepStartTime).toISOString(),
-					step_end_time: new Date().toISOString()
+					step_end_time: new Date().toISOString(),
+
+					// 题目信息
+					total_questions: testResult.totalQuestions,
+					completed_questions: testResult.completedQuestions,
+					test_progress: testResult.totalQuestions > 0 ? `${testResult.completedQuestions}/${testResult.totalQuestions}` : '0/0',
+					current_chapter: testData?.currentChapter || (testResult.completedQuestions + 1) || 'unknown',
+
+					// 用户信息
+					user_name: testResult.userName || 'anonymous',
+					entry_method: isScan ? 'scan' : 'direct'
 				}
 			})
 		}

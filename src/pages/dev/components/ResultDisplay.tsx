@@ -10,7 +10,6 @@ import { trackEvent } from '@/actions/api'
 interface ResultDisplayProps {
 	resultData: IResultData
 	customName?: string
-	testResult?: any
 }
 
 export default function ResultDisplay({ resultData, customName }: ResultDisplayProps) {

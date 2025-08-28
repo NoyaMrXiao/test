@@ -42,7 +42,6 @@
 function Dev() {
   var _useScan = (0,_usehooks_useScan__WEBPACK_IMPORTED_MODULE_3__.useScan)(),
     isScan = _useScan.isScan;
-  console.log('isScan', isScan);
 
   // 状态管理
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('scan-loading'),
@@ -75,7 +74,6 @@ function Dev() {
 
   // 记录扫码进入事件
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('进入到定制页');
     if (isScan) {
       (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('扫码进入定制页', {
         pagePath: '/pages/dev/index',
@@ -84,6 +82,8 @@ function Dev() {
           scan_time: new Date().toISOString()
         }
       });
+    } else {
+      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('进入到定制页');
     }
   }, [isScan]);
 
@@ -181,14 +181,48 @@ function Dev() {
     var previousStep = currentStep;
     var stepDuration = Date.now() - stepStartTime;
     if (previousStep !== 'scan-loading') {
-      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)('测试步骤切换', {
+      // 根据步骤类型生成具体的事件名称
+      var eventName = '测试步骤切换';
+      if (step === 'test-entry') {
+        eventName = '进入测试入口';
+      } else if (step === 'test-chapters') {
+        // 获取当前题目信息
+        var questionInfo = '';
+        // 从testData中获取当前章节信息，或者从testResult中推断
+        var currentChapter = (testData === null || testData === void 0 ? void 0 : testData.currentChapter) || testResult.completedQuestions + 1 || 1;
+        var chapterNames = ['第一题', '第二题', '第三题', '第四题', '第五题'];
+        var chapterIndex = Math.min(currentChapter - 1, chapterNames.length - 1);
+        if (chapterIndex >= 0) {
+          questionInfo = "-".concat(chapterNames[chapterIndex]);
+        }
+        eventName = "\u5F00\u59CB\u7B54\u9898\u6D4B\u8BD5".concat(questionInfo);
+      } else if (step === 'custom-name') {
+        eventName = '填写用户姓名';
+      } else if (step === 'result-loading') {
+        eventName = '生成测试结果';
+      } else if (step === 'result-display') {
+        eventName = '显示测试结果';
+      }
+      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.trackEvent)(eventName, {
         pagePath: '/pages/dev/index',
         eventProperties: {
+          // 环境信息
+          environment: "development" || 0,
+          platform: "weapp" || 0,
+          // 步骤信息
           from_step: previousStep,
           to_step: step,
           step_duration_ms: stepDuration,
           step_start_time: new Date(stepStartTime).toISOString(),
-          step_end_time: new Date().toISOString()
+          step_end_time: new Date().toISOString(),
+          // 题目信息
+          total_questions: testResult.totalQuestions,
+          completed_questions: testResult.completedQuestions,
+          test_progress: testResult.totalQuestions > 0 ? "".concat(testResult.completedQuestions, "/").concat(testResult.totalQuestions) : '0/0',
+          current_chapter: (testData === null || testData === void 0 ? void 0 : testData.currentChapter) || testResult.completedQuestions + 1 || 'unknown',
+          // 用户信息
+          user_name: testResult.userName || 'anonymous',
+          entry_method: isScan ? 'scan' : 'direct'
         }
       });
     }
@@ -351,7 +385,7 @@ var inst = Page((0,_tarojs_runtime__WEBPACK_IMPORTED_MODULE_0__.createPageConfig
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_2__);
 
@@ -373,7 +407,7 @@ var useScan = function useScan() {
       var id = decodedUrl.split('?id=')[1];
       console.log('id', id);
       // 追踪日志，从二维码进入
-      (0,_actions_device__WEBPACK_IMPORTED_MODULE_1__.setCache)('deviceId', id);
+      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.setCache)('qrcodeId', id);
       setIsScan(true);
     }
   });

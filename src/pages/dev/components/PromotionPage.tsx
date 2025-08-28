@@ -5,7 +5,7 @@ import { IResultData } from '../index'
 import { routes } from '@/data'
 import { request, trackEvent } from '@/actions/api'
 import Taro from '@tarojs/taro'
-import { getCache, setCache } from '@/actions/device'
+import { getCache, setCache } from '@/actions/qrcode'
 
 interface PromotionPageProps {
 	resultData: IResultData
@@ -76,7 +76,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [showButtons, setShowButtons] = useState(false)
 	const [price, setPrice] = useState<number | null>(null)
 	const formulaData = resultData.formula
-	const [deviceId, setDeviceId] = useState<string | null>(getCache<string>('deviceId'))
+	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache<string>('qrcodeId'))
 
 	useEffect(() => {
 		trackEvent('进入到配方详情促销页', {
@@ -109,9 +109,9 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	}, [])
 
 	useEffect(() => {
-		if (deviceId) {
+		if (qrcodeId) {
 			request<PriceConfigItem[]>({
-				url: routes.launched.pricesMachine.path.replace(':id', `/${deviceId}`),
+				url: routes.launched.pricesMachine.path.replace(':id', `/${qrcodeId}`),
 				isAuthRequired: true,
 				dev: true,
 			})
@@ -124,7 +124,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				})
 		}
 
-	}, [deviceId])
+	}, [qrcodeId])
 
 
 	const onPurchase = () => {
@@ -139,7 +139,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			recipeId: resultData.id,
 			perfumeName: resultData.formula.name,
 			price: price,
-			qrCodeId: deviceId,
+			qrCodeId: qrcodeId,
 		}
 		console.log('orderBody', orderBody)
 		request<any>({
@@ -160,11 +160,11 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 		})
 	}
 
-	const onScanDevice = () => {
+	const onScanQrcode = () => {
 		// 扫码绑定设备
 		trackEvent('促销页面扫码绑定设备', {
 			pagePath: '/pages/dev/components/PromotionPage',
-			elementId: 'promotion_page_scan_device',
+			elementId: 'promotion_page_scan_qrcode',
 			eventProperties: {
 				customName: resultData.formula.name,
 			},
@@ -178,8 +178,8 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				const id = res.result.split('?id=')[1]
 				console.log('id', id)
 				// 调用绑定设备接口
-				setCache('deviceId', id)
-				setDeviceId(id)
+				setCache('qrcodeId', id)
+				setQrcodeId(id)
 			},
 			fail: (err) => {
 				console.error('扫码失败:', err)
@@ -194,7 +194,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const onUseExperience = () => {
 		// 跳转到喷香页面
 		Taro.navigateTo({
-			url: `/packageA/spray/index?recipeId=${resultData.id}&machineId=${deviceId}`,
+			url: `/packageA/spray/index?recipeId=${resultData.id}&machineId=${qrcodeId}`,
 		})
 		trackEvent('点击去使用', {
 			pagePath: '/pages/dev/components/PromotionPage',
@@ -287,11 +287,11 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			{/* 底部操作区域 */}
 			<View className={`px-6 py-8 flex flex-col items-center space-y-4 transition-all duration-700 ease-out ${showButtons ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
 				{/* 主要操作按钮 */}
-				{!deviceId ? (
+				{!qrcodeId ? (
 					// 没有设备ID，显示扫码绑定设备按钮
 					<Button
 						className="w-64 px-8 py-3 bg-blue-600 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-blue-700 active:scale-95"
-						onClick={onScanDevice}
+						onClick={onScanQrcode}
 					>
 						扫码绑定设备
 					</Button>

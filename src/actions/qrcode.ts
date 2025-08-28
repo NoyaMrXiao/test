@@ -1,6 +1,6 @@
 import Taro from "@tarojs/taro"
 
-const EXPIRE_TIME = 30 * 60 * 1000 // 30分钟（毫秒）
+const EXPIRE_TIME = 15 * 60 * 1000 // 15分钟（毫秒）
 
 // 设置缓存
 export function setCache(key: string, data: any) {

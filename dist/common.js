@@ -13,14 +13,14 @@
 /* harmony export */   "submitTestData": function() { return /* binding */ submitTestData; },
 /* harmony export */   "trackEvent": function() { return /* binding */ trackEvent; }
 /* harmony export */ });
-/* unused harmony exports getCurrentSessionInfo, createUserBehaviorEvent, trackUserBehavior, clearAuthInfo, checkAuthStatus, debugAuthStatus */
+/* unused harmony exports getCurrentSessionInfo, createUserBehaviorEvent, trackUserBehavior, clearAuthInfo, checkAuthStatus */
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/data/route */ "./src/data/route.ts");
-/* harmony import */ var _device__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./device */ "./src/actions/device.ts");
+/* harmony import */ var _qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./qrcode */ "./src/actions/qrcode.ts");
 
 
 
@@ -55,13 +55,13 @@ function generateEventId() {
 /**
  * 设备ID - 永久标识符（用于用户识别）
  */
-function getDeviceId() {
-  var deviceId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('device_id');
-  if (!deviceId) {
-    deviceId = "device_".concat(Date.now(), "_").concat(Math.random().toString(36).substr(2, 9));
-    _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('device_id', deviceId);
+function getQrcodeId() {
+  var qrcodeId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('qrcode_id');
+  if (!qrcodeId) {
+    qrcodeId = "qrcode_".concat(Date.now(), "_").concat(Math.random().toString(36).substr(2, 9));
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('qrcode_id', qrcodeId);
   }
-  return deviceId;
+  return qrcodeId;
 }
 
 /**
@@ -111,7 +111,7 @@ function getActivitySession() {
 function getCurrentSessionInfo() {
   var _Taro$getStorageSync;
   return {
-    deviceId: getDeviceId(),
+    deviceId: getQrcodeId(),
     appSessionId: ((_Taro$getStorageSync = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('current_app_session')) === null || _Taro$getStorageSync === void 0 ? void 0 : _Taro$getStorageSync.sessionId) || 'unknown',
     activitySessionId: getActivitySession(),
     launchCount: _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('launch_count') || 0
@@ -145,7 +145,7 @@ function getDeviceInfoNew() {
  */
 function _getDeviceInfoNew() {
   _getDeviceInfoNew = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee() {
-    var systemInfo, deviceInfo, appInfo, scannedDeviceId, deviceInfoResult, _t;
+    var systemInfo, qrcodeInfo, appInfo, scannedQrcodeId, qrcodeInfoResult, _t;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context) {
       while (1) switch (_context.n) {
         case 0:
@@ -157,27 +157,27 @@ function _getDeviceInfoNew() {
           _context.n = 2;
           return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getDeviceInfo();
         case 2:
-          deviceInfo = _context.v;
+          qrcodeInfo = _context.v;
           appInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getAppBaseInfo();
           console.log('appInfo', appInfo);
 
           // 获取扫码绑定的设备ID（如果有的话）
-          scannedDeviceId = (0,_device__WEBPACK_IMPORTED_MODULE_2__.getCache)('deviceId');
-          deviceInfoResult = {
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId');
+          qrcodeInfoResult = {
             platform: 'miniprogram',
             version: appInfo.version || '1.0.0',
-            system: deviceInfo.system,
-            model: deviceInfo.model,
-            brand: deviceInfo.brand,
+            system: qrcodeInfo.system,
+            model: qrcodeInfo.model,
+            brand: qrcodeInfo.brand,
             screenWidth: systemInfo.screenWidth,
             screenHeight: systemInfo.screenHeight,
-            // 添加扫码绑定的设备ID
-            scannedDeviceId: scannedDeviceId || null,
-            // 添加设备指纹ID
-            deviceFingerprint: getDeviceId()
+            // 添加扫码绑定的二维码ID
+            scannedQrcodeId: scannedQrcodeId || null,
+            // 添加二维码指纹ID
+            qrcodeFingerprint: getQrcodeId()
           };
-          console.log('设备信息获取成功:', deviceInfoResult);
-          return _context.a(2, deviceInfoResult);
+          console.log('二维码信息获取成功:', qrcodeInfoResult);
+          return _context.a(2, qrcodeInfoResult);
         case 3:
           _context.p = 3;
           _t = _context.v;
@@ -187,8 +187,8 @@ function _getDeviceInfoNew() {
             version: '1.0.0',
             system: 'unknown',
             model: 'unknown',
-            scannedDeviceId: null,
-            deviceFingerprint: getDeviceId()
+            scannedQrcodeId: null,
+            qrcodeFingerprint: getQrcodeId()
           });
       }
     }, _callee, null, [[0, 3]]);
@@ -255,10 +255,10 @@ function _request() {
             break;
           }
           console.warn('Token 已过期，需要刷新或重新登录');
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-            title: '登录已过期，请重新登录',
-            icon: 'none'
-          });
+          // Taro.showToast({
+          //   title: '登录已过期，请重新登录',
+          //   icon: 'none',
+          // })
           return _context2.a(2, Promise.reject(new Error('登录已过期，请重新登录')));
         case 3:
           if (!(token && shouldRefreshToken())) {
@@ -303,10 +303,10 @@ function _request() {
             break;
           }
           console.warn('请求需要认证但未找到有效 token');
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-            title: '登录已过期，请重新登录',
-            icon: 'none'
-          });
+          // Taro.showToast({
+          //   title: '登录已过期，请重新登录',
+          //   icon: 'none',
+          // })
           return _context2.a(2, Promise.reject(new Error('登录已过期，请重新登录')));
         case 7:
           _context2.n = 8;
@@ -354,10 +354,10 @@ function _request() {
         case 12:
           // 刷新失败，但不要立即清理认证信息，给用户一个友好的提示
           console.warn('Token 刷新失败，需要重新登录');
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-            title: '登录已过期，请重新登录',
-            icon: 'none'
-          });
+          // Taro.showToast({
+          //   title: '登录已过期，请重新登录',
+          //   icon: 'none',
+          // })
           // 延迟清理认证信息，避免影响其他可能的请求
           setTimeout(function () {
             clearAuthInfo();
@@ -415,6 +415,24 @@ function createUserBehaviorEvent(_x2) {
 /**
  * 专门的追踪请求函数，用于发送用户行为数据（新版本）
  * 使用新的 /logs 接口
+ * 
+ * 请求体结构：
+ * {
+ *   "eventId": "unique_event_id",
+ *   "sessionId": "session_id", 
+ *   "eventName": "page_view",
+ *   "qrCodeId": "qr_code_string", // 可选：QR码ID，用于关联机器
+ *   "pagePath": "/recipes",
+ *   "deviceInfo": {
+ *     "userAgent": "Taro/...",
+ *     "platform": "miniprogram",
+ *     "language": "zh-CN"
+ *   },
+ *   "locationInfo": {
+ *     "country": "China",
+ *     "region": "Shanghai"
+ *   }
+ * }
  */
 function _createUserBehaviorEvent() {
   _createUserBehaviorEvent = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3(params) {
@@ -470,7 +488,7 @@ function trackUserBehavior(_x3) {
  */
 function _trackUserBehavior() {
   _trackUserBehavior = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4(eventData) {
-    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, _behaviorEvent$device8, _behaviorEvent$device9, _behaviorEvent$device0, behaviorEvent, serverDeviceInfo, _t3;
+    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, behaviorEvent, scannedQrcodeId, serverDeviceInfo, _t3;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
@@ -481,21 +499,19 @@ function _trackUserBehavior() {
           behaviorEvent = _context4.v;
           console.log('发送用户行为事件:', behaviorEvent);
 
-          // 构建发送给服务器的设备信息
+          // 获取扫码绑定的二维码ID（如果有的话）
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId'); // 构建发送给服务器的设备信息
           serverDeviceInfo = {
-            // 完整的设备信息
-            platform: ((_behaviorEvent$device = behaviorEvent.deviceInfo) === null || _behaviorEvent$device === void 0 ? void 0 : _behaviorEvent$device.platform) || 'unknown',
-            version: ((_behaviorEvent$device2 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device2 === void 0 ? void 0 : _behaviorEvent$device2.version) || 'unknown',
+            userAgent: "Taro/".concat(((_behaviorEvent$device = behaviorEvent.deviceInfo) === null || _behaviorEvent$device === void 0 ? void 0 : _behaviorEvent$device.platform) || 'unknown'),
+            platform: ((_behaviorEvent$device2 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device2 === void 0 ? void 0 : _behaviorEvent$device2.platform) || 'unknown',
+            language: 'zh-CN',
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            // 额外的设备信息
             system: ((_behaviorEvent$device3 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device3 === void 0 ? void 0 : _behaviorEvent$device3.system) || 'unknown',
             model: ((_behaviorEvent$device4 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device4 === void 0 ? void 0 : _behaviorEvent$device4.model) || 'unknown',
             brand: ((_behaviorEvent$device5 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device5 === void 0 ? void 0 : _behaviorEvent$device5.brand) || 'unknown',
             screenWidth: ((_behaviorEvent$device6 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device6 === void 0 ? void 0 : _behaviorEvent$device6.screenWidth) || 0,
-            screenHeight: ((_behaviorEvent$device7 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device7 === void 0 ? void 0 : _behaviorEvent$device7.screenHeight) || 0,
-            // 兼容性字段
-            userAgent: "Taro/".concat(((_behaviorEvent$device8 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device8 === void 0 ? void 0 : _behaviorEvent$device8.platform) || 'unknown'),
-            screenResolution: "".concat(((_behaviorEvent$device9 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device9 === void 0 ? void 0 : _behaviorEvent$device9.screenWidth) || 0, "x").concat(((_behaviorEvent$device0 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device0 === void 0 ? void 0 : _behaviorEvent$device0.screenHeight) || 0),
-            language: 'zh-CN',
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+            screenHeight: ((_behaviorEvent$device7 = behaviorEvent.deviceInfo) === null || _behaviorEvent$device7 === void 0 ? void 0 : _behaviorEvent$device7.screenHeight) || 0
           };
           console.log('发送给服务器的设备信息:', serverDeviceInfo);
 
@@ -511,18 +527,18 @@ function _trackUserBehavior() {
                 eventId: behaviorEvent.eventId,
                 sessionId: behaviorEvent.sessionId,
                 eventName: behaviorEvent.eventName,
+                qrCodeId: scannedQrcodeId || undefined,
+                // 可选：QR码ID，用于关联机器
                 pagePath: behaviorEvent.pagePath,
                 elementId: behaviorEvent.elementId,
                 eventProperties: behaviorEvent.eventProperties,
                 userProperties: behaviorEvent.userProperties,
                 deviceInfo: serverDeviceInfo,
-                // locationInfo: behaviorEvent.locationInfo ? {
-                //   country: 'China',
-                //   region: behaviorEvent.locationInfo.province || '',
-                //   city: behaviorEvent.locationInfo.city || '',
-                //   latitude: behaviorEvent.locationInfo.latitude,
-                //   longitude: behaviorEvent.locationInfo.longitude
-                // } : undefined,
+                // 位置信息（可选）
+                locationInfo: {
+                  country: 'China',
+                  region: 'Shanghai'
+                },
                 timestamp: behaviorEvent.timestamp
               }
             }
@@ -552,23 +568,22 @@ function _trackEvent() {
   _trackEvent = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee5(eventName) {
     var options,
       sessionInfo,
-      scannedDeviceId,
+      scannedQrcodeId,
       enhancedProperties,
       _args5 = arguments;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context5) {
       while (1) switch (_context5.n) {
         case 0:
           options = _args5.length > 1 && _args5[1] !== undefined ? _args5[1] : {};
-          sessionInfo = getCurrentSessionInfo(); // 获取扫码绑定的设备ID（如果有的话）
-          scannedDeviceId = (0,_device__WEBPACK_IMPORTED_MODULE_2__.getCache)('deviceId'); // 自动添加会话信息和设备信息到事件属性中
+          sessionInfo = getCurrentSessionInfo(); // 获取扫码绑定的二维码ID（如果有的话）
+          scannedQrcodeId = (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrcodeId'); // 自动添加会话信息和设备信息到事件属性中
           enhancedProperties = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])((0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, options.eventProperties), {}, {
             app_session_id: sessionInfo.appSessionId,
             activity_session_id: sessionInfo.activitySessionId,
             device_id: sessionInfo.deviceId,
-            // 添加设备相关信息
-            qrcode_id: scannedDeviceId || null,
-            device_fingerprint: sessionInfo.deviceId,
-            has_scanned_device: !!scannedDeviceId
+            // 添加二维码相关信息
+            qrcode_id: scannedQrcodeId || null,
+            has_scanned_qrcode: !!scannedQrcodeId
           });
           _context5.n = 1;
           return trackUserBehavior({
@@ -779,10 +794,6 @@ function _refreshToken() {
 function submitTestData(_x5) {
   return _submitTestData.apply(this, arguments);
 }
-
-/**
- * 调试函数：打印当前认证状态信息
- */
 function _submitTestData() {
   _submitTestData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee7(testData) {
     var _testData$answers;
@@ -856,39 +867,12 @@ function _submitTestData() {
   }));
   return _submitTestData.apply(this, arguments);
 }
-function debugAuthStatus() {
-  var token = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('token');
-  var refreshToken = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('refreshToken');
-  var tokenExpiry = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('tokenExpiry');
-  var userInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('userInfo');
-  console.log('🔍 当前认证状态调试信息:');
-  console.log('  Token 存在:', !!token);
-  console.log('  Token 长度:', token ? token.length : 0);
-  console.log('  RefreshToken 存在:', !!refreshToken);
-  console.log('  RefreshToken 长度:', refreshToken ? refreshToken.length : 0);
-  console.log('  Token 过期时间:', tokenExpiry ? new Date(parseInt(tokenExpiry)).toLocaleString() : '未设置');
-  console.log('  用户信息存在:', !!userInfo);
-  if (tokenExpiry) {
-    var now = Date.now();
-    var expiryTime = parseInt(tokenExpiry);
-    var timeUntilExpiry = expiryTime - now;
-    console.log('  Token 剩余时间:', Math.round(timeUntilExpiry / 1000 / 60), '分钟');
-    console.log('  是否需要刷新:', shouldRefreshToken());
-  }
-  return {
-    hasToken: !!token,
-    hasRefreshToken: !!refreshToken,
-    hasExpiry: !!tokenExpiry,
-    hasUserInfo: !!userInfo,
-    isValid: validateToken()
-  };
-}
 
 /***/ }),
 
-/***/ "./src/actions/device.ts":
+/***/ "./src/actions/qrcode.ts":
 /*!*******************************!*\
-  !*** ./src/actions/device.ts ***!
+  !*** ./src/actions/qrcode.ts ***!
   \*******************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -902,7 +886,7 @@ function debugAuthStatus() {
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 
 
-var EXPIRE_TIME = 30 * 60 * 1000; // 30分钟（毫秒）
+var EXPIRE_TIME = 15 * 60 * 1000; // 15分钟（毫秒）
 
 // 设置缓存
 function setCache(key, data) {
@@ -3293,7 +3277,6 @@ function PaySuccess(_ref) {
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "BackButton": function() { return /* reexport safe */ _ui_BackButton__WEBPACK_IMPORTED_MODULE_18__.BackButton; },
 /* harmony export */   "Badge": function() { return /* reexport safe */ _ui_Badge__WEBPACK_IMPORTED_MODULE_3__.Badge; },
 /* harmony export */   "Button": function() { return /* reexport safe */ _ui_Button__WEBPACK_IMPORTED_MODULE_0__.Button; },
 /* harmony export */   "Input": function() { return /* reexport safe */ _ui_Input__WEBPACK_IMPORTED_MODULE_5__.Input; },
@@ -3301,7 +3284,6 @@ function PaySuccess(_ref) {
 /* harmony export */   "OrderItem": function() { return /* reexport safe */ _business_OrderItem__WEBPACK_IMPORTED_MODULE_34__.OrderItem; },
 /* harmony export */   "OrderSummaryCard": function() { return /* reexport safe */ _business_OrderSummaryCard__WEBPACK_IMPORTED_MODULE_37__.OrderSummaryCard; },
 /* harmony export */   "PurchaseModal": function() { return /* reexport safe */ _business_PurchaseModal__WEBPACK_IMPORTED_MODULE_38__.PurchaseModal; },
-/* harmony export */   "SearchBox": function() { return /* reexport safe */ _ui_SearchBox__WEBPACK_IMPORTED_MODULE_15__.SearchBox; },
 /* harmony export */   "UserProfileCard": function() { return /* reexport safe */ _business_UserProfileCard__WEBPACK_IMPORTED_MODULE_36__.UserProfileCard; }
 /* harmony export */ });
 /* harmony import */ var _ui_Button__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ui/Button */ "./src/components/ui/Button.tsx");
@@ -3682,7 +3664,7 @@ var CustomNavigationBar = function CustomNavigationBar(_ref) {
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _assets__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/assets */ "./src/assets/index.ts");
 /* harmony import */ var _usehooks_useTabHeight__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/usehooks/useTabHeight */ "./src/usehooks/useTabHeight.ts");
-/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
@@ -3762,7 +3744,7 @@ function BottomTabBar() {
                         title: '扫码成功！',
                         icon: 'success'
                       });
-                      (0,_actions_device__WEBPACK_IMPORTED_MODULE_3__.setCache)('deviceId', result.result.split('?id=')[1]);
+                      (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_3__.setCache)('qrcodeId', result.result.split('?id=')[1]);
                       // 可以根据扫码结果跳转到相应页面
                       _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
                         url: "/pages/dev/index"
@@ -3997,9 +3979,7 @@ function Avatar(_ref) {
   \******************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "BackButton": function() { return /* binding */ BackButton; }
-/* harmony export */ });
+/* unused harmony export BackButton */
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
@@ -5979,9 +5959,7 @@ function getColorValue(color) {
   \*****************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "SearchBox": function() { return /* binding */ SearchBox; }
-/* harmony export */ });
+/* unused harmony export SearchBox */
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectWithoutProperties_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectWithoutProperties.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectWithoutProperties.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
@@ -8497,7 +8475,7 @@ var routes = {
 };
 // http://localhost:30010
 var BaseUrl = 'https://hotel.ode.asia/shabi/api';
-var BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api';
+var BASE_URL_DEV = 'http://localhost:30010';
 var BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi';
 
 /***/ }),
@@ -8660,7 +8638,7 @@ function CustomName(_ref) {
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__);
 
@@ -8729,10 +8707,10 @@ function PromotionPage(_ref) {
     price = _useState0[0],
     setPrice = _useState0[1];
   var formulaData = resultData.formula;
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_device__WEBPACK_IMPORTED_MODULE_5__.getCache)('deviceId')),
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)((0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.getCache)('qrcodeId')),
     _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_7__["default"])(_useState1, 2),
-    deviceId = _useState10[0],
-    setDeviceId = _useState10[1];
+    qrcodeId = _useState10[0],
+    setQrcodeId = _useState10[1];
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('进入到配方详情促销页', {
       pagePath: '/pages/dev/components/PromotionPage',
@@ -8759,9 +8737,9 @@ function PromotionPage(_ref) {
     };
   }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
-    if (deviceId) {
+    if (qrcodeId) {
       (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.request)({
-        url: _data__WEBPACK_IMPORTED_MODULE_2__.routes.launched.pricesMachine.path.replace(':id', "/".concat(deviceId)),
+        url: _data__WEBPACK_IMPORTED_MODULE_2__.routes.launched.pricesMachine.path.replace(':id', "/".concat(qrcodeId)),
         isAuthRequired: true,
         dev: true
       }).then(function (res) {
@@ -8774,7 +8752,7 @@ function PromotionPage(_ref) {
         setPrice((experiencePrice === null || experiencePrice === void 0 ? void 0 : experiencePrice.customAmount) || 0);
       });
     }
-  }, [deviceId]);
+  }, [qrcodeId]);
   var onPurchase = function onPurchase() {
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('点击购买体验喷香', {
       pagePath: '/pages/dev/components/PromotionPage',
@@ -8787,7 +8765,7 @@ function PromotionPage(_ref) {
       recipeId: resultData.id,
       perfumeName: resultData.formula.name,
       price: price,
-      qrCodeId: deviceId
+      qrCodeId: qrcodeId
     };
     console.log('orderBody', orderBody);
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.request)({
@@ -8807,11 +8785,11 @@ function PromotionPage(_ref) {
       }
     });
   };
-  var onScanDevice = function onScanDevice() {
+  var onScanQrcode = function onScanQrcode() {
     // 扫码绑定设备
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('促销页面扫码绑定设备', {
       pagePath: '/pages/dev/components/PromotionPage',
-      elementId: 'promotion_page_scan_device',
+      elementId: 'promotion_page_scan_qrcode',
       eventProperties: {
         customName: resultData.formula.name
       }
@@ -8825,8 +8803,8 @@ function PromotionPage(_ref) {
         var id = res.result.split('?id=')[1];
         console.log('id', id);
         // 调用绑定设备接口
-        (0,_actions_device__WEBPACK_IMPORTED_MODULE_5__.setCache)('deviceId', id);
-        setDeviceId(id);
+        (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_5__.setCache)('qrcodeId', id);
+        setQrcodeId(id);
       },
       fail: function fail(err) {
         console.error('扫码失败:', err);
@@ -8840,7 +8818,7 @@ function PromotionPage(_ref) {
   var onUseExperience = function onUseExperience() {
     // 跳转到喷香页面
     _tarojs_taro__WEBPACK_IMPORTED_MODULE_4___default().navigateTo({
-      url: "/packageA/spray/index?recipeId=".concat(resultData.id, "&machineId=").concat(deviceId)
+      url: "/packageA/spray/index?recipeId=".concat(resultData.id, "&machineId=").concat(qrcodeId)
     });
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.trackEvent)('点击去使用', {
       pagePath: '/pages/dev/components/PromotionPage',
@@ -8958,12 +8936,12 @@ function PromotionPage(_ref) {
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
       className: "px-6 py-8 flex flex-col items-center space-y-4 transition-all duration-700 ease-out ".concat(showButtons ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'),
-      children: [!deviceId ?
+      children: [!qrcodeId ?
       /*#__PURE__*/
       // 没有设备ID，显示扫码绑定设备按钮
       (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_components__WEBPACK_IMPORTED_MODULE_0__.Button, {
         className: "w-64 px-8 py-3 bg-blue-600 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hovercscale-105 hovercbg-blue-700 activecscale-95",
-        onClick: onScanDevice,
+        onClick: onScanQrcode,
         children: "\u626B\u7801\u7ED1\u5B9A\u8BBE\u5907"
       }) : hasRemainingUses ?
       /*#__PURE__*/
@@ -9903,7 +9881,7 @@ function ScanLoading(_ref) {
     progress = _useState2[0],
     setProgress = _useState2[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var totalDuration = 1800; // 1.8秒总时长
+    var totalDuration = 1500; // 1.5秒总时长
     var interval = 50; // 每50ms更新一次
     var steps = totalDuration / interval;
     var progressIncrement = 100 / steps;
@@ -9974,14 +9952,16 @@ function ScanLoading(_ref) {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": function() { return /* binding */ TestChapters; }
 /* harmony export */ });
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/objectSpread2.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _chapters__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./chapters */ "./src/pages/dev/components/chapters/index.ts");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "webpack/container/remote/react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
 
 
 
@@ -9993,46 +9973,100 @@ function TestChapters(_ref) {
     onComplete = _ref.onComplete,
     onAnswerRecord = _ref.onAnswerRecord;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState, 2),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState, 2),
     currentChapter = _useState2[0],
     setCurrentChapter = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(testData || {}),
-    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState3, 2),
+    _useState4 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState3, 2),
     chapterData = _useState4[0],
     setChapterData = _useState4[1];
   // 黑幕过渡相关状态 
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState5, 2),
+    _useState6 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState5, 2),
     isTransitioning = _useState6[0],
     setIsTransitioning = _useState6[1];
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState7, 2),
+    _useState8 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState7, 2),
     nextChapter = _useState8[0],
     setNextChapter = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState9, 2),
+    _useState0 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState9, 2),
     fadeOut = _useState0[0],
     setFadeOut = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState1, 2),
+    _useState10 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState1, 2),
     fadeIn = _useState10[0],
     setFadeIn = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState12 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState11, 2),
+    _useState12 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState11, 2),
     transitionKeyword = _useState12[0],
     setTransitionKeyword = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState14 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState13, 2),
+    _useState14 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState13, 2),
     showKeywords = _useState14[0],
     setShowKeywords = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState16 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState15, 2),
+    _useState16 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState15, 2),
     maskOpacity = _useState16[0],
     setMaskOpacity = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState18 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_useState17, 2),
+    _useState18 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_4__["default"])(_useState17, 2),
     bottleScale = _useState18[0],
     setBottleScale = _useState18[1];
+
+  // 使用useRef记录已经发送过日志的章节，避免重复发送
+  var loggedChapters = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(new Set());
+
+  // 当currentChapter变化时，更新testData中的currentChapter信息
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (testData) {
+      testData.currentChapter = currentChapter;
+    }
+  }, [currentChapter, testData]);
+
+  // 当章节切换时记录日志（确保每个章节只记录一次）
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    // 如果这个章节已经记录过日志，则跳过
+    if (loggedChapters.current.has(currentChapter)) {
+      return;
+    }
+
+    // 获取当前题目的详细信息
+    var chapterNames = ['第一题', '第二题', '第三题', '第四题', '第五题'];
+    var chapterTitles = ['今天的心情更像哪个\n季节?', '你理想中的香气更偏向：', '当你走进一片未知的花园时，你更愿意追随哪一条小径？', '凭直觉，选三个词', '选择你感受到的画面'];
+    var currentChapterName = chapterNames[currentChapter - 1] || '未知题目';
+    var currentChapterTitle = chapterTitles[currentChapter - 1] || '未知题目';
+
+    // 记录日志
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_2__.trackEvent)("\u5F00\u59CB\u7B54\u9898-".concat(currentChapterName), {
+      pagePath: '/pages/dev/index',
+      eventProperties: {
+        environment: "development" || 0,
+        platform: "weapp" || 0,
+        from_step: 'test-chapters',
+        to_step: 'test-chapters',
+        step_duration_ms: 0,
+        step_start_time: new Date().toISOString(),
+        step_end_time: new Date().toISOString(),
+        // 题目信息
+        chapter_number: currentChapter,
+        chapter_name: currentChapterName,
+        chapter_title: currentChapterTitle,
+        total_chapters: 5,
+        // 测试进度
+        completed_chapters: Object.keys(chapterData).filter(function (key) {
+          return chapterData[key] !== undefined;
+        }).length,
+        test_progress: "".concat(Object.keys(chapterData).filter(function (key) {
+          return chapterData[key] !== undefined;
+        }).length, "/5")
+      }
+    });
+
+    // 标记这个章节已经记录过日志
+    loggedChapters.current.add(currentChapter);
+    console.log("\u5DF2\u8BB0\u5F55\u7B2C".concat(currentChapter, "\u9898\u65E5\u5FD7\uFF0C\u5DF2\u8BB0\u5F55\u7AE0\u8282:"), Array.from(loggedChapters.current));
+  }, [currentChapter]); // 只依赖currentChapter，移除其他依赖项
 
   // 生成过渡关键词的函数
   var generateTransitionKeywords = function generateTransitionKeywords(fromChapter, toChapter) {
@@ -10093,7 +10127,7 @@ function TestChapters(_ref) {
     }, 2200);
   };
   var handleChapterComplete = function handleChapterComplete(chapterNumber, data) {
-    var newData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, chapterData);
+    var newData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, chapterData);
     newData["chapter".concat(chapterNumber)] = data;
     setChapterData(newData);
     if (chapterNumber < 5) {
@@ -10119,34 +10153,34 @@ function TestChapters(_ref) {
     };
     switch (index) {
       case 1:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
       case 2:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter2, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter2, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
       case 3:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter3, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter3, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
       case 4:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter4, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter4, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
       case 5:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter5, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter5, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
       default:
-        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_4__["default"])({}, commonProps));
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_chapters__WEBPACK_IMPORTED_MODULE_1__.Chapter1, (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_objectSpread2_js__WEBPACK_IMPORTED_MODULE_5__["default"])({}, commonProps));
     }
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
     className: "relative h-screen overflow-hidden",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
       className: "h-screen w-full transition-opacity duration-300 ".concat(fadeOut ? 'opacity-0' : 'opacity-100'),
       children: renderChapterByIndex(currentChapter)
-    }), isTransitioning && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+    }), isTransitioning && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
       className: "absolute inset-0 h-screen w-full z-50",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
         className: "absolute inset-0 bg-black transition-opacity duration-1000",
         style: {
           opacity: maskOpacity
         }
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
         className: "absolute inset-0 flex items-center justify-center",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
           className: "relative transition-all duration-1000 ease-in-out",
           style: {
             width: '200px',
@@ -10154,29 +10188,29 @@ function TestChapters(_ref) {
             transform: "scale(".concat(bottleScale, ")"),
             opacity: maskOpacity
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
             className: "absolute top-0 left-1s2 transform -translate-x-1s2 w-8 h-16 bg-black",
             style: {
               borderRadius: '8px 8px 0 0'
             }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
             className: "absolute top-16 left-1s2 transform -translate-x-1s2 w-32 h-48 bg-black",
             style: {
               borderRadius: '16px 16px 8px 8px'
             }
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
             className: "absolute bottom-0 left-1s2 transform -translate-x-1s2 w-40 h-8 bg-black",
             style: {
               borderRadius: '0 0 20px 20px'
             }
           })]
         })
-      }), showKeywords && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+      }), showKeywords && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
         className: "absolute inset-0 flex items-center justify-center",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
           className: "flex flex-col items-center",
           children: transitionKeyword.split('').map(function (_char, index) {
-            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
               className: "text-white text-3xl font-medium animate-fade-in-up",
               style: {
                 animationDelay: "".concat(index * 100, "ms")
@@ -10186,7 +10220,7 @@ function TestChapters(_ref) {
           })
         })
       })]
-    }), isTransitioning && nextChapter !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
+    }), isTransitioning && nextChapter !== null && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
       className: "absolute inset-0 h-screen w-full transition-opacity duration-300 ".concat(fadeIn ? 'opacity-100' : 'opacity-0'),
       children: renderChapterByIndex(nextChapter)
     })]
@@ -11674,8 +11708,8 @@ ChapterContain.displayName = 'ChapterContain';
 /* harmony export */   "useTabHeight": function() { return /* reexport safe */ _useTabHeight__WEBPACK_IMPORTED_MODULE_7__.useTabHeight; }
 /* harmony export */ });
 /* harmony import */ var _useCountdown__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useCountdown */ "./src/usehooks/useCountdown.ts");
-/* harmony import */ var _useDeviceId__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useDeviceId */ "./src/usehooks/useDeviceId.ts");
-/* harmony import */ var _useDeviceModel__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useDeviceModel */ "./src/usehooks/useDeviceModel.ts");
+/* harmony import */ var _useQrcodeId__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useQrcodeId */ "./src/usehooks/useQrcodeId.ts");
+/* harmony import */ var _useQrcodeModel__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useQrcodeModel */ "./src/usehooks/useQrcodeModel.ts");
 /* harmony import */ var _useFetch__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useFetch */ "./src/usehooks/useFetch.ts");
 /* harmony import */ var _usePageData__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./usePageData */ "./src/usehooks/usePageData.ts");
 /* harmony import */ var _useLoadingHandler__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./useLoadingHandler */ "./src/usehooks/useLoadingHandler.ts");
@@ -11774,109 +11808,6 @@ function useCountdown(_ref) {
     reset: reset,
     isCompleted: isCompleted
   };
-}
-
-/***/ }),
-
-/***/ "./src/usehooks/useDeviceId.ts":
-/*!*************************************!*\
-  !*** ./src/usehooks/useDeviceId.ts ***!
-  \*************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-/* unused harmony export useDeviceId */
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _actions_device__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/actions/device */ "./src/actions/device.ts");
-
-
-
-
-var useDeviceId = function useDeviceId() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
-    deviceId = _useState2[0],
-    setDeviceId = _useState2[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
-    var deviceId = (0,_actions_device__WEBPACK_IMPORTED_MODULE_1__.getCache)('deviceId');
-    if (!deviceId) {
-      // onScanDevice()
-    } else {
-      setDeviceId(deviceId);
-    }
-  }, []);
-  return deviceId;
-};
-
-/***/ }),
-
-/***/ "./src/usehooks/useDeviceModel.ts":
-/*!****************************************!*\
-  !*** ./src/usehooks/useDeviceModel.ts ***!
-  \****************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-/* unused harmony export getFingerprint */
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
-
-function generateShortId() {
-  // 生成8位随机ID
-  return Math.random().toString(36).substr(2, 8);
-}
-function getFingerprint() {
-  try {
-    var _accountInfo$miniProg;
-    var sysInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getWindowInfo();
-    var deviceInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getDeviceInfo();
-    var accountInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getAccountInfoSync();
-
-    // 安全地获取系统信息，提供默认值
-    var _ref = deviceInfo || {},
-      _ref$brand = _ref.brand,
-      brand = _ref$brand === void 0 ? deviceInfo.brand : _ref$brand,
-      _ref$model = _ref.model,
-      model = _ref$model === void 0 ? deviceInfo.model : _ref$model,
-      _ref$system = _ref.system,
-      system = _ref$system === void 0 ? deviceInfo.system : _ref$system,
-      _ref$platform = _ref.platform,
-      platform = _ref$platform === void 0 ? deviceInfo.platform : _ref$platform;
-    var appId = (accountInfo === null || accountInfo === void 0 || (_accountInfo$miniProg = accountInfo.miniProgram) === null || _accountInfo$miniProg === void 0 ? void 0 : _accountInfo$miniProg.appId) || 'unknown';
-
-    // 拼接关键信息
-    var raw = "".concat(brand, "|").concat(model, "|").concat(system, "|").concat(platform, "|").concat(appId);
-
-    // 优化哈希算法，生成更短的哈希值
-    var hash = 0;
-    for (var i = 0; i < raw.length; i++) {
-      hash = (hash << 5) - hash + raw.charCodeAt(i);
-      hash = hash & hash; // 转换为32位整数
-    }
-
-    // 转换为16进制并取前8位
-    var shortHash = Math.abs(hash).toString(16).slice(0, 8);
-
-    // 获取或生成短ID
-    var shortId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('deviceShortId');
-    if (!shortId) {
-      shortId = generateShortId();
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('deviceShortId', shortId);
-    }
-
-    // 生成更短的指纹格式：fp_哈希8位_随机8位
-    return "fp_".concat(shortHash, "_").concat(shortId);
-  } catch (error) {
-    console.error('生成指纹失败:', error);
-
-    // 失败时的备用方案
-    var fallbackId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('fallbackDeviceId');
-    if (!fallbackId) {
-      fallbackId = 'fb_' + Date.now().toString(36) + '_' + generateShortId();
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('fallbackDeviceId', fallbackId);
-    }
-    return fallbackId;
-  }
 }
 
 /***/ }),
@@ -12398,6 +12329,109 @@ function useListData(options) {
 /**
  * 导出类型定义供外部使用
  */
+
+/***/ }),
+
+/***/ "./src/usehooks/useQrcodeId.ts":
+/*!*************************************!*\
+  !*** ./src/usehooks/useQrcodeId.ts ***!
+  \*************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export useQrcodeId */
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
+
+
+
+
+var useQrcodeId = function useQrcodeId() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_useState, 2),
+    qrcodeId = _useState2[0],
+    setQrcodeId = _useState2[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    var qrcodeId = (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_1__.getCache)('qrcodeId');
+    if (!qrcodeId) {
+      // onScanQrcode()
+    } else {
+      setQrcodeId(qrcodeId);
+    }
+  }, []);
+  return qrcodeId;
+};
+
+/***/ }),
+
+/***/ "./src/usehooks/useQrcodeModel.ts":
+/*!****************************************!*\
+  !*** ./src/usehooks/useQrcodeModel.ts ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export getFingerprint */
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
+
+function generateShortId() {
+  // 生成8位随机ID
+  return Math.random().toString(36).substr(2, 8);
+}
+function getFingerprint() {
+  try {
+    var _accountInfo$miniProg;
+    var sysInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getWindowInfo();
+    var qrcodeInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getDeviceInfo();
+    var accountInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getAccountInfoSync();
+
+    // 安全地获取系统信息，提供默认值
+    var _ref = qrcodeInfo || {},
+      _ref$brand = _ref.brand,
+      brand = _ref$brand === void 0 ? qrcodeInfo.brand : _ref$brand,
+      _ref$model = _ref.model,
+      model = _ref$model === void 0 ? qrcodeInfo.model : _ref$model,
+      _ref$system = _ref.system,
+      system = _ref$system === void 0 ? qrcodeInfo.system : _ref$system,
+      _ref$platform = _ref.platform,
+      platform = _ref$platform === void 0 ? qrcodeInfo.platform : _ref$platform;
+    var appId = (accountInfo === null || accountInfo === void 0 || (_accountInfo$miniProg = accountInfo.miniProgram) === null || _accountInfo$miniProg === void 0 ? void 0 : _accountInfo$miniProg.appId) || 'unknown';
+
+    // 拼接关键信息
+    var raw = "".concat(brand, "|").concat(model, "|").concat(system, "|").concat(platform, "|").concat(appId);
+
+    // 优化哈希算法，生成更短的哈希值
+    var hash = 0;
+    for (var i = 0; i < raw.length; i++) {
+      hash = (hash << 5) - hash + raw.charCodeAt(i);
+      hash = hash & hash; // 转换为32位整数
+    }
+
+    // 转换为16进制并取前8位
+    var shortHash = Math.abs(hash).toString(16).slice(0, 8);
+
+    // 获取或生成短ID
+    var shortId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('qrcodeShortId');
+    if (!shortId) {
+      shortId = generateShortId();
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('qrcodeShortId', shortId);
+    }
+
+    // 生成更短的指纹格式：fp_哈希8位_随机8位
+    return "fp_".concat(shortHash, "_").concat(shortId);
+  } catch (error) {
+    console.error('生成指纹失败:', error);
+
+    // 失败时的备用方案
+    var fallbackId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('fallbackQrcodeId');
+    if (!fallbackId) {
+      fallbackId = 'fb_' + Date.now().toString(36) + '_' + generateShortId();
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('fallbackQrcodeId', fallbackId);
+    }
+    return fallbackId;
+  }
+}
 
 /***/ }),
 

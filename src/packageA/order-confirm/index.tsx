@@ -112,8 +112,6 @@ export default function OrderConfirm() {
   }
 
 
-
-
   return (
     <AppContainer
       showNavigation={true}

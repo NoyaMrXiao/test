@@ -6,7 +6,7 @@ import { routes } from '@/data/route'
 import { Button } from '@/components'
 import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
-import { getCache, setCache } from '@/actions/device'
+import { getCache, setCache } from '@/actions/qrcode'
 import { trackEvent } from '@/actions/api'
 
 export default function Spray() {
@@ -14,7 +14,7 @@ export default function Spray() {
   const [countdown, setCountdown] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
   const router = useRouter()
-  const [deviceId, setDeviceId] = useState<string | null>(getCache('deviceId'))
+  const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrcodeId'))
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -100,7 +100,7 @@ export default function Spray() {
           method: routes.launched.clickSpray.method as RequestMethod,
           data: {
             recipeId: router.params.recipeId,
-            machineId: deviceId
+            machineId: qrcodeId
           }
         }
       })
@@ -135,8 +135,8 @@ export default function Spray() {
         const id = res.result.split('?id=')[1]
         console.log('id', id)
         // 调用绑定设备接口
-        setCache('deviceId', id)
-        setDeviceId(id)
+        setCache('qrcodeId', id)
+        setQrcodeId(id)
         setTimeout(() => {
           handleClickSpray()
         }, 500)
@@ -155,7 +155,7 @@ export default function Spray() {
   const handleSpray = () => {
     if (isProcessing) return; // 防止重复点击
     
-    if (!deviceId) {
+    if (!qrcodeId) {
       onScanDevice()
       return
     }

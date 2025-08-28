@@ -10,7 +10,6 @@ export default defineAppConfig({
       pages: [
         'login/index',
         'spray/index',
-        'recommend/index',
         'spray/spray-success',
         'share/index',
         'formula-detail/index',

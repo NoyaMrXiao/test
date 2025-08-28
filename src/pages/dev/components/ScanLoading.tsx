@@ -10,7 +10,7 @@ export default function ScanLoading({ onComplete }: ScanLoadingProps) {
 	const [progress, setProgress] = useState(0)
 	
 	useEffect(() => {
-		const totalDuration = 1800 // 1.8秒总时长
+		const totalDuration = 1500 // 1.5秒总时长
 		const interval = 50 // 每50ms更新一次
 		const steps = totalDuration / interval
 		const progressIncrement = 100 / steps

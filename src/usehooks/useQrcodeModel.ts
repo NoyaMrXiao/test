@@ -8,16 +8,16 @@ function generateShortId() {
 export function getFingerprint() {
     try {
         const sysInfo = Taro.getWindowInfo()
-        const deviceInfo = Taro.getDeviceInfo()
+        const qrcodeInfo = Taro.getDeviceInfo()
         const accountInfo = Taro.getAccountInfoSync()
         
         // 安全地获取系统信息，提供默认值
         const {
-            brand = deviceInfo.brand,
-            model = deviceInfo.model, 
-            system = deviceInfo.system,
-            platform = deviceInfo.platform
-        } = deviceInfo || {}
+            brand = qrcodeInfo.brand,
+            model = qrcodeInfo.model, 
+            system = qrcodeInfo.system,
+            platform = qrcodeInfo.platform
+        } = qrcodeInfo || {}
         
         const appId = accountInfo?.miniProgram?.appId || 'unknown'
 
@@ -35,10 +35,10 @@ export function getFingerprint() {
         const shortHash = Math.abs(hash).toString(16).slice(0, 8)
         
         // 获取或生成短ID
-        let shortId = Taro.getStorageSync('deviceShortId')
+        let shortId = Taro.getStorageSync('qrcodeShortId')
         if (!shortId) {
             shortId = generateShortId()
-            Taro.setStorageSync('deviceShortId', shortId)
+            Taro.setStorageSync('qrcodeShortId', shortId)
         }
 
         // 生成更短的指纹格式：fp_哈希8位_随机8位
@@ -48,10 +48,10 @@ export function getFingerprint() {
         console.error('生成指纹失败:', error)
         
         // 失败时的备用方案
-        let fallbackId = Taro.getStorageSync('fallbackDeviceId')
+        let fallbackId = Taro.getStorageSync('fallbackQrcodeId')
         if (!fallbackId) {
             fallbackId = 'fb_' + Date.now().toString(36) + '_' + generateShortId()
-            Taro.setStorageSync('fallbackDeviceId', fallbackId)
+            Taro.setStorageSync('fallbackQrcodeId', fallbackId)
         }
         
         return fallbackId

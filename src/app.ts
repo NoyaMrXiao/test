@@ -32,7 +32,6 @@ function App({ children }: PropsWithChildren<any>) {
 		// 检查本地是否已有用户信息
 		const localUserInfo = Taro.getStorageSync('userInfo')
 
-		console.log('本地用户信息:', localUserInfo)
 
 		// 如果本地没有用户信息或者没有 accessToken，则进行登录
 		if (!localUserInfo.accessToken) {
@@ -71,7 +70,6 @@ function App({ children }: PropsWithChildren<any>) {
 		try {
 			// 获取登录凭证
 			const loginRes = await Taro.login()
-			console.log('微信登录凭证:', loginRes)
 
 			if (!loginRes.code) {
 				console.error('获取微信登录凭证失败')
@@ -96,13 +94,10 @@ function App({ children }: PropsWithChildren<any>) {
 				}
 			})
 
-			console.log('登录响应:', response)
 
 			// 检查响应数据
 			if (response) {
-				console.log('邓丽香', response)
 				const { user, accessToken, refreshToken } = response
-				console.log('response', response)
 
 				// 保存用户信息和令牌
 				Taro.setStorageSync('userInfo', user)
@@ -113,13 +108,6 @@ function App({ children }: PropsWithChildren<any>) {
 				const expiresIn = response.expiresIn || 7200 // 默认2小时
 				const expiryTime = Date.now() + (expiresIn * 1000)
 				Taro.setStorageSync('tokenExpiry', expiryTime.toString())
-
-				console.log('登录成功，用户信息已保存')
-				console.log('用户ID:', user.id)
-				console.log('用户邮箱:', user.email)
-				console.log('是否新用户:', user.isNewUser)
-
-				
 						// 追踪登录成功事件
 				trackEvent('用户登录成功', {
 					eventProperties: {

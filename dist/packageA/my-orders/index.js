@@ -46,19 +46,35 @@ var tabOptions = [{
   label: '已取消'
 }];
 function MyOrders() {
-  var _usePageData = (0,_usehooks_usePageData__WEBPACK_IMPORTED_MODULE_4__.usePageData)({
-      url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.ordersAll.path,
-      method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.ordersAll.method,
-      pageName: 'my-orders'
-    }),
-    orders = _usePageData.data;
-  console.log('我的订单页面加载', orders);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState2 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_6__["default"])(_useState, 2),
     activeTab = _useState2[0],
     _setActiveTab = _useState2[1];
 
-  // 根据选中的 tab 筛选订单
+  // 使用分页数据加载
+  var _usePaginatedData = (0,_usehooks_usePageData__WEBPACK_IMPORTED_MODULE_4__.usePaginatedData)({
+      url: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.ordersAll.path,
+      method: _data_route__WEBPACK_IMPORTED_MODULE_3__.routes.launched.ordersAll.method,
+      pageSize: 20,
+      initialPage: 1,
+      pageName: 'my-orders',
+      isAuthRequired: true,
+      postData: {
+        // 可以根据tab类型添加筛选参数
+      }
+    }),
+    orders = _usePaginatedData.data,
+    pagination = _usePaginatedData.pagination,
+    error = _usePaginatedData.error,
+    refresh = _usePaginatedData.refresh,
+    loadMore = _usePaginatedData.loadMore;
+  console.log('我的订单页面加载', {
+    orders: orders,
+    pagination: pagination,
+    error: error
+  });
+
+  // 根据选中的 tab 筛选订单（客户端筛选，适用于小数据量）
   var filteredOrders = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
     if (!orders) return [];
     switch (activeTab) {
@@ -84,9 +100,25 @@ function MyOrders() {
         return orders;
     }
   }, [orders, activeTab]);
-  var handleTabChange = function handleTabChange(tab) {
+  var handleTabChange = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function (tab) {
     _setActiveTab(tab);
-  };
+    // 切换tab时重置分页并刷新数据
+    refresh();
+  }, [refresh]);
+
+  // 处理滚动到底部加载更多
+  var handleScrollToLower = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function () {
+    if (pagination.hasMore && !pagination.isLoading) {
+      console.log('滚动到底部，加载更多订单');
+      loadMore();
+    }
+  }, [pagination.hasMore, pagination.isLoading, loadMore]);
+
+  // 处理下拉刷新
+  var handleRefresh = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function () {
+    console.log('下拉刷新订单列表');
+    refresh();
+  }, [refresh]);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_components_layout__WEBPACK_IMPORTED_MODULE_1__.AppContainer, {
     showNavigation: true,
     navigationConfig: {
@@ -123,12 +155,30 @@ function MyOrders() {
       bounces: false,
       showScrollbar: false,
       enableBackToTop: true,
+      onScrollToLower: handleScrollToLower,
+      refresherEnabled: true,
+      refresherTriggered: pagination.isRefreshing,
+      onRefresherRefresh: handleRefresh,
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.View, {
         className: "p-4",
-        children: [filteredOrders && filteredOrders.length > 0 ? filteredOrders.map(function (order) {
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.OrderItem, {
-            order: order
-          }, order.id);
+        children: [filteredOrders && filteredOrders.length > 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
+          children: [filteredOrders.map(function (order) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.OrderItem, {
+              order: order
+            }, order.id);
+          }), pagination.isLoading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.View, {
+            className: "flex justify-center items-center py-4",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.Text, {
+              className: "text-gray-500 text-sm",
+              children: "\u52A0\u8F7D\u4E2D..."
+            })
+          }), !pagination.hasMore && filteredOrders.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.View, {
+            className: "flex justify-center items-center py-4",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_7__.Text, {
+              className: "text-gray-400 text-sm",
+              children: "\u6CA1\u6709\u66F4\u591A\u8BA2\u5355\u4E86"
+            })
+          })]
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.OrderEmptyState, {
           activeTab: activeTab,
           setActiveTab: function setActiveTab(tab) {

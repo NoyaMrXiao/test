@@ -1,19 +1,24 @@
-import { useState, useCallback, useMemo, useEffect } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { View, Text, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
 import { FormulaCard } from '../../components/business/FormulaCard'
-import { RequestMethod, usePageData } from '@/usehooks/usePageData'
-import { routes } from '@/data/route'
+import { useUserRecipesData } from '@/usehooks/usePageData'
 import { RecipeSummary } from '@/types'
 import { useTabHeight } from '@/usehooks/useTabHeight'
 import { useNavBarInfo } from '@/usehooks/useNavHeight'
 import { trackEvent } from '@/actions/api'
 
 export default function MyFormulas() {
-  const { data: recipes, error, refresh } = usePageData<RecipeSummary[]>({
-    url: routes.launched.getcardlist.path,
-    method: routes.launched.getcardlist.method as RequestMethod,
+  const { 
+    data: recipes, 
+    pagination, 
+    error, 
+    refresh, 
+    loadMore 
+  } = useUserRecipesData({
+    pageSize: 20,
+    initialPage: 1,
     pageName: 'MyFormulas'
   })
   
@@ -29,7 +34,6 @@ export default function MyFormulas() {
   // 计算ScrollView的高度：100vh - 状态栏高度 - tab栏高度 - 分类区域高度(140px)
   const scrollViewHeight = `calc(100vh - ${statusBarHeight}px - ${tabBarHeight}px - 140px)`
 
-  const [isRefreshing, setIsRefreshing] = useState(false)
   const [showRefreshHint, setShowRefreshHint] = useState(false)
   const [showRefreshSuccess, setShowRefreshSuccess] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -71,9 +75,8 @@ export default function MyFormulas() {
 
   // 下拉刷新处理函数
   const handleRefresh = useCallback(async () => {
-    if (isRefreshing) return
+    if (pagination.isRefreshing) return
 
-    setIsRefreshing(true)
     try {
       await refresh()
       setShowRefreshSuccess(true)
@@ -92,10 +95,8 @@ export default function MyFormulas() {
         icon: 'error',
         duration: 1500
       })
-    } finally {
-      setIsRefreshing(false)
     }
-  }, [refresh, isRefreshing])
+  }, [refresh, pagination.isRefreshing])
 
   // 下拉刷新开始
   const handleRefresherPulling = useCallback(() => {
@@ -106,6 +107,13 @@ export default function MyFormulas() {
   const handleRefresherRestore = useCallback(() => {
     setShowRefreshHint(false)
   }, [])
+
+  // 滚动到底部加载更多
+  const handleScrollToLower = useCallback(() => {
+    if (pagination.hasMore && !pagination.isLoading) {
+      loadMore()
+    }
+  }, [loadMore, pagination.hasMore, pagination.isLoading])
 
   const handleExperience = useCallback((formulaId: number) => {
     const formula = recipes?.find(f => parseInt(f.id) === formulaId)
@@ -297,10 +305,11 @@ export default function MyFormulas() {
         scrollY
         scrollWithAnimation
         refresherEnabled={true}
-        refresherTriggered={isRefreshing}
+        refresherTriggered={pagination.isRefreshing}
         onRefresherRefresh={handleRefresh}
         onRefresherPulling={handleRefresherPulling}
         onRefresherRestore={handleRefresherRestore}
+        onScrollToLower={handleScrollToLower}
         refresherBackground="#fafafa"
         refresherDefaultStyle="black"
         refresherThreshold={80}
@@ -308,7 +317,7 @@ export default function MyFormulas() {
       >
         <View className="px-4 py-6">
           {/* 下拉刷新提示 */}
-          {showRefreshHint && !isRefreshing && (
+          {showRefreshHint && !pagination.isRefreshing && (
             <View className="flex items-center justify-center py-3 mb-4 bg-emerald-50 rounded-xl border border-emerald-100">
               <View className="flex items-center space-x-2">
                 <View className="w-3.5 h-3.5 border-2 border-emerald-300 border-t-transparent rounded-full animate-spin"></View>
@@ -318,7 +327,7 @@ export default function MyFormulas() {
           )}
 
           {/* 刷新状态指示器 */}
-          {isRefreshing && (
+          {pagination.isRefreshing && (
             <View className="flex items-center justify-center py-3 mb-4">
               <View className="flex items-center space-x-2">
                 <View className="w-3.5 h-3.5 border-2 border-emerald-300 border-t-transparent rounded-full animate-spin"></View>
@@ -390,8 +399,25 @@ export default function MyFormulas() {
             ))}
           </View>
 
+          {/* 加载更多状态 */}
+          {pagination.isLoading && !pagination.isRefreshing && (
+            <View className="flex items-center justify-center py-6">
+              <View className="flex items-center space-x-2">
+                <View className="w-4 h-4 border-2 border-slate-300 border-t-transparent rounded-full animate-spin"></View>
+                <Text className="text-sm text-slate-500">加载更多配方...</Text>
+              </View>
+            </View>
+          )}
+
+          {/* 没有更多数据提示 */}
+          {!pagination.hasMore && recipes && recipes.length > 0 && (
+            <View className="flex items-center justify-center py-6">
+              <Text className="text-sm text-slate-400">已加载全部配方</Text>
+            </View>
+          )}
+
           {/* 空状态 */}
-          {filteredFormulas.length === 0 && (
+          {filteredFormulas.length === 0 && !pagination.isLoading && (
             <View className="flex flex-col items-center justify-center py-16">
               <View className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6 border border-slate-100">
                 <Text className="text-3xl text-slate-300">📝</Text>

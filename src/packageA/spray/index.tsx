@@ -8,13 +8,16 @@ import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
 import { getCache, setCache } from '@/actions/qrcode'
 import { trackEvent } from '@/actions/api'
+import { contact } from '@/assets'
+import { useNavBarInfo } from '@/usehooks/useNavHeight'
 
 export default function Spray() {
   const [sprayStage, setSprayStage] = useState<'idle' | 'preparing' | 'spraying' | 'completed'>('idle')
   const [countdown, setCountdown] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
-  const router = useRouter()
-  	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrCodeId'))
+    const router = useRouter()
+  const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrCodeId'))
+  const { statusBarHeight, navBarHeight } = useNavBarInfo()
 
   // useLoad(() => {
   //   console.log('喷香页面加载，配方ID:', formulaId)
@@ -164,6 +167,21 @@ export default function Spray() {
     handleClickSpray()
   }
 
+  const handleCallCustomerService = () => {
+    Taro.makePhoneCall({
+      phoneNumber: '18070517357',
+      success: () => {
+        console.log('拨打电话成功')
+      },
+      fail: (err) => {
+        console.error('拨打电话失败:', err)
+        Taro.showToast({
+          title: '拨打电话失败',
+          icon: 'none'
+        })
+      }
+    })
+  }
 
   const navigationConfig = {
     title: '点击喷香',
@@ -217,6 +235,33 @@ export default function Spray() {
       className="flex relative bg-white flex-col h-screen"
     >
       <View className="flex flex-col h-full">
+
+        {/* 客服联系按钮 - 固定在右上角 */}
+        <View 
+          className="fixed right-4 z-50" 
+          style={{ top: `${statusBarHeight + navBarHeight + 16}px` }}
+        >
+          <View className="flex flex-col items-end">
+            {/* 提示文字 */}
+            <View className="bg-black/70 text-white text-xs px-2 py-1 rounded-lg mb-2 mr-1">
+              <Text>遇到问题，联系客服</Text>
+            </View>
+            
+            {/* 客服按钮 */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleCallCustomerService}
+              className="w-12 h-12 p-0 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg"
+            >
+              <Image
+                src={contact}
+                className="w-6 h-6"
+                mode="aspectFit"
+              />
+            </Button>
+          </View>
+        </View>
 
         {/* 状态提示区域 */}
         {sprayStage !== 'idle' && (

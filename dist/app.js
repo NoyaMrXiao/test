@@ -64,10 +64,7 @@ function App(_ref) {
           });
 
           // 检查本地是否已有用户信息
-          localUserInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('userInfo');
-          console.log('本地用户信息:', localUserInfo);
-
-          // 如果本地没有用户信息或者没有 accessToken，则进行登录
+          localUserInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('userInfo'); // 如果本地没有用户信息或者没有 accessToken，则进行登录
           if (localUserInfo.accessToken) {
             _context.n = 2;
             break;
@@ -146,7 +143,6 @@ function App(_ref) {
             return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
           case 1:
             loginRes = _context4.v;
-            console.log('微信登录凭证:', loginRes);
             if (loginRes.code) {
               _context4.n = 2;
               break;
@@ -172,15 +168,9 @@ function App(_ref) {
             });
           case 3:
             response = _context4.v;
-            console.log('登录响应:', response);
-
             // 检查响应数据
             if (response) {
-              console.log('邓丽香', response);
-              user = response.user, accessToken = response.accessToken, refreshToken = response.refreshToken;
-              console.log('response', response);
-
-              // 保存用户信息和令牌
+              user = response.user, accessToken = response.accessToken, refreshToken = response.refreshToken; // 保存用户信息和令牌
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('userInfo', user);
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('token', accessToken);
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('refreshToken', refreshToken);
@@ -189,11 +179,6 @@ function App(_ref) {
               expiresIn = response.expiresIn || 7200; // 默认2小时
               expiryTime = Date.now() + expiresIn * 1000;
               _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('tokenExpiry', expiryTime.toString());
-              console.log('登录成功，用户信息已保存');
-              console.log('用户ID:', user.id);
-              console.log('用户邮箱:', user.email);
-              console.log('是否新用户:', user.isNewUser);
-
               // 追踪登录成功事件
               (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('用户登录成功', {
                 eventProperties: {

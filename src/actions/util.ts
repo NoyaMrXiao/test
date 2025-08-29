@@ -11,8 +11,6 @@ export function cn(...inputs: ClassValue[]) {
 export const getNavBarInfo = () => {
   const menuButton = Taro.getMenuButtonBoundingClientRect();
   const systemInfo = Taro.getWindowInfo();
-  console.log('menuButton', Taro.getSystemSetting())
-  console.log('systemInfo', systemInfo)
   const statusBarHeight = systemInfo.statusBarHeight || 20;
   const navBarHeight = (menuButton.top - statusBarHeight) * 2 + menuButton.height;
   const totalHeight = statusBarHeight + navBarHeight;

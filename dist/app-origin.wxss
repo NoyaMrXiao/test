@@ -482,6 +482,12 @@ view,text,::before,::after {
 .top-full {
   top: 100%;
 }
+.top-14 {
+  top: 3.5rem;
+}
+.top-24 {
+  top: 6rem;
+}
 .z-0 {
   z-index: 0;
 }
@@ -877,6 +883,9 @@ view,text,::before,::after {
 .w-screen {
   width: 100vw;
 }
+.w-56 {
+  width: 14rem;
+}
 .min-w-0 {
   min-width: 0rpx;
 }
@@ -885,6 +894,12 @@ view,text,::before,::after {
 }
 .min-w-6 {
   min-width: 1.5rem;
+}
+.min-w-48 {
+  min-width: 12rem;
+}
+.min-w-52 {
+  min-width: 13rem;
 }
 .max-w-48 {
   max-width: 12rem;
@@ -2075,6 +2090,9 @@ view,text,::before,::after {
   --tw-bg-opacity: 1;
   background-color: rgba(234, 179, 8, var(--tw-bg-opacity, 1));
 }
+.bg-blacks70 {
+  background-color: rgba(0, 0, 0, 0.7);
+}
 .bg-opacity-20 {
   --tw-bg-opacity: 0.2;
 }
@@ -2731,6 +2749,9 @@ view,text,::before,::after {
 }
 .pt-_70p_ {
   padding-top: 70%;
+}
+.pb-32 {
+  padding-bottom: 8rem;
 }
 .text-left {
   text-align: left;

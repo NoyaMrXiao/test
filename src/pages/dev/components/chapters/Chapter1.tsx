@@ -42,6 +42,7 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 	const [animationPhase, setAnimationPhase] = useState(0) // 0: 初始, 1: 放大中, 2: 完成
 	const [maskVisible, setMaskVisible] = useState(false)
 	const [cardMaskVisible, setCardMaskVisible] = useState(true)
+	const [titleHidden, setTitleHidden] = useState(!!data) // 如果有已保存的数据，标题应该隐藏
 
 	const handleAnswer = (optionIndex: number) => {
 		setSelectedAnswer(optionIndex)
@@ -58,9 +59,10 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 			)
 		}
 		
-		// 第一阶段：开始放大动画
+		// 第一阶段：开始放大动画，同时隐藏标题
 		setTimeout(() => {
 			setAnimationPhase(1)
+			setTitleHidden(true) // 永久隐藏标题
 		}, 100)
 		
 		// 第二阶段：放大完成，开始遮幕动画
@@ -147,11 +149,11 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 			{/* 问题头部 */}
 			<View 
 				className={`space-y-4 flex flex-col items-start transition-all duration-500 fade-in-up ${
-					isAnimating && animationPhase >= 1 ? 'opacity-0 transform scale-95' : 'opacity-100'
+					titleHidden ? 'opacity-0 transform scale-95' : 'opacity-100'
 				}`}
 			>
 				<Text className="text-center text-sm font-medium text-black">
-					1/5
+					1/4
 				</Text>
 				<Text className="text-start text-3xl font-bold text-black fade-in-up leading-relaxed">
 					{question.title}

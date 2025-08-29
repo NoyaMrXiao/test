@@ -81,24 +81,24 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 				<View className="absolute inset-0 z-40">
 					{/* 左侧点击区域 */}
 					<View 
-						className="absolute left-0 top-0 h-full w-1/2 flex items-center justify-center"
+						className="absolute left-0 top-0 h-full w-1/2 flex items-end justify-center pb-32"
 						onTap={() => handleAnswer(0)}
 					>
-						{/* 左侧点击提示 */}
-						<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30">
-							<Text className="text-white text-sm font-medium">点击左侧图片</Text>
-						</View>
+											{/* 左侧点击提示 */}
+					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
+						<Text className="text-white text-sm font-medium">花瓣飘落、温柔迷人的氛围</Text>
+					</View>
 					</View>
 					
 					{/* 右侧点击区域 */}
 					<View 
-						className="absolute right-0 top-0 h-full w-1/2 flex items-center justify-center"
+						className="absolute right-0 top-0 h-full w-1/2 flex items-end justify-center pb-32"
 						onTap={() => handleAnswer(1)}
 					>
-						{/* 右侧点击提示 */}
-						<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30">
-							<Text className="text-white text-sm font-medium">点击右侧图片</Text>
-						</View>
+											{/* 右侧点击提示 */}
+					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
+						<Text className="text-white text-sm font-medium">光影洒落、清新明亮的草木意象</Text>
+					</View>
 					</View>
 				</View>
 			)}
@@ -106,17 +106,17 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			{/* 进度指示器 */}
 			<View className={`relative z-10 pt-8 pl-6 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
 				<Text className="text-sm font-medium text-white">
-					3/5
+					3/4
 				</Text>
 			</View>
 
 			{/* 故事文本 */}
 			<View className="flex flex-col justify-center relative z-10 px-6">
 				<View className={`text-center mb-16 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-					<Text className="text-white text-2xl font-medium leading-relaxed drop-shadow-lg">
+					<Text className="text-white text-xl font-medium leading-relaxed drop-shadow-lg">
 						当你走进一片未知的花园时
 					</Text>
-					<Text className="text-white text-2xl font-medium leading-relaxed block mt-3 drop-shadow-lg">
+					<Text className="text-white text-3xl font-medium leading-relaxed block drop-shadow-lg">
 						你更愿意追随哪一条小径？
 					</Text>
 					

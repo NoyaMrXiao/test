@@ -168,7 +168,6 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
     const systemInfo = await Taro.getWindowInfo()
     const qrcodeInfo = await Taro.getDeviceInfo()
     const appInfo = Taro.getAppBaseInfo()
-    console.log('appInfo', appInfo)
 
     // 获取扫码绑定的设备ID（如果有的话）
     const scannedQrcodeId = getCache<string>('qrCodeId')
@@ -187,10 +186,8 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
       qrcodeFingerprint: getQrcodeId()
     }
 
-    console.log('二维码信息获取成功:', qrcodeInfoResult)
     return qrcodeInfoResult
   } catch (error) {
-    console.error('获取设备信息失败:', error)
     return {
       platform: 'miniprogram',
       version: '1.0.0',
@@ -251,28 +248,69 @@ export async function request<T>({
   try {
     // 获取认证 token
     const token = Taro.getStorageSync('token')
-    const userInfo = Taro.getStorageSync('userInfo')
+    // const userInfo = Taro.getStorageSync('userInfo')
 
-    console.log('当前用户信息:', userInfo)
-    console.log('当前token:', token)
-
-    // 如果需要认证但没有 token，则提示登录
+    // 如果需要认证但没有 token，则自动登录
     if (isAuthRequired && !token) {
-      console.warn('需要认证但未找到 token')
-      // Taro.showToast({
-      //   title: '请先登录',
-      //   icon: 'none',
-      // })
-      return Promise.reject(new Error('请先登录'))
+      console.warn('需要认证但未找到 token，尝试自动登录...')
+      
+      try {
+        // 获取微信登录凭证
+        const loginRes = await Taro.login()
+
+        if (!loginRes.code) {
+          console.error('获取微信登录凭证失败')
+          return Promise.reject(new Error('登录失败，请重试'))
+        }
+
+        // 调用后端登录接口
+        const response = await request<{
+          user: any
+          accessToken: string
+          refreshToken: string
+          expiresIn: number
+        }>({
+          url: routes.launched.userAuth.path,
+          isAuthRequired: false,
+          showLoading: false,
+          options: {
+            method: routes.launched.userAuth.method as RequestMethod,
+            data: {
+              code: loginRes.code,
+            }
+          }
+        })
+
+        // 检查响应数据
+        if (response) {
+          const { user, accessToken, refreshToken } = response
+
+          // 保存用户信息和令牌
+          Taro.setStorageSync('userInfo', user)
+          Taro.setStorageSync('token', accessToken)
+          Taro.setStorageSync('refreshToken', refreshToken)
+
+          // 保存 token 过期时间（用于提前刷新）
+          const expiresIn = response.expiresIn || 7200 // 默认2小时
+          const expiryTime = Date.now() + (expiresIn * 1000)
+          Taro.setStorageSync('tokenExpiry', expiryTime.toString())
+
+          // 登录成功后，重新执行原请求
+          return await request<T>({ url, isAuthRequired, dev, options, showLoading })
+        } else {
+          console.error('自动登录响应数据格式错误')
+          return Promise.reject(new Error('登录失败，请重试'))
+        }
+
+      } catch (error) {
+        console.error('自动登录失败:', error)
+        return Promise.reject(new Error('登录失败，请重试'))
+      }
     }
 
     // 如果需要认证，验证 token 有效性
     if (isAuthRequired && !validateToken()) {
       console.warn('Token 已过期，需要刷新或重新登录')
-      // Taro.showToast({
-      //   title: '登录已过期，请重新登录',
-      //   icon: 'none',
-      // })
       return Promise.reject(new Error('登录已过期，请重新登录'))
     }
 
@@ -312,10 +350,6 @@ export async function request<T>({
       console.log('已添加 Bearer token 到请求头')
     } else if (isAuthRequired) {
       console.warn('请求需要认证但未找到有效 token')
-      // Taro.showToast({
-      //   title: '登录已过期，请重新登录',
-      //   icon: 'none',
-      // })
       return Promise.reject(new Error('登录已过期，请重新登录'))
     }
 
@@ -342,10 +376,6 @@ export async function request<T>({
         } else {
           // 刷新失败，但不要立即清理认证信息，给用户一个友好的提示
           console.warn('Token 刷新失败，需要重新登录')
-          // Taro.showToast({
-          //   title: '登录已过期，请重新登录',
-          //   icon: 'none',
-          // })
           // 延迟清理认证信息，避免影响其他可能的请求
           setTimeout(() => {
             clearAuthInfo()
@@ -428,13 +458,6 @@ export async function createUserBehaviorEvent(params: {
   //   // 位置信息获取功能已移除
   // }
 
-  console.log('创建用户行为事件:', {
-    eventName: event.eventName,
-    deviceInfoComplete: isDeviceInfoComplete,
-    deviceModel: deviceInfo?.model,
-    deviceSystem: deviceInfo?.system
-  })
-
   return event
 }
 
@@ -468,7 +491,6 @@ export async function trackUserBehavior(eventData: {
 }) {
   try {
     const behaviorEvent = await createUserBehaviorEvent(eventData)
-    console.log('发送用户行为事件:', behaviorEvent)
     
     // 获取扫码绑定的二维码ID（如果有的话）
     const scannedQrcodeId = getCache<string>('qrCodeId')
@@ -487,7 +509,6 @@ export async function trackUserBehavior(eventData: {
       screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0
     }
     
-    console.log('发送给服务器的设备信息:', serverDeviceInfo)
 
     // 使用新的 /logs 接口
     return await request({
@@ -507,10 +528,10 @@ export async function trackUserBehavior(eventData: {
           userProperties: behaviorEvent.userProperties,
           deviceInfo: serverDeviceInfo,
           // 位置信息（可选）
-          locationInfo: {
-            country: 'China',
-            region: 'Shanghai'
-          },
+          // locationInfo: {
+          //   country: 'China',
+          //   region: 'Shanghai'
+          // },
           timestamp: behaviorEvent.timestamp
         }
       }

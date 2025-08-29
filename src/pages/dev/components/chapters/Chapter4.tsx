@@ -70,9 +70,9 @@ export default function Chapter4({ onComplete, data, onAnswerRecord }: Chapter4P
 			{/* 进度指示器 */}
 			<View className="flex flex-col items-start relative" style={{ zIndex: 1 }}>
 				<Text className="text-center text-sm font-medium text-black">
-					4/5
+					4/4
 				</Text>
-				<Text className="text-4xl font-bold text-black leading-relaxed">
+				<Text className="text-3xl font-bold text-black leading-relaxed">
 					{question.title}
 				</Text>
 			</View>

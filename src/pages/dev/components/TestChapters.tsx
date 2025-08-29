@@ -1,6 +1,6 @@
 import { View, Text } from '@tarojs/components'
 import { useState, useEffect, useRef } from 'react'
-import { Chapter1, Chapter2, Chapter3, Chapter4, Chapter5 } from './chapters'
+import { Chapter1, Chapter2, Chapter3, Chapter4 /* , Chapter5 */ } from './chapters'
 import { trackEvent } from '@/actions/api'
 
 interface TestChaptersProps {
@@ -14,7 +14,7 @@ export interface ChapterData {
 	chapter2?: any
 	chapter3?: any
 	chapter4?: any
-	chapter5?: any
+	// chapte3r5?: any
 }
 
 export default function TestChapters({ testData, onComplete, onAnswerRecord }: TestChaptersProps) {
@@ -48,13 +48,13 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 		}
 
 		// 获取当前题目的详细信息
-		const chapterNames = ['第一题', '第二题', '第三题', '第四题', '第五题']
+		const chapterNames = ['第一题', '第二题', '第三题', '第四题' /* , '第五题' */]
 		const chapterTitles = [
 			'今天的心情更像哪个\n季节?',
 			'你理想中的香气更偏向：',
 			'当你走进一片未知的花园时，你更愿意追随哪一条小径？',
-			'凭直觉，选三个词',
-			'选择你感受到的画面'
+			'凭直觉，选三个词'
+			// , '选择你感受到的画面'
 		]
 
 		const currentChapterName = chapterNames[currentChapter - 1] || '未知题目'
@@ -76,11 +76,11 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 				chapter_number: currentChapter,
 				chapter_name: currentChapterName,
 				chapter_title: currentChapterTitle,
-				total_chapters: 5,
+				total_chapters: 4, // 5
 
 				// 测试进度
 				completed_chapters: Object.keys(chapterData).filter(key => chapterData[key as keyof ChapterData] !== undefined).length,
-				test_progress: `${Object.keys(chapterData).filter(key => chapterData[key as keyof ChapterData] !== undefined).length}/5`
+				test_progress: `${Object.keys(chapterData).filter(key => chapterData[key as keyof ChapterData] !== undefined).length}/4` // /5
 			}
 		})
 
@@ -156,7 +156,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 		newData[`chapter${chapterNumber}` as keyof ChapterData] = data
 		setChapterData(newData)
 
-		if (chapterNumber < 5) {
+		if (chapterNumber < 4) { // 5
 			startTransition(chapterNumber + 1)
 		} else {
 			// 所有章节完成
@@ -186,8 +186,8 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 				return <Chapter3 {...commonProps} />
 			case 4:
 				return <Chapter4 {...commonProps} />
-			case 5:
-				return <Chapter5 {...commonProps} />
+			// case 5:
+			// 	return <Chapter5 {...commonProps} />
 			default:
 				return <Chapter1 {...commonProps} />
 		}

@@ -171,7 +171,7 @@ async function getDeviceInfoNew(): Promise<UserBehaviorEvent['deviceInfo']> {
 
     // 获取扫码绑定的设备ID（如果有的话）
     const scannedQrcodeId = getCache<string>('qrCodeId')
-    
+
     const qrcodeInfoResult = {
       platform: 'miniprogram',
       version: appInfo.version || '1.0.0',
@@ -253,7 +253,7 @@ export async function request<T>({
     // 如果需要认证但没有 token，则自动登录
     if (isAuthRequired && !token) {
       console.warn('需要认证但未找到 token，尝试自动登录...')
-      
+
       try {
         // 获取微信登录凭证
         const loginRes = await Taro.login()
@@ -391,7 +391,7 @@ export async function request<T>({
         })
         return Promise.reject(new Error('请求过于频繁，请稍后再试'))
       }
-      
+
       // 后端接口返回错误
       Taro.showToast({
         title: `网络错误，请稍后重试`,
@@ -428,15 +428,15 @@ export async function createUserBehaviorEvent(params: {
   elementId?: string
   eventProperties?: Record<string, any>
 }): Promise<UserBehaviorEvent> {
-      const deviceInfo = await getDeviceInfoNew()
+  const deviceInfo = await getDeviceInfoNew()
   const pageInfo = getCurrentPageInfo()
   const sessionInfo = getCurrentSessionInfo()
 
-      // 验证设备信息是否完整
-    const isDeviceInfoComplete = validateDeviceInfo(deviceInfo)
-    if (!isDeviceInfoComplete) {
-      console.warn('设备信息获取不完整:', deviceInfo)
-    }
+  // 验证设备信息是否完整
+  const isDeviceInfoComplete = validateDeviceInfo(deviceInfo)
+  if (!isDeviceInfoComplete) {
+    console.warn('设备信息获取不完整:', deviceInfo)
+  }
 
   const event: UserBehaviorEvent = {
     eventId: generateEventId(),
@@ -491,10 +491,10 @@ export async function trackUserBehavior(eventData: {
 }) {
   try {
     const behaviorEvent = await createUserBehaviorEvent(eventData)
-    
+
     // 获取扫码绑定的二维码ID（如果有的话）
     const scannedQrcodeId = getCache<string>('qrCodeId')
-    
+
     // 构建发送给服务器的设备信息
     const serverDeviceInfo = {
       userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
@@ -508,7 +508,7 @@ export async function trackUserBehavior(eventData: {
       screenWidth: behaviorEvent.deviceInfo?.screenWidth || 0,
       screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0
     }
-    
+
 
     // 使用新的 /logs 接口
     return await request({
@@ -555,7 +555,7 @@ export async function trackEvent(
   } = {}
 ) {
   const sessionInfo = getCurrentSessionInfo()
-  
+
   // 获取扫码绑定的二维码ID（如果有的话）
   const scannedQrcodeId = getCache<string>('qrCodeId')
 
@@ -585,12 +585,12 @@ export async function trackEvent(
 function shouldRefreshToken(): boolean {
   const tokenExpiry = Taro.getStorageSync('tokenExpiry')
   const token = Taro.getStorageSync('token')
-  
+
   // 如果没有 token，不需要刷新
   if (!token) {
     return false
   }
-  
+
   // 如果没有过期时间，设置一个默认值（2小时后过期）
   if (!tokenExpiry) {
     console.warn('未找到 token 过期时间，设置默认过期时间')
@@ -601,7 +601,7 @@ function shouldRefreshToken(): boolean {
 
   const now = Date.now()
   const expiryTime = parseInt(tokenExpiry)
-  
+
   // 检查过期时间是否有效
   if (isNaN(expiryTime) || expiryTime <= 0) {
     console.warn('Token 过期时间无效，重新设置')
@@ -609,16 +609,16 @@ function shouldRefreshToken(): boolean {
     Taro.setStorageSync('tokenExpiry', defaultExpiry.toString())
     return false
   }
-  
+
   const timeUntilExpiry = expiryTime - now
 
   // 如果 token 在 5 分钟内过期，则刷新
   const shouldRefresh = timeUntilExpiry < 5 * 60 * 1000
-  
+
   if (shouldRefresh) {
     console.log(`Token 将在 ${Math.round(timeUntilExpiry / 1000 / 60)} 分钟后过期，需要刷新`)
   }
-  
+
   return shouldRefresh
 }
 
@@ -666,26 +666,26 @@ export function checkAuthStatus() {
 function validateToken(): boolean {
   const token = Taro.getStorageSync('token')
   const tokenExpiry = Taro.getStorageSync('tokenExpiry')
-  
+
   if (!token) {
     return false
   }
-  
+
   if (tokenExpiry) {
     const now = Date.now()
     const expiryTime = parseInt(tokenExpiry)
-    
+
     // 如果过期时间无效，认为 token 有效（让服务器端判断）
     if (isNaN(expiryTime) || expiryTime <= 0) {
       return true
     }
-    
+
     // 如果已经过期，返回 false
     if (now >= expiryTime) {
       return false
     }
   }
-  
+
   return true
 }
 
@@ -724,7 +724,7 @@ async function refreshToken(): Promise<boolean> {
       // 更新本地存储的 token
       Taro.setStorageSync('token', accessToken)
       Taro.setStorageSync('refreshToken', newRefreshToken)
-      
+
       // 更新过期时间
       if (expiresIn) {
         const expiryTime = Date.now() + (expiresIn * 1000)
@@ -736,7 +736,7 @@ async function refreshToken(): Promise<boolean> {
       return true
     } else {
       console.error('Token 刷新失败:', response.data.message)
-      
+
       // 只有在明确是认证相关错误时才清理认证信息
       if (response.statusCode === 401 || response.statusCode === 403) {
         console.warn('认证失败，清理认证信息')
@@ -746,7 +746,7 @@ async function refreshToken(): Promise<boolean> {
     }
   } catch (error) {
     console.error('Token 刷新异常:', error)
-    
+
     // 只有在网络错误或明确的认证错误时才清理认证信息
     if (error instanceof Error) {
       const errorMessage = error.message.toLowerCase()
@@ -755,7 +755,7 @@ async function refreshToken(): Promise<boolean> {
         clearAuthInfo()
       }
     }
-    
+
     return false
   }
 }
@@ -843,4 +843,19 @@ export async function submitTestData(testData: {
 
     throw error
   }
+}
+
+// 绑定机器
+export async function bindMachine(id: string) {
+  return await request({
+    url: routes.launched.bindMachine.path,
+    options: {
+      method: routes.launched.bindMachine.method as RequestMethod,
+      data: {
+        qrCodeId: id
+      },
+    },
+    dev: true,
+    isAuthRequired: true
+  })
 }

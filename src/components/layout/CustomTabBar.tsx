@@ -4,7 +4,7 @@ import Taro, { useRouter } from '@tarojs/taro'
 import { homeIcon, perfumeIcon, homeIconActive, perfumeIconActive, codeIcon } from '@/assets'
 import { useTabHeight } from '@/usehooks/useTabHeight'
 import { setCache } from '@/actions/qrcode'
-import { trackEvent } from '@/actions/api'
+import { bindMachine, trackEvent } from '@/actions/api'
 
 const tabs = [
   { id: 'home', label: '首页', path: '/pages/index/index', icon: homeIcon, activeIcon: homeIconActive },
@@ -67,7 +67,8 @@ export default function BottomTabBar() {
                           title: '扫码成功！',
                           icon: 'success'
                         })
-                        						setCache('qrCodeId', result.result.split('?id=')[1])
+                        bindMachine(result.result.split('?id=')[1])
+                        setCache('qrCodeId', result.result.split('?id=')[1])
                         // 可以根据扫码结果跳转到相应页面
                         Taro.navigateTo({
                           url: `/pages/dev/index`

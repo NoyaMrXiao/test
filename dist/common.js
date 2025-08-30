@@ -8,6 +8,7 @@
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "bindMachine": function() { return /* binding */ bindMachine; },
 /* harmony export */   "generateAppSession": function() { return /* binding */ generateAppSession; },
 /* harmony export */   "request": function() { return /* binding */ request; },
 /* harmony export */   "submitTestData": function() { return /* binding */ submitTestData; },
@@ -819,6 +820,8 @@ function _refreshToken() {
 function submitTestData(_x5) {
   return _submitTestData.apply(this, arguments);
 }
+
+// 绑定机器
 function _submitTestData() {
   _submitTestData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee7(testData) {
     var _testData$answers;
@@ -891,6 +894,33 @@ function _submitTestData() {
     }, _callee7, null, [[1, 3]]);
   }));
   return _submitTestData.apply(this, arguments);
+}
+function bindMachine(_x6) {
+  return _bindMachine.apply(this, arguments);
+}
+function _bindMachine() {
+  _bindMachine = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee8(id) {
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context8) {
+      while (1) switch (_context8.n) {
+        case 0:
+          _context8.n = 1;
+          return request({
+            url: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.bindMachine.path,
+            options: {
+              method: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.bindMachine.method,
+              data: {
+                qrCodeId: id
+              }
+            },
+            dev: true,
+            isAuthRequired: true
+          });
+        case 1:
+          return _context8.a(2, _context8.v);
+      }
+    }, _callee8);
+  }));
+  return _bindMachine.apply(this, arguments);
 }
 
 /***/ }),
@@ -1091,8 +1121,6 @@ function cleanData(rawString) {
 /* harmony export */   "empty": function() { return /* reexport default export from named module */ _ip_empty_svg__WEBPACK_IMPORTED_MODULE_28__; },
 /* harmony export */   "homeIcon": function() { return /* reexport default export from named module */ _tabs_home_svg__WEBPACK_IMPORTED_MODULE_1__; },
 /* harmony export */   "homeIconActive": function() { return /* reexport default export from named module */ _tabs_home_active_svg__WEBPACK_IMPORTED_MODULE_2__; },
-/* harmony export */   "loginLogo": function() { return /* reexport default export from named module */ _ip_login_logo_svg__WEBPACK_IMPORTED_MODULE_37__; },
-/* harmony export */   "loginText": function() { return /* reexport default export from named module */ _ip_login_text_svg__WEBPACK_IMPORTED_MODULE_38__; },
 /* harmony export */   "logo": function() { return /* reexport default export from named module */ _logo_svg__WEBPACK_IMPORTED_MODULE_9__; },
 /* harmony export */   "navHome": function() { return /* reexport default export from named module */ _icons_icon_home_svg__WEBPACK_IMPORTED_MODULE_16__; },
 /* harmony export */   "perfumeIcon": function() { return /* reexport default export from named module */ _tabs_perfume_svg__WEBPACK_IMPORTED_MODULE_3__; },
@@ -1286,9 +1314,7 @@ function CloudShape(_ref) {
   \*******************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": function() { return /* binding */ CustomCheckbox; }
-/* harmony export */ });
+/* unused harmony export default */
 /* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_slicedToArray_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/slicedToArray.js");
 /* harmony import */ var _tarojs_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @tarojs/components */ "./node_modules/.pnpm/@tarojs+plugin-platform-weapp@3.6.37_@tarojs+components@3.6.37_@tarojs+helper@3.6.37_@t_e5cda3448531badab22422a924a73a89/node_modules/@tarojs/plugin-platform-weapp/dist/components-react.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "webpack/container/remote/react");
@@ -3767,6 +3793,7 @@ function BottomTabBar() {
                         title: '扫码成功！',
                         icon: 'success'
                       });
+                      (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.bindMachine)(result.result.split('?id=')[1]);
                       (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_3__.setCache)('qrCodeId', result.result.split('?id=')[1]);
                       // 可以根据扫码结果跳转到相应页面
                       _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().navigateTo({
@@ -8039,6 +8066,10 @@ var routes = {
       path: '/auth/wechat/login',
       method: 'POST'
     },
+    bindMachine: {
+      path: '/auth/bind-machine',
+      method: 'POST'
+    },
     // 获取推荐配方
     recommend: {
       path: '/recipes/recommended',
@@ -8496,8 +8527,8 @@ var routes = {
   }
 };
 // http://localhost:30010
-var BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api';
-// export const BASE_URL_DEV = 'http://localhost:30010'
+// export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
+var BASE_URL_DEV = 'http://localhost:30010';
 var BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi';
 
 /***/ }),

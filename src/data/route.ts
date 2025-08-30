@@ -2,6 +2,8 @@ export const routes = {
     launched: {
         // 用户授权
         userAuth: { path: '/auth/wechat/login', method: 'POST' },
+        bindMachine: { path: '/auth/bind-machine', method: 'POST' },
+
         // 获取推荐配方
         recommend: { path: '/recipes/recommended', method: 'GET' },
         // 获取卡包列表
@@ -155,7 +157,7 @@ export const routes = {
     },
 }
 // http://localhost:30010
-export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
-// export const BASE_URL_DEV = 'http://localhost:30010'
+// export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
+export const BASE_URL_DEV = 'http://localhost:30010'
 export const BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi'
  

@@ -8,7 +8,7 @@ export default defineAppConfig({
     {
       root: 'packageA',
       pages: [
-        'login/index',
+        'test/index',
         'spray/index',
         'spray/spray-success',
         'share/index',

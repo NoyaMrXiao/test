@@ -81,6 +81,7 @@ export default function Dev() {
 					scan_time: new Date().toISOString()
 				}
 			})
+			
 		} else {
 			trackEvent('进入到定制页')
 		} 

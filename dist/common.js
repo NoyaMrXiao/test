@@ -7775,7 +7775,7 @@ var imgUrl = {
   sprayStart: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/spraystart.png',
   sprayEnd: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/sprayend.png',
   xiangXiaoShi: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/ip.png',
-  buy: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/141751854356_.pic.jpg',
+  buy: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%9B%BE%E7%89%87%20%281%29/M6.png',
   quizBg: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg.png'
 };
 var chapter1Img = {
@@ -8527,8 +8527,8 @@ var routes = {
   }
 };
 // http://localhost:30010
-// export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
-var BASE_URL_DEV = 'http://localhost:30010';
+var BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api';
+// export const BASE_URL_DEV = 'http://localhost:30010'
 var BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi';
 
 /***/ }),
@@ -13026,9 +13026,15 @@ function useUserInfo() {
     }
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(loadUser, []);
+
+  // 刷新用户信息的函数
+  var refreshUser = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function () {
+    loadUser();
+  }, []);
   return {
     user: user,
-    setUser: setUser
+    setUser: setUser,
+    refreshUser: refreshUser
   };
 }
 

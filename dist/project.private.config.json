@@ -1,5 +1,32 @@
 {
   "setting": {
     "urlCheck": false
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "packageB/buyPerfume/paySuccess",
+          "pathName": "packageB/buyPerfume/paySuccess",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "packageB/buyPerfume/paySuccess",
+          "pathName": "packageB/buyPerfume/paySuccess",
+          "query": "status=1&orderNumber=PUR20250909100921&id=39",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageB/buyPerfume/buyPerfume",
+          "pathName": "packageB/buyPerfume/buyPerfume",
+          "query": "recipeId=296",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
   }
 }

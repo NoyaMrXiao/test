@@ -43,7 +43,14 @@ function My() {
 
   // 使用本地存储的用户数据
   var _useUserInfo = (0,_usehooks_useUser__WEBPACK_IMPORTED_MODULE_7__.useUserInfo)(),
-    user = _useUserInfo.user;
+    user = _useUserInfo.user,
+    refreshUser = _useUserInfo.refreshUser;
+
+  // 页面显示时刷新用户信息（从其他页面返回时）
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(function () {
+    refreshUser();
+    console.log('页面显示，刷新用户信息', user);
+  });
 
   // 跳转到订单页面
   var handleOrderNavigation = function handleOrderNavigation() {

@@ -106,22 +106,7 @@ export default function PaySuccessPage() {
                             <Button
                                 variant="secondary"
                                 size="sm"
-                                onClick={() => {
-                                    Taro.openCustomerServiceChat({
-                                        extInfo: { url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8' },
-                                        corpId: 'ww2e4638e826d39495',
-                                        success: function (res) {
-                                            console.log('客服聊天打开成功:', res)
-                                        },
-                                        fail: function (err) {
-                                            console.error('客服聊天打开失败:', err)
-                                            Taro.showToast({
-                                                title: '客服暂时不可用',
-                                                icon: 'none'
-                                            })
-                                        }
-                                    })
-                                }}
+                                openType="contact"
                                 className="px-3 py-1.5 bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 rounded-lg text-xs font-light flex-shrink-0"
                             >
                                 联系客服

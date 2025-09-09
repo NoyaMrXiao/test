@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Taro from '@tarojs/taro'
 
 export interface UserInfo {
@@ -60,5 +60,10 @@ export function useUserInfo() {
 
     useEffect(loadUser, [])
 
-    return { user, setUser }
+    // 刷新用户信息的函数
+    const refreshUser = useCallback(() => {
+        loadUser()
+    }, [])
+
+    return { user, setUser, refreshUser }
 }

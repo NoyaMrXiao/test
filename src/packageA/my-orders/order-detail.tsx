@@ -284,7 +284,7 @@ export default function OrderDetail() {
                 className="flex-1 h-10 bg-gray-200 text-gray-800 text-sm font-bold rounded-lg border-none hover:bg-gray-300 active:scale-95 transition-all duration-200"
                 onClick={() => {
                   Taro.showToast({
-                    title: '客服电话：400-123-4567',
+                    title: '客服电话：13926275287',
                     icon: 'none',
                     duration: 3000
                   })

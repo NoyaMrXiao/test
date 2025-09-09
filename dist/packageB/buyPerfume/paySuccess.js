@@ -162,24 +162,7 @@ function PaySuccessPage() {
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
               variant: "secondary",
               size: "sm",
-              onClick: function onClick() {
-                _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().openCustomerServiceChat({
-                  extInfo: {
-                    url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8'
-                  },
-                  corpId: 'ww2e4638e826d39495',
-                  success: function success(res) {
-                    console.log('客服聊天打开成功:', res);
-                  },
-                  fail: function fail(err) {
-                    console.error('客服聊天打开失败:', err);
-                    _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-                      title: '客服暂时不可用',
-                      icon: 'none'
-                    });
-                  }
-                });
-              },
+              openType: "contact",
               className: "px-3 py-1d5 bg-gray-50 text-gray-700 border-gray-200 hovercbg-gray-100 rounded-lg text-xs font-light flex-shrink-0",
               children: "\u8054\u7CFB\u5BA2\u670D"
             })]

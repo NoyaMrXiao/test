@@ -7,21 +7,6 @@ import { request } from "@/actions/api";
 import { routes } from "@/data/route";
 import { RequestMethod } from "@/types";
 
-// 订单信息接口
-interface OrderInfo {
-    recipeId: string
-    type: string
-    perfumeName: string
-    price: number
-    imageUrl: string
-    description: string
-    quantity: number
-    volume: string
-    sizeId: string
-    sizeType: string
-    blessing?: string
-}
-
 export default function PayFailedPage() {
     const router = useRouter()
     const orderNumber = router.params?.orderNumber;
@@ -210,22 +195,7 @@ export default function PayFailedPage() {
                             <Button
                                 variant="secondary"
                                 size="sm"
-                                onClick={() => {
-                                    Taro.openCustomerServiceChat({
-                                        extInfo: { url: 'https://work.weixin.qq.com/kfid/kfc1b12e7fb6ffd5ee8' },
-                                        corpId: 'ww2e4638e826d39495',
-                                        success: function (res) {
-                                            console.log('客服聊天打开成功:', res)
-                                        },
-                                        fail: function (err) {
-                                            console.error('客服聊天打开失败:', err)
-                                            Taro.showToast({
-                                                title: '客服暂时不可用',
-                                                icon: 'none'
-                                            })
-                                        }
-                                    })
-                                }}
+                                openType="contact"
                                 className="px-3 py-1.5 bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 rounded-lg text-xs font-light flex-shrink-0"
                             >
                                 联系客服

@@ -2,7 +2,7 @@ export const imgUrl = {
     sprayStart: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/spraystart.png',
     sprayEnd: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/sprayend.png',
     xiangXiaoShi: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/ip.png',
-    buy: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/141751854356_.pic.jpg',
+    buy: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%9B%BE%E7%89%87%20%281%29/M6.png',
     quizBg: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg.png',
 
 }

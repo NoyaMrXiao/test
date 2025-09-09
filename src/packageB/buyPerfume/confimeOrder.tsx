@@ -257,6 +257,7 @@ export default function ConfimeOrder() {
                 detailAddress: selectedAddress.detailAddress,
                 postalCode: selectedAddress.postalCode,
                 remark: remark,
+                blessing: orderInfo.blessing,
                 qrCodeId: qrCodeId // 添加qrCodeId参数
             }
 

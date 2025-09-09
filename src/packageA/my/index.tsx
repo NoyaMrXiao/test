@@ -1,5 +1,5 @@
 import { View, Text, Button, Image } from '@tarojs/components'
-import { navigateTo } from '@tarojs/taro'
+import { navigateTo, useLoad, useDidShow } from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
 import { UserProfileCard, OrderSummaryCard } from '../../components'
 import { checkRight } from '../../assets'
@@ -20,8 +20,13 @@ export default function My() {
   console.log('orderStats', orderStats)
 
   // 使用本地存储的用户数据
-  const { user } = useUserInfo()
+  const { user, refreshUser } = useUserInfo()
   
+  // 页面显示时刷新用户信息（从其他页面返回时）
+  useDidShow(() => {
+    refreshUser()
+    console.log('页面显示，刷新用户信息', user)
+  })
 
   // 跳转到订单页面
   const handleOrderNavigation = () => {

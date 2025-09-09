@@ -51,16 +51,20 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useDidShow(async (options) => {
 		console.log('首页展示的options', options)
-		// 检查是否真正是是扫码进入
+		
 		if (options) {
+			// 先检查是否是禁止的进入方式，如果是则直接重定向，不保存二维码ID
+			if (options.scene === 1012 || options.scene === 1013) {
+				console.log('🚫 检测到禁止的进入方式，直接重定向，不保存二维码ID')
+				await handleForbiddenEntry(options.scene)
+				return // 直接返回，不执行后续逻辑
+			}
+			
+			// 对于允许的进入方式，执行正常的扫码检测和二维码ID保存
 			const scanResult = checkIsScan(options as WechatLaunchOptions)
 			console.log('扫码检测结果:', scanResult)
-			
-			// 只对禁止的进入方式（scene=1012, 1013）进行重定向和弹窗
-			if (options.scene === 1012 || options.scene === 1013) {
-				await handleForbiddenEntry(options.scene)
-			}
 		}
+		
 		// 📱 每次从后台切回前台时追踪
 		try {
 			await trackEvent('应用显示')
@@ -157,8 +161,9 @@ function App({ children }: PropsWithChildren<any>) {
 		// 获取进入方式描述
 		const entryMethod = getSceneDescription(options.scene || 0)
 		
-		// 追踪用户进入方式事件
-		trackEvent('用户进入方式', {
+		// 追踪用户进入方式事件（事件名包含scene值）
+		const eventName = `用户进入方式_scene${options.scene || 0}`
+		trackEvent(eventName, {
 			eventProperties: {
 				scene: options.scene,
 				entryMethod: entryMethod,
@@ -197,6 +202,18 @@ function App({ children }: PropsWithChildren<any>) {
 		console.log('🚫 用户通过禁止的方式进入，准备重定向到首页', sceneDescription)
 		
 		try {
+			// 先追踪进入方式事件
+			await trackEvent(`用户进入方式_scene${scene}`, {
+				eventProperties: {
+					scene: scene,
+					entryMethod: sceneDescription,
+					isScanEntry: true, // 虽然是禁止的，但仍然是扫码进入
+					scanMethod: 'qrcode_scan',
+					isForbidden: true, // 标记为禁止的进入方式
+					timestamp: new Date().toISOString()
+				}
+			})
+			
 			// 显示弹窗告知用户
 			await Taro.showModal({
 				title: '提示',
@@ -211,8 +228,8 @@ function App({ children }: PropsWithChildren<any>) {
 				url: '/pages/index/index'
 			})
 			
-			// 追踪禁止进入方式重定向事件
-			await trackEvent('禁止进入方式重定向', {
+			// 追踪禁止进入方式重定向事件（事件名包含scene值）
+			await trackEvent(`禁止进入方式重定向_scene${scene}`, {
 				eventProperties: {
 					scene: scene,
 					sceneDescription: sceneDescription,
@@ -239,17 +256,6 @@ function App({ children }: PropsWithChildren<any>) {
 		return sceneMap[scene] || `未知方式(scene: ${scene})`
 	}
 
-	// 测试二维码ID存储（开发环境使用）
-	function testQrCodeIdStorage() {
-		console.log('🧪 测试二维码ID存储...')
-		const testId = 'test_qr_123'
-		saveQrCodeId(testId)
-		
-		// 验证存储
-		const storedId = Taro.getStorageSync('qrCodeId')
-		console.log('📊 存储的二维码ID:', storedId)
-		console.log('✅ 存储测试结果:', storedId === testId ? '成功' : '失败')
-	}
 	
 	
 

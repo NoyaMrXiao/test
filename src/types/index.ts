@@ -44,6 +44,29 @@ export interface QueryRecord {
   updated_at: string;
 }
 
+// 扫码检测相关类型
+export interface ScanDetectionResult {
+  isScanEntry: boolean;
+  scanMethod: 'qrcode_scan' | 'qrcode_url' | 'referrer_scan' | 'path_scan' | '';
+  qrCodeId?: string;
+  decodedUrl?: string;
+  options: any;
+}
+
+export interface WechatLaunchOptions {
+  scene?: number;
+  query?: {
+    q?: string;
+    [key: string]: any;
+  };
+  referrerInfo?: {
+    appId?: string;
+    extraData?: any;
+  };
+  path?: string;
+  [key: string]: any;
+}
+
 // 扩展Express Request接口
 export interface ExtendedRequest extends Request {
   validatedInput?: {

@@ -1,24 +1,62 @@
 import { useLoad } from "@tarojs/taro"
 import { setCache } from '@/actions/qrcode'
 import { useState } from "react"
-import { bindMachine, request } from "@/actions/api"
+import { bindMachine } from "@/actions/api"
+import { detectScanEntry } from '@/utils/scanDetection'
+import { WechatLaunchOptions } from '@/types'
 
 export const useScan = () => {
 	const [isScan, setIsScan] = useState(false)
 
 	useLoad((options) => {
-		console.log('current', options)
-		if (options.q) {
-			const decodedUrl = decodeURIComponent(options.q)
-			console.log('二维码链接：', decodedUrl)
-			// 进一步解析 decodedUrl 获取所需的参数
-			// 参数存在?id=6,那就获取6
-			const id = decodedUrl.split('?id=')[1]
-			bindMachine(id)
-			console.log('id', id)
-			// 追踪日志，从二维码进入
-			setCache('qrCodeId', id)
-			setIsScan(true)
+		console.log('🔍 useScan - 检测扫码进入...', options)
+		
+		// 首先检测是否真正通过扫码进入（严格模式：只允许 scene=1011）
+		const scanResult = detectScanEntry(options as WechatLaunchOptions)
+		
+		if (scanResult.isScanEntry) {
+			console.log('✅ 确认通过扫码进入，开始处理二维码数据')
+			
+			// 只有在确认扫码进入的情况下才处理二维码数据
+			if (options.query && options.query.q) {
+				const decodedUrl = decodeURIComponent(options.query.q)
+				console.log('二维码链接：', decodedUrl)
+				
+				// 进一步解析 decodedUrl 获取所需的参数
+				// 参数存在?id=6,那就获取6
+				const id = decodedUrl.split('?id=')[1]
+				
+				if (id) {
+					console.log('🆔 提取到二维码ID:', id)
+					
+					// 绑定机器
+					bindMachine(id)
+					
+					// 缓存二维码ID
+					setCache('qrCodeId', id)
+					
+					// 设置扫码状态
+					setIsScan(true)
+					
+					console.log('✅ 二维码ID已缓存，扫码状态已设置')
+				} else {
+					console.log('⚠️ 未找到有效的二维码ID')
+				}
+			} else if (scanResult.qrCodeId) {
+				// 如果从其他方式获取到二维码ID，也进行缓存
+				console.log('🆔 从扫码检测结果获取二维码ID:', scanResult.qrCodeId)
+				
+				bindMachine(scanResult.qrCodeId)
+				setCache('qrCodeId', scanResult.qrCodeId)
+				setIsScan(true)
+			}
+		} else {
+			console.log('❌ 非扫码进入，不缓存二维码数据')
+			console.log('📊 进入方式:', scanResult.scanMethod || '未知')
+			console.log('📱 scene 参数:', options.scene)
+			
+			// 非扫码进入，确保不设置扫码状态
+			setIsScan(false)
 		}
 	})
 

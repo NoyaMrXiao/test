@@ -26,12 +26,14 @@ require("./runtime");
   \******************************************************************************************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./actions/api */ "./src/actions/api.ts");
 /* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./data/route */ "./src/data/route.ts");
+/* harmony import */ var _utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/scanDetection */ "./src/utils/scanDetection.ts");
+
 
 
 
@@ -45,9 +47,9 @@ require("./runtime");
 
 function App(_ref) {
   var children = _ref.children;
-  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLaunch)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee() {
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLaunch)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee() {
     var localUserInfo;
-    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context) {
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context) {
       while (1) switch (_context.n) {
         case 0:
           // 加载字体
@@ -87,29 +89,51 @@ function App(_ref) {
       }
     }, _callee);
   })));
-  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2() {
-    var _t;
-    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
-      while (1) switch (_context2.n) {
-        case 0:
-          _context2.p = 0;
-          _context2.n = 1;
-          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
-        case 1:
-          _context2.n = 3;
-          break;
-        case 2:
-          _context2.p = 2;
-          _t = _context2.v;
-          console.error('应用显示追踪失败:', _t);
-        case 3:
-          return _context2.a(2);
-      }
-    }, _callee2, null, [[0, 2]]);
-  })));
-  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3() {
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/function () {
+    var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee2(options) {
+      var scanResult, _t;
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context2) {
+        while (1) switch (_context2.n) {
+          case 0:
+            console.log('首页展示的options', options);
+            // 检查是否真正是是扫码进入
+            if (!options) {
+              _context2.n = 1;
+              break;
+            }
+            scanResult = checkIsScan(options);
+            console.log('扫码检测结果:', scanResult);
+
+            // 只对禁止的进入方式（scene=1012, 1013）进行重定向和弹窗
+            if (!(options.scene === 1012 || options.scene === 1013)) {
+              _context2.n = 1;
+              break;
+            }
+            _context2.n = 1;
+            return handleForbiddenEntry(options.scene);
+          case 1:
+            _context2.p = 1;
+            _context2.n = 2;
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
+          case 2:
+            _context2.n = 4;
+            break;
+          case 3:
+            _context2.p = 3;
+            _t = _context2.v;
+            console.error('应用显示追踪失败:', _t);
+          case 4:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[1, 3]]);
+    }));
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }());
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee3() {
     var _t2;
-    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context3) {
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context3) {
       while (1) switch (_context3.n) {
         case 0:
           _context3.p = 0;
@@ -131,11 +155,11 @@ function App(_ref) {
   // 执行登录流程
   function performLogin() {
     return _performLogin.apply(this, arguments);
-  } // children 是将要会渲染的页面
+  } // 检查是否真正是是扫码进入
   function _performLogin() {
-    _performLogin = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4() {
+    _performLogin = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee4() {
       var loginRes, response, user, accessToken, refreshToken, expiresIn, expiryTime, _t3;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context4) {
         while (1) switch (_context4.n) {
           case 0:
             _context4.p = 0;
@@ -210,6 +234,122 @@ function App(_ref) {
     }));
     return _performLogin.apply(this, arguments);
   }
+  function checkIsScan(options) {
+    console.log('🔍 开始检查扫码进入...', options);
+
+    // 使用工具函数检测扫码进入
+    var scanResult = (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.detectScanEntry)(options);
+
+    // 获取进入方式描述
+    var entryMethod = getSceneDescription(options.scene || 0);
+
+    // 追踪用户进入方式事件
+    (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('用户进入方式', {
+      eventProperties: {
+        scene: options.scene,
+        entryMethod: entryMethod,
+        isScanEntry: scanResult.isScanEntry,
+        scanMethod: scanResult.scanMethod,
+        qrCodeId: scanResult.qrCodeId,
+        decodedUrl: scanResult.decodedUrl,
+        query: options.query,
+        referrerInfo: options.referrerInfo,
+        timestamp: new Date().toISOString()
+      }
+    });
+
+    // 如果是扫码进入，保存二维码ID
+    if (scanResult.isScanEntry) {
+      console.log('🔍 扫码进入检测成功，检查二维码ID...');
+      console.log('📊 scanResult.qrCodeId:', scanResult.qrCodeId);
+      console.log('📊 options.query:', options.query);
+      if (scanResult.qrCodeId) {
+        console.log('💾 保存二维码ID到缓存:', scanResult.qrCodeId);
+        (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.saveQrCodeId)(scanResult.qrCodeId);
+      } else {
+        console.log('⚠️ 扫码进入但未获取到二维码ID');
+      }
+    } else {
+      console.log('❌ 非扫码进入，不保存二维码ID');
+    }
+    return scanResult;
+  }
+
+  // 处理禁止的进入方式（scene=1012, 1013）
+  function handleForbiddenEntry(_x2) {
+    return _handleForbiddenEntry.apply(this, arguments);
+  } // 获取scene描述
+  function _handleForbiddenEntry() {
+    _handleForbiddenEntry = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee5(scene) {
+      var sceneDescription, _t4;
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context5) {
+        while (1) switch (_context5.n) {
+          case 0:
+            sceneDescription = getSceneDescription(scene);
+            console.log('🚫 用户通过禁止的方式进入，准备重定向到首页', sceneDescription);
+            _context5.p = 1;
+            _context5.n = 2;
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showModal({
+              title: '提示',
+              content: "\u68C0\u6D4B\u5230\u60A8\u901A\u8FC7".concat(sceneDescription, "\u8FDB\u5165\uFF0C\u8BF7\u901A\u8FC7\u626B\u63CF\u673A\u5668\u4E0A\u7684\u4E8C\u7EF4\u7801\u8FDB\u5165\u5C0F\u7A0B\u5E8F\uFF0C\u5F00\u59CB\u60A8\u7684\u9999\u6C1B\u4F53\u9A8C\uFF01"),
+              showCancel: false,
+              confirmText: '我知道了',
+              confirmColor: '#007AFF'
+            });
+          case 2:
+            _context5.n = 3;
+            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().reLaunch({
+              url: '/pages/index/index'
+            });
+          case 3:
+            _context5.n = 4;
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('禁止进入方式重定向', {
+              eventProperties: {
+                scene: scene,
+                sceneDescription: sceneDescription,
+                redirectTo: '/pages/index/index',
+                timestamp: new Date().toISOString()
+              }
+            });
+          case 4:
+            _context5.n = 6;
+            break;
+          case 5:
+            _context5.p = 5;
+            _t4 = _context5.v;
+            console.error('处理禁止进入方式失败:', _t4);
+          case 6:
+            return _context5.a(2);
+        }
+      }, _callee5, null, [[1, 5]]);
+    }));
+    return _handleForbiddenEntry.apply(this, arguments);
+  }
+  function getSceneDescription(scene) {
+    var sceneMap = {
+      1011: '扫描二维码',
+      1012: '长按图片识别二维码',
+      1013: '扫描手机相册中选取的二维码',
+      1047: '扫描二维码',
+      1048: '长按图片识别二维码',
+      1049: '手机相册选取二维码'
+    };
+    return sceneMap[scene] || "\u672A\u77E5\u65B9\u5F0F(scene: ".concat(scene, ")");
+  }
+
+  // 测试二维码ID存储（开发环境使用）
+  function testQrCodeIdStorage() {
+    console.log('🧪 测试二维码ID存储...');
+    var testId = 'test_qr_123';
+    (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.saveQrCodeId)(testId);
+
+    // 验证存储
+    var storedId = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('qrCodeId');
+    console.log('📊 存储的二维码ID:', storedId);
+    console.log('✅ 存储测试结果:', storedId === testId ? '成功' : '失败');
+  }
+
+  // children 是将要会渲染的页面
   return children;
 }
 /* harmony default export */ __webpack_exports__["default"] = (App);
@@ -258,6 +398,275 @@ var inst = App((0,_tarojs_plugin_framework_react_dist_runtime__WEBPACK_IMPORTED_
   targetUnit: undefined
 })
 
+
+/***/ }),
+
+/***/ "./src/utils/scanDetection.ts":
+/*!************************************!*\
+  !*** ./src/utils/scanDetection.ts ***!
+  \************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "detectScanEntry": function() { return /* binding */ detectScanEntry; },
+/* harmony export */   "saveQrCodeId": function() { return /* binding */ saveQrCodeId; }
+/* harmony export */ });
+/* unused harmony exports getQrCodeId, clearQrCodeId, hasQrCodeId, detectScanEntryLoose */
+/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__);
+/**
+ * 微信小程序扫码检测工具
+ * 用于检测用户是否通过扫码进入小程序
+ */
+
+
+/**
+ * 检测用户是否通过扫码进入小程序（禁止长按识别和相册选取）
+ * @param options 微信小程序启动参数
+ * @returns 扫码检测结果
+ */
+function detectScanEntry(options) {
+  console.log('🔍 开始检测扫码进入...', options);
+
+  // 检测扫码进入的几种方式
+  var isScanEntry = false;
+  var scanMethod = '';
+  var qrCodeId;
+  var decodedUrl;
+
+  // 1. 检查 scene 参数 - 微信小程序扫码进入的标识
+  if (options.scene) {
+    console.log('📱 scene 参数:', options.scene);
+
+    // 扫码方式检测：
+    // 1011: 扫描二维码
+    // 1012: 长按图片识别二维码（禁止，在app.ts中处理）
+    // 1013: 扫描手机相册中选取的二维码（禁止，在app.ts中处理）
+    // 1047: 扫描二维码
+    // 1048: 长按图片识别二维码
+    // 1049: 手机相册选取二维码
+    var scanScenes = [1011, 1012, 1013, 1047, 1048, 1049];
+    if (scanScenes.includes(options.scene)) {
+      isScanEntry = true;
+      scanMethod = 'qrcode_scan';
+      console.log('✅ 通过 scene 参数检测到扫码进入，scene:', options.scene);
+    }
+  }
+
+  // 2. 如果检测到扫码进入，检查是否有二维码链接参数
+  if (isScanEntry) {
+    console.log('🔍 扫码进入检测成功，开始提取二维码ID...');
+    console.log('📊 options.query:', options.query);
+    if (options.query && options.query.q) {
+      console.log('🔗 query.q 参数:', options.query.q);
+      decodedUrl = decodeURIComponent(options.query.q);
+      console.log('🔓 解码后的二维码链接:', decodedUrl);
+
+      // 提取二维码ID
+      var idMatch = decodedUrl.match(/\?id=([^&]+)/);
+      if (idMatch) {
+        qrCodeId = idMatch[1];
+        console.log('🆔 提取到二维码ID:', qrCodeId);
+      } else {
+        console.log('⚠️ 未在二维码链接中找到ID参数');
+        console.log('🔍 尝试其他ID提取方式...');
+
+        // 尝试其他可能的ID提取方式
+        var alternativePatterns = [/[?&]id=([^&]+)/i, /[?&]qr[=:]([^&]+)/i, /[?&]qrcode[=:]([^&]+)/i, /[?&]code[=:]([^&]+)/i];
+        for (var _i = 0, _alternativePatterns = alternativePatterns; _i < _alternativePatterns.length; _i++) {
+          var pattern = _alternativePatterns[_i];
+          var match = decodedUrl.match(pattern);
+          if (match) {
+            qrCodeId = match[1];
+            console.log('🆔 通过备用方式提取到二维码ID:', qrCodeId);
+            break;
+          }
+        }
+      }
+    } else {
+      console.log('⚠️ 未找到 query.q 参数');
+    }
+  }
+
+  // 输出检测结果
+  if (isScanEntry) {
+    console.log('🎉 用户通过扫码进入小程序');
+    console.log('📊 扫码方式:', scanMethod);
+    if (qrCodeId) {
+      console.log('🆔 二维码ID:', qrCodeId);
+    }
+    if (decodedUrl) {
+      console.log('🔗 解码链接:', decodedUrl);
+    }
+  } else {
+    console.log('❌ 用户非扫码进入小程序');
+    console.log('📱 进入方式: 直接启动或其他方式');
+  }
+  return {
+    isScanEntry: isScanEntry,
+    scanMethod: scanMethod,
+    qrCodeId: qrCodeId,
+    decodedUrl: decodedUrl,
+    options: options
+  };
+}
+
+/**
+ * 保存二维码ID到缓存
+ * @param qrCodeId 二维码ID
+ */
+function saveQrCodeId(qrCodeId) {
+  try {
+    (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_0__.setCache)('qrCodeId', qrCodeId);
+    console.log('💾 二维码ID已保存到缓存:', qrCodeId);
+  } catch (error) {
+    console.error('❌ 保存二维码ID失败:', error);
+  }
+}
+
+/**
+ * 从缓存获取二维码ID
+ * @returns 二维码ID或null
+ */
+function getQrCodeId() {
+  try {
+    return (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_0__.getCache)('qrCodeId') || null;
+  } catch (error) {
+    console.error('❌ 获取二维码ID失败:', error);
+    return null;
+  }
+}
+
+/**
+ * 清除二维码ID缓存
+ */
+function clearQrCodeId() {
+  try {
+    _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().removeStorageSync('qrCodeId');
+    console.log('🗑️ 二维码ID缓存已清除');
+  } catch (error) {
+    console.error('❌ 清除二维码ID缓存失败:', error);
+  }
+}
+
+/**
+ * 检查是否已保存二维码ID
+ * @returns 是否已保存二维码ID
+ */
+function hasQrCodeId() {
+  return getQrCodeId() !== null;
+}
+
+/**
+ * 检测用户是否通过扫码进入小程序（宽松模式，支持多种扫码方式）
+ * @param options 微信小程序启动参数
+ * @returns 扫码检测结果
+ */
+function detectScanEntryLoose(options) {
+  console.log('🔍 开始检测扫码进入（宽松模式）...', options);
+
+  // 检测扫码进入的几种方式
+  var isScanEntry = false;
+  var scanMethod = '';
+  var qrCodeId;
+  var decodedUrl;
+
+  // 1. 检查 scene 参数 - 微信小程序扫码进入的标识
+  if (options.scene) {
+    console.log('📱 scene 参数:', options.scene);
+
+    // 微信小程序 scene 值说明：
+    // 1011: 扫描二维码（主要扫码方式）
+    // 1047: 扫描二维码
+    // 1048: 长按图片识别二维码
+    // 1049: 手机相册选取二维码
+    // 1012: 长按图片识别二维码
+    // 1013: 手机相册选取二维码
+    var scanScenes = [1011, 1047, 1048, 1049, 1012, 1013];
+    if (scanScenes.includes(options.scene)) {
+      isScanEntry = true;
+      scanMethod = 'qrcode_scan';
+      console.log('✅ 通过 scene 参数检测到扫码进入');
+    }
+  }
+
+  // 2. 检查 query 参数中的 q 参数 - 包含二维码链接
+  if (options.query && options.query.q) {
+    console.log('🔗 query.q 参数:', options.query.q);
+    decodedUrl = decodeURIComponent(options.query.q);
+    console.log('🔓 解码后的二维码链接:', decodedUrl);
+
+    // 检查是否包含二维码相关参数
+    var qrPatterns = [/\?id=([^&]+)/,
+    // ?id=xxx
+    /[?&]qr[=:]([^&]+)/i,
+    // ?qr=xxx 或 ?qr:xxx
+    /[?&]qrcode[=:]([^&]+)/i,
+    // ?qrcode=xxx 或 ?qrcode:xxx
+    /[?&]code[=:]([^&]+)/i // ?code=xxx 或 ?code:xxx
+    ];
+    for (var _i2 = 0, _qrPatterns = qrPatterns; _i2 < _qrPatterns.length; _i2++) {
+      var pattern = _qrPatterns[_i2];
+      var match = decodedUrl.match(pattern);
+      if (match) {
+        isScanEntry = true;
+        scanMethod = 'qrcode_url';
+        qrCodeId = match[1];
+        console.log('✅ 通过 query.q 参数检测到扫码进入，二维码ID:', qrCodeId);
+        break;
+      }
+    }
+
+    // 如果没有匹配到具体模式，但包含二维码相关关键词，也认为是扫码
+    if (!isScanEntry && (decodedUrl.includes('qr') || decodedUrl.includes('qrcode') || decodedUrl.includes('scan') || decodedUrl.includes('code'))) {
+      isScanEntry = true;
+      scanMethod = 'qrcode_url';
+      console.log('✅ 通过关键词检测到扫码进入');
+    }
+  }
+
+  // 3. 检查 referrerInfo - 从其他小程序或H5页面跳转
+  if (options.referrerInfo && options.referrerInfo.appId) {
+    console.log('🔗 referrerInfo:', options.referrerInfo);
+
+    // 如果是从其他小程序跳转过来，可能也是扫码
+    if (options.referrerInfo.appId !== 'wx' || options.referrerInfo.extraData) {
+      isScanEntry = true;
+      scanMethod = 'referrer_scan';
+      console.log('✅ 通过 referrerInfo 检测到扫码进入');
+    }
+  }
+
+  // 4. 检查启动参数中的其他扫码标识
+  if (options.path && (options.path.includes('scan') || options.path.includes('qr') || options.path.includes('code'))) {
+    isScanEntry = true;
+    scanMethod = 'path_scan';
+    console.log('✅ 通过 path 参数检测到扫码进入');
+  }
+
+  // 输出检测结果
+  if (isScanEntry) {
+    console.log('🎉 用户通过扫码进入小程序');
+    console.log('📊 扫码方式:', scanMethod);
+    if (qrCodeId) {
+      console.log('🆔 二维码ID:', qrCodeId);
+    }
+    if (decodedUrl) {
+      console.log('🔗 解码链接:', decodedUrl);
+    }
+  } else {
+    console.log('❌ 用户非扫码进入小程序');
+    console.log('📱 进入方式: 直接启动或其他方式');
+  }
+  return {
+    isScanEntry: isScanEntry,
+    scanMethod: scanMethod,
+    qrCodeId: qrCodeId,
+    decodedUrl: decodedUrl,
+    options: options
+  };
+}
 
 /***/ })
 

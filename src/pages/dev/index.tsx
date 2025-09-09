@@ -2,7 +2,7 @@ import { View } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
-import { useScan } from '@/usehooks/useScan'
+// import { useScan } from '@/usehooks/useScan'
 import { trackEvent } from '@/actions/api'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
@@ -55,7 +55,7 @@ export interface IResultData {
 }
 
 export default function Dev() {
-	const { isScan } = useScan()
+	// const { isScan } = useScan()
 
 	// 状态管理
 	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
@@ -72,20 +72,20 @@ export default function Dev() {
 	})
 
 	// 记录扫码进入事件
-	useEffect(() => {
-		if (isScan) {
-			trackEvent('扫码进入定制页', {
-				pagePath: '/pages/dev/index',
-				eventProperties: {
-					entry_method: 'scan',
-					scan_time: new Date().toISOString()
-				}
-			})
+	// useEffect(() => {
+	// 	if (isScan) {
+	// 		trackEvent('扫码进入定制页', {
+	// 			pagePath: '/pages/dev/index',
+	// 			eventProperties: {
+	// 				entry_method: 'scan',
+	// 				scan_time: new Date().toISOString()
+	// 			}
+	// 		})
 			
-		} else {
-			trackEvent('进入到定制页')
-		} 
-	}, [isScan])
+	// 	} else {
+	// 		trackEvent('进入到定制页')
+	// 	} 
+	// }, [isScan])
 
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
@@ -123,7 +123,7 @@ export default function Dev() {
 			eventProperties: {
 				total_questions: totalQuestions,
 				test_start_time: new Date(startTime).toISOString(),
-				entry_method: isScan ? 'scan' : 'direct'
+				entry_method: 'direct'
 			}
 		})
 
@@ -232,7 +232,7 @@ export default function Dev() {
 
 					// 用户信息
 					user_name: testResult.userName || 'anonymous',
-					entry_method: isScan ? 'scan' : 'direct'
+					entry_method: 'direct'
 				}
 			})
 		}

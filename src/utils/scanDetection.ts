@@ -5,7 +5,9 @@
 import { getCache, setCache } from '@/actions/qrcode'
 
 import Taro from '@tarojs/taro'
-import { ScanDetectionResult, WechatLaunchOptions } from '@/types'
+import { RequestMethod, ScanDetectionResult, WechatLaunchOptions } from '@/types'
+import { routes } from '@/data/route'
+import { request } from '@/actions/api'
 
 /**
  * 检测用户是否通过扫码进入小程序
@@ -14,31 +16,31 @@ import { ScanDetectionResult, WechatLaunchOptions } from '@/types'
  */
 export function detectScanEntry(options: WechatLaunchOptions): ScanDetectionResult {
   console.log('🔍 检测扫码进入...', options)
-  
+
   let isScanEntry = false
   let scanMethod: 'qrcode_scan' | 'qrcode_url' | 'referrer_scan' | 'path_scan' | '' = ''
   let qrCodeId: string | undefined
   let decodedUrl: string | undefined
-  
+
   // 检查 scene 参数
   if (options.scene) {
     console.log('📱 scene 参数:', options.scene)
-    
+
     // 所有扫码方式都认为是扫码进入
     const scanScenes = [1011, 1012, 1013, 1047, 1048, 1049]
-    
+
     if (scanScenes.includes(options.scene)) {
       isScanEntry = true
       scanMethod = 'qrcode_scan'
       console.log('✅ 扫码进入，scene:', options.scene)
     }
   }
-  
+
   // 提取二维码ID
   if (isScanEntry && options.query && options.query.q) {
     decodedUrl = decodeURIComponent(options.query.q)
     console.log('🔓 二维码链接:', decodedUrl)
-    
+
     // 提取ID
     const idMatch = decodedUrl.match(/\?id=([^&]+)/)
     if (idMatch) {
@@ -46,7 +48,7 @@ export function detectScanEntry(options: WechatLaunchOptions): ScanDetectionResu
       console.log('🆔 二维码ID:', qrCodeId)
     }
   }
-  
+
   return {
     isScanEntry,
     scanMethod,
@@ -100,5 +102,59 @@ export function clearQrCodeId(): void {
  */
 export function hasQrCodeId(): boolean {
   return getQrCodeId() !== null
+}
+
+export async function getQrcodeJumppage(qrCodeId: string) {
+
+  /**
+   * 根据二维码ID获取设备jumpPage信息
+   * GET /qrcode/:qrCodeId/jumppage
+   * 
+   * 路径参数:
+   * - qrCodeId: 二维码ID (必需)
+   * 
+   * 响应:
+   * {
+   *   "success": true,
+   *   "data": {
+   *     "qrCode": "QR_1",
+   *     "machineId": 1,
+   *     "jumpPage": "pages/index/index",
+   *     "deviceName": "香水定制机001",
+   *     "location": "上海陆家嘴",
+   *     "isActive": true
+   *   },
+   *   "message": "获取设备jumpPage信息成功",
+   *   "timestamp": "2024-01-15T14:30:00.000Z"
+   * }
+   * 
+   * 错误响应:
+   * {
+   *   "success": false,
+   *   "error": {
+   *     "code": "QR_CODE_NOT_FOUND",
+   *     "message": "未找到对应的二维码映射"
+   *   },
+   *   "timestamp": "2024-01-15T14:30:00.000Z"
+   * }
+   */
+
+  try {
+    const res = await request<{ jumpPage: string }>({
+      url: routes.launched.getQrcodeJumppage.path.replace(':id', qrCodeId),
+      options: {
+        method: routes.launched.getQrcodeJumppage.method as RequestMethod,
+      },
+    })
+
+    console.log('res', res)
+    return res
+
+  } catch (error) {
+
+    console.error('error', error)
+    return null
+
+  }
 }
 

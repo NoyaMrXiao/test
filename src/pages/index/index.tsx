@@ -52,6 +52,51 @@ const MyPageButton = memo(() => {
   )
 })
 
+// 推荐商品入口按钮
+const ProductsButton = memo(() => {
+  const [isVisible, setIsVisible] = useState(false)
+  const { navBarHeight } = useNavBarInfo()
+  const safeTopDistance = navBarHeight + 10 // 导航栏 + 额外间距
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(true)
+    }, 400) // 延迟400ms开始动画，比我的页面按钮稍晚
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <View
+      className={`absolute right-6 z-30 transition-all duration-1000 ${isVisible
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 -translate-y-4'
+        }`}
+      style={{
+        top: `${safeTopDistance}px`
+      }}
+    >
+      <View
+        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-300"
+        onClick={() => {
+          Taro.vibrateShort()
+          trackEvent('点击推荐商品入口', {
+            pagePath: '/pages/index/index',
+            eventProperties: {
+              entry_method: 'top_button'
+            }
+          })
+          Taro.navigateTo({
+            url: '/pages/products/index'
+          })
+        }}
+      >
+        <Text className="text-white text-sm font-bold">香</Text>
+      </View>
+    </View>
+  )
+})
+
 // 使用memo优化组件渲染
 const BrandLogo = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
@@ -116,6 +161,7 @@ const CoreValue = memo(() => {
 
 const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   const [isPressed, setIsPressed] = useState(false)
+  const [isProductsPressed, setIsProductsPressed] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
 
   // 页面载入时触发动画
@@ -135,6 +181,14 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
     setIsPressed(false)
   }
 
+  const handleProductsPressIn = () => {
+    setIsProductsPressed(true)
+  }
+
+  const handleProductsPressOut = () => {
+    setIsProductsPressed(false)
+  }
+
   const handleClick = () => {
     // 添加点击反馈
     setIsPressed(true)
@@ -144,12 +198,47 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
     }, 150)
   }
 
+  const handleProductsClick = () => {
+    // 添加点击反馈
+    setIsProductsPressed(true)
+    setTimeout(() => {
+      setIsProductsPressed(false)
+      Taro.vibrateShort()
+      trackEvent('点击推荐商品入口', {
+        pagePath: '/pages/index/index',
+        eventProperties: {
+          entry_method: 'bottom_button'
+        }
+      })
+      Taro.navigateTo({
+        url: '/pages/products/index'
+      })
+    }, 150)
+  }
+
   return (
     <View className='flex mt-10 flex-col items-center'>
-      <View className={`pb-12 w-full flex justify-center relative transition-all duration-1000 ${isVisible
+      <View className={`pb-12 w-full flex justify-center gap-4 relative transition-all duration-1000 ${isVisible
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-8'
         }`}>
+
+        {/* 推荐商品按钮 */}
+        <Button
+          variant='secondary'
+          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isProductsPressed
+              ? 'scale-95 shadow-xl'
+              : 'scale-100 hover:scale-105'
+            }`} 
+          onClick={handleProductsClick}
+          onTouchStart={handleProductsPressIn}
+          onTouchEnd={handleProductsPressOut}
+        >
+          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isProductsPressed ? 'scale-95' : 'scale-100'
+            }`}>
+            推荐商品
+          </Text>
+        </Button>
 
         {/* 主按钮 */}
         <Button
@@ -169,8 +258,15 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
         </Button>
 
         {/* 点击波纹效果 */}
+        {isProductsPressed && (
+          <View className='absolute left-0 top-0 w-32 h-12 flex items-center justify-center pointer-events-none'>
+            <View className='w-32 h-12 bg-white/20 animate-ping' />
+            <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
+          </View>
+        )}
+
         {isPressed && (
-          <View className='absolute inset-0 flex items-center justify-center pointer-events-none'>
+          <View className='absolute right-0 top-0 w-32 h-12 flex items-center justify-center pointer-events-none'>
             <View className='w-32 h-12 bg-white/20 animate-ping' />
             <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
           </View>
@@ -240,6 +336,9 @@ const Index = () => {
 
       {/* 我的页面入口按钮 */}
       <MyPageButton />
+      
+      {/* 推荐商品入口按钮 */}
+      <ProductsButton />
 
       {/* 主要内容区域 */}
       <View

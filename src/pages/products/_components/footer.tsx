@@ -6,9 +6,10 @@ interface FooterProps {
     description: string
     price: number
     originalPrice: number
+    onPurchase: () => void
 }
 
-const Footer = ({ currentProductIndex = 0, description, price, originalPrice }: FooterProps) => {
+const Footer = ({ currentProductIndex = 0, description, price, originalPrice, onPurchase }: FooterProps) => {
     const { getIndicatorLeft } = useProductIndicator(currentProductIndex)
     return (
         <View
@@ -44,7 +45,9 @@ const Footer = ({ currentProductIndex = 0, description, price, originalPrice }: 
                     </Text>
                 </View>
 
-                <Button className="px-12 text-base font-bold py-3 rounded-sm bg-white">
+                <Button 
+                onClick={onPurchase}
+                className="px-12 text-base font-bold py-3 rounded-sm bg-white">
                     立即体验
                 </Button>
             </View>

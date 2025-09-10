@@ -93,13 +93,13 @@ function App(_ref) {
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/function () {
     var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee2(options) {
-      var scanResult, _t;
+      var scanResult, jumpPage, _t;
       return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
             console.log('首页展示的options', options);
             if (!options) {
-              _context2.n = 3;
+              _context2.n = 4;
               break;
             }
             if (!(options.scene === 1012 || options.scene === 1013)) {
@@ -114,22 +114,69 @@ function App(_ref) {
           case 2:
             // 对于允许的进入方式，执行正常的扫码检测和二维码ID保存
             scanResult = checkIsScan(options);
+            /**
+             * 根据二维码ID获取设备jumpPage信息
+             * GET /qrcode/:qrCodeId/jumppage
+             * 
+             * 路径参数:
+             * - qrCodeId: 二维码ID (必需)
+             * 
+             * 响应:
+             * {
+             *   "success": true,
+             *   "data": {
+             *     "qrCode": "QR_1",
+             *     "machineId": 1,
+             *     "jumpPage": "pages/index/index",
+             *     "deviceName": "香水定制机001",
+             *     "location": "上海陆家嘴",
+             *     "isActive": true
+             *   },
+             *   "message": "获取设备jumpPage信息成功",
+             *   "timestamp": "2024-01-15T14:30:00.000Z"
+             * }
+             * 
+             * 错误响应:
+             * {
+             *   "success": false,
+             *   "error": {
+             *     "code": "QR_CODE_NOT_FOUND",
+             *     "message": "未找到对应的二维码映射"
+             *   },
+             *   "timestamp": "2024-01-15T14:30:00.000Z"
+             * }
+             */
             console.log('扫码检测结果:', scanResult);
+            if (!scanResult.qrCodeId) {
+              _context2.n = 4;
+              break;
+            }
+            _context2.n = 3;
+            return (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.getQrcodeJumppage)(scanResult.qrCodeId || '');
           case 3:
-            _context2.p = 3;
-            _context2.n = 4;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
+            jumpPage = _context2.v;
+            console.log('jumpPage', jumpPage);
+            if (jumpPage !== null && jumpPage !== void 0 && jumpPage.jumpPage) {
+              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().reLaunch({
+                url: jumpPage.jumpPage
+              });
+              console.log('jumpPage', jumpPage);
+            }
           case 4:
-            _context2.n = 6;
-            break;
+            _context2.p = 4;
+            _context2.n = 5;
+            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('应用显示');
           case 5:
-            _context2.p = 5;
+            _context2.n = 7;
+            break;
+          case 6:
+            _context2.p = 6;
             _t = _context2.v;
             console.error('应用显示追踪失败:', _t);
-          case 6:
+          case 7:
             return _context2.a(2);
         }
-      }, _callee2, null, [[3, 5]]);
+      }, _callee2, null, [[4, 6]]);
     }));
     return function (_x) {
       return _ref3.apply(this, arguments);
@@ -417,16 +464,26 @@ var inst = App((0,_tarojs_plugin_framework_react_dist_runtime__WEBPACK_IMPORTED_
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "detectScanEntry": function() { return /* binding */ detectScanEntry; },
+/* harmony export */   "getQrcodeJumppage": function() { return /* binding */ getQrcodeJumppage; },
 /* harmony export */   "saveQrCodeId": function() { return /* binding */ saveQrCodeId; }
 /* harmony export */ });
 /* unused harmony exports getQrCodeId, clearQrCodeId, hasQrCodeId */
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
 /* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/actions/qrcode */ "./src/actions/qrcode.ts");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/data/route */ "./src/data/route.ts");
+/* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/actions/api */ "./src/actions/api.ts");
+
+
 /**
  * 微信小程序扫码检测工具
  * 用于检测用户是否通过扫码进入小程序
  */
+
+
+
 
 
 /**
@@ -519,6 +576,37 @@ function clearQrCodeId() {
  */
 function hasQrCodeId() {
   return getQrCodeId() !== null;
+}
+function getQrcodeJumppage(_x) {
+  return _getQrcodeJumppage.apply(this, arguments);
+}
+function _getQrcodeJumppage() {
+  _getQrcodeJumppage = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().m(function _callee(qrCodeId) {
+    var res, _t;
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          _context.p = 0;
+          _context.n = 1;
+          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.request)({
+            url: _data_route__WEBPACK_IMPORTED_MODULE_2__.routes.launched.getQrcodeJumppage.path.replace(':id', qrCodeId),
+            options: {
+              method: _data_route__WEBPACK_IMPORTED_MODULE_2__.routes.launched.getQrcodeJumppage.method
+            }
+          });
+        case 1:
+          res = _context.v;
+          console.log('res', res);
+          return _context.a(2, res);
+        case 2:
+          _context.p = 2;
+          _t = _context.v;
+          console.error('error', _t);
+          return _context.a(2, null);
+      }
+    }, _callee, null, [[0, 2]]);
+  }));
+  return _getQrcodeJumppage.apply(this, arguments);
 }
 
 /***/ })

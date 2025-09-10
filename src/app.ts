@@ -6,7 +6,7 @@ import Taro from '@tarojs/taro'
 import { routes } from './data/route'
 import { request } from './actions/api'
 import { UserInfo, RequestMethod, WechatLaunchOptions } from './types'
-import { detectScanEntry, saveQrCodeId } from './utils/scanDetection'
+import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
 import { getCache } from './actions/qrcode'
 
 // 微信登录响应接口
@@ -18,7 +18,7 @@ interface WechatLoginResponse {
 }
 
 function App({ children }: PropsWithChildren<any>) {
-	
+
 
 	useLaunch(async () => {
 
@@ -52,7 +52,7 @@ function App({ children }: PropsWithChildren<any>) {
 
 	useDidShow(async (options) => {
 		console.log('首页展示的options', options)
-		
+
 		if (options) {
 			// 先检查是否是禁止的进入方式，如果是则直接重定向，不保存二维码ID
 			if (options.scene === 1012 || options.scene === 1013) {
@@ -60,12 +60,57 @@ function App({ children }: PropsWithChildren<any>) {
 				await handleForbiddenEntry(options.scene)
 				return // 直接返回，不执行后续逻辑
 			}
-			
+
 			// 对于允许的进入方式，执行正常的扫码检测和二维码ID保存
 			const scanResult = checkIsScan(options as WechatLaunchOptions)
+
+			/**
+			 * 根据二维码ID获取设备jumpPage信息
+			 * GET /qrcode/:qrCodeId/jumppage
+			 * 
+			 * 路径参数:
+			 * - qrCodeId: 二维码ID (必需)
+			 * 
+			 * 响应:
+			 * {
+			 *   "success": true,
+			 *   "data": {
+			 *     "qrCode": "QR_1",
+			 *     "machineId": 1,
+			 *     "jumpPage": "pages/index/index",
+			 *     "deviceName": "香水定制机001",
+			 *     "location": "上海陆家嘴",
+			 *     "isActive": true
+			 *   },
+			 *   "message": "获取设备jumpPage信息成功",
+			 *   "timestamp": "2024-01-15T14:30:00.000Z"
+			 * }
+			 * 
+			 * 错误响应:
+			 * {
+			 *   "success": false,
+			 *   "error": {
+			 *     "code": "QR_CODE_NOT_FOUND",
+			 *     "message": "未找到对应的二维码映射"
+			 *   },
+			 *   "timestamp": "2024-01-15T14:30:00.000Z"
+			 * }
+			 */
 			console.log('扫码检测结果:', scanResult)
+			if (scanResult.qrCodeId) {
+				// 根据二维码ID获取设备jumpPage信息
+				const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
+				console.log('jumpPage', jumpPage)
+				if (jumpPage?.jumpPage) {
+					Taro.reLaunch({
+						url: jumpPage.jumpPage
+					})
+					console.log('jumpPage', jumpPage)
+				}
+			}
+
 		}
-		
+
 		// 📱 每次从后台切回前台时追踪
 		try {
 			await trackEvent('应用显示')
@@ -73,7 +118,7 @@ function App({ children }: PropsWithChildren<any>) {
 			console.error('应用显示追踪失败:', error)
 		}
 	})
-	
+
 
 	useDidHide(async () => {
 		// 📱 每次从后台切回前台时追踪
@@ -128,7 +173,7 @@ function App({ children }: PropsWithChildren<any>) {
 				const expiresIn = response.expiresIn || 7200 // 默认2小时
 				const expiryTime = Date.now() + (expiresIn * 1000)
 				Taro.setStorageSync('tokenExpiry', expiryTime.toString())
-						// 追踪登录成功事件
+				// 追踪登录成功事件
 				trackEvent('用户登录成功', {
 					eventProperties: {
 						loginMethod: 'wechat',
@@ -156,13 +201,13 @@ function App({ children }: PropsWithChildren<any>) {
 	// 检查是否真正是是扫码进入
 	function checkIsScan(options: WechatLaunchOptions) {
 		console.log('🔍 开始检查扫码进入...', options)
-		
+
 		// 使用工具函数检测扫码进入
 		const scanResult = detectScanEntry(options)
-		
+
 		// 获取进入方式描述
 		const entryMethod = getSceneDescription(options.scene || 0)
-		
+
 		// 追踪用户进入方式事件（事件名包含scene值）
 		const eventName = `用户进入方式_scene${options.scene || 0}`
 		trackEvent(eventName, {
@@ -178,13 +223,13 @@ function App({ children }: PropsWithChildren<any>) {
 				timestamp: new Date().toISOString()
 			}
 		})
-		
+
 		// 如果是扫码进入，保存二维码ID
 		if (scanResult.isScanEntry) {
 			console.log('🔍 扫码进入检测成功，检查二维码ID...')
 			console.log('📊 scanResult.qrCodeId:', scanResult.qrCodeId)
 			console.log('📊 options.query:', options.query)
-			
+
 			if (scanResult.qrCodeId) {
 				console.log('💾 保存二维码ID到缓存:', scanResult.qrCodeId)
 				saveQrCodeId(scanResult.qrCodeId)
@@ -194,7 +239,7 @@ function App({ children }: PropsWithChildren<any>) {
 		} else {
 			console.log('❌ 非扫码进入，不保存二维码ID')
 		}
-		
+
 		return scanResult
 	}
 
@@ -202,7 +247,7 @@ function App({ children }: PropsWithChildren<any>) {
 	async function handleForbiddenEntry(scene: number) {
 		const sceneDescription = getSceneDescription(scene)
 		console.log('🚫 用户通过禁止的方式进入，准备重定向到首页', sceneDescription)
-		
+
 		try {
 			// 先追踪进入方式事件
 			await trackEvent(`用户进入方式_scene${scene}`, {
@@ -215,7 +260,7 @@ function App({ children }: PropsWithChildren<any>) {
 					timestamp: new Date().toISOString()
 				}
 			})
-			
+
 			// 显示弹窗告知用户
 			await Taro.showModal({
 				title: '提示',
@@ -224,12 +269,12 @@ function App({ children }: PropsWithChildren<any>) {
 				confirmText: '我知道了',
 				confirmColor: '#007AFF'
 			})
-			
+
 			// 重定向到首页
 			await Taro.reLaunch({
 				url: '/pages/index/index'
 			})
-			
+
 			// 追踪禁止进入方式重定向事件（事件名包含scene值）
 			await trackEvent(`禁止进入方式重定向_scene${scene}`, {
 				eventProperties: {
@@ -239,7 +284,7 @@ function App({ children }: PropsWithChildren<any>) {
 					timestamp: new Date().toISOString()
 				}
 			})
-			
+
 		} catch (error) {
 			console.error('处理禁止进入方式失败:', error)
 		}
@@ -258,8 +303,8 @@ function App({ children }: PropsWithChildren<any>) {
 		return sceneMap[scene] || `未知方式(scene: ${scene})`
 	}
 
-	
-	
+
+
 
 	// children 是将要会渲染的页面
 	return children

@@ -202,8 +202,8 @@
 /******/ 			],
 /******/ 			"common": [
 /******/ 				"webpack/container/remote/@tarojs/runtime",
-/******/ 				"webpack/container/remote/@tarojs/taro",
 /******/ 				"webpack/container/remote/react",
+/******/ 				"webpack/container/remote/@tarojs/taro",
 /******/ 				"webpack/container/remote/react/jsx-runtime",
 /******/ 				"webpack/container/remote/clsx",
 /******/ 				"webpack/container/remote/tailwind-merge"
@@ -230,14 +230,14 @@
 /******/ 				"./@tarojs/runtime",
 /******/ 				null
 /******/ 			],
-/******/ 			"webpack/container/remote/@tarojs/taro": [
-/******/ 				"default",
-/******/ 				"./@tarojs/taro",
-/******/ 				null
-/******/ 			],
 /******/ 			"webpack/container/remote/react": [
 /******/ 				"default",
 /******/ 				"./react",
+/******/ 				null
+/******/ 			],
+/******/ 			"webpack/container/remote/@tarojs/taro": [
+/******/ 				"default",
+/******/ 				"./@tarojs/taro",
 /******/ 				null
 /******/ 			],
 /******/ 			"webpack/container/remote/react/jsx-runtime": [

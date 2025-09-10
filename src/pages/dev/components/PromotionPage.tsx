@@ -159,7 +159,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 				})
 			}
 		})
-	}
+	}	
 
 	const onScanQrcode = () => {
 		// 扫码绑定设备

@@ -8401,96 +8401,6 @@ var routes = {
       path: '/payment/wechat/query',
       method: 'GET'
     },
-    // 问卷相关
-    randomQuestionnaire: {
-      path: '/questionnaires/random',
-      method: 'GET'
-    },
-    questionnaires: {
-      path: '/questionnaires',
-      method: 'GET'
-    },
-    questionnairesDetail: {
-      path: '/questionnaires/:id',
-      method: 'GET'
-    },
-    questionnairesCreate: {
-      path: '/questionnaires',
-      method: 'POST'
-    },
-    questionnairesUpdate: {
-      path: '/questionnaires/:id',
-      method: 'PUT'
-    },
-    questionnairesDelete: {
-      path: '/questionnaires/:id',
-      method: 'DELETE'
-    },
-    questionnairesStats: {
-      path: '/questionnaires/stats',
-      method: 'GET'
-    },
-    questionnairesStart: {
-      path: '/questionnaires/:questionnaireId/start',
-      method: 'POST'
-    },
-    questionnairesUserResponses: {
-      path: '/questionnaires/user-responses',
-      method: 'GET'
-    },
-    questionnairesSubmit: {
-      path: '/questionnaires/user-responses/:id/submit',
-      method: 'POST'
-    },
-    questionnairesSubmitTest: {
-      path: '/chat/completions',
-      method: 'POST'
-    },
-    // 原料相关
-    ingredients: {
-      path: '/ingredients',
-      method: 'GET'
-    },
-    ingredientsDetail: {
-      path: '/ingredients/:id',
-      method: 'GET'
-    },
-    ingredientsCreate: {
-      path: '/ingredients',
-      method: 'POST'
-    },
-    ingredientsUpdate: {
-      path: '/ingredients/:id',
-      method: 'PUT'
-    },
-    ingredientsDelete: {
-      path: '/ingredients/:id',
-      method: 'DELETE'
-    },
-    ingredientsStats: {
-      path: '/ingredients/stats',
-      method: 'GET'
-    },
-    ingredientsCategories: {
-      path: '/ingredients/categories',
-      method: 'GET'
-    },
-    ingredientsCategoriesDetail: {
-      path: '/ingredients/categories/:id',
-      method: 'GET'
-    },
-    ingredientsCategoriesCreate: {
-      path: '/ingredients/categories',
-      method: 'POST'
-    },
-    ingredientsCategoriesUpdate: {
-      path: '/ingredients/categories/:id',
-      method: 'PUT'
-    },
-    ingredientsCategoriesDelete: {
-      path: '/ingredients/categories/:id',
-      method: 'DELETE'
-    },
     // 点击喷香
     clickSpray: {
       path: '/spray',
@@ -8540,6 +8450,10 @@ var routes = {
     machinesQrMappings: {
       path: '/machines/qr-mappings',
       method: 'POST'
+    },
+    getQrcodeJumppage: {
+      path: '/qrcode/:id/jumppage',
+      method: 'GET'
     }
   }
 };

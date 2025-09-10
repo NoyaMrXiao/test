@@ -1,51 +1,13 @@
 {
-  "setting": {
-    "urlCheck": false
-  },
   "condition": {
     "miniprogram": {
       "list": [
         {
-          "name": "pages/my-formulas/index",
-          "pathName": "pages/my-formulas/index",
+          "name": "pages/products/index",
+          "pathName": "pages/products/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
-        },
-        {
-          "name": "packageA/my/edit",
-          "pathName": "packageA/my/edit",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "packageA/formula-detail/index",
-          "pathName": "packageA/formula-detail/index",
-          "query": "recipeId=298",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "packageB/buyPerfume/paySuccess",
-          "pathName": "packageB/buyPerfume/paySuccess",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "packageB/buyPerfume/paySuccess",
-          "pathName": "packageB/buyPerfume/paySuccess",
-          "query": "status=1&orderNumber=PUR20250909100921&id=39",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "packageB/buyPerfume/buyPerfume",
-          "pathName": "packageB/buyPerfume/buyPerfume",
-          "query": "recipeId=296",
-          "launchMode": "default",
-          "scene": null
         }
       ]
     }

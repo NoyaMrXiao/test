@@ -3,6 +3,7 @@ export default defineAppConfig({
     'pages/index/index',
     'pages/my-formulas/index',
     'pages/dev/index',
+    'pages/products/index',
   ],
   subPackages: [
     {

@@ -1,9 +1,8 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useNavBarInfo } from '../../hooks/useSystemInfo'
+import { useNavBarInfo } from '@/hooks/useSystemInfo'
 import { chevronLeft, navHome } from '../../assets'
-import { cn } from '@/actions/util'
 
 interface CustomNavigationBarProps {
   title: string
@@ -42,7 +41,10 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
   // 在系统信息加载完成前显示默认高度，避免闪烁
   if (statusBarHeight === 0) {
     return (
-      <View className={`fixed top-0 left-0 right-0 z-50 ${backgroundColor}`}>
+      <View 
+        className="fixed top-0 left-0 right-0 z-50"
+        style={{ backgroundColor: backgroundColor }}
+      >
         <View className="h-11"></View>
         <View className="relative flex items-center h-11 px-4">
           <View className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
@@ -57,7 +59,10 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
 
   return (
     <>
-      <View className={cn('fixed bg-bg-secondary top-0 left-0 right-0 z-highest', backgroundColor)}>
+      <View 
+        className="fixed top-0 left-0 right-0 z-highest"
+        style={{ backgroundColor: backgroundColor }}
+      >
         {/* 状态栏占位 - 使用真实的状态栏高度 */}
         <View style={{ height: `${statusBarHeight}px` }}></View>
 

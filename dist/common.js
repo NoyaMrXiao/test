@@ -2212,7 +2212,7 @@ function OrderItem(_ref) {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_2__.View, {
           className: "w-20 h-20 bg-white bg-center bg-no-repeat bg-cover rounded-2xl flex-shrink-0 shadow-sm",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_2__.Image, {
-            src: order.imageUrl || '',
+            src: order.imageUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E7%8E%AB%E7%91%B0%E7%BB%BF%E8%8C%B6.png',
             className: "w-full h-full object-cover rounded-2xl",
             mode: "aspectFill",
             onError: function onError() {
@@ -8828,7 +8828,8 @@ function PromotionPage(_ref) {
       recipeId: resultData.id,
       perfumeName: resultData.formula.name,
       price: price,
-      qrCodeId: qrcodeId
+      qrCodeId: qrcodeId,
+      imageUrl: resultData.formula.image
     };
     console.log('orderBody', orderBody);
     (0,_actions_api__WEBPACK_IMPORTED_MODULE_3__.request)({

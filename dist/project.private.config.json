@@ -6,11 +6,18 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/my/edit",
-          "pathName": "packageA/my/edit",
+          "name": "pages/my-formulas/index",
+          "pathName": "pages/my-formulas/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageA/my/edit",
+          "pathName": "packageA/my/edit",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/formula-detail/index",

@@ -395,9 +395,7 @@ function MyFormulas() {
           className: "mb-6 flex items-center justify-between",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
             className: "text-sm font-medium text-slate-700",
-            children: ["\u5171 ", filteredFormulas.reduce(function (total, group) {
-              return total + group.formulas.length;
-            }, 0), " \u4E2A\u914D\u65B9"]
+            children: ["\u5171 ", pagination.total, " \u4E2A\u914D\u65B9"]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
             className: "text-xs text-slate-400 font-light",
             children: selectedCategory === 'all' ? '全部配方' : selectedCategory === 'pending' ? '待使用配方' : selectedCategory === 'used' ? '已使用配方' : '未使用配方'

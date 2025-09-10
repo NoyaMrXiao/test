@@ -140,6 +140,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 			perfumeName: resultData.formula.name,
 			price: price,
 			qrCodeId: qrcodeId,
+			imageUrl: resultData.formula.image,
 		}
 		console.log('orderBody', orderBody)
 		request<any>({

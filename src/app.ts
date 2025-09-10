@@ -7,6 +7,7 @@ import { routes } from './data/route'
 import { request } from './actions/api'
 import { UserInfo, RequestMethod, WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId } from './utils/scanDetection'
+import { getCache } from './actions/qrcode'
 
 // 微信登录响应接口
 interface WechatLoginResponse {
@@ -108,6 +109,7 @@ function App({ children }: PropsWithChildren<any>) {
 					method: routes.launched.userAuth.method as RequestMethod,
 					data: {
 						code: loginRes.code,
+						qrCodeId: getCache('qrCodeId')
 					}
 				}
 			})

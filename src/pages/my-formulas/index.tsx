@@ -353,7 +353,7 @@ export default function MyFormulas() {
           {/* 配方统计信息 */}
           <View className="mb-6 flex items-center justify-between">
             <Text className="text-sm font-medium text-slate-700">
-              共 {filteredFormulas.reduce((total, group) => total + group.formulas.length, 0)} 个配方
+              共 {pagination.total} 个配方
             </Text>
                           <Text className="text-xs text-slate-400 font-light">
                 {selectedCategory === 'all' ? '全部配方' :

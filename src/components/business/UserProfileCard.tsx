@@ -26,9 +26,15 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
         <View className="relative">
           <View className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
             {userInfo.avatarUrl ? (
-              <Image 
-                src={userInfo.avatarUrl} 
-                className="w-full h-full rounded-full object-cover"
+              <Image
+                src={userInfo.avatarUrl}
+                className="w-full h-full rounded-full"
+                mode="aspectFill"
+                style={{
+                  objectFit: 'cover',
+                  width: '100%',
+                  height: '100%'
+                }}
               />
             ) : (
               <Text className="text-white text-lg font-medium">
@@ -48,7 +54,7 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
             <Text className="text-xl font-semibold text-gray-900">{userInfo.name}</Text>
           </View>
           <Text className="text-gray-600 text-sm mb-2">{userInfo.signature}</Text>
-          
+
           {/* 成就标签 */}
           <View className="flex gap-2">
             <View className="px-2 py-1 bg-gray-100 rounded-full">
@@ -61,14 +67,14 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
         </View>
 
         {/* 编辑按钮 */}
-        <View 
+        <View
           className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center active:bg-gray-200"
           onClick={handleSettingsClick}
         >
           <Image src={edit} className="w-4 h-4" mode="scaleToFill" />
         </View>
       </View>
-    
+
     </View>
   )
 } 

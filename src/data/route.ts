@@ -34,6 +34,7 @@ export const routes = {
         getMessageDetail: { path: '/logs/:id', method: 'GET' },
         receiveMessage: { path: '/logs', method: 'POST' },
         uploadAvatar: { path: '/file/upload', method: 'POST' },
+        uploadImage: { path: '/upload/image', method: 'POST' },
         
         // 香水商城相关接口
         getPerfumeList: { path: '/recipes/recommended', method: 'GET' },

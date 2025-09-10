@@ -78,18 +78,20 @@ function Edit() {
                   title: '上传中...'
                 });
 
-                // 上传头像文件
+                // 使用新的上传图片接口
                 _context.n = 2;
                 return _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().uploadFile({
-                  url: ( true ? 'http://localhost:30010' : 0) + _data_route__WEBPACK_IMPORTED_MODULE_5__.routes.launched.uploadAvatar.path,
+                  url: _data_route__WEBPACK_IMPORTED_MODULE_5__.BASE_URL_DEV + _data_route__WEBPACK_IMPORTED_MODULE_5__.routes.launched.uploadImage.path,
                   filePath: tempFilePath,
-                  name: 'file',
+                  name: 'image',
+                  // 使用新的字段名
                   header: {
                     'Authorization': "Bearer ".concat(_tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().getStorageSync('token'))
                   }
                 });
               case 2:
                 uploadRes = _context.v;
+                console.log('uploadRes', uploadRes);
                 uploadData = JSON.parse(uploadRes.data);
                 if (!(uploadData.success && (_uploadData$data = uploadData.data) !== null && _uploadData$data !== void 0 && _uploadData$data.url)) {
                   _context.n = 3;
@@ -155,16 +157,30 @@ function Edit() {
             if (userInfo.avatarUrl !== (user === null || user === void 0 ? void 0 : user.avatar)) {
               updateData.avatar = userInfo.avatarUrl;
             }
-            if (userInfo.phone !== (user === null || user === void 0 ? void 0 : user.phone)) {
-              updateData.phone = userInfo.phone;
+            if (!(userInfo.phone !== (user === null || user === void 0 ? void 0 : user.phone))) {
+              _context2.n = 2;
+              break;
             }
+            if (!(userInfo.phone && !/^1[3-9]\d{9}$/.test(userInfo.phone))) {
+              _context2.n = 1;
+              break;
+            }
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().hideLoading();
+            (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
+              title: '请输入正确的手机号格式',
+              icon: 'none'
+            });
+            return _context2.a(2);
+          case 1:
+            updateData.phone = userInfo.phone;
+          case 2:
             if (userInfo.signature !== (user === null || user === void 0 ? void 0 : user.signature)) {
               updateData.signature = userInfo.signature;
             }
 
             // 如果没有变化，直接返回
             if (!(Object.keys(updateData).length === 0)) {
-              _context2.n = 1;
+              _context2.n = 3;
               break;
             }
             (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
@@ -173,11 +189,11 @@ function Edit() {
               duration: 1000
             });
             return _context2.a(2);
-          case 1:
+          case 3:
             console.log('提交的用户信息更新数据:', updateData);
 
             // 调用API保存用户信息
-            _context2.n = 2;
+            _context2.n = 4;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_4__.request)({
               url: _data_route__WEBPACK_IMPORTED_MODULE_5__.routes.launched.updateUserInfo.path,
               isAuthRequired: true,
@@ -186,11 +202,11 @@ function Edit() {
                 data: updateData
               }
             });
-          case 2:
+          case 4:
             response = _context2.v;
             console.log('response', response);
             if (!response) {
-              _context2.n = 3;
+              _context2.n = 5;
               break;
             }
             // 更新本地存储的用户信息
@@ -214,29 +230,45 @@ function Edit() {
             setTimeout(function () {
               (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.navigateBack)();
             }, 1000);
-            _context2.n = 4;
-            break;
-          case 3:
-            throw new Error('保存失败');
-          case 4:
             _context2.n = 6;
             break;
           case 5:
-            _context2.p = 5;
+            throw new Error('保存失败');
+          case 6:
+            _context2.n = 8;
+            break;
+          case 7:
+            _context2.p = 7;
             _t2 = _context2.v;
             console.error('保存用户信息失败:', _t2);
-            (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
-              title: _t2 instanceof Error ? _t2.message : '保存失败',
-              icon: 'error'
-            });
-          case 6:
-            _context2.p = 6;
+
+            // 处理手机号重复错误
+            if (_t2 instanceof Error && _t2.message.includes('phone')) {
+              (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
+                title: '该手机号已被其他用户使用',
+                icon: 'none',
+                duration: 2000
+              });
+            } else if (_t2 instanceof Error && _t2.message.includes('Unique constraint')) {
+              (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
+                title: '手机号已存在，请使用其他手机号',
+                icon: 'none',
+                duration: 2000
+              });
+            } else {
+              (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__.showToast)({
+                title: _t2 instanceof Error ? _t2.message : '保存失败',
+                icon: 'error'
+              });
+            }
+          case 8:
+            _context2.p = 8;
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().hideLoading();
-            return _context2.f(6);
-          case 7:
+            return _context2.f(8);
+          case 9:
             return _context2.a(2);
         }
-      }, _callee2, null, [[0, 5, 6, 7]]);
+      }, _callee2, null, [[0, 7, 8, 9]]);
     }));
     return function handleSave() {
       return _ref.apply(this, arguments);
@@ -263,7 +295,13 @@ function Edit() {
         onClick: handleAvatarClick,
         children: userInfo.avatarUrl && userInfo.avatarUrl.trim() ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Image, {
           src: userInfo.avatarUrl,
-          className: "w-full h-full rounded-full object-cover"
+          className: "w-full h-full rounded-full",
+          mode: "aspectFill",
+          style: {
+            objectFit: 'cover',
+            width: '100%',
+            height: '100%'
+          }
         }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
           className: "text-gray-400 text-xl font-light",
           children: userInfo.name.charAt(0)

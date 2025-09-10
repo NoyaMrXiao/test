@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { View, Text, Image, } from '@tarojs/components'
-import Taro, { useLoad, showToast, navigateBack } from '@tarojs/taro'
+import Taro, { showToast, navigateBack } from '@tarojs/taro'
 import { Button, Input } from '../../components'
 import { AppContainer } from '../../components/layout'
 import { request } from '../../actions/api'
-import { routes } from '../../data/route'
+import { routes, BASE_URL_DEV } from '../../data/route'
 import { UpdateUserInfoRequest, UpdateUserInfoResponse } from '../../types'
 
 interface UserEditInfo {
@@ -47,15 +47,16 @@ export default function Edit() {
                 try {
                     Taro.showLoading({ title: '上传中...' })
                     
-                    // 上传头像文件
+                    // 使用新的上传图片接口
                     const uploadRes = await Taro.uploadFile({
-                        url: (process.env.NODE_ENV === 'development' ? 'http://localhost:30010' : 'https://www.ode.asia/api/ode_mini_new/wxApi') + routes.launched.uploadAvatar.path,
+                        url: BASE_URL_DEV + routes.launched.uploadImage.path,
                         filePath: tempFilePath,
-                        name: 'file',
+                        name: 'image', // 使用新的字段名
                         header: {
                             'Authorization': `Bearer ${Taro.getStorageSync('token')}`
                         }
                     })
+                    console.log('uploadRes', uploadRes)
                     
                     const uploadData = JSON.parse(uploadRes.data)
                     
@@ -101,6 +102,15 @@ export default function Edit() {
                 updateData.avatar = userInfo.avatarUrl
             }
             if (userInfo.phone !== user?.phone) {
+                // 验证手机号格式
+                if (userInfo.phone && !/^1[3-9]\d{9}$/.test(userInfo.phone)) {
+                    Taro.hideLoading()
+                    showToast({
+                        title: '请输入正确的手机号格式',
+                        icon: 'none'
+                    })
+                    return
+                }
                 updateData.phone = userInfo.phone
             }
             if (userInfo.signature !== user?.signature) {
@@ -162,10 +172,26 @@ export default function Edit() {
 
         } catch (error) {
             console.error('保存用户信息失败:', error)
-            showToast({
-                title: error instanceof Error ? error.message : '保存失败',
-                icon: 'error'
-            })
+            
+            // 处理手机号重复错误
+            if (error instanceof Error && error.message.includes('phone')) {
+                showToast({
+                    title: '该手机号已被其他用户使用',
+                    icon: 'none',
+                    duration: 2000
+                })
+            } else if (error instanceof Error && error.message.includes('Unique constraint')) {
+                showToast({
+                    title: '手机号已存在，请使用其他手机号',
+                    icon: 'none',
+                    duration: 2000
+                })
+            } else {
+                showToast({
+                    title: error instanceof Error ? error.message : '保存失败',
+                    icon: 'error'
+                })
+            }
         } finally {
             Taro.hideLoading()
         }
@@ -198,7 +224,13 @@ export default function Edit() {
                     {userInfo.avatarUrl && userInfo.avatarUrl.trim() ? (
                         <Image
                             src={userInfo.avatarUrl}
-                            className="w-full h-full rounded-full object-cover"
+                            className="w-full h-full rounded-full"
+                            mode="aspectFill"
+                            style={{
+                                objectFit: 'cover',
+                                width: '100%',
+                                height: '100%'
+                            }}
                         />
                     ) : (
                         <Text className="text-gray-400 text-xl font-light">

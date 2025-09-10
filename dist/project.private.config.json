@@ -6,11 +6,25 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageB/buyPerfume/paySuccess",
-          "pathName": "packageB/buyPerfume/paySuccess",
+          "name": "packageA/my/edit",
+          "pathName": "packageA/my/edit",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageA/formula-detail/index",
+          "pathName": "packageA/formula-detail/index",
+          "query": "recipeId=298",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageB/buyPerfume/paySuccess",
+          "pathName": "packageB/buyPerfume/paySuccess",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageB/buyPerfume/paySuccess",

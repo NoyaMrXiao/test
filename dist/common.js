@@ -2959,7 +2959,13 @@ function UserProfileCard(_ref) {
           className: "w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center",
           children: userInfo.avatarUrl ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Image, {
             src: userInfo.avatarUrl,
-            className: "w-full h-full rounded-full object-cover"
+            className: "w-full h-full rounded-full",
+            mode: "aspectFill",
+            style: {
+              objectFit: 'cover',
+              width: '100%',
+              height: '100%'
+            }
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_3__.Text, {
             className: "text-white text-lg font-medium",
             children: userInfo.name.charAt(0)
@@ -8162,6 +8168,10 @@ var routes = {
       path: '/file/upload',
       method: 'POST'
     },
+    uploadImage: {
+      path: '/upload/image',
+      method: 'POST'
+    },
     // 香水商城相关接口
     getPerfumeList: {
       path: '/recipes/recommended',
@@ -9159,19 +9169,19 @@ function ResultDisplay(_ref) {
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
                 className: "w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative",
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-                  className: "w-full bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill",
+                  className: "w-full bg-gradient-to-t from-yellow-500 to-yellow-400 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill",
                   style: {
                     '--target-height': "".concat(resultData.warmth, "%"),
                     height: "".concat(resultData.warmth, "%")
                   }
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
-                  className: "absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"
+                  className: "absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-30"
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                className: "text-xs text-gray-600 tracking-wide group-hover:text-orange-600 transition-colors duration-300",
+                className: "text-xs text-gray-800 tracking-wide group-hover:text-orange-700 transition-colors duration-300 font-medium",
                 children: "\u6E29\u6696\u5EA6"
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Text, {
-                className: "text-xs text-gray-400 mt-1 group-hover:text-orange-500 transition-colors duration-300",
+                className: "text-xs text-gray-700 mt-1 group-hover:text-orange-600 transition-colors duration-300 font-semibold",
                 children: resultData.warmth
               })]
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {

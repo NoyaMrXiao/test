@@ -111,16 +111,16 @@ export default function ResultDisplay({ resultData, customName }: ResultDisplayP
 							<View className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110">
 								<View className="w-10 h-16 bg-gray-200 rounded-t-sm flex items-end justify-center mb-3 overflow-hidden relative">
 									<View
-										className="w-full bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill"
+										className="w-full bg-gradient-to-t from-yellow-500 to-yellow-400 rounded-t-sm transition-all duration-1000 ease-out animate-bar-fill"
 										style={{
 											'--target-height': `${resultData.warmth}%`,
 											height: `${resultData.warmth}%`
 										} as React.CSSProperties}
 									></View>
-									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-20"></View>
+									<View className="absolute inset-0 bg-gradient-to-t from-transparent to-white opacity-30"></View>
 								</View>
-								<Text className="text-xs text-gray-600 tracking-wide group-hover:text-orange-600 transition-colors duration-300">温暖度</Text>
-								<Text className="text-xs text-gray-400 mt-1 group-hover:text-orange-500 transition-colors duration-300">{resultData.warmth}</Text>
+								<Text className="text-xs text-gray-800 tracking-wide group-hover:text-orange-700 transition-colors duration-300 font-medium">温暖度</Text>
+								<Text className="text-xs text-gray-700 mt-1 group-hover:text-orange-600 transition-colors duration-300 font-semibold">{resultData.warmth}</Text>
 							</View>
 
 							{/* 神秘感 */}

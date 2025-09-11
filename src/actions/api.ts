@@ -3,6 +3,8 @@ import { BASE_URL_DEV, BASE_URL_PROD } from '@/data/route'
 import { routes } from '@/data/route'
 import { ApiResponse, RequestMethod } from '@/types'
 import { getCache } from './qrcode'
+import { WechatLoginResponse } from '@/types' 
+
 
 /**
  * 用户行为追踪事件接口
@@ -254,58 +256,7 @@ export async function request<T>({
     if (isAuthRequired && !token) {
       console.warn('需要认证但未找到 token，尝试自动登录...')
 
-      try {
-        // 获取微信登录凭证
-        const loginRes = await Taro.login()
-
-        if (!loginRes.code) {
-          console.error('获取微信登录凭证失败')
-          return Promise.reject(new Error('登录失败，请重试'))
-        }
-
-        // 调用后端登录接口
-        const response = await request<{
-          user: any
-          accessToken: string
-          refreshToken: string
-          expiresIn: number
-        }>({
-          url: routes.launched.userAuth.path,
-          isAuthRequired: false,
-          showLoading: false,
-          options: {
-            method: routes.launched.userAuth.method as RequestMethod,
-            data: {
-              code: loginRes.code,
-            }
-          }
-        })
-
-        // 检查响应数据
-        if (response) {
-          const { user, accessToken, refreshToken } = response
-
-          // 保存用户信息和令牌
-          Taro.setStorageSync('userInfo', user)
-          Taro.setStorageSync('token', accessToken)
-          Taro.setStorageSync('refreshToken', refreshToken)
-
-          // 保存 token 过期时间（用于提前刷新）
-          const expiresIn = response.expiresIn || 7200 // 默认2小时
-          const expiryTime = Date.now() + (expiresIn * 1000)
-          Taro.setStorageSync('tokenExpiry', expiryTime.toString())
-
-          // 登录成功后，重新执行原请求
-          return await request<T>({ url, isAuthRequired, dev, options, showLoading })
-        } else {
-          console.error('自动登录响应数据格式错误')
-          return Promise.reject(new Error('登录失败，请重试'))
-        }
-
-      } catch (error) {
-        console.error('自动登录失败:', error)
-        return Promise.reject(new Error('登录失败，请重试'))
-      }
+        await performLogin()
     }
 
     // 如果需要认证，验证 token 有效性
@@ -858,4 +809,73 @@ export async function bindMachine(id: string) {
     dev: true,
     isAuthRequired: true
   })
+}
+
+// 执行登录流程
+export async function performLogin() {
+  try {
+    // 获取登录凭证
+    const loginRes = await Taro.login()
+
+    if (!loginRes.code) {
+      console.error('获取微信登录凭证失败')
+      // Taro.showToast({
+      // 	title: '登录失败，请重试',
+      // 	icon: 'none'
+      // })
+      return
+    }
+
+
+    // 调用后端登录接口
+    const response = await request<WechatLoginResponse>({
+      url: routes.launched.userAuth.path,
+      isAuthRequired: false,
+      showLoading: false,
+      options: {
+        method: routes.launched.userAuth.method as RequestMethod,
+        data: {
+          code: loginRes.code,
+          qrCodeId: getCache('qrCodeId')
+        }
+      }
+    })
+
+
+    // 检查响应数据
+    if (response) {
+      const { user, accessToken, refreshToken } = response
+
+      // 保存用户信息和令牌
+      Taro.setStorageSync('userInfo', user)
+      Taro.setStorageSync('token', accessToken)
+      Taro.setStorageSync('refreshToken', refreshToken)
+
+      // 保存 token 过期时间（用于提前刷新）
+      const expiresIn = response.expiresIn || 7200 // 默认2小时
+      const expiryTime = Date.now() + (expiresIn * 1000)
+      Taro.setStorageSync('tokenExpiry', expiryTime.toString())
+      // 追踪登录成功事件
+      trackEvent('用户登录成功', {
+        eventProperties: {
+          loginMethod: 'wechat',
+          userInfo: user,
+        }
+      })
+
+    } else {
+      console.error('登录响应数据格式错误')
+      // Taro.showToast({
+      // 	title: '登录失败，请重试',
+      // 	icon: 'none'
+      // })
+    }
+
+  } catch (error) {
+    console.error('登录请求失败:', error)
+    Taro.showToast({
+      title: '网络异常，请检查网络连接',
+      icon: 'none'
+    })
+  }
 }

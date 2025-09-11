@@ -26,14 +26,12 @@ require("./runtime");
   \******************************************************************************************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
-/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/regenerator.js");
+/* harmony import */ var _Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ "./node_modules/.pnpm/@babel+runtime@7.27.6/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _actions_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./actions/api */ "./src/actions/api.ts");
-/* harmony import */ var _data_route__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./data/route */ "./src/data/route.ts");
-/* harmony import */ var _utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/scanDetection */ "./src/utils/scanDetection.ts");
-/* harmony import */ var _actions_qrcode__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./actions/qrcode */ "./src/actions/qrcode.ts");
+/* harmony import */ var _utils_scanDetection__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils/scanDetection */ "./src/utils/scanDetection.ts");
 
 
 
@@ -41,17 +39,12 @@ require("./runtime");
 
 
 
-
-
-
-
-// 微信登录响应接口
 
 function App(_ref) {
   var children = _ref.children;
-  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLaunch)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee() {
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useLaunch)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee() {
     var localUserInfo;
-    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context) {
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context) {
       while (1) switch (_context.n) {
         case 0:
           // 加载字体
@@ -75,7 +68,7 @@ function App(_ref) {
           }
           console.log('本地无用户信息，开始登录流程...');
           _context.n = 1;
-          return performLogin();
+          return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.performLogin)();
         case 1:
           _context.n = 3;
           break;
@@ -92,9 +85,9 @@ function App(_ref) {
     }, _callee);
   })));
   (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidShow)(/*#__PURE__*/function () {
-    var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee2(options) {
+    var _ref3 = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2(options) {
       var scanResult, jumpPage, _t;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context2) {
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
         while (1) switch (_context2.n) {
           case 0:
             console.log('首页展示的options', options);
@@ -152,7 +145,7 @@ function App(_ref) {
               break;
             }
             _context2.n = 3;
-            return (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.getQrcodeJumppage)(scanResult.qrCodeId || '');
+            return (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_2__.getQrcodeJumppage)(scanResult.qrCodeId || '');
           case 3:
             jumpPage = _context2.v;
             console.log('jumpPage', jumpPage);
@@ -182,9 +175,9 @@ function App(_ref) {
       return _ref3.apply(this, arguments);
     };
   }());
-  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee3() {
+  (0,_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__.useDidHide)(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee3() {
     var _t2;
-    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context3) {
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context3) {
       while (1) switch (_context3.n) {
         case 0:
           _context3.p = 0;
@@ -203,94 +196,12 @@ function App(_ref) {
     }, _callee3, null, [[0, 2]]);
   })));
 
-  // 执行登录流程
-  function performLogin() {
-    return _performLogin.apply(this, arguments);
-  } // 检查是否真正是是扫码进入
-  function _performLogin() {
-    _performLogin = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee4() {
-      var loginRes, response, user, accessToken, refreshToken, expiresIn, expiryTime, _t3;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context4) {
-        while (1) switch (_context4.n) {
-          case 0:
-            _context4.p = 0;
-            _context4.n = 1;
-            return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
-          case 1:
-            loginRes = _context4.v;
-            if (loginRes.code) {
-              _context4.n = 2;
-              break;
-            }
-            console.error('获取微信登录凭证失败');
-            // Taro.showToast({
-            // 	title: '登录失败，请重试',
-            // 	icon: 'none'
-            // })
-            return _context4.a(2);
-          case 2:
-            _context4.n = 3;
-            return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.request)({
-              url: _data_route__WEBPACK_IMPORTED_MODULE_2__.routes.launched.userAuth.path,
-              isAuthRequired: false,
-              showLoading: false,
-              options: {
-                method: _data_route__WEBPACK_IMPORTED_MODULE_2__.routes.launched.userAuth.method,
-                data: {
-                  code: loginRes.code,
-                  qrCodeId: (0,_actions_qrcode__WEBPACK_IMPORTED_MODULE_4__.getCache)('qrCodeId')
-                }
-              }
-            });
-          case 3:
-            response = _context4.v;
-            // 检查响应数据
-            if (response) {
-              user = response.user, accessToken = response.accessToken, refreshToken = response.refreshToken; // 保存用户信息和令牌
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('userInfo', user);
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('token', accessToken);
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('refreshToken', refreshToken);
-
-              // 保存 token 过期时间（用于提前刷新）
-              expiresIn = response.expiresIn || 7200; // 默认2小时
-              expiryTime = Date.now() + expiresIn * 1000;
-              _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('tokenExpiry', expiryTime.toString());
-              // 追踪登录成功事件
-              (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)('用户登录成功', {
-                eventProperties: {
-                  loginMethod: 'wechat',
-                  userInfo: user
-                }
-              });
-            } else {
-              console.error('登录响应数据格式错误');
-              // Taro.showToast({
-              // 	title: '登录失败，请重试',
-              // 	icon: 'none'
-              // })
-            }
-            _context4.n = 5;
-            break;
-          case 4:
-            _context4.p = 4;
-            _t3 = _context4.v;
-            console.error('登录请求失败:', _t3);
-            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
-              title: '网络异常，请检查网络连接',
-              icon: 'none'
-            });
-          case 5:
-            return _context4.a(2);
-        }
-      }, _callee4, null, [[0, 4]]);
-    }));
-    return _performLogin.apply(this, arguments);
-  }
+  // 检查是否真正是是扫码进入
   function checkIsScan(options) {
     console.log('🔍 开始检查扫码进入...', options);
 
     // 使用工具函数检测扫码进入
-    var scanResult = (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.detectScanEntry)(options);
+    var scanResult = (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_2__.detectScanEntry)(options);
 
     // 获取进入方式描述
     var entryMethod = getSceneDescription(options.scene || 0);
@@ -318,7 +229,7 @@ function App(_ref) {
       console.log('📊 options.query:', options.query);
       if (scanResult.qrCodeId) {
         console.log('💾 保存二维码ID到缓存:', scanResult.qrCodeId);
-        (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_3__.saveQrCodeId)(scanResult.qrCodeId);
+        (0,_utils_scanDetection__WEBPACK_IMPORTED_MODULE_2__.saveQrCodeId)(scanResult.qrCodeId);
       } else {
         console.log('⚠️ 扫码进入但未获取到二维码ID');
       }
@@ -333,15 +244,15 @@ function App(_ref) {
     return _handleForbiddenEntry.apply(this, arguments);
   } // 获取scene描述
   function _handleForbiddenEntry() {
-    _handleForbiddenEntry = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_5__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().m(function _callee5(scene) {
-      var sceneDescription, _t4;
-      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_6__["default"])().w(function (_context5) {
-        while (1) switch (_context5.n) {
+    _handleForbiddenEntry = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4(scene) {
+      var sceneDescription, _t3;
+      return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
+        while (1) switch (_context4.n) {
           case 0:
             sceneDescription = getSceneDescription(scene);
             console.log('🚫 用户通过禁止的方式进入，准备重定向到首页', sceneDescription);
-            _context5.p = 1;
-            _context5.n = 2;
+            _context4.p = 1;
+            _context4.n = 2;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)("\u7528\u6237\u8FDB\u5165\u65B9\u5F0F_scene".concat(scene), {
               eventProperties: {
                 scene: scene,
@@ -355,7 +266,7 @@ function App(_ref) {
               }
             });
           case 2:
-            _context5.n = 3;
+            _context4.n = 3;
             return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showModal({
               title: '提示',
               content: "\u68C0\u6D4B\u5230\u60A8\u901A\u8FC7".concat(sceneDescription, "\u8FDB\u5165\uFF0C\u8BF7\u901A\u8FC7\u626B\u63CF\u673A\u5668\u4E0A\u7684\u4E8C\u7EF4\u7801\u8FDB\u5165\u5C0F\u7A0B\u5E8F\uFF0C\u5F00\u59CB\u60A8\u7684\u9999\u6C1B\u4F53\u9A8C\uFF01"),
@@ -364,12 +275,12 @@ function App(_ref) {
               confirmColor: '#007AFF'
             });
           case 3:
-            _context5.n = 4;
+            _context4.n = 4;
             return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().reLaunch({
               url: '/pages/index/index'
             });
           case 4:
-            _context5.n = 5;
+            _context4.n = 5;
             return (0,_actions_api__WEBPACK_IMPORTED_MODULE_1__.trackEvent)("\u7981\u6B62\u8FDB\u5165\u65B9\u5F0F\u91CD\u5B9A\u5411_scene".concat(scene), {
               eventProperties: {
                 scene: scene,
@@ -379,16 +290,16 @@ function App(_ref) {
               }
             });
           case 5:
-            _context5.n = 7;
+            _context4.n = 7;
             break;
           case 6:
-            _context5.p = 6;
-            _t4 = _context5.v;
-            console.error('处理禁止进入方式失败:', _t4);
+            _context4.p = 6;
+            _t3 = _context4.v;
+            console.error('处理禁止进入方式失败:', _t3);
           case 7:
-            return _context5.a(2);
+            return _context4.a(2);
         }
-      }, _callee5, null, [[1, 6]]);
+      }, _callee4, null, [[1, 6]]);
     }));
     return _handleForbiddenEntry.apply(this, arguments);
   }

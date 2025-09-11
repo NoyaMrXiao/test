@@ -7,6 +7,7 @@ import { routes } from '@/data/route'
 import Taro from '@tarojs/taro'
 import { ExperienceOrderInfo, PurchaseOrderInfo, ExperienceOrderStatus, PurchaseOrderStatus } from '@/types'
 import { Button } from '@/components'
+import { handleCallCustomerService } from '@/actions/util'
 
 export default function OrderDetail() {
   const router = useRouter()
@@ -89,25 +90,6 @@ export default function OrderDetail() {
   const formatPrice = (price: number): string => {
     return price.toString().includes('.') ? price.toFixed(2) : price.toString()
   }
-
-  // 获取收货地址文本
-  const getAddressText = (order: ExperienceOrderInfo | PurchaseOrderInfo | null): string => {
-    if (!order || !isPurchaseOrder(order)) return ''
-
-    const parts = [
-      order.receiverName,
-      order.receiverPhone,
-      order.province,
-      order.city,
-      order.district,
-      order.detailAddress,
-      order.postalCode,
-      order.addressTag
-    ].filter(Boolean)
-
-    return parts.join(' ')
-  }
-
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -283,11 +265,7 @@ export default function OrderDetail() {
               <Button
                 className="flex-1 h-10 bg-gray-200 text-gray-800 text-sm font-bold rounded-lg border-none hover:bg-gray-300 active:scale-95 transition-all duration-200"
                 onClick={() => {
-                  Taro.showToast({
-                    title: '客服电话：13926275287',
-                    icon: 'none',
-                    duration: 3000
-                  })
+                  handleCallCustomerService()
                 }}
               >
                 电话客服

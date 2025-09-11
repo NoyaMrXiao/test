@@ -44,6 +44,15 @@ export interface QueryRecord {
   updated_at: string;
 }
 
+
+// 微信登录响应接口
+export interface WechatLoginResponse {
+	user: UserInfo
+	accessToken: string
+	refreshToken: string
+	expiresIn: number
+}
+
 // 扫码检测相关类型
 export interface ScanDetectionResult {
   isScanEntry: boolean;

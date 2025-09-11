@@ -137,11 +137,14 @@ export default function MyFormulas() {
     if (!recipes) return []
 
     const formulas = recipes.filter(formula => {
-      // 简化状态判断
+      // 更新状态判断逻辑
+      const hasRemainingUses = formula.remainingUses && formula.remainingUses > 0
+      const hasBeenUsed = formula.usageCount > 0
+      
       const matchesCategory = selectedCategory === 'all' ||
-        (selectedCategory === 'pending' && formula.usageCount === 0 && formula.remainingUses && formula.remainingUses > 0) ||
-        (selectedCategory === 'used' && formula.usageCount > 0) ||
-        (selectedCategory === 'unused' && formula.usageCount === 0 && (!formula.remainingUses || formula.remainingUses === 0))
+        (selectedCategory === 'pending' && hasRemainingUses) ||
+        (selectedCategory === 'used' && hasBeenUsed && !hasRemainingUses) ||
+        (selectedCategory === 'unused' && !hasBeenUsed && !hasRemainingUses)
 
       return matchesCategory
     }).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -172,8 +175,18 @@ export default function MyFormulas() {
 
   // 获取状态文本
   const getStatusText = (formula: RecipeSummary) => {
-    if (formula.usageCount > 0) return `已使用${formula.usageCount}次`
-    return '尚未体验'
+    const hasRemainingUses = formula.remainingUses && formula.remainingUses > 0
+    const hasBeenUsed = formula.usageCount > 0
+    
+    if (hasRemainingUses && hasBeenUsed) {
+      return `已使用${formula.usageCount}次 · 待使用${formula.remainingUses}次`
+    } else if (hasRemainingUses) {
+      return `待使用${formula.remainingUses}次`
+    } else if (hasBeenUsed) {
+      return `已使用${formula.usageCount}次`
+    } else {
+      return '尚未体验'
+    }
   }
 
   // 判断是否显示体验按钮
@@ -291,8 +304,8 @@ export default function MyFormulas() {
             <View className="flex-shrink-0">
                              <Text className="text-xs text-slate-500 font-medium text-right px-3 py-1 bg-slate-50 rounded-full">
                  {selectedCategory === 'all' && '显示所有配方'}
-                 {selectedCategory === 'pending' && '待使用的配方'}
-                 {selectedCategory === 'used' && '已使用的配方'}
+                 {selectedCategory === 'pending' && '有剩余次数的配方'}
+                 {selectedCategory === 'used' && '已用完的配方'}
                  {selectedCategory === 'unused' && '未使用的配方'}
                </Text>
             </View>
@@ -357,8 +370,8 @@ export default function MyFormulas() {
             </Text>
                           <Text className="text-xs text-slate-400 font-light">
                 {selectedCategory === 'all' ? '全部配方' :
-                  selectedCategory === 'pending' ? '待使用配方' :
-                    selectedCategory === 'used' ? '已使用配方' : '未使用配方'}
+                  selectedCategory === 'pending' ? '有剩余次数' :
+                    selectedCategory === 'used' ? '已用完配方' : '未使用配方'}
               </Text>
           </View>
 
@@ -425,8 +438,8 @@ export default function MyFormulas() {
               <Text className="text-slate-600 text-lg font-light mb-2">暂无配方</Text>
                               <Text className="text-slate-400 text-sm text-center leading-relaxed">
                   {selectedCategory === 'all' ? '您还没有任何配方' :
-                    selectedCategory === 'pending' ? '暂无待使用的配方' :
-                      selectedCategory === 'used' ? '暂无已使用的配方' : '暂无未使用的配方'}
+                    selectedCategory === 'pending' ? '暂无有剩余次数的配方' :
+                      selectedCategory === 'used' ? '暂无已用完的配方' : '暂无未使用的配方'}
                 </Text>
             </View>
           )}

@@ -1,4 +1,5 @@
 // utils/cn.ts
+import { CUSTOMER_SERVICE_PHONE } from '@/data/config';
 import Taro from '@tarojs/taro';
 import { clsx, ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
@@ -60,4 +61,21 @@ export function cleanData(rawString: string) {
     status: result.status,
     message: result.message
   };
+}
+
+
+export const handleCallCustomerService = () => {
+  Taro.makePhoneCall({
+    phoneNumber: CUSTOMER_SERVICE_PHONE,
+    success: () => {
+      console.log('拨打电话成功')
+    },
+    fail: (err) => {
+      console.error('拨打电话失败:', err)
+      Taro.showToast({
+        title: '拨打电话失败',
+        icon: 'none'
+      })
+    }
+  })
 }

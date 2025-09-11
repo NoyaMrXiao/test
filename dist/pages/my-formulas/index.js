@@ -183,8 +183,10 @@ function MyFormulas() {
   var filteredFormulas = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
     if (!recipes) return [];
     var formulas = recipes.filter(function (formula) {
-      // 简化状态判断
-      var matchesCategory = selectedCategory === 'all' || selectedCategory === 'pending' && formula.usageCount === 0 && formula.remainingUses && formula.remainingUses > 0 || selectedCategory === 'used' && formula.usageCount > 0 || selectedCategory === 'unused' && formula.usageCount === 0 && (!formula.remainingUses || formula.remainingUses === 0);
+      // 更新状态判断逻辑
+      var hasRemainingUses = formula.remainingUses && formula.remainingUses > 0;
+      var hasBeenUsed = formula.usageCount > 0;
+      var matchesCategory = selectedCategory === 'all' || selectedCategory === 'pending' && hasRemainingUses || selectedCategory === 'used' && hasBeenUsed && !hasRemainingUses || selectedCategory === 'unused' && !hasBeenUsed && !hasRemainingUses;
       return matchesCategory;
     }).sort(function (a, b) {
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
@@ -219,8 +221,17 @@ function MyFormulas() {
 
   // 获取状态文本
   var getStatusText = function getStatusText(formula) {
-    if (formula.usageCount > 0) return "\u5DF2\u4F7F\u7528".concat(formula.usageCount, "\u6B21");
-    return '尚未体验';
+    var hasRemainingUses = formula.remainingUses && formula.remainingUses > 0;
+    var hasBeenUsed = formula.usageCount > 0;
+    if (hasRemainingUses && hasBeenUsed) {
+      return "\u5DF2\u4F7F\u7528".concat(formula.usageCount, "\u6B21 \xB7 \u5F85\u4F7F\u7528").concat(formula.remainingUses, "\u6B21");
+    } else if (hasRemainingUses) {
+      return "\u5F85\u4F7F\u7528".concat(formula.remainingUses, "\u6B21");
+    } else if (hasBeenUsed) {
+      return "\u5DF2\u4F7F\u7528".concat(formula.usageCount, "\u6B21");
+    } else {
+      return '尚未体验';
+    }
   };
 
   // 判断是否显示体验按钮
@@ -330,7 +341,7 @@ function MyFormulas() {
           className: "flex-shrink-0",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
             className: "text-xs text-slate-500 font-medium text-right px-3 py-1 bg-slate-50 rounded-full",
-            children: [selectedCategory === 'all' && '显示所有配方', selectedCategory === 'pending' && '待使用的配方', selectedCategory === 'used' && '已使用的配方', selectedCategory === 'unused' && '未使用的配方']
+            children: [selectedCategory === 'all' && '显示所有配方', selectedCategory === 'pending' && '有剩余次数的配方', selectedCategory === 'used' && '已用完的配方', selectedCategory === 'unused' && '未使用的配方']
           })
         })]
       })]
@@ -398,7 +409,7 @@ function MyFormulas() {
             children: ["\u5171 ", pagination.total, " \u4E2A\u914D\u65B9"]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
             className: "text-xs text-slate-400 font-light",
-            children: selectedCategory === 'all' ? '全部配方' : selectedCategory === 'pending' ? '待使用配方' : selectedCategory === 'used' ? '已使用配方' : '未使用配方'
+            children: selectedCategory === 'all' ? '全部配方' : selectedCategory === 'pending' ? '有剩余次数' : selectedCategory === 'used' ? '已用完配方' : '未使用配方'
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {
           className: "grid grid-cols-1 gap-4",
@@ -467,7 +478,7 @@ function MyFormulas() {
             children: "\u6682\u65E0\u914D\u65B9"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.Text, {
             className: "text-slate-400 text-sm text-center leading-relaxed",
-            children: selectedCategory === 'all' ? '您还没有任何配方' : selectedCategory === 'pending' ? '暂无待使用的配方' : selectedCategory === 'used' ? '暂无已使用的配方' : '暂无未使用的配方'
+            children: selectedCategory === 'all' ? '您还没有任何配方' : selectedCategory === 'pending' ? '暂无有剩余次数的配方' : selectedCategory === 'used' ? '暂无已用完的配方' : '暂无未使用的配方'
           })]
         })]
       }), filteredFormulas.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_12__.View, {

@@ -1,0 +1,3 @@
+export const DEFAULT_COUNTDOWN = 10
+export const CLICK_SPRAY_DELAY = 2000
+export const CUSTOMER_SERVICE_PHONE = '18515020990'

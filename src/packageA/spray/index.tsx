@@ -10,6 +10,9 @@ import { getCache, setCache } from '@/actions/qrcode'
 import { trackEvent } from '@/actions/api'
 import { contact } from '@/assets'
 import { useNavBarInfo } from '@/usehooks/useNavHeight'
+import { DEFAULT_COUNTDOWN, CLICK_SPRAY_DELAY } from '@/data/config'
+import { handleCallCustomerService } from '@/actions/util'
+
 
 export default function Spray() {
   const [sprayStage, setSprayStage] = useState<'idle' | 'preparing' | 'spraying' | 'completed'>('idle')
@@ -59,7 +62,7 @@ export default function Spray() {
         if (countdown === 1) {
           // 调香完成，进入喷香阶段
           setSprayStage('spraying');
-          setCountdown(15); // 喷香阶段15秒
+          setCountdown(DEFAULT_COUNTDOWN); // 喷香阶段15秒
         }
       }, 1000);
     } else if (sprayStage === 'spraying' && countdown > 0) {
@@ -69,7 +72,7 @@ export default function Spray() {
           // 喷香完成
           setSprayStage('completed');
           setCountdown(0);
-          // 延迟跳转到成功页面
+          // 延迟跳转到成功页面s
           setTimeout(() => {
             const urlParams = `?recipeId=${router.params.recipeId}`;
             Taro.navigateTo({
@@ -142,7 +145,7 @@ export default function Spray() {
         setQrcodeId(id)
         setTimeout(() => {
           handleClickSpray()
-        }, 500)
+        }, CLICK_SPRAY_DELAY)
       },
       fail: (err) => {
         console.error('扫码失败:', err)
@@ -167,21 +170,6 @@ export default function Spray() {
     handleClickSpray()
   }
 
-  const handleCallCustomerService = () => {
-    Taro.makePhoneCall({
-      phoneNumber: '18070517357',
-      success: () => {
-        console.log('拨打电话成功')
-      },
-      fail: (err) => {
-        console.error('拨打电话失败:', err)
-        Taro.showToast({
-          title: '拨打电话失败',
-          icon: 'none'
-        })
-      }
-    })
-  }
 
   const navigationConfig = {
     title: '点击喷香',

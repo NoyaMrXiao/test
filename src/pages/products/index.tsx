@@ -104,6 +104,7 @@ export default function Products() {
 			}
 		})
 	}	
+  
   return (
     <View>
       <>

@@ -10,6 +10,7 @@
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "bindMachine": function() { return /* binding */ bindMachine; },
 /* harmony export */   "generateAppSession": function() { return /* binding */ generateAppSession; },
+/* harmony export */   "performLogin": function() { return /* binding */ performLogin; },
 /* harmony export */   "request": function() { return /* binding */ request; },
 /* harmony export */   "submitTestData": function() { return /* binding */ submitTestData; },
 /* harmony export */   "trackEvent": function() { return /* binding */ trackEvent; }
@@ -222,7 +223,7 @@ function request(_x) {
  */
 function _request() {
   _request = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee2(_ref) {
-    var url, _ref$isAuthRequired, isAuthRequired, _ref$dev, dev, _ref$options, options, _ref$showLoading, showLoading, token, loginRes, response, user, accessToken, _refreshToken2, expiresIn, expiryTime, refreshResult, requestUrl, currentToken, headers, res, _res$data$message, _res$data$message2, _refreshResult, _t2, _t3;
+    var url, _ref$isAuthRequired, isAuthRequired, _ref$dev, dev, _ref$options, options, _ref$showLoading, showLoading, token, refreshResult, requestUrl, currentToken, headers, res, _res$data$message, _res$data$message2, _refreshResult, _t2;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
@@ -232,94 +233,34 @@ function _request() {
           token = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('token'); // const userInfo = Taro.getStorageSync('userInfo')
           // 如果需要认证但没有 token，则自动登录
           if (!(isAuthRequired && !token)) {
-            _context2.n = 10;
+            _context2.n = 2;
             break;
           }
           console.warn('需要认证但未找到 token，尝试自动登录...');
-          _context2.p = 2;
-          _context2.n = 3;
-          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
-        case 3:
-          loginRes = _context2.v;
-          if (loginRes.code) {
-            _context2.n = 4;
-            break;
-          }
-          console.error('获取微信登录凭证失败');
-          return _context2.a(2, Promise.reject(new Error('登录失败，请重试')));
-        case 4:
-          _context2.n = 5;
-          return request({
-            url: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.userAuth.path,
-            isAuthRequired: false,
-            showLoading: false,
-            options: {
-              method: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.userAuth.method,
-              data: {
-                code: loginRes.code
-              }
-            }
-          });
-        case 5:
-          response = _context2.v;
-          if (!response) {
-            _context2.n = 7;
-            break;
-          }
-          user = response.user, accessToken = response.accessToken, _refreshToken2 = response.refreshToken; // 保存用户信息和令牌
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('userInfo', user);
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('token', accessToken);
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('refreshToken', _refreshToken2);
-
-          // 保存 token 过期时间（用于提前刷新）
-          expiresIn = response.expiresIn || 7200; // 默认2小时
-          expiryTime = Date.now() + expiresIn * 1000;
-          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('tokenExpiry', expiryTime.toString());
-
-          // 登录成功后，重新执行原请求
-          _context2.n = 6;
-          return request({
-            url: url,
-            isAuthRequired: isAuthRequired,
-            dev: dev,
-            options: options,
-            showLoading: showLoading
-          });
-        case 6:
-          return _context2.a(2, _context2.v);
-        case 7:
-          console.error('自动登录响应数据格式错误');
-          return _context2.a(2, Promise.reject(new Error('登录失败，请重试')));
-        case 8:
-          _context2.n = 10;
-          break;
-        case 9:
-          _context2.p = 9;
-          _t2 = _context2.v;
-          console.error('自动登录失败:', _t2);
-          return _context2.a(2, Promise.reject(new Error('登录失败，请重试')));
-        case 10:
+          _context2.n = 2;
+          return performLogin();
+        case 2:
           if (!(isAuthRequired && !validateToken())) {
-            _context2.n = 11;
+            _context2.n = 3;
             break;
           }
           console.warn('Token 已过期，需要刷新或重新登录');
           return _context2.a(2, Promise.reject(new Error('登录已过期，请重新登录')));
-        case 11:
+        case 3:
           if (!(token && shouldRefreshToken())) {
-            _context2.n = 13;
+            _context2.n = 5;
             break;
           }
           console.log('Token 即将过期，提前刷新...');
-          _context2.n = 12;
+          _context2.n = 4;
           return refreshToken();
-        case 12:
+        case 4:
           refreshResult = _context2.v;
           if (!refreshResult) {
             console.warn('Token 刷新失败，但继续使用当前 token 尝试请求');
             // 不要在这里清理认证信息，让请求先尝试
           }
-        case 13:
+        case 5:
           requestUrl = dev ? _data_route__WEBPACK_IMPORTED_MODULE_1__.BASE_URL_DEV + url : _data_route__WEBPACK_IMPORTED_MODULE_1__.BASE_URL_PROD + url;
           console.log('请求URL:', requestUrl);
           console.log('请求参数:', options.data);
@@ -335,54 +276,54 @@ function _request() {
             'Content-Type': 'application/json'
           }, options.header || {}); // 添加 Bearer token 认证
           if (!currentToken) {
-            _context2.n = 14;
+            _context2.n = 6;
             break;
           }
           headers['Authorization'] = "Bearer ".concat(currentToken);
           console.log('已添加 Bearer token 到请求头');
-          _context2.n = 15;
+          _context2.n = 7;
           break;
-        case 14:
+        case 6:
           if (!isAuthRequired) {
-            _context2.n = 15;
+            _context2.n = 7;
             break;
           }
           console.warn('请求需要认证但未找到有效 token');
           return _context2.a(2, Promise.reject(new Error('登录已过期，请重新登录')));
-        case 15:
-          _context2.n = 16;
+        case 7:
+          _context2.n = 8;
           return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().request({
             url: requestUrl,
             method: options.method || 'GET',
             data: options.data || {},
             header: headers
           });
-        case 16:
+        case 8:
           res = _context2.v;
           if (!res.data.success) {
-            _context2.n = 17;
+            _context2.n = 9;
             break;
           }
           return _context2.a(2, res.data.data);
-        case 17:
+        case 9:
           if (!((_res$data$message = res.data.message) !== null && _res$data$message !== void 0 && _res$data$message.includes('token') || (_res$data$message2 = res.data.message) !== null && _res$data$message2 !== void 0 && _res$data$message2.includes('unauthorized') || res.statusCode === 401)) {
-            _context2.n = 21;
+            _context2.n = 13;
             break;
           }
           console.warn('Token 可能已过期，尝试刷新...');
 
           // 尝试刷新 token
-          _context2.n = 18;
+          _context2.n = 10;
           return refreshToken();
-        case 18:
+        case 10:
           _refreshResult = _context2.v;
           if (!_refreshResult) {
-            _context2.n = 20;
+            _context2.n = 12;
             break;
           }
           // 重新发起原请求
           console.log('Token 刷新成功，重新发起请求');
-          _context2.n = 19;
+          _context2.n = 11;
           return request({
             url: url,
             isAuthRequired: isAuthRequired,
@@ -390,9 +331,9 @@ function _request() {
             options: options,
             showLoading: false
           });
-        case 19:
+        case 11:
           return _context2.a(2, _context2.v);
-        case 20:
+        case 12:
           // 刷新失败，但不要立即清理认证信息，给用户一个友好的提示
           console.warn('Token 刷新失败，需要重新登录');
           // 延迟清理认证信息，避免影响其他可能的请求
@@ -400,9 +341,9 @@ function _request() {
             clearAuthInfo();
           }, 1000);
           return _context2.a(2, Promise.reject(new Error('登录已过期，请重新登录')));
-        case 21:
+        case 13:
           if (!(res.statusCode === 429)) {
-            _context2.n = 22;
+            _context2.n = 14;
             break;
           }
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
@@ -410,38 +351,38 @@ function _request() {
             icon: 'none'
           });
           return _context2.a(2, Promise.reject(new Error('请求过于频繁，请稍后再试')));
-        case 22:
+        case 14:
           // 后端接口返回错误
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
             title: "\u7F51\u7EDC\u9519\u8BEF\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
             icon: 'none'
           });
           return _context2.a(2, Promise.reject(new Error("HTTP ".concat(res.data.message))));
-        case 23:
-          _context2.n = 25;
+        case 15:
+          _context2.n = 17;
           break;
-        case 24:
-          _context2.p = 24;
-          _t3 = _context2.v;
+        case 16:
+          _context2.p = 16;
+          _t2 = _context2.v;
           // 网络错误、断网、超时等
           _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
             title: '网络异常',
             icon: 'none'
           });
-          return _context2.a(2, Promise.reject(_t3));
-        case 25:
-          _context2.p = 25;
+          return _context2.a(2, Promise.reject(_t2));
+        case 17:
+          _context2.p = 17;
           if (showLoading) {
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().hideToast();
           }
           if (showLoading) {
             _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().hideLoading();
           }
-          return _context2.f(25);
-        case 26:
+          return _context2.f(17);
+        case 18:
           return _context2.a(2);
       }
-    }, _callee2, null, [[2, 9], [1, 24, 25, 26]]);
+    }, _callee2, null, [[1, 16, 17, 18]]);
   }));
   return _request.apply(this, arguments);
 }
@@ -519,7 +460,7 @@ function trackUserBehavior(_x3) {
  */
 function _trackUserBehavior() {
   _trackUserBehavior = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee4(eventData) {
-    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, behaviorEvent, scannedQrcodeId, serverDeviceInfo, _t4;
+    var _behaviorEvent$device, _behaviorEvent$device2, _behaviorEvent$device3, _behaviorEvent$device4, _behaviorEvent$device5, _behaviorEvent$device6, _behaviorEvent$device7, behaviorEvent, scannedQrcodeId, serverDeviceInfo, _t3;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context4) {
       while (1) switch (_context4.n) {
         case 0:
@@ -573,8 +514,8 @@ function _trackUserBehavior() {
           return _context4.a(2, _context4.v);
         case 3:
           _context4.p = 3;
-          _t4 = _context4.v;
-          console.error('用户行为追踪失败:', _t4);
+          _t3 = _context4.v;
+          console.error('用户行为追踪失败:', _t3);
           // 追踪失败不应该影响主要功能
         case 4:
           return _context4.a(2);
@@ -739,13 +680,13 @@ function refreshToken() {
  */
 function _refreshToken() {
   _refreshToken = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee6() {
-    var _refreshToken3, response, _response$data$data, accessToken, newRefreshToken, expiresIn, expiryTime, errorMessage, _t5;
+    var _refreshToken2, response, _response$data$data, accessToken, newRefreshToken, expiresIn, expiryTime, errorMessage, _t4;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context6) {
       while (1) switch (_context6.n) {
         case 0:
           _context6.p = 0;
-          _refreshToken3 = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('refreshToken');
-          if (_refreshToken3) {
+          _refreshToken2 = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getStorageSync('refreshToken');
+          if (_refreshToken2) {
             _context6.n = 1;
             break;
           }
@@ -760,7 +701,7 @@ function _refreshToken() {
             url: ( true ? _data_route__WEBPACK_IMPORTED_MODULE_1__.BASE_URL_DEV : 0) + '/auth/refresh',
             method: 'POST',
             data: {
-              refreshToken: _refreshToken3
+              refreshToken: _refreshToken2
             },
             header: {
               'Content-Type': 'application/json'
@@ -798,12 +739,12 @@ function _refreshToken() {
           break;
         case 5:
           _context6.p = 5;
-          _t5 = _context6.v;
-          console.error('Token 刷新异常:', _t5);
+          _t4 = _context6.v;
+          console.error('Token 刷新异常:', _t4);
 
           // 只有在网络错误或明确的认证错误时才清理认证信息
-          if (_t5 instanceof Error) {
-            errorMessage = _t5.message.toLowerCase();
+          if (_t4 instanceof Error) {
+            errorMessage = _t4.message.toLowerCase();
             if (errorMessage.includes('unauthorized') || errorMessage.includes('forbidden') || errorMessage.includes('401') || errorMessage.includes('403')) {
               console.warn('认证错误，清理认证信息');
               clearAuthInfo();
@@ -825,7 +766,7 @@ function submitTestData(_x5) {
 function _submitTestData() {
   _submitTestData = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee7(testData) {
     var _testData$answers;
-    var startTime, response, endTime, duration, _t6;
+    var startTime, response, endTime, duration, _t5;
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context7) {
       while (1) switch (_context7.n) {
         case 0:
@@ -876,18 +817,18 @@ function _submitTestData() {
           return _context7.a(2, response);
         case 3:
           _context7.p = 3;
-          _t6 = _context7.v;
+          _t5 = _context7.v;
           console.error('❌ API请求失败!');
-          console.error('🚨 错误详情:', _t6);
-          if (_t6 instanceof Error) {
-            console.error('📋 错误名称:', _t6.name);
-            console.error('💬 错误消息:', _t6.message);
-            console.error('📚 错误堆栈:', _t6.stack);
+          console.error('🚨 错误详情:', _t5);
+          if (_t5 instanceof Error) {
+            console.error('📋 错误名称:', _t5.name);
+            console.error('💬 错误消息:', _t5.message);
+            console.error('📚 错误堆栈:', _t5.stack);
           }
 
           // 记录失败时的测试数据，便于调试
           console.error('📊 失败的测试数据:', testData);
-          throw _t6;
+          throw _t5;
         case 4:
           return _context7.a(2);
       }
@@ -898,6 +839,8 @@ function _submitTestData() {
 function bindMachine(_x6) {
   return _bindMachine.apply(this, arguments);
 }
+
+// 执行登录流程
 function _bindMachine() {
   _bindMachine = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee8(id) {
     return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context8) {
@@ -921,6 +864,88 @@ function _bindMachine() {
     }, _callee8);
   }));
   return _bindMachine.apply(this, arguments);
+}
+function performLogin() {
+  return _performLogin.apply(this, arguments);
+}
+function _performLogin() {
+  _performLogin = (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_3__["default"])(/*#__PURE__*/(0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().m(function _callee9() {
+    var loginRes, response, user, accessToken, _refreshToken3, expiresIn, expiryTime, _t6;
+    return (0,_Users_ode_xiao_Desktop_wechat_node_modules_pnpm_babel_runtime_7_27_6_node_modules_babel_runtime_helpers_esm_regenerator_js__WEBPACK_IMPORTED_MODULE_4__["default"])().w(function (_context9) {
+      while (1) switch (_context9.n) {
+        case 0:
+          _context9.p = 0;
+          _context9.n = 1;
+          return _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().login();
+        case 1:
+          loginRes = _context9.v;
+          if (loginRes.code) {
+            _context9.n = 2;
+            break;
+          }
+          console.error('获取微信登录凭证失败');
+          // Taro.showToast({
+          // 	title: '登录失败，请重试',
+          // 	icon: 'none'
+          // })
+          return _context9.a(2);
+        case 2:
+          _context9.n = 3;
+          return request({
+            url: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.userAuth.path,
+            isAuthRequired: false,
+            showLoading: false,
+            options: {
+              method: _data_route__WEBPACK_IMPORTED_MODULE_1__.routes.launched.userAuth.method,
+              data: {
+                code: loginRes.code,
+                qrCodeId: (0,_qrcode__WEBPACK_IMPORTED_MODULE_2__.getCache)('qrCodeId')
+              }
+            }
+          });
+        case 3:
+          response = _context9.v;
+          // 检查响应数据
+          if (response) {
+            user = response.user, accessToken = response.accessToken, _refreshToken3 = response.refreshToken; // 保存用户信息和令牌
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('userInfo', user);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('token', accessToken);
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('refreshToken', _refreshToken3);
+
+            // 保存 token 过期时间（用于提前刷新）
+            expiresIn = response.expiresIn || 7200; // 默认2小时
+            expiryTime = Date.now() + expiresIn * 1000;
+            _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().setStorageSync('tokenExpiry', expiryTime.toString());
+            // 追踪登录成功事件
+            trackEvent('用户登录成功', {
+              eventProperties: {
+                loginMethod: 'wechat',
+                userInfo: user
+              }
+            });
+          } else {
+            console.error('登录响应数据格式错误');
+            // Taro.showToast({
+            // 	title: '登录失败，请重试',
+            // 	icon: 'none'
+            // })
+          }
+          _context9.n = 5;
+          break;
+        case 4:
+          _context9.p = 4;
+          _t6 = _context9.v;
+          console.error('登录请求失败:', _t6);
+          _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
+            title: '网络异常，请检查网络连接',
+            icon: 'none'
+          });
+        case 5:
+          return _context9.a(2);
+      }
+    }, _callee9, null, [[0, 4]]);
+  }));
+  return _performLogin.apply(this, arguments);
 }
 
 /***/ }),
@@ -1028,9 +1053,11 @@ function clearCorruptedCache() {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "cn": function() { return /* binding */ cn; },
-/* harmony export */   "getNavBarInfo": function() { return /* binding */ getNavBarInfo; }
+/* harmony export */   "getNavBarInfo": function() { return /* binding */ getNavBarInfo; },
+/* harmony export */   "handleCallCustomerService": function() { return /* binding */ handleCallCustomerService; }
 /* harmony export */ });
 /* unused harmony exports getOrderStatus, cleanData */
+/* harmony import */ var _data_config__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/data/config */ "./src/data/config.ts");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
 /* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "webpack/container/remote/clsx");
@@ -1038,6 +1065,7 @@ function clearCorruptedCache() {
 /* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tailwind-merge */ "webpack/container/remote/tailwind-merge");
 /* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(tailwind_merge__WEBPACK_IMPORTED_MODULE_2__);
 // utils/cn.ts
+
 
 
 
@@ -1096,6 +1124,21 @@ function cleanData(rawString) {
     message: result.message
   };
 }
+var handleCallCustomerService = function handleCallCustomerService() {
+  _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().makePhoneCall({
+    phoneNumber: _data_config__WEBPACK_IMPORTED_MODULE_3__.CUSTOMER_SERVICE_PHONE,
+    success: function success() {
+      console.log('拨打电话成功');
+    },
+    fail: function fail(err) {
+      console.error('拨打电话失败:', err);
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
+        title: '拨打电话失败',
+        icon: 'none'
+      });
+    }
+  });
+};
 
 /***/ }),
 
@@ -7566,6 +7609,23 @@ var areaData = [{
     "children": ["石河子市", "阿拉尔市", "图木舒克市", "五家渠市", "北屯市", "铁门关市", "双河市", "可克达拉市", "昆玉市", "胡杨河市", "新星市", "白杨市"]
   }]
 }];
+
+/***/ }),
+
+/***/ "./src/data/config.ts":
+/*!****************************!*\
+  !*** ./src/data/config.ts ***!
+  \****************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "CLICK_SPRAY_DELAY": function() { return /* binding */ CLICK_SPRAY_DELAY; },
+/* harmony export */   "CUSTOMER_SERVICE_PHONE": function() { return /* binding */ CUSTOMER_SERVICE_PHONE; },
+/* harmony export */   "DEFAULT_COUNTDOWN": function() { return /* binding */ DEFAULT_COUNTDOWN; }
+/* harmony export */ });
+var DEFAULT_COUNTDOWN = 10;
+var CLICK_SPRAY_DELAY = 2000;
+var CUSTOMER_SERVICE_PHONE = '18515020990';
 
 /***/ }),
 

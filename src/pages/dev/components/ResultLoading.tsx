@@ -67,10 +67,6 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 				choices[3] = data.chapter4
 				console.log('✅ 找到chapter4:', data.chapter4)
 			}
-			if (data.chapter5 !== undefined) {
-				choices[4] = data.chapter5
-				console.log('✅ 找到chapter5:', data.chapter5)
-			}
 
 			// 方式2：从answers数组中提取（如果章节字段没有数据）
 			if (choices.filter(c => c !== undefined).length === 0 && data.answers && Array.isArray(data.answers)) {
@@ -95,25 +91,31 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 
 		// 定义模板填充内容
 		const templates = {
-			// 第一章：香调偏好
+			// 第一章：季节偏好
 			chapter1: {
 				0: {
-					title: '花果香调爱好者',
-					description: '你偏爱甜美清新的花果香气',
-					personality: '浪漫而富有想象力',
+					title: '春日探索者',
+					description: '你偏爱万物复苏的春日气息',
+					personality: '充满活力与希望',
 					scene: '春日花园中的漫步者'
 				},
 				1: {
-					title: '木质茶香追求者',
-					description: '你钟情于沉稳内敛的木质茶香',
-					personality: '内省而富有智慧',
-					scene: '深山古寺中的冥想者'
+					title: '夏日热情者',
+					description: '你钟情于明亮热烈的夏日阳光',
+					personality: '热情而充满活力',
+					scene: '夏日海滩上的享受者'
 				},
 				2: {
-					title: '东方香调探索者',
-					description: '你被神秘深邃的东方香调吸引',
-					personality: '神秘而充满魅力',
-					scene: '古老宫殿中的探索者'
+					title: '秋日沉思者',
+					description: '你被风吹落叶的静谧温柔吸引',
+					personality: '内省而富有诗意',
+					scene: '秋日森林中的思考者'
+				},
+				3: {
+					title: '冬日静谧者',
+					description: '你偏爱初雪覆盖天地的纯净',
+					personality: '沉静而深邃',
+					scene: '冬日雪原中的冥想者'
 				}
 			},
 
@@ -134,55 +136,54 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			// 第三章：场景偏好
 			chapter3: {
 				0: {
-					scene: '光影洒落、清新明亮的草木意象',
-					mood: '清新明朗',
-					atmosphere: '充满生机与希望'
-				},
-				1: {
 					scene: '花瓣飘落、温柔迷人的氛围',
 					mood: '温柔浪漫',
 					atmosphere: '充满诗意与梦幻'
+				},
+				1: {
+					scene: '光影洒落、清新明亮的草木意象',
+					mood: '清新明朗',
+					atmosphere: '充满生机与希望'
 				}
 			},
 
 			// 第四章：词汇选择（取前3个）
 			chapter4: {
 				words: ['花园', '街灯', '夏日', '星空', '丝绒', '钟楼', '旷野', '荧幕', '群鸟', '雪原', '晨雾', '草原', '海洋', '云端', '锦缎', '白马', '战鼓', '极光']
-			},
-
-			// 第五章：画面感受
-			chapter5: {
-				0: {
-					scene: '清晨的乡间小路',
-					mood: '宁静致远',
-					character: '追求内心平静的思考者'
-				},
-				1: {
-					scene: '夏日湖畔的午后',
-					mood: '悠闲自在',
-					character: '享受生活美好的乐观者'
-				},
-				2: {
-					scene: '傍晚的街角小店',
-					mood: '温暖怀旧',
-					character: '珍视人情味的感性者'
-				}
 			}
 		}
 
 		// 生成个性化分析步骤
 		const analysisSteps: string[] = []
 
-		// 第一步：基于香调偏好的分析
+		// 第一步：基于季节偏好的分析
 		if (userChoices.length > 0) {
 			const chapter1Choice = userChoices[0]
 			console.log('🎯 第一步 - chapter1Choice:', chapter1Choice)
-			const chapter1Data = templates.chapter1[chapter1Choice as keyof typeof templates.chapter1]
+			
+			// 从描述字符串中提取季节索引
+			let seasonIndex = -1
+			if (typeof chapter1Choice === 'string') {
+				if (chapter1Choice.includes('万物复苏') || chapter1Choice.includes('春')) {
+					seasonIndex = 0
+				} else if (chapter1Choice.includes('明亮热烈') || chapter1Choice.includes('夏')) {
+					seasonIndex = 1
+				} else if (chapter1Choice.includes('风吹落叶') || chapter1Choice.includes('秋')) {
+					seasonIndex = 2
+				} else if (chapter1Choice.includes('初雪覆盖') || chapter1Choice.includes('冬')) {
+					seasonIndex = 3
+				}
+			} else if (typeof chapter1Choice === 'number') {
+				seasonIndex = chapter1Choice
+			}
+			
+			console.log('🌱 解析出的季节索引:', seasonIndex)
+			const chapter1Data = templates.chapter1[seasonIndex as keyof typeof templates.chapter1]
 			if (chapter1Data) {
 				analysisSteps.push(`你是${chapter1Data.title}，${chapter1Data.description}。`)
 				console.log('✅ 第一步生成:', analysisSteps[analysisSteps.length - 1])
 			} else {
-				console.warn('⚠️  第一步 - 未找到对应的模板数据')
+				console.warn('⚠️  第一步 - 未找到对应的模板数据，季节索引:', seasonIndex)
 			}
 		}
 
@@ -190,7 +191,21 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 		if (userChoices.length > 1) {
 			const chapter2Choice = userChoices[1]
 			console.log('🎯 第二步 - chapter2Choice:', chapter2Choice)
-			const intensity = chapter2Choice <= 50 ? 'left' : 'right'
+			
+			// 从滑块值字符串中提取数值
+			let sliderValue = 50 // 默认值
+			if (typeof chapter2Choice === 'string') {
+				// 解析 "滑块值: 22.803309122721355%" 格式
+				const match = chapter2Choice.match(/滑块值:\s*(\d+\.?\d*)/)
+				if (match) {
+					sliderValue = parseFloat(match[1])
+				}
+			} else if (typeof chapter2Choice === 'number') {
+				sliderValue = chapter2Choice
+			}
+			
+			console.log('🎚️ 解析出的滑块值:', sliderValue)
+			const intensity = sliderValue <= 50 ? 'left' : 'right'
 			const chapter2Data = templates.chapter2[intensity]
 			if (chapter2Data) {
 				analysisSteps.push(`${chapter2Data.description}，你的风格${chapter2Data.style}。`)
@@ -204,12 +219,26 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 		if (userChoices.length > 2) {
 			const chapter3Choice = userChoices[2]
 			console.log('🎯 第三步 - chapter3Choice:', chapter3Choice)
-			const chapter3Data = templates.chapter3[chapter3Choice as keyof typeof templates.chapter3]
+			
+			// 从描述字符串中提取场景索引
+			let sceneIndex = -1
+			if (typeof chapter3Choice === 'string') {
+				if (chapter3Choice.includes('花瓣飘落') || chapter3Choice.includes('温柔迷人')) {
+					sceneIndex = 0
+				} else if (chapter3Choice.includes('光影洒落') || chapter3Choice.includes('清新明亮')) {
+					sceneIndex = 1
+				}
+			} else if (typeof chapter3Choice === 'number') {
+				sceneIndex = chapter3Choice
+			}
+			
+			console.log('🌸 解析出的场景索引:', sceneIndex)
+			const chapter3Data = templates.chapter3[sceneIndex as keyof typeof templates.chapter3]
 			if (chapter3Data) {
 				analysisSteps.push(`你被「${chapter3Data.scene}」吸引，这反映了你${chapter3Data.mood}的内心世界。`)
 				console.log('✅ 第三步生成:', analysisSteps[analysisSteps.length - 1])
 			} else {
-				console.warn('⚠️  第三步 - 未找到对应的模板数据')
+				console.warn('⚠️  第三步 - 未找到对应的模板数据，场景索引:', sceneIndex)
 			}
 		}
 
@@ -218,13 +247,23 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			const chapter4Choice = userChoices[3]
 			console.log('🎯 第四步 - chapter4Choice:', chapter4Choice)
 			
-			// 处理词汇选择（可能是数组或单个值）
+			// 从词汇选择字符串中提取词汇数组
 			let selectedWords: string[] = []
 			if (Array.isArray(chapter4Choice)) {
 				selectedWords = chapter4Choice.slice(0, 3)
 			} else if (typeof chapter4Choice === 'string') {
-				selectedWords = [chapter4Choice]
+				// 解析 "选择了3个词汇: 海洋, 群鸟, 钟楼" 格式
+				if (chapter4Choice.includes('选择了') && chapter4Choice.includes('词汇:')) {
+					const match = chapter4Choice.match(/词汇:\s*([^，,]+(?:[,，]\s*[^，,]+)*)/)
+					if (match) {
+						selectedWords = match[1].split(/[,，]\s*/).map(word => word.trim()).slice(0, 3)
+					}
+				} else {
+					selectedWords = [chapter4Choice]
+				}
 			}
+			
+			console.log('📝 解析出的词汇数组:', selectedWords)
 			
 			if (selectedWords.length > 0) {
 				const wordDescriptions = selectedWords.map((word: string) => {
@@ -241,35 +280,22 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			}
 		}
 
-		// 第五步：基于画面感受的总结
-		if (userChoices.length > 4) {
-			const chapter5Choice = userChoices[4]
-			console.log('🎯 第五步 - chapter5Choice:', chapter5Choice)
-			const chapter5Data = templates.chapter5[chapter5Choice as keyof typeof templates.chapter5]
-			if (chapter5Data) {
-				analysisSteps.push(`你是一个${chapter5Data.character}，在「${chapter5Data.scene}」中找到了内心的${chapter5Data.mood}。`)
-				console.log('✅ 第五步生成:', analysisSteps[analysisSteps.length - 1])
-			} else {
-				console.warn('⚠️  第五步 - 未找到对应的模板数据')
-			}
-		}
 
 		console.log('📊 生成的个性化步骤数量:', analysisSteps.length)
 		console.log('📝 生成的步骤内容:', analysisSteps)
 
-		// 如果步骤不足5个，添加通用步骤
-		while (analysisSteps.length < 5) {
+		// 如果步骤不足4个，添加通用步骤
+		while (analysisSteps.length < 4) {
 			const defaultSteps = [
 				'你的香气选择反映了你独特的个性。',
 				'每一种香调都诉说着你内心的故事。',
 				'你的偏好揭示了你的生活态度。',
-				'香气是你与世界对话的方式。',
-				'你的选择展现了你对美好的追求。'
+				'香气是你与世界对话的方式。'
 			]
 			analysisSteps.push(defaultSteps[analysisSteps.length])
 		}
 
-		return analysisSteps.slice(0, 5) // 确保只返回5个步骤
+		return analysisSteps.slice(0, 4) // 确保只返回4个步骤
 	}
 
 	// 发送测试数据到API
@@ -340,10 +366,9 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			{ action: () => setVisibleSteps([0, 1]), delay: 1400 },
 			{ action: () => setVisibleSteps([0, 1, 2]), delay: 2000 },
 			{ action: () => setVisibleSteps([0, 1, 2, 3]), delay: 2600 },
-			{ action: () => setVisibleSteps([0, 1, 2, 3, 4]), delay: 3200 },
 			
 			// MBTI结果展示 - 在步骤完成后稍作停顿再出现
-			{ action: () => setShowMBTI(true), delay: 4200 },
+			{ action: () => setShowMBTI(true), delay: 3600 },
 			
 			// 最终处理 - 根据API状态决定下一步
 			{ 
@@ -364,7 +389,7 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 						// 如果API还在进行中，继续等待
 					}
 				}, 
-				delay: 5200 
+				delay: 4600 
 			}
 		]
 
@@ -405,8 +430,7 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 		if (stepOrder === totalVisible - 1) return 1 // 最新文字 - 最清晰
 		if (stepOrder === totalVisible - 2) return 0.85 // 第二新文字 - 稍微淡一点
 		if (stepOrder === totalVisible - 3) return 0.7 // 第三新文字 - 更淡
-		if (stepOrder === totalVisible - 4) return 0.55 // 第四新文字 - 更淡
-		return 0.4 // 最早的文字 - 最淡
+		return 0.55 // 最早的文字 - 更淡
 	}
 
 	return (

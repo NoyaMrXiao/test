@@ -338,7 +338,7 @@ const Index = () => {
       <MyPageButton />
       
       {/* 推荐商品入口按钮 */}
-      <ProductsButton />
+      {/* <ProductsButton /> */}
 
       {/* 主要内容区域 */}
       <View

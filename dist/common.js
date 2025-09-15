@@ -9380,10 +9380,6 @@ function ResultLoading(_ref) {
         choices[3] = data.chapter4;
         console.log('✅ 找到chapter4:', data.chapter4);
       }
-      if (data.chapter5 !== undefined) {
-        choices[4] = data.chapter5;
-        console.log('✅ 找到chapter5:', data.chapter5);
-      }
 
       // 方式2：从answers数组中提取（如果章节字段没有数据）
       if (choices.filter(function (c) {
@@ -9410,25 +9406,31 @@ function ResultLoading(_ref) {
 
     // 定义模板填充内容
     var templates = {
-      // 第一章：香调偏好
+      // 第一章：季节偏好
       chapter1: {
         0: {
-          title: '花果香调爱好者',
-          description: '你偏爱甜美清新的花果香气',
-          personality: '浪漫而富有想象力',
+          title: '春日探索者',
+          description: '你偏爱万物复苏的春日气息',
+          personality: '充满活力与希望',
           scene: '春日花园中的漫步者'
         },
         1: {
-          title: '木质茶香追求者',
-          description: '你钟情于沉稳内敛的木质茶香',
-          personality: '内省而富有智慧',
-          scene: '深山古寺中的冥想者'
+          title: '夏日热情者',
+          description: '你钟情于明亮热烈的夏日阳光',
+          personality: '热情而充满活力',
+          scene: '夏日海滩上的享受者'
         },
         2: {
-          title: '东方香调探索者',
-          description: '你被神秘深邃的东方香调吸引',
-          personality: '神秘而充满魅力',
-          scene: '古老宫殿中的探索者'
+          title: '秋日沉思者',
+          description: '你被风吹落叶的静谧温柔吸引',
+          personality: '内省而富有诗意',
+          scene: '秋日森林中的思考者'
+        },
+        3: {
+          title: '冬日静谧者',
+          description: '你偏爱初雪覆盖天地的纯净',
+          personality: '沉静而深邃',
+          scene: '冬日雪原中的冥想者'
         }
       },
       // 第二章：香气强度偏好
@@ -9447,53 +9449,52 @@ function ResultLoading(_ref) {
       // 第三章：场景偏好
       chapter3: {
         0: {
-          scene: '光影洒落、清新明亮的草木意象',
-          mood: '清新明朗',
-          atmosphere: '充满生机与希望'
-        },
-        1: {
           scene: '花瓣飘落、温柔迷人的氛围',
           mood: '温柔浪漫',
           atmosphere: '充满诗意与梦幻'
+        },
+        1: {
+          scene: '光影洒落、清新明亮的草木意象',
+          mood: '清新明朗',
+          atmosphere: '充满生机与希望'
         }
       },
       // 第四章：词汇选择（取前3个）
       chapter4: {
         words: ['花园', '街灯', '夏日', '星空', '丝绒', '钟楼', '旷野', '荧幕', '群鸟', '雪原', '晨雾', '草原', '海洋', '云端', '锦缎', '白马', '战鼓', '极光']
-      },
-      // 第五章：画面感受
-      chapter5: {
-        0: {
-          scene: '清晨的乡间小路',
-          mood: '宁静致远',
-          character: '追求内心平静的思考者'
-        },
-        1: {
-          scene: '夏日湖畔的午后',
-          mood: '悠闲自在',
-          character: '享受生活美好的乐观者'
-        },
-        2: {
-          scene: '傍晚的街角小店',
-          mood: '温暖怀旧',
-          character: '珍视人情味的感性者'
-        }
       }
     };
 
     // 生成个性化分析步骤
     var analysisSteps = [];
 
-    // 第一步：基于香调偏好的分析
+    // 第一步：基于季节偏好的分析
     if (userChoices.length > 0) {
       var chapter1Choice = userChoices[0];
       console.log('🎯 第一步 - chapter1Choice:', chapter1Choice);
-      var chapter1Data = templates.chapter1[chapter1Choice];
+
+      // 从描述字符串中提取季节索引
+      var seasonIndex = -1;
+      if (typeof chapter1Choice === 'string') {
+        if (chapter1Choice.includes('万物复苏') || chapter1Choice.includes('春')) {
+          seasonIndex = 0;
+        } else if (chapter1Choice.includes('明亮热烈') || chapter1Choice.includes('夏')) {
+          seasonIndex = 1;
+        } else if (chapter1Choice.includes('风吹落叶') || chapter1Choice.includes('秋')) {
+          seasonIndex = 2;
+        } else if (chapter1Choice.includes('初雪覆盖') || chapter1Choice.includes('冬')) {
+          seasonIndex = 3;
+        }
+      } else if (typeof chapter1Choice === 'number') {
+        seasonIndex = chapter1Choice;
+      }
+      console.log('🌱 解析出的季节索引:', seasonIndex);
+      var chapter1Data = templates.chapter1[seasonIndex];
       if (chapter1Data) {
         analysisSteps.push("\u4F60\u662F".concat(chapter1Data.title, "\uFF0C").concat(chapter1Data.description, "\u3002"));
         console.log('✅ 第一步生成:', analysisSteps[analysisSteps.length - 1]);
       } else {
-        console.warn('⚠️  第一步 - 未找到对应的模板数据');
+        console.warn('⚠️  第一步 - 未找到对应的模板数据，季节索引:', seasonIndex);
       }
     }
 
@@ -9501,7 +9502,20 @@ function ResultLoading(_ref) {
     if (userChoices.length > 1) {
       var chapter2Choice = userChoices[1];
       console.log('🎯 第二步 - chapter2Choice:', chapter2Choice);
-      var intensity = chapter2Choice <= 50 ? 'left' : 'right';
+
+      // 从滑块值字符串中提取数值
+      var sliderValue = 50; // 默认值
+      if (typeof chapter2Choice === 'string') {
+        // 解析 "滑块值: 22.803309122721355%" 格式
+        var match = chapter2Choice.match(/滑块值:\s*(\d+\.?\d*)/);
+        if (match) {
+          sliderValue = parseFloat(match[1]);
+        }
+      } else if (typeof chapter2Choice === 'number') {
+        sliderValue = chapter2Choice;
+      }
+      console.log('🎚️ 解析出的滑块值:', sliderValue);
+      var intensity = sliderValue <= 50 ? 'left' : 'right';
       var chapter2Data = templates.chapter2[intensity];
       if (chapter2Data) {
         analysisSteps.push("".concat(chapter2Data.description, "\uFF0C\u4F60\u7684\u98CE\u683C").concat(chapter2Data.style, "\u3002"));
@@ -9515,12 +9529,25 @@ function ResultLoading(_ref) {
     if (userChoices.length > 2) {
       var chapter3Choice = userChoices[2];
       console.log('🎯 第三步 - chapter3Choice:', chapter3Choice);
-      var chapter3Data = templates.chapter3[chapter3Choice];
+
+      // 从描述字符串中提取场景索引
+      var sceneIndex = -1;
+      if (typeof chapter3Choice === 'string') {
+        if (chapter3Choice.includes('花瓣飘落') || chapter3Choice.includes('温柔迷人')) {
+          sceneIndex = 0;
+        } else if (chapter3Choice.includes('光影洒落') || chapter3Choice.includes('清新明亮')) {
+          sceneIndex = 1;
+        }
+      } else if (typeof chapter3Choice === 'number') {
+        sceneIndex = chapter3Choice;
+      }
+      console.log('🌸 解析出的场景索引:', sceneIndex);
+      var chapter3Data = templates.chapter3[sceneIndex];
       if (chapter3Data) {
         analysisSteps.push("\u4F60\u88AB\u300C".concat(chapter3Data.scene, "\u300D\u5438\u5F15\uFF0C\u8FD9\u53CD\u6620\u4E86\u4F60").concat(chapter3Data.mood, "\u7684\u5185\u5FC3\u4E16\u754C\u3002"));
         console.log('✅ 第三步生成:', analysisSteps[analysisSteps.length - 1]);
       } else {
-        console.warn('⚠️  第三步 - 未找到对应的模板数据');
+        console.warn('⚠️  第三步 - 未找到对应的模板数据，场景索引:', sceneIndex);
       }
     }
 
@@ -9529,13 +9556,24 @@ function ResultLoading(_ref) {
       var chapter4Choice = userChoices[3];
       console.log('🎯 第四步 - chapter4Choice:', chapter4Choice);
 
-      // 处理词汇选择（可能是数组或单个值）
+      // 从词汇选择字符串中提取词汇数组
       var selectedWords = [];
       if (Array.isArray(chapter4Choice)) {
         selectedWords = chapter4Choice.slice(0, 3);
       } else if (typeof chapter4Choice === 'string') {
-        selectedWords = [chapter4Choice];
+        // 解析 "选择了3个词汇: 海洋, 群鸟, 钟楼" 格式
+        if (chapter4Choice.includes('选择了') && chapter4Choice.includes('词汇:')) {
+          var _match = chapter4Choice.match(/词汇:\s*([^，,]+(?:[,，]\s*[^，,]+)*)/);
+          if (_match) {
+            selectedWords = _match[1].split(/[,，]\s*/).map(function (word) {
+              return word.trim();
+            }).slice(0, 3);
+          }
+        } else {
+          selectedWords = [chapter4Choice];
+        }
       }
+      console.log('📝 解析出的词汇数组:', selectedWords);
       if (selectedWords.length > 0) {
         var wordDescriptions = selectedWords.map(function (word) {
           var wordIndex = templates.chapter4.words.indexOf(word);
@@ -9550,28 +9588,15 @@ function ResultLoading(_ref) {
         console.warn('⚠️  第四步 - 未找到有效的词汇选择');
       }
     }
-
-    // 第五步：基于画面感受的总结
-    if (userChoices.length > 4) {
-      var chapter5Choice = userChoices[4];
-      console.log('🎯 第五步 - chapter5Choice:', chapter5Choice);
-      var chapter5Data = templates.chapter5[chapter5Choice];
-      if (chapter5Data) {
-        analysisSteps.push("\u4F60\u662F\u4E00\u4E2A".concat(chapter5Data.character, "\uFF0C\u5728\u300C").concat(chapter5Data.scene, "\u300D\u4E2D\u627E\u5230\u4E86\u5185\u5FC3\u7684").concat(chapter5Data.mood, "\u3002"));
-        console.log('✅ 第五步生成:', analysisSteps[analysisSteps.length - 1]);
-      } else {
-        console.warn('⚠️  第五步 - 未找到对应的模板数据');
-      }
-    }
     console.log('📊 生成的个性化步骤数量:', analysisSteps.length);
     console.log('📝 生成的步骤内容:', analysisSteps);
 
-    // 如果步骤不足5个，添加通用步骤
-    while (analysisSteps.length < 5) {
-      var defaultSteps = ['你的香气选择反映了你独特的个性。', '每一种香调都诉说着你内心的故事。', '你的偏好揭示了你的生活态度。', '香气是你与世界对话的方式。', '你的选择展现了你对美好的追求。'];
+    // 如果步骤不足4个，添加通用步骤
+    while (analysisSteps.length < 4) {
+      var defaultSteps = ['你的香气选择反映了你独特的个性。', '每一种香调都诉说着你内心的故事。', '你的偏好揭示了你的生活态度。', '香气是你与世界对话的方式。'];
       analysisSteps.push(defaultSteps[analysisSteps.length]);
     }
-    return analysisSteps.slice(0, 5); // 确保只返回5个步骤
+    return analysisSteps.slice(0, 4); // 确保只返回4个步骤
   };
 
   // 发送测试数据到API
@@ -9683,18 +9708,13 @@ function ResultLoading(_ref) {
         return setVisibleSteps([0, 1, 2, 3]);
       },
       delay: 2600
-    }, {
-      action: function action() {
-        return setVisibleSteps([0, 1, 2, 3, 4]);
-      },
-      delay: 3200
     },
     // MBTI结果展示 - 在步骤完成后稍作停顿再出现
     {
       action: function action() {
         return setShowMBTI(true);
       },
-      delay: 4200
+      delay: 3600
     },
     // 最终处理 - 根据API状态决定下一步
     {
@@ -9715,7 +9735,7 @@ function ResultLoading(_ref) {
           // 如果API还在进行中，继续等待
         }
       },
-      delay: 5200
+      delay: 4600
     }];
 
     // 执行优化后的时间轴
@@ -9755,8 +9775,7 @@ function ResultLoading(_ref) {
     if (stepOrder === totalVisible - 1) return 1; // 最新文字 - 最清晰
     if (stepOrder === totalVisible - 2) return 0.85; // 第二新文字 - 稍微淡一点
     if (stepOrder === totalVisible - 3) return 0.7; // 第三新文字 - 更淡
-    if (stepOrder === totalVisible - 4) return 0.55; // 第四新文字 - 更淡
-    return 0.4; // 最早的文字 - 最淡
+    return 0.55; // 最早的文字 - 更淡
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_8__.View, {
     className: "flex min-h-screen items-center justify-center bg-white px-6 py-12",
@@ -10560,7 +10579,7 @@ function Chapter1(_ref) {
           },
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.Image, {
             src: option.image,
-            className: "absolute inset-0 w-full h-full object-cover blur-sm",
+            className: "absolute inset-0 w-full h-full object-cover ",
             mode: "aspectFill"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_6__.View, {
             className: "absolute inset-0 bg-black bg-opacity-30 transition-transform duration-700 ease-in-out ".concat(isAnimating && selectedAnswer === index && !cardMaskVisible ? '-translate-y-full' : 'translate-y-0')
@@ -10752,7 +10771,7 @@ function Chapter2(_ref) {
         className: "text-center text-sm font-medium text-black",
         children: "2/4"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
-        className: "text-center text-3xl font-bold text-black leading-relaxed",
+        className: "text-left text-3xl font-bold text-black leading-relaxed",
         children: question.title
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
@@ -10877,7 +10896,7 @@ function Chapter2(_ref) {
 var question = {
   id: 3,
   title: '当你走进一片未知的花园时，你更愿意追随哪一条小径？',
-  options: ['光影洒落、清新明亮的草木意象', '花瓣飘落、温柔迷人的氛围']
+  options: ['花瓣飘落、温柔迷人的氛围', '光影洒落、清新明亮的草木意象']
 };
 function Chapter3(_ref) {
   var onComplete = _ref.onComplete,
@@ -10942,7 +10961,7 @@ function Chapter3(_ref) {
           className: "bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
             className: "text-white text-sm font-medium",
-            children: "\u82B1\u74E3\u98D8\u843D\u3001\u6E29\u67D4\u8FF7\u4EBA\u7684\u6C1B\u56F4"
+            children: question.options[0]
           })
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.View, {
@@ -10954,7 +10973,7 @@ function Chapter3(_ref) {
           className: "bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_tarojs_components__WEBPACK_IMPORTED_MODULE_5__.Text, {
             className: "text-white text-sm font-medium",
-            children: "\u5149\u5F71\u6D12\u843D\u3001\u6E05\u65B0\u660E\u4EAE\u7684\u8349\u6728\u610F\u8C61"
+            children: question.options[1]
           })
         })
       })]

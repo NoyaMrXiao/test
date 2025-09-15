@@ -176,7 +176,7 @@ export default function Chapter1({ onComplete, data, onAnswerRecord }: Chapter1P
 						{/* 背景图片 */}
 						<Image
 							src={option.image}
-							className="absolute inset-0 w-full h-full object-cover blur-sm"
+							className="absolute inset-0 w-full h-full object-cover "
 							mode="aspectFill"
 						/>
 

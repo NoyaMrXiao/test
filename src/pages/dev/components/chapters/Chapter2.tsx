@@ -138,7 +138,7 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			{/* 标题 */}
 			<View className="space-y-4 flex flex-col items-start relative" style={{ zIndex: 1 }}>
 				<Text className="text-center text-sm font-medium text-black">2/4</Text>
-				<Text className="text-center text-3xl font-bold text-black leading-relaxed">
+				<Text className="text-left text-3xl font-bold text-black leading-relaxed">
 					{question.title}
 				</Text>
 			</View>

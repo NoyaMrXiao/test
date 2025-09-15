@@ -11,7 +11,7 @@ interface Chapter3Props {
 const question = {
 	id: 3,
 	title: '当你走进一片未知的花园时，你更愿意追随哪一条小径？',
-	options: ['光影洒落、清新明亮的草木意象', '花瓣飘落、温柔迷人的氛围']
+	options: [ '花瓣飘落、温柔迷人的氛围', '光影洒落、清新明亮的草木意象']
 }
 
 export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3Props) {
@@ -86,7 +86,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 					>
 											{/* 左侧点击提示 */}
 					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
-						<Text className="text-white text-sm font-medium">花瓣飘落、温柔迷人的氛围</Text>
+						<Text className="text-white text-sm font-medium">{question.options[0]}</Text>
 					</View>
 					</View>
 					
@@ -97,7 +97,7 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 					>
 											{/* 右侧点击提示 */}
 					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
-						<Text className="text-white text-sm font-medium">光影洒落、清新明亮的草木意象</Text>
+						<Text className="text-white text-sm font-medium">{question.options[1]}</Text>
 					</View>
 					</View>
 				</View>

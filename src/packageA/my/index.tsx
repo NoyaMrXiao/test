@@ -1,5 +1,6 @@
-import { View, Text, Button, Image } from '@tarojs/components'
-import { navigateTo, useLoad, useDidShow } from '@tarojs/taro'
+import { View, Text, Image } from '@tarojs/components'
+import { Button } from '../../components/ui/Button'
+import { navigateTo, useLoad, useDidShow, } from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
 import { UserProfileCard, OrderSummaryCard } from '../../components'
 import { checkRight } from '../../assets'
@@ -9,6 +10,9 @@ import { RequestMethod } from '@/types'
 import { settingItems } from '@/data/myPageData'
 import { OrderStatsInfo } from '@/types'
 import { useUserInfo } from '@/usehooks/useUser'
+import Taro from '@tarojs/taro'
+import { QIYE_WX } from '@/data/config'
+import { handleOpenCustomerService } from '@/actions/util'
 
 export default function My() {
   const { data: orderStats } = usePageData<OrderStatsInfo>({
@@ -21,7 +25,7 @@ export default function My() {
 
   // 使用本地存储的用户数据
   const { user, refreshUser } = useUserInfo()
-  
+
   // 页面显示时刷新用户信息（从其他页面返回时）
   useDidShow(() => {
     refreshUser()
@@ -54,68 +58,51 @@ export default function My() {
         textColor: '#000000'
       }}
     >
-      <View className="flex flex-col h-screen">
-        {/* 内容区域 */}
-        <View className="space-y-6 pt-6 pr-4 pb-6 pl-4">
+      {/* 内容区域 */}
+      <View className="space-y-6 pt-6 pr-4 pb-6 pl-4">
 
-          {/* 用户个人信息卡片 */}
-          <UserProfileCard
-            userInfo={
-              {
-                name: user?.name || '',
-                signature: user?.signature || '',
-                avatarUrl: user?.avatar || '',
-                level: user?.level || 1
-              }
+        {/* 用户个人信息卡片 */}
+        <UserProfileCard
+          userInfo={
+            {
+              name: user?.name || '',
+              signature: user?.signature || '',
+              avatarUrl: user?.avatar || '',
+              level: user?.level || 1
             }
-          />
+          }
+        />
 
-          {/* 订单统计卡片 */}
-          <OrderSummaryCard
-            orderStats={orderStats}
-            onViewAll={handleOrderNavigation}
-            onOrderClick={handleOrderStatusNavigation}
-          />
+        {/* 订单统计卡片 */}
+        <OrderSummaryCard
+          orderStats={orderStats}
+          onViewAll={handleOrderNavigation}
+          onOrderClick={handleOrderStatusNavigation}
+        />
 
-          {/* 服务与设置 */}
-          <View className="bg-bg-secondary rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-            <View className="px-4 py-3 border-b border-gray-100">
-              <Text className="text-gray-600 text-sm font-medium">服务与设置</Text>
-            </View>
-            {settingItems.map((item, index) => (
-              <View
-                key={item.id}
-                className={`relative ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''}`}
-              >
-                {item.openType === 'contact' ? (
-                  // 联系客服使用 Button 组件
-                  <Button
-                    openType="contact"
-                    className="flex items-center justify-between w-full px-0 py-0 bg-transparent border-none text-left"
-                  >
-                    <View className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200">
-                      <View className="flex items-center gap-3">
-                        <View className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-sm">
-                          <Image src={item.icon} className="w-5 h-5" />
-                        </View>
-                        <View className="flex-1">
-                          <Text className="text-gray-900 text-base font-medium">{item.title}</Text>
-                          {item.description && (
-                            <Text className="text-gray-500 text-sm mt-1">{item.description}</Text>
-                          )}
-                        </View>
-                      </View>
-                      <View className="w-6 h-6 flex items-center justify-center">
-                        <Image src={checkRight} className="w-4 h-4 opacity-60" />
-                      </View>
-                    </View>
-                  </Button>
-                ) : (
-                  // 其他项目使用 View 组件
-                  <View
-                    className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200 cursor-pointer"
-                    onClick={() => { }}
-                  >
+        {/* 服务与设置 */}
+        <View className="bg-bg-secondary rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+          <View className="px-4 py-3 border-b border-gray-100">
+            <Text className="text-gray-600 text-sm font-medium">服务与设置</Text>
+          </View>
+          {settingItems.map((item, index) => (
+            <View
+              key={item.id}
+              className={`relative ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''}`}
+            >
+              {item.openType === 'contact' ? (
+                // 联系客服使用自定义 Button 组件
+                <View
+                  onClick={handleOpenCustomerService}
+                  className="w-full h-auto p-0 m-0 rounded-none shadow-none hover:bg-gray-50"
+                  style={{
+                    border: 'none',
+                    outline: 'none',
+                    background: 'transparent',
+                    boxShadow: 'none'
+                  }}
+                >
+                  <View className="flex items-center justify-between w-full px-4 py-4">
                     <View className="flex items-center gap-3">
                       <View className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-sm">
                         <Image src={item.icon} className="w-5 h-5" />
@@ -131,14 +118,39 @@ export default function My() {
                       <Image src={checkRight} className="w-4 h-4 opacity-60" />
                     </View>
                   </View>
-                )}
-              </View>
-            ))}
-          </View>
-
-          {/* 底部占位空间 */}
-          <View className="h-4"></View>
+                </View>
+              ) : (
+                // 其他项目使用 View 组件
+                <View
+                  className="flex items-center justify-between w-full px-4 py-4 active:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => {
+                    if (item.path) {
+                      Taro.navigateTo({ url: item.path })
+                    }
+                  }}
+                >
+                  <View className="flex items-center gap-3">
+                    <View className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-sm">
+                      <Image src={item.icon} className="w-5 h-5" />
+                    </View>
+                    <View className="flex-1">
+                      <Text className="text-gray-900 text-base font-medium">{item.title}</Text>
+                      {item.description && (
+                        <Text className="text-gray-500 text-sm mt-1">{item.description}</Text>
+                      )}
+                    </View>
+                  </View>
+                  <View className="w-6 h-6 flex items-center justify-center">
+                    <Image src={checkRight} className="w-4 h-4 opacity-60" />
+                  </View>
+                </View>
+              )}
+            </View>
+          ))}
         </View>
+
+        {/* 底部占位空间 */}
+        <View className="h-4"></View>
       </View>
     </AppContainer>
   )

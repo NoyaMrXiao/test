@@ -1,5 +1,6 @@
 import { View, Text, ScrollView } from "@tarojs/components";
 import AppContainer from "@/components/layout/AppContainer";
+import { CUSTOMER_SERVICE_PHONE } from "@/data/config";
 
 export default function ServiceTerms() {
     return <AppContainer
@@ -7,8 +8,8 @@ export default function ServiceTerms() {
         navigationConfig={{
             showBack: true,
             title: '服务条款',
-            backgroundColor: '#000000',
-            textColor: '#ffffff',
+            backgroundColor: '#ffffff',
+            textColor: '#000000',
         }}
     >
         <ScrollView className="flex-1 bg-white" scrollY>
@@ -21,7 +22,7 @@ export default function ServiceTerms() {
                 {/* 欢迎词 */}
                 <View className="mb-6">
                     <Text className="text-sm text-gray-700 leading-relaxed block">
-                        欢迎使用DIODE香氛定制服务。在使用我们的服务前，请仔细阅读并理解以下服务条款。使用我们的服务即表示您同意接受这些条款的约束。
+                        欢迎使用ODE香氛定制服务。在使用我们的服务前，请仔细阅读并理解以下服务条款。使用我们的服务即表示您同意接受这些条款的约束。
                     </Text>
                 </View>
 
@@ -176,7 +177,7 @@ export default function ServiceTerms() {
                             • 客服邮箱：support@diode.com
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 客服电话：400-888-0000
+                            • 客服电话：{CUSTOMER_SERVICE_PHONE}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
                             • 工作时间：周一至周五 9:00-18:00

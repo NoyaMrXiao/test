@@ -1054,29 +1054,30 @@ function clearCorruptedCache() {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "cn": function() { return /* binding */ cn; },
 /* harmony export */   "getNavBarInfo": function() { return /* binding */ getNavBarInfo; },
-/* harmony export */   "handleCallCustomerService": function() { return /* binding */ handleCallCustomerService; }
+/* harmony export */   "handleCallCustomerService": function() { return /* binding */ handleCallCustomerService; },
+/* harmony export */   "handleOpenCustomerService": function() { return /* binding */ handleOpenCustomerService; }
 /* harmony export */ });
 /* unused harmony exports getOrderStatus, cleanData */
-/* harmony import */ var _data_config__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/data/config */ "./src/data/config.ts");
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
-/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "webpack/container/remote/clsx");
-/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(clsx__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tailwind-merge */ "webpack/container/remote/tailwind-merge");
-/* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(tailwind_merge__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _data_config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/data/config */ "./src/data/config.ts");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tarojs/taro */ "webpack/container/remote/@tarojs/taro");
+/* harmony import */ var _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_tarojs_taro__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! clsx */ "webpack/container/remote/clsx");
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(clsx__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! tailwind-merge */ "webpack/container/remote/tailwind-merge");
+/* harmony import */ var tailwind_merge__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(tailwind_merge__WEBPACK_IMPORTED_MODULE_3__);
 // utils/cn.ts
 
 
 
 
 function cn() {
-  return (0,tailwind_merge__WEBPACK_IMPORTED_MODULE_2__.twMerge)(clsx__WEBPACK_IMPORTED_MODULE_1__.clsx.apply(void 0, arguments));
+  return (0,tailwind_merge__WEBPACK_IMPORTED_MODULE_3__.twMerge)(clsx__WEBPACK_IMPORTED_MODULE_2__.clsx.apply(void 0, arguments));
 }
 
 // 获取高度
 var getNavBarInfo = function getNavBarInfo() {
-  var menuButton = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getMenuButtonBoundingClientRect();
-  var systemInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().getWindowInfo();
+  var menuButton = _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().getMenuButtonBoundingClientRect();
+  var systemInfo = _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().getWindowInfo();
   var statusBarHeight = systemInfo.statusBarHeight || 20;
   var navBarHeight = (menuButton.top - statusBarHeight) * 2 + menuButton.height;
   var totalHeight = statusBarHeight + navBarHeight;
@@ -1125,18 +1126,26 @@ function cleanData(rawString) {
   };
 }
 var handleCallCustomerService = function handleCallCustomerService() {
-  _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().makePhoneCall({
-    phoneNumber: _data_config__WEBPACK_IMPORTED_MODULE_3__.CUSTOMER_SERVICE_PHONE,
+  _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().makePhoneCall({
+    phoneNumber: _data_config__WEBPACK_IMPORTED_MODULE_0__.CUSTOMER_SERVICE_PHONE,
     success: function success() {
       console.log('拨打电话成功');
     },
     fail: function fail(err) {
       console.error('拨打电话失败:', err);
-      _tarojs_taro__WEBPACK_IMPORTED_MODULE_0___default().showToast({
+      _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().showToast({
         title: '拨打电话失败',
         icon: 'none'
       });
     }
+  });
+};
+var handleOpenCustomerService = function handleOpenCustomerService() {
+  _tarojs_taro__WEBPACK_IMPORTED_MODULE_1___default().openCustomerServiceChat({
+    extInfo: {
+      url: _data_config__WEBPACK_IMPORTED_MODULE_0__.QIYE_WX.WX_URL
+    },
+    corpId: _data_config__WEBPACK_IMPORTED_MODULE_0__.QIYE_WX.WX_CORP_ID
   });
 };
 
@@ -7621,11 +7630,16 @@ var areaData = [{
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "CLICK_SPRAY_DELAY": function() { return /* binding */ CLICK_SPRAY_DELAY; },
 /* harmony export */   "CUSTOMER_SERVICE_PHONE": function() { return /* binding */ CUSTOMER_SERVICE_PHONE; },
-/* harmony export */   "DEFAULT_COUNTDOWN": function() { return /* binding */ DEFAULT_COUNTDOWN; }
+/* harmony export */   "DEFAULT_COUNTDOWN": function() { return /* binding */ DEFAULT_COUNTDOWN; },
+/* harmony export */   "QIYE_WX": function() { return /* binding */ QIYE_WX; }
 /* harmony export */ });
 var DEFAULT_COUNTDOWN = 10;
 var CLICK_SPRAY_DELAY = 2000;
 var CUSTOMER_SERVICE_PHONE = '18515020990';
+var QIYE_WX = {
+  WX_URL: 'https://work.weixin.qq.com/kfid/kfc167474ad3fa6b1c3',
+  WX_CORP_ID: 'ww2e4638e826d39495'
+};
 
 /***/ }),
 
@@ -7941,19 +7955,19 @@ var settingItems = [{
   id: 1,
   title: '联系客服',
   icon: _assets__WEBPACK_IMPORTED_MODULE_0__.contact,
-  path: '/pages/customer-service/index',
+  path: '/',
   openType: 'contact'
 }, {
   id: 2,
   title: '用户协议',
   icon: _assets__WEBPACK_IMPORTED_MODULE_0__.serviceItem,
-  path: '/pages/user-agreement/index'
+  path: '/packageB/others/user-agreement'
 }, {
   id: 3,
   title: '关于我们',
   icon: _assets__WEBPACK_IMPORTED_MODULE_0__.about,
   description: '关注公众号获取更多资讯',
-  path: '/pages/about/index'
+  path: ''
 }];
 
 /***/ }),

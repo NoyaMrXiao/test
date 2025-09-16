@@ -1,5 +1,5 @@
 // utils/cn.ts
-import { CUSTOMER_SERVICE_PHONE } from '@/data/config';
+import { CUSTOMER_SERVICE_PHONE, QIYE_WX } from '@/data/config';
 import Taro from '@tarojs/taro';
 import { clsx, ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
@@ -78,4 +78,11 @@ export const handleCallCustomerService = () => {
       })
     }
   })
+}
+
+export const handleOpenCustomerService = () => {
+  Taro.openCustomerServiceChat({
+    extInfo: { url: QIYE_WX.WX_URL },
+    corpId: QIYE_WX.WX_CORP_ID,
+  })  
 }

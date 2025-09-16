@@ -527,6 +527,9 @@ view,text,::before,::after {
 .m-4 {
   margin: 1rem;
 }
+.m-0 {
+  margin: 0rpx;
+}
 .mx-0 {
   margin-left: 0rpx;
   margin-right: 0rpx;
@@ -780,6 +783,9 @@ view,text,::before,::after {
 }
 .h-screen {
   height: 100vh;
+}
+.h-auto {
+  height: auto;
 }
 .max-h-60 {
   max-height: 15rem;
@@ -1529,6 +1535,9 @@ view,text,::before,::after {
 }
 .rounded-xl {
   border-radius: 0.75rem;
+}
+.rounded-none {
+  border-radius: 0rpx;
 }
 .rounded-b-md {
   border-bottom-right-radius: 0.375rem;

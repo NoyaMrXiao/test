@@ -1,5 +1,6 @@
 import { View, Text, ScrollView } from "@tarojs/components";
 import AppContainer from "@/components/layout/AppContainer";
+import { CUSTOMER_SERVICE_PHONE } from "@/data/config";
 
 export default function UserAgreement() {
     return <AppContainer
@@ -201,7 +202,7 @@ export default function UserAgreement() {
                             • 客服邮箱：support@ode.com
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 客服电话：400-888-0000
+                            • 客服电话：{CUSTOMER_SERVICE_PHONE}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
                             • 工作时间：周一至周五 9:00-18:00

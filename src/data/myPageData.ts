@@ -48,20 +48,20 @@ export const settingItems: SettingItem[] = [
     id: 1,
     title: '联系客服',
     icon: contact,
-    path: '/pages/customer-service/index',
+    path: '/',
     openType: 'contact'
   },
   {
     id: 2,
     title: '用户协议',
     icon: serviceItem,
-    path: '/pages/user-agreement/index',
+    path: '/packageB/others/user-agreement',
   },
   {
     id: 3,
     title: '关于我们',
     icon: about,
     description: '关注公众号获取更多资讯',
-    path: '/pages/about/index'
+    path: ''
   }
 ] 

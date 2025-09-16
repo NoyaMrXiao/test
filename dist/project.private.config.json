@@ -3,11 +3,32 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/products/index",
-          "pathName": "pages/products/index",
+          "name": "packageA/my/index",
+          "pathName": "packageA/my/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageB/others/service-terms",
+          "pathName": "packageB/others/service-terms",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageB/others/privacy-policy",
+          "pathName": "packageB/others/privacy-policy",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/products/index",
+          "pathName": "pages/products/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

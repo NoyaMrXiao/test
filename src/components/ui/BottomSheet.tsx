@@ -169,7 +169,7 @@ export function CommonBottomSheet({
 		>
 			{/* 弹窗容器 */}
 			<View 
-				className={`bg-white rounded-t-3xl w-full max-w-lg mx-auto shadow-2xl animate-slide-up ${className}`}
+				className={`bg-white w-full max-w-lg mx-auto shadow-2xl animate-slide-up ${className}`}
 			>
 				{/* 顶部指示器 */}
 				<View className="flex justify-center pt-3 pb-2">

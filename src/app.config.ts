@@ -63,11 +63,14 @@ export default defineAppConfig({
     ]
   },
   permission: {
-    // 'scope.userLocation': {
-    //   desc: '用于获取当前位置以生成地址'
-    // },
-    // 'scope.userLocationBackground': {
-    //   desc: '用于获取当前位置以生成地址'
-    // }
+    'scope.userLocation': {
+      desc: '用于获取当前位置以生成地址'
+    },
+    'scope.userLocationBackground': {
+      desc: '用于获取当前位置以生成地址'
+    }
   },
+  requiredPrivateInfos: [
+    'getLocation'
+  ],
 })

@@ -110,7 +110,6 @@ function App({ children }: PropsWithChildren<any>) {
 		}
 	})
 
-
 	useDidHide(async () => {
 		// 📱 每次从后台切回前台时追踪
 		try {

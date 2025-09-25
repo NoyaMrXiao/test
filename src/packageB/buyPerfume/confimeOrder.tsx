@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, Input } from "@tarojs/components"
+import { View, Text, Image, ScrollView, Input, Textarea } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
 import { useEffect, useState } from "react"
 import Taro, { useRouter } from "@tarojs/taro"
@@ -466,7 +466,7 @@ export default function ConfimeOrder() {
                     <View className="bg-white p-4 mb-3 rounded-lg">
                         <View className="flex items-center justify-between mb-3">
                             <Text className="text-sm text-gray-900">订单备注</Text>
-                            <Input className="border-2 border-gray-200 resize-none focus:border-gray-400 focus:outline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
+                            <Textarea className="border-2 border-gray-200 resize-none focus:border-gray-400 focus:outline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
                         </View>
                     </View>
                 </View>

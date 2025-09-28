@@ -34,6 +34,7 @@ export default defineAppConfig({
         'others/user-agreement',
         'others/service-terms',
         'others/test',
+        'web-test/index',
       ]
     }
   ],

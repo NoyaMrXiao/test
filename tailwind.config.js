@@ -324,6 +324,22 @@ module.exports = {
           '-webkit-text-fill-color': 'transparent',
           'color': 'transparent',
         },
+        // 向下阴影工具类
+        '.shadow-down': {
+          boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+        },
+        '.shadow-down-lg': {
+          boxShadow: '0 8px 16px rgba(0, 0, 0, 0.15)',
+        },
+        '.shadow-down-xl': {
+          boxShadow: '0 12px 24px rgba(0, 0, 0, 0.2)',
+        },
+        '.shadow-down-neutral': {
+          boxShadow: '0 4px 8px rgba(153, 153, 153, 0.3)',
+        },
+        '.shadow-down-neutral-lg': {
+          boxShadow: '0 8px 16px rgba(153, 153, 153, 0.4)',
+        },
       })
     }
   ],

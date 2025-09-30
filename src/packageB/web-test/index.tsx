@@ -4,12 +4,12 @@ import { AppContainer } from '../../components/layout'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
 import { NameInput, Question1, Question2, Question3, Question4, ResultPage } from './components'
 
-type TestStep = 'name' | 'question1' | 'question2' | 'question3' | 'question4' | 'result'
+type TestStep = 'question1' | 'question2' | 'question3' | 'question4' | 'name' | 'result'
 
 const WebTEST = () => {
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
-  const safeTopDistance = statusBarHeight + navBarHeight + 20
-  const [currentStep, setCurrentStep] = useState<TestStep>('result')
+  const safeTopDistance = statusBarHeight + navBarHeight
+  const [currentStep, setCurrentStep] = useState<TestStep>('question1')
   const [userName, setUserName] = useState('')
   const [answers, setAnswers] = useState<string[]>([])
   const [isVisible, setIsVisible] = useState(false)
@@ -20,11 +20,6 @@ const WebTEST = () => {
     }, 200)
     return () => clearTimeout(timer)
   }, [])
-
-  const handleNameSubmit = (name: string) => {
-    setUserName(name)
-    setCurrentStep('question1')
-  }
 
   const handleQuestion1Answer = (answer: string) => {
     setAnswers([answer])
@@ -43,19 +38,22 @@ const WebTEST = () => {
 
   const handleQuestion4Answer = (answer: string) => {
     setAnswers(prev => [...prev, answer])
+    setCurrentStep('name')
+  }
+
+  const handleNameSubmit = (name: string) => {
+    setUserName(name)
     setCurrentStep('result')
   }
 
   const handleRestart = () => {
-    setCurrentStep('name')
+    setCurrentStep('question1')
     setUserName('')
     setAnswers([])
   }
 
   const renderCurrentStep = () => {
     switch (currentStep) {
-      case 'name':
-        return <NameInput onNext={handleNameSubmit} />
       case 'question1':
         return <Question1 onNext={handleQuestion1Answer} />
       case 'question2':
@@ -64,23 +62,22 @@ const WebTEST = () => {
         return <Question3 onNext={handleQuestion3Answer} />
       case 'question4':
         return <Question4 onNext={handleQuestion4Answer} />
+      case 'name':
+        return <NameInput onNext={handleNameSubmit} />
       case 'result':
         return <ResultPage name={userName} answers={answers} onRestart={handleRestart} />
       default:
-        return <NameInput onNext={handleNameSubmit} />
+        return <Question1 onNext={handleQuestion1Answer} />
     }
   }
 
   return (
     <AppContainer
       showTabBar={false}
-      className='h-screen text-black flex flex-col'
+      className='h-screen px-0 text-black flex flex-col'
     >
-      <View style={{
-        height: `${safeTopDistance}px`
-      }} />
       {/* 主要内容区域 */}
-      <View className='flex-1 flex flex-col items-center justify-center px-6 relative z-20'>
+      <View className='flex-1 flex flex-col items-center justify-center relative z-20'>
         {/* 当前步骤内容 */}
         <View className={`w-full transition-all duration-1000 ${isVisible
             ? 'opacity-100 translate-y-0'

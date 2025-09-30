@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components'
 import Taro from '@tarojs/taro'
-import { test2bg, test2l, test2r, test2t, item1, item2, odeIcon } from '@/assets'
+import { test2bg, test2l, test2r, test2t, item1, item2, odeIcon } from '../../assets'
 import StepIndicator from './StepIndicator'
 
 interface Question2Props {
@@ -13,10 +13,10 @@ const Question2 = memo(({ onNext }: Question2Props) => {
   const [selectedAnswer, setSelectedAnswer] = useState('')
 
   const options = [
-    { value: 'A', label: 'A. 玫瑰花香' },
-    { value: 'B', label: 'B. 海洋清新' },
-    { value: 'C', label: 'C. 木质温暖' },
-    { value: 'D', label: 'D. 果香甜美' }
+    { value: 'A', label: 'A. 海边度假 🏖️', enTag: 'Beach' },
+    { value: 'B', label: 'B. 山林徒步 🌲', enTag: 'Forest' },
+    { value: 'C', label: 'C. 城市探索 🏙️', enTag: 'City' },
+    { value: 'D', label: 'D. 温泉疗养 🛁', enTag: 'Spa' }
   ]
 
   const handleAnswer = (answer: string) => {
@@ -28,7 +28,7 @@ const Question2 = memo(({ onNext }: Question2Props) => {
   }
 
   return (
-    <View className='w-full mt-20 items-center justify-center flex-col'>
+    <View className='w-full pt-40 items-center justify-center flex-col'>
       <View
         className='w-full pb-20 p-8 z-30 relative bg-gradient-to-b from-[#EAEAEA] to-[#EFEFEF] rounded-md shadow-down-neutral-lg'
       >
@@ -51,16 +51,28 @@ const Question2 = memo(({ onNext }: Question2Props) => {
           </Text>
         </View>
         <View className='mt-8 -translate-y-4 translate-x-4 -rotate-6'>
-          <QuizSelectItem />
+          <QuizSelectItem 
+            option={options[0]} 
+            onSelect={() => handleAnswer(options[0].value)}
+          />
         </View>
         <View className='mt-8'>
-          <QuizSelectItem />
+          <QuizSelectItem 
+            option={options[1]} 
+            onSelect={() => handleAnswer(options[1].value)}
+          />
         </View>
         <View className='mt-8 rotate-6'>
-          <QuizSelectItem />
+          <QuizSelectItem 
+            option={options[2]} 
+            onSelect={() => handleAnswer(options[2].value)}
+          />
         </View>
         <View className='mt-8 flex justify-end -rotate-6'>
-          <QuizSelectItem />
+          <QuizSelectItem 
+            option={options[3]} 
+            onSelect={() => handleAnswer(options[3].value)}
+          />
         </View>
         <Image src={odeIcon} mode='aspectFit' className='w-24 h-4 absolute bottom-8 left-4' />
       </View>
@@ -70,17 +82,20 @@ const Question2 = memo(({ onNext }: Question2Props) => {
 
 export default Question2
 
-const QuizSelectItem = () => {
+const QuizSelectItem = ({ option, onSelect }: { option: any, onSelect: () => void }) => {
   return (
-    <View className='w-40 bg-[#FBF6DB] rounded-md h-16 p-4 flex flex-col shadow-down-neutral items-center justify-center'>
+    <View 
+      className='w-40 bg-[#FBF6DB] rounded-md h-16 p-4 flex flex-col shadow-down-neutral items-center justify-center cursor-pointer'
+      onClick={onSelect}
+    >
       <View className='w-full flex items-start justify-between h-12'>
         <Text className='text-lg'>
-          Forest
+          {option.enTag}
         </Text>
         <Image src={item2} mode='widthFix' className='w-12' />
       </View>
       <View className='text-lg mt-1 font-bold'>
-        B.山林徒步 🌲
+        {option.label}
       </View>
     </View>
   )

@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import { View, Text, Button, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import StepIndicator from './StepIndicator'
-import { test1Bg, odeIcon, test2Bg, test3Bg } from '@/assets'
+import { test1Bg, odeIcon, test2Bg, test3Bg } from '../../assets'
 
 interface Question1Props {
   onNext: (answer: string) => void
@@ -27,7 +27,7 @@ const Question1 = memo(({ onNext }: Question1Props) => {
   }
 
   return (
-    <View className='w-full max-w-sm mx-auto'>
+    <View className='w-full pt-40 max-w-sm mx-auto'>
       <StepIndicator currentIndex={1} />
       <View className='text-center flex flex-col items-center'>
         <Text className='text-lg block font-semibold mb-6 text-center'>
@@ -51,16 +51,16 @@ const Question1 = memo(({ onNext }: Question1Props) => {
           <View className='w-full text-[#717171] text-sm h-full text-right'>
             ODE
           </View>
-          <View className='p-2'>
+          <View className='p-2' onClick={() => handleAnswer('A')}>
             A. 一杯柠檬水的清爽
           </View>
-          <View className='p-2'>
+          <View className='p-2' onClick={() => handleAnswer('B')}>
             B. 一束阳光落在床边
           </View>
-          <View className='p-2'>
+          <View className='p-2' onClick={() => handleAnswer('C')}>
             C. 一首温柔的音乐
           </View>
-          <View className='p-2'>
+          <View className='p-2' onClick={() => handleAnswer('D')}>
             D. 一本新书的纸香
           </View>
         </View>

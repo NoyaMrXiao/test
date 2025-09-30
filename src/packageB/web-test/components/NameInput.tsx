@@ -38,9 +38,9 @@ const NameInput = memo(({ onNext }: NameInputProps) => {
 
 
   return (
-    <View className='w-full h-full pt-20 flex flex-col items-center justify-center max-w-sm mx-auto'>
+    <View className='w-full h-full pt-40 flex flex-col items-center justify-center max-w-sm mx-auto'>
       {/* 头部 */}
-      <StepIndicator currentIndex={1} />
+      <StepIndicator currentIndex={5} />
 
       <View className={`flex justify-center  w-full  items-end transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>

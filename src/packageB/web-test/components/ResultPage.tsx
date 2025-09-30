@@ -1,11 +1,8 @@
-import { memo, useState, useEffect } from 'react'
-import { View, Text } from '@tarojs/components'
+import { memo } from 'react'
+import { View, Text, Image } from '@tarojs/components'
+import { bg11 } from '../../assets'
+import { useNavBarInfo } from '@/hooks/useSystemInfo'
 import { Button } from '@/components'
-import Taro from '@tarojs/taro'
-import { logo } from '@/assets'
-import { TabContain } from '@/components/layout/TabContain'
-import Footer from '@/pages/products/_components/footer'
-
 
 const products = [
   {
@@ -65,67 +62,116 @@ interface ResultPageProps {
 }
 
 const ResultPage = memo(({ name, answers, onRestart }: ResultPageProps) => {
-  const [isVisible, setIsVisible] = useState(false)
-
+  // onRestart 参数用于重新开始测试，目前未在UI中使用
+  const { statusBarHeight, navBarHeight, menuButtonTop } = useNavBarInfo()
   const product = products[0]
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [])
+
+  // 答案内容映射
+  const getAnswerContent = (questionIndex: number, answer: string) => {
+    const answerMaps = {
+      0: { // 第1题
+        'A': '一杯柠檬水的清爽',
+        'B': '一束阳光落在床边', 
+        'C': '一首温柔的音乐',
+        'D': '一本新书的纸香'
+      },
+      1: { // 第2题
+        'A': '海边度假 🏖️',
+        'B': '山林徒步 🌲',
+        'C': '城市探索 🏙️', 
+        'D': '温泉疗养 🛁'
+      },
+      2: { // 第3题
+        'A': '优雅知性',
+        'B': '活泼开朗',
+        'C': '神秘深沉',
+        'D': '温柔浪漫'
+      },
+      3: { // 第4题
+        'Option A.': '看一场电影',
+        'Option B.': '聊天到深夜',
+        'Option C.': '听音乐入睡',
+        'Option D.': '泡个热水澡'
+      }
+    }
+    return answerMaps[questionIndex]?.[answer] || answer
+  }
+
+  // 打印测试数据
+  console.log('=== 测试结果数据 ===')
+  console.log('用户姓名:', name)
+  console.log('答案数组:', answers)
+  console.log('第1题答案:', answers[0] || '未选择', '-', getAnswerContent(0, answers[0] || ''))
+  console.log('第2题答案:', answers[1] || '未选择', '-', getAnswerContent(1, answers[1] || ''))
+  console.log('第3题答案:', answers[2] || '未选择', '-', getAnswerContent(2, answers[2] || ''))
+  console.log('第4题答案:', answers[3] || '未选择', '-', getAnswerContent(3, answers[3] || ''))
+  console.log('==================')
 
   return (
     <>
-      <View className='w-full h-screen'>
+      <>
         <View
-          className="relative -z-10 w-full h-full"
-          style={{
-            backgroundImage: `url(${logo})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        />
-        {/* 背景遮罩层，增强文字可读性 */}
-        <View
-          className="absolute inset-0 -z-10"
-          style={{
-            background: 'linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.6) 100%)'
-          }}
-        />
+          className="fixed top-0 left-0 right-0 z-highest"
+        >
+          {/* 状态栏占位 - 使用真实的状态栏高度 */}
+          <View style={{ height: `${statusBarHeight}px` }}></View>
 
-        <View className="px-8 absolute inset-0 w-full h-full pb-32">
+          {/* 导航栏内容 - 使用计算出的导航栏高度 */}
           <View
-            style={{ height: `100vh` }}
-            className=""
-          />
-          <View className="flex  mt-16 items-center w-full flex-col">
-            <Text className="text-white block text-3xl font-bold">
-              {name}
-            </Text>
-            <Text className="text-white/40 text-lg font-normal">
-              {name}
-            </Text>
+            className="relative flex items-center px-4"
+            style={{ height: `${navBarHeight}px` }}
+          >
+            {/* 中间标题 - 绝对居中，但要避开胶囊按钮区域 */}
+            <View
+              className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2"
+              style={{
+                maxWidth: `${menuButtonTop - 80}px` // 留出左侧按钮空间
+              }}
+            >
+              <Text className={`text-base text-black text-center truncate`}>
+                测试结果 - {name}
+              </Text>
+            </View>
+
+
           </View>
-          <View className="mt-16  flex justify-center items-center">
-            <Text className="text-white text-sm font-normal leading-[22px] tracking-[0.4px] text-center">
-              {"“" + product.shortDescription + "”"}
-            </Text>
+        </View>
+        <View
+          style={{ height: `${statusBarHeight + navBarHeight}px` }}
+          className=""></View>
+      </>
+      <View className='w-full flex flex-col h-screen'>
+        <Image src={bg11} mode='aspectFill' className='w-full fixed top-0 left-0 inset-0 -z-10 h-screen' />
+        <View className="px-8 w-full pb-32">
+          {/* 标题区域 */}
+          <View className="text-center my-8">
+            <View className="font-semibold text-3xl">{product.name}</View>
+            <View className="font-semibold text-lg pt-4">{product.shortDescription}</View>
           </View>
+
+
+          {/* 评分区域 */}
+          <View className="text-end my-8">
+            <View className="font-bold mb-2 text-xl">炽烈 · 92%</View>
+            <View className="flex justify-end">
+              <View className="text-sm text-end text-white bg-black p-1 w-fit">完美契合</View>
+            </View>
+          </View>
+
+          {/* 配方区域 */}
           <View className="mt-16 grid grid-cols-3">
-            <View className="flex  gap-1  text-white text-sm text-center flex-col">
-              <View className="text-sm  text-white/70 font-medium ">
+            <View className="flex  gap-1  text-black text-sm text-center flex-col">
+              <View className="text-sm  text-black/70 font-medium ">
                 <Text>Top</Text>
               </View>
-              <View className="text-sm border-r border-white text-white flex flex-col font-bold ">
+              <View className="text-sm border-r border-black text-black flex flex-col font-bold ">
                 {product.top.map((item, index) => (
                   <Text key={index}>
                     {item}
                   </Text>
                 ))}
               </View>
-              <View className=" text-white  flex flex-col font-bold ">
+              <View className=" text-black  flex flex-col font-bold ">
                 {product.topEn.map((item, index) => (
                   <Text style={{ fontSize: '10px', lineHeight: '12px' }} key={index}>
                     {item}
@@ -133,18 +179,18 @@ const ResultPage = memo(({ name, answers, onRestart }: ResultPageProps) => {
                 ))}
               </View>
             </View>
-            <View className="flex  gap-1  text-white text-sm text-center flex-col">
-              <View className="text-sm text-white/70 font-medium ">
+            <View className="flex  gap-1  text-black text-sm text-center flex-col">
+              <View className="text-sm text-black/70 font-medium ">
                 <Text>Middle</Text>
               </View>
-              <View className="text-sm border-r border-white text-white flex flex-col font-bold ">
+              <View className="text-sm border-r border-black text-black flex flex-col font-bold ">
                 {product.middle.map((item, index) => (
                   <Text key={index}>
                     {item}
                   </Text>
                 ))}
               </View>
-              <View className=" text-white  flex flex-col font-bold ">
+              <View className=" text-black  flex flex-col font-bold ">
                 {product.middleEn.map((item, index) => (
                   <Text style={{ fontSize: '10px', lineHeight: '12px' }} key={index}>
                     {item}
@@ -152,18 +198,18 @@ const ResultPage = memo(({ name, answers, onRestart }: ResultPageProps) => {
                 ))}
               </View>
             </View>
-            <View className="flex  gap-1  text-white text-sm text-center flex-col">
-              <View className="text-sm text-white/70 font-medium ">
+            <View className="flex  gap-1  text-black text-sm text-center flex-col">
+              <View className="text-sm text-black/70 font-medium ">
                 <Text>Bottom</Text>
               </View>
-              <View className="text-sm text-white flex flex-col font-bold ">
+              <View className="text-sm text-black flex flex-col font-bold ">
                 {product.bottom.map((item: string, index: number) => (
                   <Text key={index}>
                     {item}
                   </Text>
                 ))}
               </View>
-              <View className=" text-white  flex flex-col font-bold ">
+              <View className=" text-black  flex flex-col font-bold ">
                 {product.bottomEn.map((item: string, index: number) => (
                   <Text style={{ fontSize: '10px', lineHeight: '12px' }} key={index}>
                     {item}
@@ -172,15 +218,32 @@ const ResultPage = memo(({ name, answers, onRestart }: ResultPageProps) => {
               </View>
             </View>
           </View>
+
+
         </View>
-      </View>
-      {/* 固定在底部的 Footer */}
-      <View className="absolute bottom-0 left-0 right-0 z-20">
-        <TabContain className="px-8 bg-gradient-to-t from-black via-black/70 to-transparent backdrop-blur-sm">
-          <Footer
-            onPurchase={() => { }}
-            currentProductIndex={0 as 0 | 1 | 2} description={product.description} price={product.price} originalPrice={product.originalPrice} />
-        </TabContain>
+        {/* 描述区域 */}
+        <View className="">
+          <View className="mb-4 justify-end flex gap-2">
+            <View className="mb-4 text-sm text-white font-medium bg-black p-2 rounded-sm">
+              麝香
+            </View>
+            <View className="mb-4 text-sm text-white font-medium bg-black p-2 rounded-sm">
+              广藿香
+            </View>
+          </View>
+          <View className="text-sm text-white font-medium ">
+            {product.description}
+          </View>
+
+          <View className="flex gap-4 mt-4">
+            <Button variant="primary" size="md" className="flex-1">
+              现场体验
+            </Button>
+            <Button variant="secondary" size="md" className="flex-1" onClick={onRestart}>
+              重新测试
+            </Button>
+          </View>
+        </View>
       </View>
     </>
   )

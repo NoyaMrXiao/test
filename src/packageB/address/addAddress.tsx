@@ -135,24 +135,6 @@ export default function AddAddress() {
             console.error('高德地图逆地理编码失败:', error)
             
             // 尝试使用腾讯地图作为备用
-            try {
-                await reverseGeocodeWithTencent(latitude, longitude)
-            } catch (tencentError) {
-                console.error('腾讯地图逆地理编码也失败:', tencentError)
-                Taro.hideLoading()
-                
-                // 如果所有逆地理编码都失败，至少显示经纬度信息
-                setFormData(prev => ({
-                    ...prev,
-                    detailAddress: `经度: ${longitude}, 纬度: ${latitude}`
-                }))
-                
-                Taro.showToast({
-                    title: '获取地址详情失败，请手动输入',
-                    icon: 'none',
-                    duration: 3000
-                })
-            }
         }
     }
 
@@ -273,61 +255,6 @@ export default function AddAddress() {
         }
     }
 
-    // 使用腾讯地图进行逆地理编码（备用方案）
-    const reverseGeocodeWithTencent = async (latitude: number, longitude: number) => {
-        try {
-            const response = await Taro.request({
-                url: MAP_CONFIG.TENCENT_MAP.REVERSE_GEOCODE_URL,
-                method: 'GET',
-                data: {
-                    location: `${latitude},${longitude}`,
-                    key: MAP_CONFIG.TENCENT_MAP.API_KEY,
-                    get_poi: 1
-                }
-            })
-
-            if (response.statusCode === 200 && response.data.status === 0) {
-                const result = response.data.result
-                const addressComponent = result.address_component
-                
-                console.log('腾讯地图逆地理编码结果:', result)
-
-                // 构建地址选项
-                const options = [{
-                    name: '当前位置',
-                    address: result.address || '',
-                    type: 'current',
-                    addressComponent: addressComponent
-                }]
-
-                // 更新地址选项
-                setAddressOptions(options)
-
-                // 更新表单数据
-                const provinceStr = Array.isArray(addressComponent.province) ? addressComponent.province[0] || '' : addressComponent.province || ''
-                const cityStr = Array.isArray(addressComponent.city) ? addressComponent.city[0] || '' : addressComponent.city || ''
-                const districtStr = Array.isArray(addressComponent.district) ? addressComponent.district[0] || '' : addressComponent.district || ''
-                
-                setFormData(prev => ({
-                    ...prev,
-                    province: provinceStr,
-                    city: cityStr,
-                    district: districtStr,
-                    detailAddress: result.address || ''
-                }))
-
-                // 更新地区选择器的索引
-                updateAreaIndexFromAddress(provinceStr, cityStr, districtStr)
-
-                Taro.hideLoading()
-            } else {
-                throw new Error('腾讯地图逆地理编码失败')
-            }
-        } catch (error) {
-            console.error('腾讯地图逆地理编码失败:', error)
-            throw error // 重新抛出错误，让上层处理
-        }
-    }
 
     // 根据地址信息更新地区选择器索引
     const updateAreaIndexFromAddress = (province: string, city: string, district: string) => {

@@ -69,7 +69,7 @@ export default function TestEntry({ onStart }: TestEntryProps) {
 								className="bg-white text-[#623E9C] rounded-full"
 								onClick={handleStart}
 							>
-								测出我的香调
+								测出我的气味纬度
 							</Button>
 						</View>
 						{/* 按钮下方文字 */}

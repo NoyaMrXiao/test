@@ -1,6 +1,7 @@
 import { View, Text } from '@tarojs/components'
 import { useState, useMemo } from 'react'
 import ChapterContain from './ChapterContain'
+import { Slider } from '@tarojs/components'
 
 interface Chapter2Props {
 	onComplete: (data: any) => void
@@ -25,7 +26,6 @@ const COLORS = {
 
 export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2Props) {
 	const [sliderValue, setSliderValue] = useState<number>(data !== undefined ? data : 50)
-	const [isDragging, setIsDragging] = useState(false)
 	const [swipeStartY, setSwipeStartY] = useState<number | null>(null)
 	const [hasCompleted, setHasCompleted] = useState(false)
 
@@ -38,26 +38,19 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 		
 		return {
 			background: `rgba(${r}, ${g}, ${b}, 0.3)`,
-			border: `rgba(${r}, ${g}, ${b}, 0.8)`
+			border: `rgba(${r}, ${g}, ${b}, 0.8)`,
+			activeColor: `rgb(${r}, ${g}, ${b})`
 		}
 	}, [sliderValue])
 
-	// 简化的触摸处理
-	const handleTouch = (e: any) => {
-		e.preventDefault?.()
-		e.stopPropagation?.()
-		
-		const touch = e.touches?.[0] || e.detail
-		if (!touch) return
-		
-		const rect = e.currentTarget.getBoundingClientRect?.() || { left: 0, width: 300 }
-		const clickX = (touch.clientX || touch.x) - rect.left
-		
-		// 直接计算百分比，不考虑任何偏移
-		const percentage = (clickX / rect.width) * 100
-		const newValue = Math.max(0, Math.min(100, percentage))
-		
-		setSliderValue(newValue)
+	// Slider拖动中实时更新（这个会在拖动过程中持续触发）
+	const handleSliderChanging = (e: any) => {
+		setSliderValue(e.detail.value)
+	}
+
+	// Slider拖动完成
+	const handleSliderChange = (e: any) => {
+		setSliderValue(e.detail.value)
 	}
 
 	// 简化的滑动处理
@@ -98,6 +91,16 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			)
 		}
 		onComplete({ [question.id]: sliderValue })
+	}
+
+	// 点击左侧文字，滑块跳转到0
+	const handleLeftClick = () => {
+		setSliderValue(0)
+	}
+
+	// 点击右侧文字，滑块跳转到100
+	const handleRightClick = () => {
+		setSliderValue(100)
 	}
 
 	return (
@@ -144,86 +147,43 @@ export default function Chapter2({ onComplete, data, onAnswerRecord }: Chapter2P
 			</View>
 
 			{/* 滑块组件 */}
-			<View className="flex-1 flex flex-col justify-center items-center px-4 relative" style={{ zIndex: 1 }}>
-				<View className="relative w-full max-w-xs">
-					{/* 滑块轨道 */}
-					<View 
-						className="w-full h-10 border-3 shadow-2xl border-black border-solid rounded-full relative overflow-hidden"
-						style={{
-							background: `linear-gradient(135deg, ${colors.background} 0%, rgba(196, 181, 253, 0.6) 50%, ${colors.background} 100%)`,
-							backdropFilter: 'blur(20px)',
-							boxShadow: '0 15px 50px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 255, 255, 0.1)'
-						}}
-					>
-						<View 
-							className="absolute inset-0 opacity-50"
-							style={{
-								background: 'radial-gradient(circle at 30% 50%, rgba(0, 0, 0, 0.6) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 50%)'
-							}}
-						/>
-						<View 
-							className="absolute top-0 left-0 w-full h-1/2 rounded-t-full opacity-40"
-							style={{
-								background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent)'
-							}}
-						/>
-						<View 
-							className="absolute top-1/2 left-0 w-full h-0.5 transform -translate-y-1/2 opacity-60"
-							style={{
-								background: 'linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%)'
-							}}
-						/>
-					</View>
-					
-					{/* 滑块手柄 */}
-					<View 
-						className="absolute top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full z-20"
-						style={{ 
-							left: `${(sliderValue / 100) * 100}%`, 
-							transform: 'translate(-50%, -50%)',
-							background: isDragging 
-								? 'linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.95) 100%)'
-								: 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%)',
-							backdropFilter: 'blur(15px)',
-							border: '4px solid rgba(255, 255, 255, 0.6)',
-							boxShadow: isDragging 
-								? '0 10px 35px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 25px rgba(255, 255, 255, 0.4)'
-								: '0 8px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.3)'
-						}}
-						onTouchStart={(e) => {
-							setIsDragging(true)
-							handleTouch(e)
-						}}
-						onTouchMove={handleTouch}
-						onTouchEnd={() => setIsDragging(false)}
-					>
-						<View 
-							className="absolute top-1.5 left-1.5 w-3 h-3 rounded-full opacity-70"
-							style={{
-								background: 'radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%)'
-							}}
-						/>
-						<View 
-							className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full opacity-30"
-							style={{
-								background: `radial-gradient(circle, ${colors.border} 0%, transparent 70%)`
-							}}
-						/>
-					</View>
-					
-					{/* 触摸区域 */}
-					<View 
-						className="absolute inset-0 z-10 pointer-events-auto"
-						onTouchStart={handleTouch}
-						onTouchMove={handleTouch}
-						onTouchEnd={() => {}}
+			<View className="flex-1 flex flex-col justify-center items-center px-8 relative" style={{ zIndex: 1 }}>
+				<View className="w-full flex justify-center items-center">
+					{/* 使用Taro Slider组件 
+					    - blockSize: 滑柄大小（滑块按钮的尺寸，单位rpx）
+					    - 注意：微信小程序Slider组件的滑轨厚度是固定的(2px)，无法通过属性或样式修改
+					    - 如需自定义滑轨厚度，需要自己实现一个自定义Slider组件
+					*/}
+					<Slider
+						value={sliderValue}
+						min={0}
+						max={100}
+						step={1}
+						showValue={false}
+						activeColor={colors.activeColor}
+						backgroundColor="rgba(196, 181, 253, 0.4)"
+						blockSize={28}
+						blockColor="#FFFFFF"
+						onChanging={handleSliderChanging}
+						onChange={handleSliderChange}
+						className="w-full h-2"
 					/>
 				</View>
 
 				{/* 标签 */}
-				<View className="flex justify-between w-full max-w-xs mt-2 px-2">
-					<Text className="text-lg text-black font-medium">{question.options.left}</Text>
-					<Text className="text-lg text-black font-medium">{question.options.right}</Text>
+				<View className="flex justify-between w-full max-w-xs mt-8">
+					<Text 
+						className="text-lg text-black font-medium cursor-pointer active:opacity-70"
+						onClick={handleLeftClick}
+					>
+						{question.options.left}
+					</Text>
+					<Text 
+						className="text-lg text-black font-medium cursor-pointer active:opacity-70"
+						onClick={handleRightClick}
+					>
+						{question.options.right}
+					</Text>
 				</View>
 			</View>
 

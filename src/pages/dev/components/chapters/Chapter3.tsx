@@ -11,18 +11,27 @@ interface Chapter3Props {
 const question = {
 	id: 3,
 	title: '当你走进一片未知的花园时，你更愿意追随哪一条小径？',
-	options: [ '花瓣飘落、温柔迷人的氛围', '光影洒落、清新明亮的草木意象']
+	options: [
+		{
+			text: '花瓣飘落、温柔迷人的氛围',
+			image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/1.png'
+		},
+		{
+			text: '光影洒落、清新明亮的草木意象',
+			image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2.png'
+		}
+	]
 }
 
 export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3Props) {
-	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data || null)
+	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(data !== undefined ? data : null)
 
 	const handleAnswer = (optionIndex: number) => {
 		setSelectedAnswer(optionIndex)
 		
 		// 记录答题结果
 		if (onAnswerRecord) {
-			const selectedOption = question.options[optionIndex]
+			const selectedOption = question.options[optionIndex].text
 			onAnswerRecord(
 				`chapter3_${question.id}`,
 				question.title,
@@ -31,107 +40,67 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 			)
 		}
 		
-		// 延迟完成章节，让用户看到选中效果和背景铺满动画
+		// 延迟后直接跳转到下一题
 		setTimeout(() => {
 			onComplete({ [question.id]: optionIndex })
-		}, 1500)
+		}, 600)
 	}
 
 	return (
 		<ChapterContain className="relative overflow-hidden">
-			{/* 背景图片层 */}
-			<View className="absolute inset-0">
-				{/* 左侧背景图片 */}
-				<View 
-					className="absolute left-0 top-0 h-full"
-					style={{ 
-						width: selectedAnswer === 0 ? '100%' : selectedAnswer === 1 ? '0%' : '50%',
-						transition: 'width 0.8s ease-out'
-					}}
-				>
-					<Image
-						src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/1.png"
-						className="w-full h-full object-cover"
-						mode="aspectFill"
-					/>
-				</View>
-				
-				{/* 右侧背景图片 */}
-				<View 
-					className="absolute top-0 h-full"
-					style={{ 
-						width: selectedAnswer === 1 ? '100%' : selectedAnswer === 0 ? '0%' : '50%',
-						left: selectedAnswer === 1 ? '0%' : selectedAnswer === 0 ? '100%' : '50%',
-						transition: 'width 0.8s ease-out, left 0.8s ease-out'
-					}}
-				>
-					<Image
-						src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/2.png"
-						className="w-full h-full object-cover"
-						mode="aspectFill"
-					/>
-				</View>
-				
-				{/* 遮罩层 */}
-				<View className="absolute inset-0 bg-black bg-opacity-30" />
-			</View>
-
-			{/* 点击区域层 */}
-			{selectedAnswer === null && (
-				<View className="absolute inset-0 z-40">
-					{/* 左侧点击区域 */}
-					<View 
-						className="absolute left-0 top-0 h-full w-1/2 flex items-end justify-center pb-32"
-						onTap={() => handleAnswer(0)}
-					>
-											{/* 左侧点击提示 */}
-					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
-						<Text className="text-white text-sm font-medium">{question.options[0]}</Text>
-					</View>
-					</View>
-					
-					{/* 右侧点击区域 */}
-					<View 
-						className="absolute right-0 top-0 h-full w-1/2 flex items-end justify-center pb-32"
-						onTap={() => handleAnswer(1)}
-					>
-											{/* 右侧点击提示 */}
-					<View className="bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full border border-white border-opacity-30 text-center">
-						<Text className="text-white text-sm font-medium">{question.options[1]}</Text>
-					</View>
-					</View>
-				</View>
-			)}
-
-			{/* 进度指示器 */}
-			<View className={`relative z-10 pt-8 pl-6 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-				<Text className="text-sm font-medium text-white">
-					3/4
+			{/* 标题 */}
+			<View className="space-y-4 flex flex-col items-start px-6 relative" style={{ zIndex: 1 }}>
+				<Text className="text-center text-sm font-medium text-black">3/4</Text>
+				<Text className="text-left text-2xl font-bold text-black leading-relaxed">
+					{question.title}
 				</Text>
 			</View>
 
-			{/* 故事文本 */}
-			<View className="flex flex-col justify-center relative z-10 px-6">
-				<View className={`text-center mb-16 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-					<Text className="text-white text-xl font-medium leading-relaxed drop-shadow-lg">
-						当你走进一片未知的花园时
-					</Text>
-					<Text className="text-white text-3xl font-medium leading-relaxed block drop-shadow-lg">
-						你更愿意追随哪一条小径？
-					</Text>
-					
-					{/* 操作提示 */}
-					<View className="mt-6 bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full border border-white border-opacity-30 inline-block mx-auto">
-						<Text className="text-white text-sm font-medium">
-							💡 点击下方图片做出选择
-						</Text>
+			{/* 选项列表 - 左右布局 */}
+			<View className="flex-1 flex flex-row justify-center items-center px-4 gap-4 relative" style={{ zIndex: 1 }}>
+				{question.options.map((option, index) => (
+					<View
+						key={index}
+						className={`flex-1 rounded-2xl overflow-hidden transition-all ${
+							selectedAnswer === index 
+								? 'ring-4 ring-purple-500 shadow-2xl scale-105' 
+								: 'shadow-lg'
+						}`}
+						onTap={() => handleAnswer(index)}
+					>
+						{/* 图片 */}
+						<View className="relative" style={{ height: '400px' }}>
+							<Image
+								src={option.image}
+								className="w-full h-full"
+								mode="aspectFill"
+							/>
+							{/* 遮罩层 */}
+							<View className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+							
+							{/* 选中标记 */}
+							{selectedAnswer === index && (
+								<View className="absolute top-4 right-4 bg-purple-500 rounded-full w-10 h-10 flex items-center justify-center">
+									<Text className="text-white text-xl">✓</Text>
+								</View>
+							)}
+							
+							{/* 描述文字覆盖在图片上 */}
+							<View className="absolute bottom-0 left-0 right-0 p-4">
+								<Text className={`text-sm font-medium text-white text-center leading-relaxed ${
+									selectedAnswer === index ? 'font-bold' : ''
+								}`}>
+									{option.text}
+								</Text>
+							</View>
+						</View>
 					</View>
-				</View>
+				))}
 			</View>
 
-			{/* 底部指示器 */}
-			<View className={`flex justify-center pb-4 relative z-10 ${selectedAnswer === null ? 'opacity-100' : 'opacity-0'}`}>
-				<View className="w-8 h-1 bg-white bg-opacity-60 rounded-full" />
+			{/* 提示文字 */}
+			<View className="flex flex-col items-center pb-8 px-6 relative" style={{ zIndex: 1 }}>
+				<Text className="text-sm text-gray-600 text-center">点击图片做出选择</Text>
 			</View>
 		</ChapterContain>
 	)

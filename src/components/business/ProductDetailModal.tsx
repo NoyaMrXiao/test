@@ -1,0 +1,338 @@
+import { View, Text, Image, ScrollView, Textarea } from '@tarojs/components'
+import { useState } from 'react'
+import { CommonBottomSheet } from '@/components/ui/BottomSheet'
+import { Button } from '@/components/ui/Button'
+import Taro from '@tarojs/taro'
+import { map, checkRight } from '@/assets'
+import { CustomerServiceButton } from './CustomerServiceButton'
+import { TabContain } from '../layout/TabContain'
+
+// 容量规格选项
+export interface VolumeOption {
+    id: string
+    label: string
+    volume: string
+    price: number
+    description?: string
+    stock?: number
+}
+
+export interface ProductDetailModalProps {
+    /** 是否显示弹窗 */
+    visible: boolean
+    /** 关闭弹窗回调 */
+    onClose: () => void
+    /** 商品信息 */
+    product: {
+        id: string
+        name: string
+        brand?: string
+        price: number
+        imageUrl: string
+        description?: string
+    }
+    /** 收货地址 */
+    shippingAddress?: {
+        name: string
+        phone: string
+        address: string
+    }
+    /** 容量规格选项 */
+    volumeOptions?: VolumeOption[]
+    /** 确认购买回调 */
+    onConfirm: (data: {
+        quantity: number
+        volumeId: string
+        totalPrice: number
+        note?: string
+    }) => void
+    /** 选择地址回调 */
+    onSelectAddress?: () => void
+}
+
+// 默认容量规格选项
+const DEFAULT_VOLUME_OPTIONS: VolumeOption[] = [
+    { id: '5ml', label: '5ml', volume: '5ml', price: 128, description: '适合初次试香' },
+    { id: '10ml', label: '10ml', volume: '10ml', price: 368, description: '日常使用约1个月' },
+    { id: '15ml', label: '15ml', volume: '15ml', price: 568, description: '日常使用约2个月' },
+    { id: '50ml', label: '50ml', volume: '50ml', price: 998, description: '长期使用或收藏' }
+]
+
+/**
+ * 商品详情弹窗组件
+ * 用于展示商品详情并支持规格选择和购买
+ */
+export function ProductDetailModal({
+    visible,
+    onClose,
+    product,
+    shippingAddress,
+    volumeOptions = DEFAULT_VOLUME_OPTIONS,
+    onConfirm,
+    onSelectAddress
+}: ProductDetailModalProps) {
+
+    const [quantity, setQuantity] = useState(1)
+    const [selectedVolumeId, setSelectedVolumeId] = useState(volumeOptions[1]?.id || '')
+    const [isNoticeExpanded, setIsNoticeExpanded] = useState(false) // 用户须知展开状态，默认折叠
+    const [orderNote, setOrderNote] = useState('') // 订单备注
+
+    // 获取选中的容量选项
+    const selectedVolume = volumeOptions.find(v => v.id === selectedVolumeId)
+
+    // 计算总价
+    const totalPrice = (selectedVolume?.price || product.price) * quantity
+
+    // 数量增加
+    const handleIncrement = () => {
+        setQuantity(prev => prev + 1)
+    }
+
+    // 数量减少
+    const handleDecrement = () => {
+        if (quantity > 1) {
+            setQuantity(prev => prev - 1)
+        }
+    }
+
+    // 确认购买
+    const handleConfirm = () => {
+        if (!selectedVolumeId) {
+            Taro.showToast({
+                title: '请选择容量规格',
+                icon: 'none'
+            })
+            return
+        }
+
+        onConfirm({
+            quantity,
+            volumeId: selectedVolumeId,
+            totalPrice,
+            note: orderNote
+        })
+    }
+
+    // 选择地址
+    const handleSelectAddress = () => {
+        if (onSelectAddress) {
+            onSelectAddress()
+        } else {
+            Taro.showToast({
+                title: '请先添加收货地址',
+                icon: 'none'
+            })
+        }
+    }
+
+    return (
+        <CommonBottomSheet
+            visible={visible}
+            onClose={onClose}
+            height="75vh"
+            className='bg-[#F7F7F5]'
+        >
+            <View className="flex flex-col h-full">
+                {/* 收货地址 */}
+                {shippingAddress ? (
+                    <View
+                        className="flex items-center justify-between px-4 py-3 mb-3 border-b border-gray-100"
+                        onClick={handleSelectAddress}
+                    >
+                        <View className="flex items-center gap-2">
+                            <Image src={map} className="w-4 h-4" mode="aspectFill" />
+                            <Text className="text-gray-900 text-sm font-medium">
+                                {shippingAddress.name} {shippingAddress.phone}
+                            </Text>
+                        </View>
+                        <Text className="text-gray-400">›</Text>
+                    </View>
+                ) : (
+                    <View
+                        className="flex items-center justify-between  py-3 mb-3 border-b border-gray-300 border-solid"
+                        onClick={handleSelectAddress}
+                    >
+                        <View className="flex items-center gap-2">
+                            <Image src={map} className="w-4 h-4" mode="aspectFill" />
+                            <Text className="text-black text-xl">下单前请填写收货地址</Text>
+                        </View>
+                        <Image src={checkRight} className="w-4 h-4" mode="aspectFill" />
+                    </View>
+                )}
+
+                <ScrollView
+                    scrollY
+                    className="flex-1"
+                    style={{ height: '55vh', minHeight: '400px' }}
+                    enableBackToTop
+                >
+                    {/* 商品信息 */}
+                    <View className="flex  gap-4 mb-6">
+                        <View className="w-36 h-36 overflow-hidden flex-shrink-0">
+                            <Image
+                                src={product.imageUrl}
+                                className="w-full h-full"
+                                mode="aspectFill"
+                            />
+                        </View>
+
+                        <View className="flex-1 flex flex-col justify-between">
+                            <View>
+                                <Text className="text-black block text-2xl font-bold mb-1">
+                                    ¥ {selectedVolume?.price || product.price}
+                                </Text>
+                                <Text className="text-gray-900 text-sm font-medium">
+                                    {product.name}
+                                </Text>
+                            </View>
+                            {/* 数量选择 */}
+                            <View className="flex items-center gap-2">
+                                <View
+                                    className="w-4 h-4  flex items-center justify-center"
+                                    onClick={handleDecrement}
+                                >
+                                    <Text className="text-black text-2xl"> - </Text>
+                                </View>
+                                <Text className="text-gray-900 text-base font-medium min-w-8 text-center">
+                                    {quantity}
+                                </Text>
+                                <View
+                                    className="w-4 h-4 flex items-center justify-center"
+                                    onClick={handleIncrement}
+                                >
+                                    <Text className="text-black text-2xl">+</Text>
+                                </View>
+                            </View>
+                        </View>
+
+                    </View>
+                    {/* 容量规格 */}
+                    <View className=" mb-6">
+                        <View className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3">
+                            容量规格
+                        </View>
+                        <View className="grid grid-cols-2 gap-3">
+                            {volumeOptions.map(option => (
+                                <View
+                                    key={option.id}
+                                    className={`border rounded-2xl p-3 ${selectedVolumeId === option.id
+                                        ? 'border-black bg-gray-50'
+                                        : 'border-gray-200'
+                                        }`}
+                                    onClick={() => setSelectedVolumeId(option.id)}
+                                >
+                                    <View className="flex items-center justify-between mb-1">
+                                        <Text className={`text-base font-medium ${selectedVolumeId === option.id
+                                            ? 'text-black'
+                                            : 'text-gray-900'
+                                            }`}>
+                                            {option.label} {option.volume}
+                                        </Text>
+                                        <Text className={`text-sm ${selectedVolumeId === option.id
+                                            ? 'text-black font-medium'
+                                            : 'text-gray-600'
+                                            }`}>
+                                            ¥{option.price}
+                                        </Text>
+                                    </View>
+                                    {option.description && (
+                                        <Text className="text-xs text-gray-500">
+                                            {option.description}
+                                        </Text>
+                                    )}
+                                </View>
+                            ))}
+                        </View>
+                    </View>
+
+                    {/* 订单备注 */}
+                    <View className=" mb-6">
+                        <View className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3">
+                            订单备注
+                        </View>
+                        <View className="border border-gray-200 rounded-2xl p-3 bg-gray-50">
+                            <Textarea
+                                className="w-full text-sm text-gray-900"
+                                style={{ height: '32px' }}
+                                placeholder="选填，请输入您的备注信息（如特殊要求等）"
+                                placeholderClass="text-gray-400"
+                                value={orderNote}
+                                onInput={(e) => setOrderNote(e.detail.value)}
+                                maxlength={200}
+                                autoHeight={true}
+                            />
+                            <View className="text-right mt-2">
+                                <Text className="text-xs text-gray-400">
+                                    {orderNote.length}/200
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* 用户须知 */}
+                    <View className=" mb-6">
+                        <View 
+                            className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3 flex items-center justify-between"
+                            onClick={() => setIsNoticeExpanded(!isNoticeExpanded)}
+                        >
+                            <Text>用户须知</Text>
+                            <Text className="text-lg transition-transform" style={{ 
+                                transform: isNoticeExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
+                                display: 'inline-block',
+                                transition: 'transform 0.2s ease'
+                            }}>
+                                ›
+                            </Text>
+                        </View>
+                        {isNoticeExpanded && (
+                            <View className="bg-gray-50 rounded-lg p-4">
+                                <Text className="text-gray-700 text-xs leading-relaxed">
+                                    本商品为基于用户气味档案的个人定制香水产品，每瓶香水均根据您在平台上的对话记录、偏好数据及AI算法生成的专属配方进行调配，具有唯一性。下单后将在1-2个工作日内开始调配，调配及质检周期为5-8个工作日，发货后物流配送时效通常为2-3个工作日。
+                                    {'\n\n'}
+                                    由于定制香水为个性化商品，一经调配完成即无法二次销售，因此除产品质量问题外，不支持七天无理由退货。如收到的商品存在瓶身破损、漏液、香水变质、异味或与订单规格不符等质量问题，请在签收后48小时内联系客服申请售后，我们将在确认问题后为您重新调配或全额退款。因个人主观感受（如不喜欢味道、和想象中不一样等）不属于质量问题，不支持退换货。
+                                    {'\n\n'}
+                                    收到香水后，建议在阴凉干燥处静置24小时后再使用，香水应存放于避光、阴凉、干燥的环境中，避免阳光直射和高温，建议存放温度为15-25℃，开封后请在6-12个月内使用完毕。首次使用建议先在手腕内侧少量试喷，观察是否有过敏反应，如有不适请立即停用。香水为化妆品类产品，请勿口服，避免接触眼睛及伤口，孕妇、哺乳期妇女、过敏体质者使用前请咨询医生，请放置于儿童接触不到的地方。
+                                    {'\n\n'}
+                                    您的气味档案及定制配方属于个人隐私信息，我们承诺严格保密，不会向第三方泄露，配方数据仅用于为您调配香水及优化服务体验。
+                                    {'\n\n'}
+                                    如对商品有任何问题，可通过在线客服（工作日9:00-18:00）、客服邮箱odedesign_01@163.com或客服电话137-6161-7171联系我们，我们承诺在收到您的咨询后24小时内回复。
+                                    {'\n\n'}
+                                    下单即视为您已阅读并同意本购买须知的全部内容。本须知最终解释权归"ode偶的"品牌所有。
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                    <View className="h-10"></View>
+                </ScrollView>
+
+                {/* 底部确认按钮 */}
+                <View 
+                    className="fixed pt-4 px-4 bottom-0 w-screen flex-shrink-0 left-0 right-0" 
+                    style={{ 
+                        background: 'linear-gradient(to bottom, rgba(233, 233, 232, 0) 0%, rgba(233, 233, 232, 0.8) 8%, rgba(233, 233, 232, 1) 16%)'
+                    }}
+                >
+                    <TabContain >
+                        <View className="flex w-full items-center justify-between gap-4">
+                            <View className="flex items-center gap-4">
+                                {/* 客服图标 */}
+                                <CustomerServiceButton
+                                    variant="icon-only"
+                                    size="lg"
+                                />
+                            </View>
+                            <Button
+                                className="w-full bg-black text-white font-medium rounded-full border-none"
+                                onClick={handleConfirm}
+                                size="lg"
+                            >
+                               ¥{totalPrice} 确认购买
+                            </Button>
+                        </View>
+                    </TabContain>
+                </View>
+            </View>
+        </CommonBottomSheet>
+    )
+}
+

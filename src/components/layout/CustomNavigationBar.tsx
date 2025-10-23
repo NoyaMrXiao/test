@@ -60,7 +60,7 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
   return (
     <>
       <View 
-        className="fixed top-0 left-0 right-0 z-highest"
+        className="fixed top-0 left-0 right-0"
         style={{ backgroundColor: backgroundColor }}
       >
         {/* 状态栏占位 - 使用真实的状态栏高度 */}

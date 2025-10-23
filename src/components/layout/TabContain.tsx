@@ -6,8 +6,8 @@ export function TabContain({ children, className }: { children: React.ReactNode,
     const tabHeight = useTabHeight()
     return (
         <View className={cn("flex flex-col w-full", className)}>
-            {children}
+            <View className="w-full flex-1 h-full">{children}</View>
             <View style={{ height: `${tabHeight}px` }} />
         </View>
     )
-}   
+}

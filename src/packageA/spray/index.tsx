@@ -8,10 +8,9 @@ import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
 import { getCache, setCache } from '@/actions/qrcode'
 import { trackEvent } from '@/actions/api'
-import { contact } from '@/assets'
 import { useNavBarInfo } from '@/usehooks/useNavHeight'
 import { DEFAULT_COUNTDOWN, CLICK_SPRAY_DELAY } from '@/data/config'
-import { handleCallCustomerService } from '@/actions/util'
+import { CustomerServiceButton } from '@/components'
 
 
 export default function Spray() {
@@ -225,31 +224,16 @@ export default function Spray() {
       <View className="flex flex-col h-full">
 
         {/* 客服联系按钮 - 固定在右上角 */}
-        <View 
-          className="fixed right-4 z-50" 
-          style={{ top: `${statusBarHeight + navBarHeight + 16}px` }}
-        >
-          <View className="flex flex-col items-end">
-            {/* 提示文字 */}
-            <View className="bg-black/70 text-white text-xs px-2 py-1 rounded-lg mb-2 mr-1">
-              <Text>遇到问题，联系客服</Text>
-            </View>
-            
-            {/* 客服按钮 */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleCallCustomerService}
-              className="w-12 h-12 p-0 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg"
-            >
-              <Image
-                src={contact}
-                className="w-6 h-6"
-                mode="aspectFit"
-              />
-            </Button>
-          </View>
-        </View>
+        <CustomerServiceButton
+          variant="floating"
+          showTip={true}
+          tipText="遇到问题，联系客服"
+          position={{ 
+            top: `${statusBarHeight + navBarHeight + 16}px`,
+            right: '16px'
+          }}
+          size="md"
+        />
 
         {/* 状态提示区域 */}
         {sprayStage !== 'idle' && (

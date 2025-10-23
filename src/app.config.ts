@@ -30,6 +30,7 @@ export default defineAppConfig({
         'address/editAddress',
         'buyPerfume/confimeOrder',
         'buyPerfume/payFailed',
+        'order-detail/index',
         'others/privacy-policy',
         'others/user-agreement',
         'others/service-terms',

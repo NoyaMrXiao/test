@@ -142,10 +142,12 @@ interface CommonBottomSheetProps {
 	maskClosable?: boolean
 	children?: React.ReactNode
 	className?: string
+	height?: string
 }
 
 export function CommonBottomSheet({
 	visible,
+	height = '90%',
 	title,
 	onClose,
 	maskClosable = true,
@@ -162,93 +164,51 @@ export function CommonBottomSheet({
 		}
 	}
 
+	// 阻止滑动穿透
+	const handleTouchMove = (e: any) => {
+		e.stopPropagation()
+	}
+
 	return (
 		<View 
-			className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50"
-			onClick={handleMaskClick}
+			className="fixed inset-0 z-50"
+			catchMove
+			onTouchMove={handleTouchMove}
 		>
-			{/* 弹窗容器 */}
+			{/* 背景遮罩层 - 带模糊效果 */}
 			<View 
-				className={`bg-white w-full max-w-lg mx-auto shadow-2xl animate-slide-up ${className}`}
-			>
-				{/* 顶部指示器 */}
-				<View className="flex justify-center pt-3 pb-2">
-					<View className="w-12 h-1 bg-gray-300 rounded-full"></View>
-				</View>
+				className="absolute inset-0 backdrop-blur-sm bg-black/50"
+				onClick={handleMaskClick}
+				catchMove
+			/>
+			
+			{/* 弹窗容器 - 独立层级，不受模糊影响 */}
+			<View className="absolute inset-0 flex items-end justify-center pointer-events-none">
+				<View 
+					className={`bg-white w-full max-w-lg mx-auto shadow-2xl animate-slide-up rounded-t-3xl relative pointer-events-auto ${className}`}
+					style={{ height }}
+					onClick={(e) => e.stopPropagation()}
+					catchMove
+				>
+					{/* 关闭按钮 */}
+					<View 
+						className="absolute -top-10 right-4 w-8 h-8 flex items-center justify-center cursor-pointer z-10"
+						onClick={onClose}
+					>
+						<Text className="text-white text-xl leading-none font-light">×</Text>
+					</View>
 
-				{/* 弹窗内容 */}
-				<View className="px-6 pb-6">
-					{title && (
-						<View className="text-center mb-6">
-							<Text className="text-2xl font-bold text-gray-800 block mb-2">{title}</Text>
-						</View>
-					)}
-					{children}
+					{/* 弹窗内容 */}
+					<View className="px-6 pb-6 pt-4">
+						{title && (
+							<View className="text-center mb-6">
+								<Text className="text-2xl font-bold text-gray-800 block mb-2">{title}</Text>
+							</View>
+						)}
+						{children}
+					</View>
 				</View>
 			</View>
 		</View>
 	)
 }
-
-/*
-使用示例：
-
-import { BottomSheet } from '@/components'
-import { useState } from 'react'
-
-function MyComponent() {
-	const [showAuthSheet, setShowAuthSheet] = useState(false)
-
-	const handleGetUserInfo = (userInfo) => {
-		console.log('获取到用户信息:', userInfo)
-		// 处理用户信息
-		setShowAuthSheet(false)
-	}
-
-	const handleCancel = () => {
-		console.log('用户取消授权')
-	}
-
-	return (
-		<>
-			<Button onClick={() => setShowAuthSheet(true)}>
-				获取用户信息
-			</Button>
-			
-			<BottomSheet
-				visible={showAuthSheet}
-				title="用户信息授权"
-				onClose={() => setShowAuthSheet(false)}
-				onGetUserInfo={handleGetUserInfo}
-				onCancel={handleCancel}
-				maskClosable={true}
-			/>
-		</>
-	)
-}
-
-通用底部弹窗使用示例：
-
-import { CommonBottomSheet } from '@/components'
-
-function MyComponent() {
-	const [showSheet, setShowSheet] = useState(false)
-
-	return (
-		<>
-			<Button onClick={() => setShowSheet(true)}>
-				显示弹窗
-			</Button>
-			
-			<CommonBottomSheet
-				visible={showSheet}
-				title="标题"
-				onClose={() => setShowSheet(false)}
-				maskClosable={true}
-			>
-				<View>自定义内容</View>
-			</CommonBottomSheet>
-		</>
-	)
-}
-*/ 

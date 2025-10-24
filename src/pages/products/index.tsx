@@ -69,7 +69,6 @@ export default function Products() {
     setCurrentIndex(e.detail.current);
   };
 
-
 	const onPurchase = () => {
 		trackEvent('推荐页购买按钮点击', {
 			pagePath: '/pages/dev/components/PromotionPage',

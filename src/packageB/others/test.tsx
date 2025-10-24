@@ -12,10 +12,11 @@ import {
     CheckboxShowcase,
     SwitchShowcase,
     SwipeActionShowcase,
-    BottomSheetShowcase
+    BottomSheetShowcase,
+    TabsShowcase
 } from "./showcases";
 
-type ComponentType = 'home' | 'accordion' | 'input' | 'button' | 'card' | 'modal' | 'typography' | 'dropdown' | 'checkbox' | 'switch' | 'swipe-action' | 'bottom-sheet';
+type ComponentType = 'home' | 'accordion' | 'input' | 'button' | 'card' | 'modal' | 'typography' | 'dropdown' | 'checkbox' | 'switch' | 'swipe-action' | 'bottom-sheet' | 'tabs';
 
 export default function Test() {
     const [currentView, setCurrentView] = useState<ComponentType>('home');
@@ -81,6 +82,12 @@ export default function Test() {
             name: 'SwipeAction 滑动操作', 
             icon: '👆',
             description: '向左滑动显示操作按钮'
+        },
+        { 
+            id: 'tabs', 
+            name: 'Tabs 标签页', 
+            icon: '📑',
+            description: '多种样式的标签切换组件'
         },
         { 
             id: 'bottom-sheet', 
@@ -165,6 +172,7 @@ export default function Test() {
             case 'checkbox': return 'Checkbox 复选框';
             case 'switch': return 'Switch 开关';
             case 'swipe-action': return 'SwipeAction 滑动操作';
+            case 'tabs': return 'Tabs 标签页';
             case 'bottom-sheet': return 'BottomSheet 底部弹窗';
             default: return 'UI 组件库';
         }
@@ -191,6 +199,7 @@ export default function Test() {
             {currentView === 'checkbox' && <CheckboxShowcase />}
             {currentView === 'switch' && <SwitchShowcase />}
             {currentView === 'swipe-action' && <SwipeActionShowcase />}
+            {currentView === 'tabs' && <TabsShowcase />}
             {currentView === 'bottom-sheet' && <BottomSheetShowcase />}
         </AppContainer>
     )

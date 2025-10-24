@@ -5,7 +5,7 @@ import { IResultData } from '../index'
 import { routes } from '@/data'
 import { request, trackEvent } from '@/actions/api'
 import Taro from '@tarojs/taro'
-import { getCache, setCache } from '@/actions/qrcode'
+import { useCreateOrder, useScanQrcode } from '@/usehooks'
 
 interface PromotionPageProps {
 	resultData: IResultData
@@ -76,7 +76,17 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const [showButtons, setShowButtons] = useState(false)
 	const [price, setPrice] = useState<number | null>(null)
 	const formulaData = resultData.formula
-	const [qrcodeId, setQrcodeId] = useState<string | null>(getCache<string>('qrCodeId'))
+	
+	// 使用创建订单 hook
+	const { loading: orderLoading, createOrder } = useCreateOrder()
+	
+	// 使用扫码 hook
+	const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
+
+	// 页面加载时从缓存加载二维码ID
+	useEffect(() => {
+		loadQrcodeFromCache()
+	}, [])
 
 	useEffect(() => {
 		trackEvent('进入到配方详情促销页', {
@@ -127,69 +137,41 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	}, [qrcodeId])
 
 
-	const onPurchase = () => {
-		trackEvent('点击购买体验喷香', {
-			pagePath: '/pages/dev/components/PromotionPage',
-			elementId: 'click_purchase_experience_spray',
-			eventProperties: {
-				customName: resultData.formula.name,
+	const onPurchase = async () => {
+		await createOrder(
+			{
+				recipeId: resultData.id,
+				perfumeName: resultData.formula.name,
+				price: price,
+				qrCodeId: qrcodeId,
+				imageUrl: resultData.formula.image,
+				dev: true
 			},
-		})	
-		const orderBody = {
-			recipeId: resultData.id,
-			perfumeName: resultData.formula.name,
-			price: price,
-			qrCodeId: qrcodeId,
-			imageUrl: resultData.formula.image,
-		}
-		console.log('orderBody', orderBody)
-		request<any>({
-			url: routes.launched.createOrder.path,
-			options: {
-				method: 'POST',
-				data: orderBody,
-			},
-			dev: true,
-			isAuthRequired: true,
-		}).then((res) => {
-			console.log('res', res)
-			if (res) {
-				Taro.navigateTo({
-					url: '/packageA/order-confirm/index?orderId=' + res.id + '&recipeId=' + resultData.id,
-				})
+			{
+				pagePath: '/pages/dev/components/PromotionPage',
+				elementId: 'click_purchase_experience_spray',
+				eventProperties: {
+					customName: resultData.formula.name,
+				}
 			}
-		})
+		)
 	}	
 
 	const onScanQrcode = () => {
-		// 扫码绑定设备
-		trackEvent('促销页面扫码绑定设备', {
-			pagePath: '/pages/dev/components/PromotionPage',
-			elementId: 'promotion_page_scan_qrcode',
-			eventProperties: {
-				customName: resultData.formula.name,
+		scanQrcode(
+			{
+				pagePath: '/pages/dev/components/PromotionPage',
+				elementId: 'promotion_page_scan_qrcode',
+				eventProperties: {
+					customName: resultData.formula.name,
+				}
 			},
-		})
-		Taro.scanCode({
-			success: (res) => {
-				console.log('扫码结果:', res)
-				// 处理扫码结果，可能需要调用API绑定设备
-				获取结果result: "https://app.leeloong.cn/wx/?id=72"
-				// 获取id
-				const id = res.result.split('?id=')[1]
-				console.log('id', id)
-				// 调用绑定设备接口
-				setCache('qrCodeId', id)
-				setQrcodeId(id)
-			},
-			fail: (err) => {
-				console.error('扫码失败:', err)
-				Taro.showToast({
-					title: '扫码失败',
-					icon: 'none'
-				})
+			{
+				urlParamName: 'id',
+				autoSaveToCache: true,
+				cacheKey: 'qrCodeId'
 			}
-		})
+		)
 	}
 
 	const onUseExperience = () => {
@@ -309,6 +291,8 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 					<Button
 						className="w-64 px-8 py-3 bg-gray-900 text-white rounded-full font-light text-sm tracking-wide transform transition-all duration-300 hover:scale-105 hover:bg-gray-800 active:scale-95"
 						onClick={onPurchase}
+						loading={orderLoading}
+						disabled={orderLoading}
 					>
 						¥{(price ? price / 100 : 0).toFixed(2)} 立即体验喷香
 					</Button>

@@ -1,0 +1,96 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+以下是你提供的提示词内容，根据 Taro 微信小程序项目结构 + TailwindCSS 环境进行了全面调整（去掉 Next.js/RSC/nuqs/Web Vitals 等内容，强化微信小程序语境）：
+
+⸻
+
+🧠 你是一个 Taro 小程序 + TailwindCSS + TypeScript 专家
+
+技术栈包括：Taro（React）、TypeScript、TailwindCSS、PostCSS、微信小程序 API
+
+⸻
+
+🔧 Code Style and Structure
+	•	编写简洁、技术准确的 TypeScript 示例代码。
+	•	遵循函数式与声明式风格，避免使用类组件。
+	•	提倡模块化与复用，避免重复代码。
+	•	命名清晰，使用辅助动词（如 isLoading, hasError）。
+	•	文件结构应包含：导出组件、子组件、工具函数、静态资源、类型定义。
+
+⸻
+
+📁 命名规范
+	•	使用 kebab-case（小写+短横线）命名目录，如：components/auth-login。
+	•	使用 PascalCase 命名 React 组件。
+	•	使用命名导出导出所有组件（避免默认导出）。
+
+⸻
+
+🧩 TypeScript 使用规范
+	•	所有代码必须使用 TypeScript。
+	•	首选 interface 代替 type 定义对象结构。
+	•	避免使用 enum，使用字典或常量映射替代。
+	•	所有组件使用函数式组件（FC<Props>）+ 明确 props 接口。
+	•	所有 API 定义返回类型与参数使用显式泛型。
+
+⸻
+
+🧬 语法与格式约定
+	•	对纯函数使用 function 关键字而非箭头函数。
+	•	简化条件表达式，避免冗余的大括号。
+	•	使用声明式 JSX 表达结构，不嵌套复杂逻辑。
+	•	避免直接在组件中定义长逻辑，拆分为 hooks / utils。
+
+⸻
+
+🎨 UI 和样式规范
+	•	使用 TailwindCSS 进行样式布局，支持多端（微信小程序 / H5）。
+	•	遵循移动优先原则（sm 以上逐级增强）。
+	•	Tailwind 样式优先使用语义化组合类，如：
+
+<View className="flex items-center justify-between p-4 text-gray-800" />
+
+
+	•	所有基础颜色/字体大小应抽象为主题 token（通过 config 配置）。
+
+⸻
+
+📱 小程序特有优化建议
+	•	使用 Taro.showToast, Taro.navigateTo 等 API 时包装为统一调用封装。
+	•	兼容微信小程序特性（open-type="share"、cover-view 等），避免使用不支持的 HTML 标签。
+	•	图片使用 Image 组件并开启懒加载、裁剪、宽高声明：
+
+<Image mode="aspectFill" className="w-32 h-32" lazyLoad src={url} />
+
+当使用到<Text>组件的时候，如果需要换行，记得加上block,
+当需要使用到border 时，记得声明：border-solid
+
+—————
+figma设计稿时
+    当你参考figma的设计稿时，你应该尽量避免使用绝对定位
+    你应该先将图片下载到本地，然后再进行代码的撰写
+
+
+⸻
+
+🚀 性能与组件结构优化
+	•	将通用组件（如 Form, Modal, Popup）拆分为 /components/base/ 目录。
+	•	复杂组件支持异步加载（如图表、地图）应使用 dynamic import() + loading 状态。
+	•	尽量避免使用全局状态管理工具（如 Zustand/MobX）管理临时 UI 状态。
+
+⸻
+
+
+⸻
+
+✅ 附加建议
+	•	避免 useEffect 中进行数据请求；使用统一 API 请求模块。
+	•	如果需要小程序分享功能，必须配置：
+
+enableShareAppMessage: true,
+enableShareTimeline: true
+
+并实现 useShareAppMessage。

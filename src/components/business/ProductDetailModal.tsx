@@ -33,9 +33,12 @@ export interface ProductDetailModalProps {
     }
     /** 收货地址 */
     shippingAddress?: {
-        name: string
-        phone: string
-        address: string
+        id: string
+        province: string
+        city: string
+        district: string
+        postalCode?: string
+        addressTag?: string
     }
     /** 容量规格选项 */
     volumeOptions?: VolumeOption[]
@@ -145,20 +148,20 @@ export function ProductDetailModal({
                 {/* 收货地址 */}
                 {shippingAddress ? (
                     <View
-                        className="flex items-center justify-between px-4 py-3 mb-3 border-b border-gray-100"
+                        className="flex items-center justify-between px-4 py-3 mb-3 border-b border-border-secondary border-solid"
                         onClick={handleSelectAddress}
                     >
                         <View className="flex items-center gap-2">
                             <Image src={map} className="w-4 h-4" mode="aspectFill" />
-                            <Text className="text-gray-900 text-sm font-medium">
-                                {shippingAddress.name} {shippingAddress.phone}
+                            <Text className="text-text-primary truncate text-sm font-medium">
+                                {shippingAddress.province} {shippingAddress.city} {shippingAddress.district}
                             </Text>
                         </View>
-                        <Text className="text-gray-400">›</Text>
+                        <Text className="text-text-secondary">›</Text>
                     </View>
                 ) : (
                     <View
-                        className="flex items-center justify-between  py-3 mb-3 border-b border-gray-300 border-solid"
+                        className="flex items-center justify-between  py-3 mb-3 border-b border-border-secondary border-solid"
                         onClick={handleSelectAddress}
                     >
                         <View className="flex items-center gap-2">
@@ -219,7 +222,7 @@ export function ProductDetailModal({
                     </View>
                     {/* 容量规格 */}
                     <View className=" mb-6">
-                        <View className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3">
+                        <View className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3">
                             容量规格
                         </View>
                         <View className="grid grid-cols-2 gap-3">
@@ -228,26 +231,23 @@ export function ProductDetailModal({
                                     key={option.id}
                                     className={`border rounded-2xl p-3 ${selectedVolumeId === option.id
                                         ? 'border-black bg-gray-50'
-                                        : 'border-gray-200'
+                                        : 'border-border-primary'
                                         }`}
                                     onClick={() => setSelectedVolumeId(option.id)}
                                 >
                                     <View className="flex items-center justify-between mb-1">
-                                        <Text className={`text-base font-medium ${selectedVolumeId === option.id
-                                            ? 'text-black'
-                                            : 'text-gray-900'
-                                            }`}>
+                                        <Text className={`text-base font-medium}`}>
                                             {option.label} {option.volume}
                                         </Text>
                                         <Text className={`text-sm ${selectedVolumeId === option.id
                                             ? 'text-black font-medium'
-                                            : 'text-gray-600'
+                                            : 'text-text-secondary'
                                             }`}>
                                             ¥{option.price}
                                         </Text>
                                     </View>
                                     {option.description && (
-                                        <Text className="text-xs text-gray-500">
+                                        <Text className="text-xs text-text-secondary">
                                             {option.description}
                                         </Text>
                                     )}
@@ -258,10 +258,10 @@ export function ProductDetailModal({
 
                     {/* 订单备注 */}
                     <View className=" mb-6">
-                        <View className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3">
+                        <View className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3">
                             订单备注
                         </View>
-                        <View className="border border-gray-200 rounded-2xl p-3 bg-gray-50">
+                        <View className="border border-border-primary rounded-2xl p-3 bg-gray-50">
                             <Textarea
                                 className="w-full text-sm text-gray-900"
                                 style={{ height: '32px' }}
@@ -283,7 +283,7 @@ export function ProductDetailModal({
                     {/* 用户须知 */}
                     <View className=" mb-6">
                         <View 
-                            className="text-black text-base pb-2 border-b border-gray-300 border-solid font-bold mb-3 flex items-center justify-between"
+                            className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3 flex items-center justify-between"
                             onClick={() => setIsNoticeExpanded(!isNoticeExpanded)}
                         >
                             <Text>用户须知</Text>
@@ -296,8 +296,8 @@ export function ProductDetailModal({
                             </Text>
                         </View>
                         {isNoticeExpanded && (
-                            <View className="bg-gray-50 rounded-lg p-4">
-                                <Text className="text-gray-700 text-xs leading-relaxed">
+                            <View className="bg-gray-100 rounded-lg p-4">
+                                <Text className="text-text-secondary text-xs leading-relaxed">
                                     本商品为基于用户气味档案的个人定制香水产品，每瓶香水均根据您在平台上的对话记录、偏好数据及AI算法生成的专属配方进行调配，具有唯一性。下单后将在1-2个工作日内开始调配，调配及质检周期为5-8个工作日，发货后物流配送时效通常为2-3个工作日。
                                     {'\n\n'}
                                     由于定制香水为个性化商品，一经调配完成即无法二次销售，因此除产品质量问题外，不支持七天无理由退货。如收到的商品存在瓶身破损、漏液、香水变质、异味或与订单规格不符等质量问题，请在签收后48小时内联系客服申请售后，我们将在确认问题后为您重新调配或全额退款。因个人主观感受（如不喜欢味道、和想象中不一样等）不属于质量问题，不支持退换货。

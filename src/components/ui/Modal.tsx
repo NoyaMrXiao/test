@@ -1,5 +1,6 @@
 import { View, ViewProps } from '@tarojs/components'
 import { ReactNode } from 'react'
+import { cn } from '@/actions/util'
 import { Card } from './Card'
 import { Typography } from './Typography'
 import { Button } from './Button'
@@ -65,19 +66,30 @@ export function Modal({
 
   return (
     <View 
-      className="fixed inset-0 z-highest flex items-center justify-center p-5 bg-black/80 backdrop-blur-sm"
+      className={cn(
+        "fixed inset-0 z-highest flex items-center justify-center p-5 bg-black/80 backdrop-blur-sm"
+      )}
       onClick={handleMaskClick}
       {...props}
     >
       <View 
-        className={`w-full ${sizeClasses[size]} transform transition-all duration-300 ${className}`}
+        className={cn(
+          "w-full transform transition-all duration-300",
+          sizeClasses[size],
+          className
+        )}
         onClick={handleModalClick}
       >
         <Card variant={variant} padding="lg" className="relative">
           {/* 关闭按钮 */}
           {showCloseButton && (
             <View 
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-glass-bg hover:bg-glass-bg-light cursor-pointer transition-colors duration-200"
+              className={cn(
+                "absolute top-4 right-4 w-8 h-8",
+                "flex items-center justify-center rounded-full",
+                "bg-glass-bg hover:bg-glass-bg-light",
+                "cursor-pointer transition-colors duration-200"
+              )}
               onClick={onClose}
             >
               <Typography variant="body1" color="secondary">✕</Typography>
@@ -86,7 +98,7 @@ export function Modal({
 
           {/* 标题 */}
           {title && (
-            <View className="mb-6">
+            <View className={cn("mb-6")}>
               <Typography variant="h3" color="neon" glow className="text-center">
                 {title}
               </Typography>
@@ -95,14 +107,14 @@ export function Modal({
 
           {/* 内容 */}
           {children && (
-            <View className="mb-6">
+            <View className={cn("mb-6")}>
               {children}
             </View>
           )}
 
           {/* 操作按钮 */}
           {(onConfirm || onCancel) && (
-            <View className="flex gap-3">
+            <View className={cn("flex gap-3")}>
               {onCancel && (
                 <Button
                   variant="outline"

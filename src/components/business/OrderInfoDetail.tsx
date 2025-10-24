@@ -68,13 +68,13 @@ export function OrderInfoDetail({
 
   return (
     <View className={` px-4 py-4 ${className}`}>
-      <View className="text-base text-gray-900 font-bold border-b border-gray-200 pb-2 mb-2">
+      <View className="text-base text-gray-900 font-bold border-b border-border-secondary pb-2 mb-2">
         订单信息
       </View>
       <View className="space-y-3">
         {infoItems.map((item, index) => (
           <View key={index} className="flex justify-between items-center">
-            <Text className="text-xs text-gray-500">{item.label}</Text>
+            <Text className="text-xs text-text-secondary">{item.label}</Text>
             <Text className={`text-xs ${item.valueClassName || 'text-gray-900'}`}>
               {item.value}
             </Text>

@@ -1,5 +1,6 @@
 import { Text, TextProps } from '@tarojs/components'
 import { ReactNode } from 'react'
+import { cn } from '@/actions/util'
 
 interface TypographyProps extends TextProps {
   variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'body1' | 'body2' | 'caption'
@@ -43,16 +44,17 @@ export function Typography({
     green: 'text-shadow-neon',
     white: 'text-shadow-glow'
   }
-  
-  const finalClasses = [
-    variantClasses[variant],
-    colorClasses[color],
-    glow ? glowClasses[color] : '',
-    className
-  ].filter(Boolean).join(' ')
 
   return (
-    <Text className={finalClasses} {...props}>
+    <Text 
+      className={cn(
+        variantClasses[variant],
+        colorClasses[color],
+        glow && glowClasses[color],
+        className
+      )} 
+      {...props}
+    >
       {children}
     </Text>
   )

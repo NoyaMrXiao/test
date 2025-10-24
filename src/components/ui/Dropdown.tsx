@@ -1,6 +1,6 @@
 import { View, Text } from '@tarojs/components'
-import { ReactNode } from 'react'
 import { useState } from 'react'
+import { cn } from '@/actions/util'
 
 export interface DropdownOption {
     id: string
@@ -22,6 +22,8 @@ interface DropdownProps {
     disabled?: boolean
     showPrice?: boolean
     formatPrice?: (price: number) => string
+    variant?: 'default' | 'outline' | 'ghost'
+    size?: 'sm' | 'md' | 'lg'
 }
 
 export function Dropdown({
@@ -34,7 +36,9 @@ export function Dropdown({
     className = '',
     disabled = false,
     showPrice = false,
-    formatPrice = (price) => `¥${price}`
+    formatPrice = (price) => `¥${price}`,
+    variant = 'default',
+    size = 'md'
 }: DropdownProps) {
     const selectedOption = options.find(option => option.id === selectedId)
     const [isOpen, setIsOpen] = useState(false)
@@ -52,54 +56,90 @@ export function Dropdown({
         }
     }
 
+    // Trigger variants
+    const triggerVariants = {
+        default: 'bg-white border-gray-200 hover:border-gray-300',
+        outline: 'bg-transparent border-2 border-gray-300 hover:border-gray-400',
+        ghost: 'bg-transparent border-transparent hover:bg-gray-100'
+    }
+
+    // Size variants
+    const sizeVariants = {
+        sm: 'p-2 text-sm',
+        md: 'p-4 text-base',
+        lg: 'p-5 text-lg'
+    }
+
     return (
-        <View className={`relative ${className}`}>
+        <View className={cn("relative", className)}>
             {/* 标题区域 */}
             {(title || subtitle) && (
-                <View className="flex items-center justify-between mb-3">
-                    {title && <Text className="text-base font-semibold text-gray-900">{title}</Text>}
-                    {subtitle && <Text className="text-xs text-gray-500">{subtitle}</Text>}
+                <View className={cn("flex items-center justify-between mb-3")}>
+                    {title && (
+                        <Text className={cn("text-base font-semibold text-gray-900")}>
+                            {title}
+                        </Text>
+                    )}
+                    {subtitle && (
+                        <Text className={cn("text-xs text-gray-500")}>
+                            {subtitle}
+                        </Text>
+                    )}
                 </View>
             )}
 
             {/* 选择器触发器 */}
             <View 
-                className={`flex items-center justify-between p-4 border border-gray-200 rounded-lg bg-white transition-colors ${
+                className={cn(
+                    "flex items-center justify-between border border-solid rounded-lg transition-all duration-200",
+                    triggerVariants[variant],
+                    sizeVariants[size],
                     disabled 
-                        ? 'bg-gray-50 cursor-not-allowed' 
-                        : 'cursor-pointer hover:border-gray-300 active:bg-gray-50'
-                }`}
+                        ? "bg-gray-50 cursor-not-allowed opacity-60" 
+                        : "cursor-pointer active:bg-gray-50"
+                )}
                 onClick={handleToggle}
             >
-                <View className="flex items-center gap-3">
+                <View className={cn("flex items-center gap-3 flex-1")}>
                     {selectedOption ? (
                         <>
-                            <Text className="text-base font-semibold text-gray-900">
+                            <Text className={cn(
+                                "font-semibold text-gray-900",
+                                size === 'sm' && 'text-sm',
+                                size === 'md' && 'text-base',
+                                size === 'lg' && 'text-lg'
+                            )}>
                                 {selectedOption.label}
                             </Text>
                             {showPrice && selectedOption.price && (
-                                <Text className="text-sm text-gray-500">
+                                <Text className={cn("text-sm text-gray-500")}>
                                     {formatPrice(selectedOption.price)}
                                 </Text>
                             )}
                             {selectedOption.recommended && (
-                                <View className="px-2 py-1 bg-blue-50 rounded-full">
-                                    <Text className="text-blue-600 text-xs font-medium">推荐</Text>
+                                <View className={cn("px-2 py-1 bg-blue-50 rounded-full")}>
+                                    <Text className={cn("text-blue-600 text-xs font-medium")}>推荐</Text>
                                 </View>
                             )}
                         </>
                     ) : (
-                        <Text className="text-gray-500">{placeholder}</Text>
+                        <Text className={cn("text-gray-500")}>{placeholder}</Text>
                     )}
                 </View>
-                <View className={`w-5 h-5 border-r-2 border-b-2 border-gray-400 transform transition-transform ${
+                <View className={cn(
+                    "w-5 h-5 border-r-2 border-b-2 border-solid border-gray-400 transform transition-transform duration-200",
                     isOpen ? 'rotate-45' : '-rotate-45'
-                }`}></View>
+                )}></View>
             </View>
             
             {/* 下拉选项列表 */}
             {isOpen && (
-                <View className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto">
+                <View className={cn(
+                    "absolute top-full left-0 right-0 mt-1",
+                    "bg-white border border-solid border-gray-200 rounded-lg shadow-lg",
+                    "z-10 max-h-60 overflow-y-auto",
+                    "animate-in fade-in-0 zoom-in-95"
+                )}>
                     {options.map(option => {
                         const isSelected = selectedId === option.id
                         const isDisabled = option.disabled || disabled
@@ -107,46 +147,49 @@ export function Dropdown({
                         return (
                             <View
                                 key={option.id}
-                                className={`flex items-center justify-between p-4 border-b border-gray-100 last:border-b-0 transition-colors ${
-                                    isDisabled
-                                        ? 'bg-gray-50 cursor-not-allowed'
-                                        : 'cursor-pointer hover:bg-gray-50 active:bg-gray-100'
-                                } ${
-                                    isSelected ? 'bg-red-50 border-r-4 border-r-red-500' : ''
-                                }`}
+                                className={cn(
+                                    "flex items-center justify-between",
+                                    sizeVariants[size],
+                                    "border-b border-solid border-gray-100 last:border-b-0",
+                                    "transition-all duration-150",
+                                    isDisabled && "bg-gray-50 cursor-not-allowed opacity-60",
+                                    !isDisabled && "cursor-pointer hover:bg-gray-50 active:bg-gray-100",
+                                    isSelected && "bg-primary-50 border-r-4 border-solid border-r-primary-500"
+                                )}
                                 onClick={() => handleSelect(option)}
                             >
-                                <View className="flex items-center gap-3">
-                                    <Text className={`font-semibold ${
-                                        isSelected 
-                                            ? 'text-red-700' 
-                                            : isDisabled 
-                                                ? 'text-gray-400' 
-                                                : 'text-gray-900'
-                                    }`}>
+                                <View className={cn("flex items-center gap-3 flex-1")}>
+                                    <Text className={cn(
+                                        "font-semibold",
+                                        isSelected && 'text-primary-700',
+                                        isDisabled && !isSelected && 'text-gray-400',
+                                        !isSelected && !isDisabled && 'text-gray-900'
+                                    )}>
                                         {option.label}
                                     </Text>
                                     {option.recommended && (
-                                        <View className="px-2 py-1 bg-blue-50 rounded-full">
-                                            <Text className="text-blue-600 text-xs font-medium">推荐</Text>
+                                        <View className={cn("px-2 py-1 bg-blue-50 rounded-full")}>
+                                            <Text className={cn("text-blue-600 text-xs font-medium")}>推荐</Text>
                                         </View>
                                     )}
                                 </View>
-                                <View className="flex items-center gap-2">
+                                <View className={cn("flex items-center gap-2")}>
                                     {showPrice && option.price && (
-                                        <Text className={`font-semibold ${
-                                            isSelected 
-                                                ? 'text-red-600' 
-                                                : isDisabled 
-                                                    ? 'text-gray-400' 
-                                                    : 'text-gray-600'
-                                        }`}>
+                                        <Text className={cn(
+                                            "font-semibold",
+                                            isSelected && 'text-primary-600',
+                                            isDisabled && !isSelected && 'text-gray-400',
+                                            !isSelected && !isDisabled && 'text-gray-600'
+                                        )}>
                                             {formatPrice(option.price)}
                                         </Text>
                                     )}
                                     {isSelected && (
-                                        <View className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                                            <Text className="text-white text-xs">✓</Text>
+                                        <View className={cn(
+                                            "w-5 h-5 bg-primary-500 rounded-full",
+                                            "flex items-center justify-center"
+                                        )}>
+                                            <Text className={cn("text-white text-xs")}>✓</Text>
                                         </View>
                                     )}
                                 </View>

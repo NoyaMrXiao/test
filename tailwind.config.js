@@ -45,16 +45,19 @@ module.exports = {
         'accent-10': 'rgba(249, 113, 181, 0.1)',
         
         // 背景色
-        'bg-primary': '#FFFFFF',   // 白色 - 主要背景
-        'bg-secondary': '#F2F2F2', // 黑色透明度2 - 第二背景
+        'bg-primary': '#F7F7F5',   // 白色 - 主要背景
+        'bg-secondary': '#737373', // 黑色透明度2 - 第二背景
         'bg-tertiary': '#F8FAFF',  // 第三背景
         'bg-dark': '#000000',      // 深色背景
         
         // 文字色
         'text-primary': '#000000',   // 主要文字
-        'text-secondary': '#666666', // 次要文字
+        'text-secondary': '#6D6D6D', // 次要文字
         'text-tertiary': '#999999',  // 辅助文字
         'text-inverse': '#FFFFFF',   // 反色文字
+
+        'border-primary': '#D5D5D5',
+        'border-secondary': '#C4C4C4',
         
         // 功能色
         'success': '#77DEE0',       // 成功色使用青色

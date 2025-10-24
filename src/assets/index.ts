@@ -7,6 +7,7 @@ export { default as perfumeIconActive } from './tabs/perfume-active.svg'
 
 
 export { default as chevronLeft } from './icons/chevron-left.svg'
+export { default as chevronDown } from './icons/chevron-down.svg'
 export { default as profile } from './profile.svg'
 export { default as wechat } from './wechat.svg'
 export { default as send } from './icons/send.svg'
@@ -41,6 +42,7 @@ export { default as sliderDown } from './icons/down.svg'
 export { default as arrowRight } from './icons/arrow-right.svg'
 export { default as arrowRightWhite } from './icons/arrow-right-white.svg'
 export { default as arrowRightGray } from './icons/arrow-right-gray.svg'
+export { default as check } from './icons/check.svg'
 
 // ip相关
 export { default as loginLogo } from './ip/login-logo.svg'

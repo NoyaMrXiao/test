@@ -1,197 +1,197 @@
-import { View, Text, Image, Swiper, SwiperItem } from '@tarojs/components'
-import { Button, Card } from '@/components/ui'
-import { useState } from 'react'
+import { View, Text } from "@tarojs/components";
+import { AppContainer } from "@/components/layout";
+import { useState } from "react";
+import { 
+    AccordionShowcase,
+    InputShowcase, 
+    ButtonShowcase, 
+    CardShowcase, 
+    ModalShowcase, 
+    TypographyShowcase,
+    DropdownShowcase,
+    CheckboxShowcase,
+    SwitchShowcase,
+    SwipeActionShowcase,
+    BottomSheetShowcase
+} from "./showcases";
 
-// 导入图标
-import orderIcon from '@/assets/icons/order.svg'
-import giftIcon from '@/assets/icons/gift.svg'
-import cartIcon from '@/assets/icons/cart.svg'
-import userIcon from '@/assets/icons/user.svg'
-import homeIcon from '@/assets/icons/icon-home.svg'
+type ComponentType = 'home' | 'accordion' | 'input' | 'button' | 'card' | 'modal' | 'typography' | 'dropdown' | 'checkbox' | 'switch' | 'swipe-action' | 'bottom-sheet';
 
 export default function Test() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+    const [currentView, setCurrentView] = useState<ComponentType>('home');
 
-  const handleLogin = () => {
-    setIsLoggedIn(true)
-  }
+    // 组件列表
+    const components = [
+        { 
+            id: 'accordion', 
+            name: 'Accordion 手风琴', 
+            icon: '📑',
+            description: '可折叠的内容面板'
+        },
+        { 
+            id: 'input', 
+            name: 'Input 输入框', 
+            icon: '📝',
+            description: '多种样式的输入框组件'
+        },
+        { 
+            id: 'button', 
+            name: 'Button 按钮', 
+            icon: '🔘',
+            description: '各种风格的按钮组件'
+        },
+        { 
+            id: 'card', 
+            name: 'Card 卡片', 
+            icon: '🎴',
+            description: '毛玻璃效果的卡片组件'
+        },
+        { 
+            id: 'modal', 
+            name: 'Modal 模态框', 
+            icon: '🪟',
+            description: '弹窗对话框组件'
+        },
+        { 
+            id: 'typography', 
+            name: 'Typography 文字排版', 
+            icon: '✍️',
+            description: '文字排版和样式组件'
+        },
+        { 
+            id: 'dropdown', 
+            name: 'Dropdown 下拉选择', 
+            icon: '📋',
+            description: 'shadcn风格下拉选择器'
+        },
+        { 
+            id: 'checkbox', 
+            name: 'Checkbox 复选框', 
+            icon: '☑️',
+            description: 'Composable设计模式复选框'
+        },
+        { 
+            id: 'switch', 
+            name: 'Switch 开关', 
+            icon: '🎛️',
+            description: '优雅的开关切换组件'
+        },
+        { 
+            id: 'swipe-action', 
+            name: 'SwipeAction 滑动操作', 
+            icon: '👆',
+            description: '向左滑动显示操作按钮'
+        },
+        { 
+            id: 'bottom-sheet', 
+            name: 'BottomSheet 底部弹窗', 
+            icon: '📋',
+            description: '从底部弹出的抽屉式弹窗'
+        }
+    ];
 
-  return (
-    <View className="relative min-h-screen bg-black overflow-hidden">
-      {/* 状态栏 */}
-      <View className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-5 pt-3 pb-2 bg-transparent">
-        <Text className="text-base font-semibold text-white drop-shadow-lg">9:41</Text>
-        <View className="flex items-center gap-1.5">
-          <View className="w-5 h-3 bg-white rounded-sm relative">
-            <View className="absolute left-0.5 bottom-0.5 w-0.5 h-1.5 bg-gray-800 rounded-sm"></View>
-            <View className="absolute left-1.5 bottom-0.5 w-0.5 h-2 bg-gray-800 rounded-sm"></View>
-          </View>
-          <View className="w-5 h-3 bg-white rounded-sm relative">
-            <View className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-2 border-2 border-gray-800 border-t-0 rounded-b-md"></View>
-          </View>
-          <View className="w-5 h-3 bg-white rounded-sm relative">
-            <View className="absolute left-0.5 top-0.5 w-3.5 h-2 border border-gray-800 rounded-sm"></View>
-            <View className="absolute right-0.5 top-1 w-0.5 h-1 bg-gray-800 rounded-r-sm"></View>
-          </View>
+
+    // 渲染首页（组件列表）
+    const renderHome = () => (
+        <View className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50">
+            <View className="px-4 pt-6 pb-4">
+                {/* 页面说明 */}
+                <View className="mb-6">
+                    <Text className="text-2xl block font-bold text-center mb-1.5 text-gray-900">
+                        UI 组件库
+                    </Text>
+                    <Text className="text-xs block text-center text-gray-400">
+                        选择组件查看详细样式
+                    </Text>
+                </View>
+
+                {/* 组件卡片列表 */}
+                <View className="space-y-3">
+                    {components.map((comp) => (
+                        <View
+                            key={comp.id}
+                            className="bg-white rounded-2xl p-4 shadow-sm border-solid border border-gray-100 active:scale-[0.98] transition-all"
+                            style={{ 
+                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
+                            }}
+                            onClick={() => setCurrentView(comp.id as ComponentType)}
+                        >
+                            <View className="flex items-center gap-3">
+                                {/* 图标 */}
+                                <View className="w-11 h-11 bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50 rounded-xl flex items-center justify-center">
+                                    <Text className="text-2xl block">{comp.icon}</Text>
+                                </View>
+
+                                {/* 内容 */}
+                                <View className="flex-1 min-w-0">
+                                    <Text className="text-base block font-semibold mb-0.5 text-gray-900">
+                                        {comp.name}
+                                    </Text>
+                                    <Text className="text-xs block text-gray-400 leading-snug">
+                                        {comp.description}
+                                    </Text>
+                                </View>
+
+                                {/* 箭头 */}
+                                <View className="w-6 h-6 flex items-center justify-center">
+                                    <Text className="text-gray-300 text-lg block">›</Text>
+                                </View>
+                            </View>
+                        </View>
+                    ))}
+                </View>
+
+                {/* 底部装饰 */}
+                <View className="mt-8 mb-4">
+                    <View className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-2.5" />
+                    <Text className="text-xs block text-center text-gray-400">
+                        共 {components.length} 个组件
+                    </Text>
+                </View>
+            </View>
         </View>
-      </View>
+    );
 
-      {/* 香氛配方轮播 */}
-      <View className="absolute inset-0 z-10">
-        <Swiper 
-          className="w-full h-3/4"
-          indicatorDots={true}
-          indicatorColor="rgba(255, 255, 255, 0.3)"
-          indicatorActiveColor="rgba(255, 255, 255, 0.8)"
-          autoplay={true}
-          interval={3000}
-          circular={true}
+    // 获取当前页面标题
+    const getTitle = () => {
+        switch(currentView) {
+            case 'accordion': return 'Accordion 手风琴';
+            case 'input': return 'Input 输入框';
+            case 'button': return 'Button 按钮';
+            case 'card': return 'Card 卡片';
+            case 'modal': return 'Modal 模态框';
+            case 'typography': return 'Typography 文字排版';
+            case 'dropdown': return 'Dropdown 下拉选择';
+            case 'checkbox': return 'Checkbox 复选框';
+            case 'switch': return 'Switch 开关';
+            case 'swipe-action': return 'SwipeAction 滑动操作';
+            case 'bottom-sheet': return 'BottomSheet 底部弹窗';
+            default: return 'UI 组件库';
+        }
+    };
+
+    return (
+        <AppContainer
+            showNavigation={true}
+            navigationConfig={{
+                title: getTitle(),
+                showBack: true,
+                backgroundColor: '#ffffff',
+                textColor: '#000000',
+            }}
         >
-          <SwiperItem>
-            <View className="relative w-full h-full">
-              <Image 
-                src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/3%E5%8F%B7%E6%9F%A0%E6%AA%AC%E6%9F%91%E6%A9%98.png?w=800&h=1200&fit=crop" 
-                className="w-full h-full object-cover"
-                mode="aspectFill"
-              />
-              <View className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></View>
-              <View className="absolute top-8 left-4 right-4">
-                <Text className="block text-2xl font-bold text-white drop-shadow-lg mb-2">东方好 爱情果</Text>
-                <Text className="block text-sm text-white/90 drop-shadow-md">荔枝香氛配方</Text>
-              </View>
-            </View>
-          </SwiperItem>
-          
-          <SwiperItem>
-            <View className="relative w-full h-full">
-              <Image 
-                src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/be%20delicious.png" 
-                className="w-full h-full object-cover"
-                mode="aspectFill"
-              />
-              <View className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></View>
-              <View className="absolute top-8 left-4 right-4">
-                <Text className="block text-2xl font-bold text-white drop-shadow-lg mb-2">ROMAN HOLIDAY</Text>
-                <Text className="block text-sm text-white/90 drop-shadow-md">牛油果香氛配方</Text>
-              </View>
-            </View>
-          </SwiperItem>
-          
-          <SwiperItem>
-            <View className="relative w-full h-full">
-              <Image 
-                src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E7%8E%AB%E7%91%B0%E7%BB%BF%E8%8C%B6.png" 
-                className="w-full h-full object-cover"
-                mode="aspectFill"
-              />
-              <View className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></View>
-              <View className="absolute top-8 left-4 right-4">
-                <Text className="block text-2xl font-bold text-white drop-shadow-lg mb-2">夏日清新</Text>
-                <Text className="block text-sm text-white/90 drop-shadow-md">柠檬香氛配方</Text>
-              </View>
-            </View>
-          </SwiperItem>
-        </Swiper>
-        {/* 轮播图底部渐变蒙版 */}
-        <View className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black via-black/80 to-transparent z-10"></View>
-      </View>
-
-      {/* 主要内容区域 */}
-      <View className="relative z-20 pt-[70%] px-5 pb-24 min-h-screen flex flex-col gap-6">
-        {/* 品牌标语 */}
-        <View className="text-center mb-5">
-          <Text className="block text-lg font-semibold text-white/90 drop-shadow-md leading-relaxed">
-            看得见的新鲜，源自琅枝的精挑细选
-          </Text>
-        </View>
-      </View>
-
-      {/* 底部功能区域 */}
-      <View className="fixed bottom-20 left-0 right-0 z-30 px-5">
-        {/* 功能卡片区域 */}
-        <View className="flex w-full gap-2 mb-5">
-          <Card variant="glass" className="flex-1 backdrop-blur-xl bg-white/15 border border-white/20">
-            <View className="flex flex-col items-center gap-2 text-center">
-              <View className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-lg">
-                <Image src={orderIcon} className="w-4 h-4 filter brightness-0 invert" />
-              </View>
-              <View>
-                <Text className="block text-sm font-semibold text-white mb-0.5">我送出的</Text>
-                <Text className="block text-xs text-white/80">多笔订单进行中</Text>
-              </View>
-            </View>
-          </Card>
-
-          <Card variant="glass" className="flex-1 backdrop-blur-xl bg-white/15 border border-white/20">
-            <View className="flex flex-col items-center gap-2 text-center">
-              <View className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-lg">
-                <Image src={giftIcon} className="w-4 h-4 filter brightness-0 invert" />
-              </View>
-              <View>
-                <Text className="block text-sm font-semibold text-white mb-0.5">优惠券</Text>
-                <Text className="block text-xs text-white/80">更多优惠活动</Text>
-              </View>
-            </View>
-          </Card>
-
-          <Card variant="glass" className="flex-1 backdrop-blur-xl bg-white/15 border border-white/20">
-            <View className="flex flex-col items-center gap-2 text-center">
-              <View className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-lg">
-                <Image src={cartIcon} className="w-4 h-4 filter brightness-0 invert" />
-              </View>
-              <View>
-                <Text className="block text-sm font-semibold text-white mb-0.5">我收到的</Text>
-                <Text className="block text-xs text-white/80">多笔订单进行中</Text>
-              </View>
-            </View>
-          </Card>
-        </View>
-
-        {/* 用户状态区域 */}
-        <View className="text-center mb-5">
-          <Text className="block text-base text-white mb-4 drop-shadow-md">
-            {isLoggedIn ? '下午好，琅枝用户' : '下午好，未登录'}
-          </Text>
-          
-          {!isLoggedIn && (
-            <Button 
-              variant="success" 
-              size="lg" 
-              fullWidth 
-              onClick={handleLogin}
-              className="bg-gradient-to-r from-green-400 to-green-600 border-none shadow-lg shadow-green-400/30"
-            >
-              授权登录
-            </Button>
-          )}
-        </View>
-      </View>
-
-      {/* 底部导航栏 */}
-      <View className="fixed bottom-0 left-0 right-0 bg-black/95 backdrop-blur-xl border-t border-white/10 flex py-2 z-30">
-        <View className="flex-1 flex flex-col items-center gap-1 py-2 transition-all duration-300 text-green-500">
-          <View className="w-6 h-6 flex items-center justify-center">
-            <Image src={homeIcon} className="w-5 h-5 filter brightness-0 invert sepia saturate-5 hue-rotate-80" />
-          </View>
-          <Text className="text-xs font-medium">首页</Text>
-        </View>
-        <View className="flex-1 flex flex-col items-center gap-1 py-2 transition-all duration-300 text-gray-500">
-          <View className="w-6 h-6 flex items-center justify-center text-xl">📂</View>
-          <Text className="text-xs font-medium">分类</Text>
-        </View>
-        <View className="flex-1 flex flex-col items-center gap-1 py-2 transition-all duration-300 text-gray-500">
-          <View className="w-6 h-6 flex items-center justify-center">
-            <Image src={orderIcon} className="w-5 h-5 filter brightness-0 invert" />
-          </View>
-          <Text className="text-xs font-medium">订单</Text>
-        </View>
-        <View className="flex-1 flex flex-col items-center gap-1 py-2 transition-all duration-300 text-gray-500">
-          <View className="w-6 h-6 flex items-center justify-center">
-            <Image src={userIcon} className="w-5 h-5 filter brightness-0 invert" />
-          </View>
-          <Text className="text-xs font-medium">我的</Text>
-        </View>
-      </View>
-    </View>
-  )
+            {currentView === 'home' && renderHome()}
+            {currentView === 'accordion' && <AccordionShowcase />}
+            {currentView === 'input' && <InputShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'button' && <ButtonShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'card' && <CardShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'modal' && <ModalShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'typography' && <TypographyShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'dropdown' && <DropdownShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'checkbox' && <CheckboxShowcase />}
+            {currentView === 'switch' && <SwitchShowcase />}
+            {currentView === 'swipe-action' && <SwipeActionShowcase />}
+            {currentView === 'bottom-sheet' && <BottomSheetShowcase />}
+        </AppContainer>
+    )
 }

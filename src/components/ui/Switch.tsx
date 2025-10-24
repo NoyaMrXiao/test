@@ -1,132 +1,126 @@
-import { View, ViewProps } from '@tarojs/components'
-import { ReactNode } from 'react'
+import { View, Switch as TaroSwitch, SwitchProps as TaroSwitchProps } from '@tarojs/components'
+import { ReactNode, useState } from 'react'
 import { Typography } from './Typography'
+import { cn } from '@/actions/util'
 
-interface SwitchProps extends ViewProps {
+interface SwitchProps extends Omit<TaroSwitchProps, 'onChange'> {
   checked?: boolean
+  defaultChecked?: boolean
   onChange?: (checked: boolean) => void
-  variant?: 'default' | 'neon' | 'pink' | 'green'
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'primary'
   size?: 'sm' | 'md' | 'lg'
-  disabled?: boolean
   label?: string
   labelPosition?: 'left' | 'right'
+  description?: string
   children?: ReactNode
 }
 
 export function Switch({
-  checked = false,
+  checked: controlledChecked,
+  defaultChecked = false,
   onChange,
-  variant = 'neon',
+  variant = 'primary',
   size = 'md',
   disabled = false,
   label,
   labelPosition = 'right',
+  description,
   children,
   className = '',
+  color,
   ...props
 }: SwitchProps) {
-  const sizeClasses = {
+  const [uncontrolledChecked, setUncontrolledChecked] = useState(defaultChecked)
+  
+  const isControlled = controlledChecked !== undefined
+  const checked = isControlled ? controlledChecked : uncontrolledChecked
+
+  // 颜色映射（基于 Taro Switch 的 color 属性）
+  const variantColors = {
+    default: '#1aad19',  // 微信默认绿色
+    success: '#10b981',  // emerald-500
+    warning: '#f59e0b',  // amber-500
+    danger: '#ef4444',   // red-500
+    primary: '#3b82f6'   // blue-500
+  }
+
+  // 尺寸样式（通过 transform 缩放实现）
+  const sizeStyles = {
     sm: {
-      container: 'w-10 h-5',
-      thumb: 'w-4 h-4',
-      translate: 'translate-x-5'
+      transform: 'scale(0.8)',
+      transformOrigin: labelPosition === 'left' ? 'right center' : 'left center'
     },
-    md: {
-      container: 'w-12 h-6',
-      thumb: 'w-5 h-5',
-      translate: 'translate-x-6'
-    },
+    md: {},
     lg: {
-      container: 'w-14 h-7',
-      thumb: 'w-6 h-6',
-      translate: 'translate-x-7'
+      transform: 'scale(1.2)',
+      transformOrigin: labelPosition === 'left' ? 'right center' : 'left center'
     }
   }
 
-  const variantClasses = {
-    default: {
-      active: 'bg-gray-600',
-      inactive: 'bg-gray-400',
-      thumb: 'bg-white'
-    },
-    neon: {
-      active: 'bg-accent-neon shadow-neon',
-      inactive: 'bg-glass-bg border border-glass-border',
-      thumb: 'bg-white shadow-neon'
-    },
-    pink: {
-      active: 'bg-accent-pink shadow-pink',
-      inactive: 'bg-glass-bg border border-glass-border',
-      thumb: 'bg-white shadow-pink'
-    },
-    green: {
-      active: 'bg-accent-green shadow-green',
-      inactive: 'bg-glass-bg border border-glass-border',
-      thumb: 'bg-white shadow-green'
+  const handleChange = (e: any) => {
+    const newChecked = e.detail.value
+    
+    if (!isControlled) {
+      setUncontrolledChecked(newChecked)
     }
-  }
-
-  const handleToggle = () => {
-    if (disabled) return
-    onChange?.(!checked)
+    onChange?.(newChecked)
   }
 
   const switchElement = (
     <View
-      className={`
-        relative inline-flex items-center cursor-pointer transition-all duration-300 rounded-full
-        ${sizeClasses[size].container}
-        ${checked ? variantClasses[variant].active : variantClasses[variant].inactive}
-        ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'}
-      `}
-      onClick={handleToggle}
-      {...props}
-    >
-      {/* 滑块 */}
-      <View
-        className={`
-          absolute left-0.5 top-0.5 rounded-full transition-all duration-300
-          ${sizeClasses[size].thumb}
-          ${variantClasses[variant].thumb}
-          ${checked ? sizeClasses[size].translate : 'translate-x-0'}
-          ${disabled ? '' : 'hover:shadow-lg'}
-        `}
-      />
-      
-      {/* 发光效果 */}
-      {checked && variant !== 'default' && (
-        <View
-          className={`
-            absolute inset-0 rounded-full opacity-30 animate-pulse
-            ${variantClasses[variant].active}
-          `}
-        />
+      className={cn(
+        "inline-flex",
+        size !== 'md' && "transition-transform duration-200"
       )}
+      style={sizeStyles[size]}
+    >
+      <TaroSwitch
+        checked={checked}
+        disabled={disabled}
+        color={color || variantColors[variant]}
+        onChange={handleChange}
+        className={cn(
+          "m-0",
+          disabled && "opacity-50"
+        )}
+        {...props}
+      />
     </View>
   )
 
-  const labelElement = (label || children) && (
-    <View className="flex-1">
+  const labelElement = (label || description || children) && (
+    <View className="flex-1 min-w-0">
       {label ? (
-        <Typography
-          variant="body1"
-          color={disabled ? 'secondary' : 'primary'}
-          className={`font-medium ${disabled ? 'opacity-50' : ''}`}
-        >
-          {label}
-        </Typography>
+        <View>
+          <Typography
+            variant="body1"
+            color={disabled ? 'secondary' : 'primary'}
+            className={cn("font-medium", disabled && "opacity-50")}
+          >
+            {label}
+          </Typography>
+          {description && (
+            <Typography
+              variant="caption"
+              color="secondary"
+              className={cn("mt-0.5 block", disabled && "opacity-50")}
+            >
+              {description}
+            </Typography>
+          )}
+        </View>
       ) : (
         children
       )}
     </View>
   )
 
-  if (!label && !children) {
+  if (!label && !description && !children) {
     return switchElement
   }
 
   return (
-    <View className={`flex items-center gap-3 ${className}`}>
+    <View className={cn("flex items-center gap-3", className)}>
       {labelPosition === 'left' && labelElement}
       {switchElement}
       {labelPosition === 'right' && labelElement}

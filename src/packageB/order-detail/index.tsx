@@ -250,10 +250,10 @@ export default function OrderDetail() {
         navigationConfig={{
           title: '订单详情',
           showBack: true,
-          backgroundColor: '#ffffff',
+          backgroundColor: 'bg-bg-primary',
           textColor: '#000000'
         }}
-        backgroundColor="#f5f5f5"
+        backgroundColor="bg-bg-primary"
       >
         <View className="flex items-center justify-center">
           <Text className="text-gray-500">加载中...</Text>
@@ -268,30 +268,11 @@ export default function OrderDetail() {
       navigationConfig={{
         title: '订单详情',
         showBack: true,
-        backgroundColor: '#ffffff',
+        backgroundColor: 'bg-bg-primary',
         textColor: '#000000'
       }}
-      // backgroundColor="#F7F7F5"
-      className="bg-[#F7F7F5]"
+      className="bg-bg-primary"
     >
-      <ProductDetailModal
-        visible={true}
-        onClose={() => {}}
-        product={{
-          id: order.id,
-          name: order.perfumeName,
-          brand: order.perfumeName,
-          price: order.price,
-          imageUrl: order.imageUrl || '',
-          description: order.description
-        }}
-        onConfirm={() => {}}
-        onSelectAddress={() => {
-          Taro.navigateTo({
-            url: '/packageB/address/addAddress?from=orderDetail'
-          })
-        }}
-      />
       <View
         className="h-full px-4  pb-32"
         >
@@ -310,7 +291,7 @@ export default function OrderDetail() {
         </View>
 
         {/* 收货地址 */}
-        <View className="bg-white border border-[#D5D5D5] border-solid  mt-2 px-4 py-4 rounded-2xl">
+        <View className="bg-white border border-border-primary border-solid  mt-2 px-4 py-4 rounded-2xl">
           <View className="flex items-start">
             <View className="flex-1">
               <View className="flex items-center gap-2 mb-2">
@@ -340,7 +321,7 @@ export default function OrderDetail() {
                 />
               ) : (
                 <View className="w-full h-full flex items-center justify-center">
-                  <Text className="text-gray-400 text-xs">暂无图片</Text>
+                  <Text className="text-text-secondary text-xs">暂无图片</Text>
                 </View>
               )}
             </View>
@@ -349,20 +330,20 @@ export default function OrderDetail() {
               <Text className="text-xl text-gray-900 mb-2">
                 {order.perfumeName || 'CHANEL香奈儿粉邂逅'}
               </Text>
-              <Text className="text-xs text-gray-500 mb-1">
+              <Text className="text-xs text-text-secondary mb-1">
                 {order.description || '花香调香水'}
               </Text>
               <View className="space-y-0.5">
-                <Text className="text-xs block text-gray-500">
+                <Text className="text-xs block text-text-secondary">
                   x{order.quantity || 1}
                 </Text>
-                <Text className="text-xs block text-gray-500">
+                <Text className="text-xs block text-text-secondary">
                   {order.volume || '10ml'} 装置瓶
                 </Text>
-                <Text className="text-xs block text-gray-500">
+                <Text className="text-xs block text-text-secondary">
                   EDP 香水本
                 </Text>
-                <Text className="text-xs text-gray-500">
+                <Text className="text-xs text-text-secondary">
                   输液版
                 </Text>
               </View>
@@ -372,10 +353,10 @@ export default function OrderDetail() {
 
         {/* 订单备注 */}
         <View className="mt-2 px-4 py-4">
-          <View className="text-base text-gray-900 font-bold border-b border-gray-200 pb-2 mb-2">
+          <View className="text-base text-gray-900 font-bold border-b border-border-secondary pb-2 mb-2">
             订单备注
           </View>
-          <View className="text-sm text-gray-600">
+          <View className="text-sm text-text-secondary">
             {order.remark || '备注建议提前协商'}
           </View>
         </View>

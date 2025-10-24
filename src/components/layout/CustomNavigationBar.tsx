@@ -9,6 +9,7 @@ interface CustomNavigationBarProps {
   showBack?: boolean
   backgroundColor?: string
   textColor?: string
+  titleClassName?: string // 自定义标题样式
   rightButton?: {
     text: string
     onClick: () => void
@@ -23,10 +24,11 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
   showBack = false,
   backgroundColor = 'bg-bg-secondary',
   textColor = 'text-black',
+  titleClassName,
   rightButton,
   onBack,
   showHome = false,
-  showHomeAndBack = false
+  showHomeAndBack = false,
 }) => {
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
 
@@ -48,7 +50,7 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
         <View className="h-11"></View>
         <View className="relative flex items-center h-11 px-4">
           <View className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <Text className={`text-lg font-medium ${textColor} text-center`}>
+            <Text className={titleClassName || `text-lg font-medium ${textColor} text-center`}>
               {title}
             </Text>
           </View>
@@ -75,10 +77,10 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
           <View className="absolute left-4 z-10">
             {showBack && (
               <View
-                className="flex items-center justify-center w-6 h-6 rounded-full active:bg-white/10 transition-colors"
+                className="flex items-center justify-center w-8 h-8 rounded-full active:bg-white/10 transition-colors"
                 onClick={handleBack}
               >
-                <Image src={chevronLeft} className="w-5 h-5" />
+                <Image src={chevronLeft} className="w-full h-full aspect-square" />
               </View>
             )}
           </View>
@@ -114,7 +116,7 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
               maxWidth: `${menuButtonTop - 80}px` // 留出左侧按钮空间
             }}
           >
-            <Text className={`text-base ${textColor} text-center truncate`}>
+            <Text className={titleClassName || `text-base ${textColor} text-center truncate`}>
               {title}
             </Text>
           </View>

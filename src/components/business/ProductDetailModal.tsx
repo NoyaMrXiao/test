@@ -116,12 +116,21 @@ export function ProductDetailModal({
     // 选择地址
     const handleSelectAddress = () => {
         if (onSelectAddress) {
+            // 使用外部提供的回调
             onSelectAddress()
         } else {
-            Taro.showToast({
-                title: '请先添加收货地址',
-                icon: 'none'
-            })
+            // 如果没有提供回调，根据是否有地址决定跳转页面
+            if (shippingAddress) {
+                // 有地址，跳转到地址列表页面
+                Taro.navigateTo({
+                    url: '/packageB/address/addressList'
+                })
+            } else {
+                // 没有地址，跳转到添加地址页面
+                Taro.navigateTo({
+                    url: '/packageB/address/addAddress?from=productDetail'
+                })
+            }
         }
     }
 
@@ -165,6 +174,8 @@ export function ProductDetailModal({
                     className="flex-1"
                     style={{ height: '55vh', minHeight: '400px' }}
                     enableBackToTop
+                    showScrollbar={false}
+                    scrollWithAnimation
                 >
                     {/* 商品信息 */}
                     <View className="flex  gap-4 mb-6">
@@ -309,7 +320,7 @@ export function ProductDetailModal({
                 <View 
                     className="fixed pt-4 px-4 bottom-0 w-screen flex-shrink-0 left-0 right-0" 
                     style={{ 
-                        background: 'linear-gradient(to bottom, rgba(233, 233, 232, 0) 0%, rgba(233, 233, 232, 0.8) 8%, rgba(233, 233, 232, 1) 16%)'
+                        background: 'linear-gradient(to bottom, rgba(233, 233, 232, 0) 0%, rgba(233, 233, 232, 0.5) 8%, rgba(233, 233, 232, 1) 16%)'
                     }}
                 >
                     <TabContain >

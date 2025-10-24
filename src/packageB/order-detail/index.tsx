@@ -274,7 +274,7 @@ export default function OrderDetail() {
       // backgroundColor="#F7F7F5"
       className="bg-[#F7F7F5]"
     >
-      {/* <ProductDetailModal
+      <ProductDetailModal
         visible={true}
         onClose={() => {}}
         product={{
@@ -286,7 +286,12 @@ export default function OrderDetail() {
           description: order.description
         }}
         onConfirm={() => {}}
-      /> */}
+        onSelectAddress={() => {
+          Taro.navigateTo({
+            url: '/packageB/address/addAddress?from=orderDetail'
+          })
+        }}
+      />
       <View
         className="h-full px-4  pb-32"
         >

@@ -34,7 +34,8 @@ export default defineAppConfig({
         'others/privacy-policy',
         'others/user-agreement',
         'others/service-terms',
-        'others/test'
+        'others/test',
+        'product/index'
       ]
     }
   ],

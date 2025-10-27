@@ -20,11 +20,11 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
   }
 
   return (
-    <View className={`bg-bg-secondary rounded-xl p-6 border border-gray-200 shadow-sm ${className}`}>
+    <View className={`bg-bg-secondary rounded-xl p-6 border border-border-primary shadow-sm ${className}`}>
       <View className="flex items-center gap-4">
         {/* 头像 */}
         <View className="relative">
-          <View className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+          <View className="w-16 h-16 rounded-full flex items-center justify-center">
             {userInfo.avatarUrl ? (
               <Image
                 src={userInfo.avatarUrl}
@@ -74,7 +74,6 @@ export function UserProfileCard({ userInfo, className = '' }: UserProfileCardPro
           <Image src={edit} className="w-4 h-4" mode="scaleToFill" />
         </View>
       </View>
-
     </View>
   )
 } 

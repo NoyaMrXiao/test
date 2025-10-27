@@ -1,8 +1,8 @@
-import { View, Text, Image, ScrollView, Swiper, SwiperItem, Input } from "@tarojs/components"
+import { View, Text, Image, ScrollView, Swiper, SwiperItem } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
 import { useEffect, useMemo, useState } from "react"
 import Taro, { useRouter } from "@tarojs/taro"
-import { Button } from "@/components"
+import { Button, Input } from "@/components"
 import { usePageData } from "@/usehooks"
 import { routes } from "@/data/route"
 import { PriceConfigInfo, RequestMethod, RecipeDetail } from "@/types"
@@ -322,7 +322,8 @@ export default function BuyPerfume() {
                         <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">请填写留言</Text>
                     </View>
                     <Input
-                        className="w-full text-sm px-3 py-2 border border-gray-200 bg-white focus:border-gray-400 transition-colors rounded-md"
+                        variant="underline"
+                        className=""
                         placeholder="请输入祝福语（可选）"
                         value={blessing}
                         onInput={(e) => setBlessing(e.detail.value)}

@@ -31,6 +31,7 @@ export function AddressSelectModal({
 
     return (
         <CommonBottomSheet
+            height="75vh"
             visible={visible}
             onClose={() => {
                 console.log('AddressSelectModal: onClose called')
@@ -38,77 +39,71 @@ export function AddressSelectModal({
             }}
             maskClosable={true}
         >
-
-            {/* 关闭按钮 */}
-            <View className="flex justify-end mb-4">
-                <View
-                    className="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 active:bg-gray-200"
-                    onClick={() => {
-                        console.log('AddressSelectModal: 关闭按钮被点击')
-                        onClose()
-                    }}
-                >
-                    <Text className="text-gray-600 text-sm">×</Text>
-                </View>
-            </View>
             {/* 标题 */}
-            <View className="text-start text-lg font-bold mb-4">
-                <Text>选择收货地址</Text>
+            <View className="text-start mb-6">
+                <Text className="text-xl font-bold text-gray-900">选择收货地址</Text>
             </View>
 
             {/* 地址列表 */}
             <View className="mb-4">
                 {addresses.length > 0 ? (
-                    <View className="space-y-2">
+                    <View className="space-y-3">
                         {addresses.map(address => {
                             const isSelected = selectedAddressId === address.id
                             return (
                                 <View
                                     key={address.id}
-                                    className={`p-3 rounded-lg transition-all duration-200 ${isSelected
-                                            ? 'bg-green-50'
-                                            : 'bg-white'
-                                        }`}
+                                    className={`p-4 rounded-xl border-2 border-solid transition-all duration-200 ${
+                                        isSelected
+                                            ? 'bg-gray-100 border-gray-900' 
+                                            : 'bg-white border-gray-200 hover:border-gray-300'
+                                    }`}
                                     onClick={() => {
                                         console.log('AddressSelectModal: 地址项被点击', { addressId: address.id, isSelected })
                                         onSelect(address)
                                     }}
                                 >
-                                    <View className="flex items-center justify-between">
+                                    <View className="flex items-start justify-between">
                                         {/* 左侧选择指示器和地址信息 */}
-                                        <View className="flex items-center gap-2 flex-1">
+                                        <View className="flex items-start gap-3 flex-1">
                                             {/* 选择指示器 */}
-                                            <View className={`w-4 h-4 rounded-full border-2 flex items-center justify-center mt-0.5 ${isSelected
-                                                    ? 'border-green-500 bg-green-500'
+                                            <View className={`w-5 h-5 rounded-full border-2 border-solid flex items-center justify-center mt-0.5 transition-all ${
+                                                isSelected
+                                                    ? 'border-gray-900 bg-gray-900' 
                                                     : 'border-gray-300'
-                                                }`}>
+                                            }`}>
                                                 {isSelected && (
-                                                    <Text className="text-white text-xs">✓</Text>
+                                                    <Text className="text-white text-xs font-bold">✓</Text>
                                                 )}
                                             </View>
 
                                             {/* 地址信息 */}
                                             <View className="flex-1">
-                                                <Text className="text-sm font-medium text-gray-900 mb-1">
+                                                <Text className="text-sm font-semibold mb-2 text-gray-900">
                                                     {address.province} {address.city} {address.district} {address.detailAddress}
                                                 </Text>
-                                                <View className="flex items-center gap-2">
-                                                    {address.isDefault && (
-                                                        <View className="px-1.5 py-0.5 bg-green-100 rounded-full">
-                                                            <Text className="text-xs text-green-600">默认</Text>
-                                                        </View>
-                                                    )}
+                                                <View className="flex items-center gap-2 flex-wrap">
                                                     <Text className="text-xs text-gray-600">
                                                         {address.receiverName} {address.receiverPhone}
                                                     </Text>
+                                                    {address.isDefault && (
+                                                        <View className="px-2 py-0.5 border border-solid rounded-full bg-gray-900">
+                                                            <Text className="text-xs font-medium text-white">默认</Text>
+                                                        </View>
+                                                    )}
                                                 </View>
                                             </View>
                                         </View>
 
                                         {/* 编辑按钮 */}
                                         <View
-                                            className="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 active:bg-gray-200"
-                                            onClick={() => {
+                                            className={`w-8 h-8 flex items-center justify-center rounded-full transition-all ${
+                                                isSelected 
+                                                    ? 'bg-gray-200 hover:bg-gray-300' 
+                                                    : 'bg-gray-100 hover:bg-gray-200'
+                                            }`}
+                                            onClick={(e) => {
+                                                e.stopPropagation()
                                                 console.log('AddressSelectModal: 编辑按钮被点击', { addressId: address.id })
                                                 onEditAddress(address)
                                             }}
@@ -121,22 +116,23 @@ export function AddressSelectModal({
                         })}
                     </View>
                 ) : (
-                    <View className="text-center py-6">
-                        <Text className="text-sm text-gray-500">暂无收货地址</Text>
+                    <View className="text-center py-8">
+                        <Text className="text-sm text-gray-400">暂无收货地址</Text>
                     </View>
                 )}
             </View>
 
             {/* 新增地址按钮 */}
-            <View className="pb-3">
+            <View className="pt-2 pb-4 border-t border-solid border-gray-100">
                 <Button
                     onClick={() => {
                         console.log('AddressSelectModal: 新增地址按钮被点击')
                         onAddAddress()
                     }}
                     variant="primary"
+                    fullWidth
                 >
-                    新增地址
+                    + 新增收货地址
                 </Button>
             </View>
         </CommonBottomSheet>

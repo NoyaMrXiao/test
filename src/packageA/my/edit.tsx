@@ -207,18 +207,15 @@ export default function Edit() {
             navigationConfig={{
                 title: '编辑资料',
                 showBack: true,
-                backgroundColor: '#ffffff',
                 textColor: '#000000',
                 onBack: handleCancel
             }}
-            backgroundColor="#ffffff"
-            className="h-screen"
+            className="h-screen bg-gray-50"
         >
-
             {/* 头像区域 */}
-            <View className="flex justify-center pt-6 pb-4">
+            <View className="flex flex-col items-center pt-8 pb-6 bg-white">
                 <View
-                    className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center"
+                    className="relative w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center shadow-sm"
                     onClick={handleAvatarClick}
                 >
                     {userInfo.avatarUrl && userInfo.avatarUrl.trim() ? (
@@ -233,54 +230,81 @@ export default function Edit() {
                             }}
                         />
                     ) : (
-                        <Text className="text-gray-400 text-xl font-light">
+                        <Text className="text-gray-400 text-2xl font-medium">
                             {userInfo.name.charAt(0)}
                         </Text>
                     )}
+                    
+                    {/* 编辑图标 */}
+                    <View className="absolute right-0 bottom-0 w-7 h-7 rounded-full bg-gray-800 flex items-center justify-center border-2 border-solid border-white">
+                        <Text className="text-white text-xs">✎</Text>
+                    </View>
                 </View>
+                <Text className="text-gray-500 text-xs mt-3">点击更换头像</Text>
             </View>
 
             {/* 表单区域 */}
-            <View className="px-6 space-y-4">
+            <View className="px-4 mt-4">
+                {/* 基本信息卡片 */}
+                <View className="bg-white rounded-2xl overflow-hidden mb-4">
+                    <View className="px-4 py-3 border-b border-solid border-gray-100">
+                        <Text className="text-gray-900 text-base font-semibold">基本信息</Text>
+                    </View>
+                    
+                    <View className="px-4 py-2">
+                        {/* 姓名 */}
+                        <Input
+                            variant="underline"
+                            label="姓名"
+                            value={userInfo.name}
+                            onInput={(e) => handleInputChange('name', e.detail.value)}
+                            placeholder="请输入姓名"
+                            maxlength={20}
+                        />
+                    </View>
+                    
+                    <View className="px-4 py-2">
+                        {/* 手机号 */}
+                        <Input
+                            variant="underline"
+                            label="手机号"
+                            value={userInfo.phone}
+                            onInput={(e) => handleInputChange('phone', e.detail.value)}
+                            placeholder="请输入手机号"
+                            type="number"
+                            maxlength={11}
+                        />
+                    </View>
+                </View>
 
-                {/* 姓名 */}
-                <Input
-                    label="姓名"
-                    value={userInfo.name}
-                    onInput={(e) => handleInputChange('name', e.detail.value)}
-                    placeholder="请输入姓名"
-                    maxlength={20}
-                />
-
-                {/* 手机号 */}
-                <Input
-                    label="手机号"
-                    value={userInfo.phone}
-                    onInput={(e) => handleInputChange('phone', e.detail.value)}
-                    placeholder="请输入手机号"
-                    type="number"
-                    maxlength={11}
-                />
-
-                {/* 个性签名 */}
-                <Input
-                    label="个性签名"
-                    value={userInfo.signature}
-                    onInput={(e) => handleInputChange('signature', e.detail.value)}
-                    placeholder="写点什么介绍一下自己..."
-                    maxlength={50}
-                />
-
+                {/* 个人介绍卡片 */}
+                <View className="bg-white rounded-2xl overflow-hidden">
+                    <View className="px-4 py-3 border-b border-solid border-gray-100">
+                        <Text className="text-gray-900 text-base font-semibold">个人介绍</Text>
+                    </View>
+                    
+                    <View className="px-4 py-2">
+                        {/* 个性签名 */}
+                        <Input
+                            variant="underline"
+                            label="个性签名"
+                            value={userInfo.signature}
+                            onInput={(e) => handleInputChange('signature', e.detail.value)}
+                            placeholder="写点什么介绍一下自己..."
+                            maxlength={50}
+                        />
+                    </View>
+                </View>
             </View>
 
             {/* 底部操作按钮 */}
-            <View className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-6">
+            <View className="fixed bottom-0 left-0 right-0 bg-white border-t border-solid border-gray-100 px-4 py-4 shadow-lg">
                 <Button
                     fullWidth
                     onClick={handleSave}
                     disabled={!isEditing}
                 >
-                    保存
+                    保存修改
                 </Button>
             </View>
 

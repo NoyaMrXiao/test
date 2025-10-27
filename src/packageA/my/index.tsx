@@ -79,14 +79,14 @@ export default function My() {
         />
 
         {/* 服务与设置 */}
-        <View className="bg-bg-secondary rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-          <View className="px-4 py-3 border-b border-gray-100">
+        <View className="bg-bg-secondary rounded-xl border border-solid border-border-primary overflow-hidden shadow-sm">
+          <View className="px-4 py-3 border-b border-solid border-border-primary">
             <Text className="text-gray-600 text-sm font-medium">服务与设置</Text>
           </View>
           {settingItems.map((item, index) => (
             <View
               key={item.id}
-              className={`relative ${index < settingItems.length - 1 ? 'border-b border-gray-100' : ''}`}
+              className={`relative ${index < settingItems.length - 1 ? 'border-b border-solid border-border-primary' : ''}`}
             >
               {item.openType === 'contact' ? (
                 // 联系客服使用自定义 Button 组件
@@ -132,7 +132,7 @@ export default function My() {
                       <Image src={item.icon} className="w-5 h-5" />
                     </View>
                     <View className="flex-1">
-                      <Text className="text-gray-900 text-base font-medium">{item.title}</Text>
+                      <Text className="text-gray-900 text-base block font-medium">{item.title}</Text>
                       {item.description && (
                         <Text className="text-gray-500 text-sm mt-1">{item.description}</Text>
                       )}

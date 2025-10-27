@@ -390,7 +390,7 @@ export default function MyFormulas() {
                     style={{ animationDelay: `${0.1 + index * 0.05 + formulaIndex * 0.02}s` }}
                   >
                     {/* 状态标签 */}
-                    <View className="mb-2 flex flex-row items-center justify-end">
+                    <View className="my-1 flex flex-row items-center justify-end">
                       <View className="flex flex-row items-center">
                         <Text className="text-xs text-slate-400 font-light">
                           {getStatusText(formula)}
@@ -402,7 +402,6 @@ export default function MyFormulas() {
                     <FormulaCard
                       formula={formula}
                       onExperience={handleExperience}
-                      className="w-full shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100 rounded-xl overflow-hidden"
                       showExperienceButton={shouldShowExperienceButton(formula)}
                       experienceButtonText={getExperienceButtonText(formula)}
                     />

@@ -3,7 +3,9 @@ import { AppContainer } from "@/components/layout";
 import { useState } from "react";
 import { 
     AccordionShowcase,
-    InputShowcase, 
+    InputShowcase,
+    TextareaShowcase,
+    SelectShowcase,
     ButtonShowcase, 
     CardShowcase, 
     ModalShowcase, 
@@ -16,7 +18,7 @@ import {
     TabsShowcase
 } from "./showcases";
 
-type ComponentType = 'home' | 'accordion' | 'input' | 'button' | 'card' | 'modal' | 'typography' | 'dropdown' | 'checkbox' | 'switch' | 'swipe-action' | 'bottom-sheet' | 'tabs';
+type ComponentType = 'home' | 'accordion' | 'input' | 'textarea' | 'select' | 'button' | 'card' | 'modal' | 'typography' | 'dropdown' | 'checkbox' | 'switch' | 'swipe-action' | 'bottom-sheet' | 'tabs';
 
 export default function Test() {
     const [currentView, setCurrentView] = useState<ComponentType>('home');
@@ -34,6 +36,18 @@ export default function Test() {
             name: 'Input 输入框', 
             icon: '📝',
             description: '多种样式的输入框组件'
+        },
+        { 
+            id: 'textarea', 
+            name: 'Textarea 多行文本', 
+            icon: '📄',
+            description: '可扩展的多行文本输入组件'
+        },
+        { 
+            id: 'select', 
+            name: 'Select 选择器', 
+            icon: '🎯',
+            description: '优雅的下拉选择组件'
         },
         { 
             id: 'button', 
@@ -164,6 +178,8 @@ export default function Test() {
         switch(currentView) {
             case 'accordion': return 'Accordion 手风琴';
             case 'input': return 'Input 输入框';
+            case 'textarea': return 'Textarea 多行文本';
+            case 'select': return 'Select 选择器';
             case 'button': return 'Button 按钮';
             case 'card': return 'Card 卡片';
             case 'modal': return 'Modal 模态框';
@@ -191,6 +207,8 @@ export default function Test() {
             {currentView === 'home' && renderHome()}
             {currentView === 'accordion' && <AccordionShowcase />}
             {currentView === 'input' && <InputShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'textarea' && <TextareaShowcase onBack={() => setCurrentView('home')} />}
+            {currentView === 'select' && <SelectShowcase onBack={() => setCurrentView('home')} />}
             {currentView === 'button' && <ButtonShowcase onBack={() => setCurrentView('home')} />}
             {currentView === 'card' && <CardShowcase onBack={() => setCurrentView('home')} />}
             {currentView === 'modal' && <ModalShowcase onBack={() => setCurrentView('home')} />}

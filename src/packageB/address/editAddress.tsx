@@ -1,10 +1,10 @@
-import { View, Text, Input, Switch, ScrollView, Picker } from "@tarojs/components"
+import { View, Text, Switch, ScrollView, Picker, Textarea } from "@tarojs/components"
 import { AppContainer, TabContain } from "@/components/layout"
 import { useEffect, useState } from "react"
 import { request } from "@/actions/api"
 import { routes } from "@/data/route"
 import Taro, { useRouter } from "@tarojs/taro"
-import { Button } from "@/components"
+import { Button, Input } from "@/components"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { areaData } from "@/data/areaData"
 
@@ -383,135 +383,123 @@ export default function EditAddress() {
                 showBack: true,
                 textColor: '#000'
             }}
+            backgroundColor="#ffffff"
         >
-            <ScrollView scrollY className="h-full pb-24">
-                <View className="px-4 py-4">
+            <ScrollView scrollY className="h-full pb-32">
+                <View className="px-4 py-6">
 
-                    {/* 表单区域 */}
-                    <View className="bg-bg-secondary rounded-xl shadow-sm border border-gray-50 overflow-hidden">
-                        {/* 收货人信息 */}
-                        <View className="p-4 border-b border-gray-50">
-                            <View className="space-y-3">
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
-                                        收货人 <Text className="text-red-500">*</Text>
-                                    </Text>
-                                    <Input
-                                        value={formData.receiverName}
-                                        placeholder="请输入收货人姓名"
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
-                                        style={{ fontFamily: "'sc-font', sans-serif" }}
-                                        onInput={(e) => updateFormData('receiverName', e.detail.value)}
-                                        maxlength={20}
-                                    />
-                                </View>
-
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
-                                        手机号码 <Text className="text-red-500">*</Text>
-                                    </Text>
-                                    <Input
-                                        value={formData.receiverPhone}
-                                        placeholder="请输入手机号码"
-                                        type="number"
-                                        maxlength={11}
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
-                                        style={{ fontFamily: "'sc-font', sans-serif" }}
-                                        onInput={(e) => updateFormData('receiverPhone', e.detail.value)}
-                                    />
-                                </View>
+                    {/* 收货人信息 */}
+                    <View className="mb-6">
+                        <Text className="text-base font-semibold text-gray-900 mb-4">收货人信息</Text>
+                        <View className="bg-white rounded-2xl border border-solid border-gray-200 overflow-hidden">
+                            <View className="px-4 py-4">
+                                <Input
+                                    variant="underline"
+                                    label="收货人"
+                                    value={formData.receiverName}
+                                    placeholder="请输入收货人姓名"
+                                    onInput={(e) => updateFormData('receiverName', e.detail.value)}
+                                    maxlength={20}
+                                />
+                            </View>
+                            
+                            <View className="px-4 py-4">
+                                <Input
+                                    variant="underline"
+                                    label="手机号码"
+                                    value={formData.receiverPhone}
+                                    placeholder="请输入手机号码"
+                                    type="number"
+                                    maxlength={11}
+                                    onInput={(e) => updateFormData('receiverPhone', e.detail.value)}
+                                />
                             </View>
                         </View>
+                    </View>
 
-                        {/* 地址信息 */}
-                        <View className="p-4 border-b border-gray-50">
-                            <View className="space-y-3">
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
-                                        所在地区 <Text className="text-red-500">*</Text>
-                                    </Text>
+                    {/* 地址信息 */}
+                    <View className="mb-6">
+                        <Text className="text-base font-semibold text-gray-900 mb-4">收货地址</Text>
+                        <View className="bg-white rounded-2xl border border-solid border-gray-200 overflow-hidden">
+                            <View className="px-4 py-4 border-b border-solid border-gray-100">
+                                <View className="flex items-center justify-between">
+                                    <Text className="text-sm font-medium text-gray-900">所在地区</Text>
                                     <Picker
                                         mode="multiSelector"
                                         range={getMultiSelectorData()}
                                         value={selectedAreaIndex}
                                         onChange={handleAreaChange}
                                         onColumnChange={handleAreaColumnChange}
+                                        className="flex-1 ml-4 flex items-center justify-end"
                                     >
-                                        <View className="w-full px-3 py-2.5 bg-gray-50 rounded-lg flex items-center justify-between">
-                                            <Text className={`text-base ${formData.province ? 'text-gray-800' : 'text-gray-400'}`}>
-                                                {getSelectedAreaText()}
-                                            </Text>
-                                            <Text className="text-gray-400">›</Text>
-                                        </View>
+                                        <Text className={`text-sm text-right ${formData.province ? 'text-gray-900' : 'text-gray-400'}`}>
+                                            {getSelectedAreaText()}
+                                        </Text>
+                                        <Text className="text-gray-400 text-base ml-2">›</Text>
                                     </Picker>
                                 </View>
-
-                                <View>
-                                    <Text className="text-sm font-medium text-gray-700 mb-2 block">
-                                        详细地址 <Text className="text-red-500">*</Text>
-                                    </Text>
-                                    <Input
-                                        value={formData.detailAddress}
-                                        placeholder="请输入详细地址，如街道、门牌号等"
-                                        className="w-full px-3 py-2.5 bg-gray-50 rounded-lg text-gray-800 text-base border-0"
-                                        style={{ fontFamily: "'sc-font', sans-serif" }}
-                                        onInput={(e) => updateFormData('detailAddress', e.detail.value)}
-                                        maxlength={100}
-                                    />
-                                </View>
                             </View>
-                        </View>
 
-                        {/* 默认地址设置 */}
-                        <View className="p-4">
-                            <View className="flex items-center justify-between">
-                                <View className="flex items-center gap-2">
-                                    <Text className="text-sm font-medium text-gray-700">设为默认地址</Text>
-                                </View>
-                                <Switch
-                                    checked={formData.isDefault}
-                                    onChange={(e) => updateFormData('isDefault', e.detail.value)}
-                                    color="#3B82F6"
+                            <View className="px-4 py-4">
+                                <Text className="text-sm font-medium text-gray-900 mb-3">详细地址</Text>
+                                <Textarea
+                                    value={formData.detailAddress}
+                                    placeholder="街道、楼牌号等详细信息"
+                                    className="w-full px-4 py-3 bg-gray-50 rounded-xl text-gray-900 text-sm border-0 border-solid resize-none"
+                                    onInput={(e) => updateFormData('detailAddress', e.detail.value)}
+                                    maxlength={100}
+                                    autoHeight
+                                    showConfirmBar={false}
+                                    cursorSpacing={50}
                                 />
                             </View>
                         </View>
                     </View>
 
-                    {/* 提示信息 */}
-                    <View className="mt-3 p-3 bg-blue-50 rounded-lg">
-                        <View className="flex items-start gap-2">
-                            <Text className="text-blue-500 text-sm">💡</Text>
-                            <Text className="text-blue-700 text-xs leading-relaxed">
-                                请确保收货人姓名与身份证一致，手机号码准确无误
-                            </Text>
+                    {/* 默认地址设置 */}
+                    <View className="bg-white rounded-2xl border border-solid border-gray-200 px-4 py-4 mb-6">
+                        <View className="flex items-center justify-between">
+                            <View>
+                                <Text className="text-sm font-medium block text-gray-900">设为默认地址</Text>
+                                <Text className="text-xs text-gray-500 mt-1">每次下单时自动使用此地址</Text>
+                            </View>
+                            <Switch
+                                checked={formData.isDefault}
+                                onChange={(e) => updateFormData('isDefault', e.detail.value)}
+                                color="#1f2937"
+                            />
                         </View>
                     </View>
 
+                    {/* 提示信息 */}
+                    <View className="px-4 py-3 bg-gray-50 rounded-xl border border-solid border-gray-100 mb-3">
+                        <Text className="text-gray-600 text-xs leading-relaxed">
+                            💡 请确保收货人姓名与手机号准确无误，以便快递顺利送达
+                        </Text>
+                    </View>
+
                     {/* 删除提示 */}
-                    <View className="mt-3 p-3 bg-red-50 rounded-lg">
-                        <View className="flex items-start gap-2">
-                            <Text className="text-red-500 text-sm">⚠️</Text>
-                            <Text className="text-red-700 text-xs leading-relaxed">
-                                删除地址后将无法恢复，请谨慎操作
-                            </Text>
-                        </View>
+                    <View className="px-4 py-3 bg-red-50 rounded-xl border border-solid border-red-100">
+                        <Text className="text-red-600 text-xs leading-relaxed">
+                            ⚠️ 删除地址后将无法恢复，请谨慎操作
+                        </Text>
                     </View>
                 </View>
             </ScrollView>
 
             {/* 底部按钮区域 */}
-            <View className="fixed bottom-0 left-0 right-0 p-4 bg-bg-secondary border-t border-gray-100">
+            <View className="fixed bottom-0 left-0 right-0 px-4 py-4 bg-white border-t border-solid border-gray-200 shadow-lg">
                 <TabContain>
                     <View className="flex gap-3">
                         {/* 删除按钮 */}
                         <Button
                             variant="secondary"
                             size="lg"
-                            className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+                            className="flex-1"
                             onClick={handleDelete}
                             disabled={loading}
                         >
-                            删除地址
+                            删除
                         </Button>
 
                         {/* 保存按钮 */}
@@ -522,7 +510,7 @@ export default function EditAddress() {
                             onClick={handleSubmit}
                             disabled={loading}
                         >
-                            {loading ? '保存中...' : '保存地址'}
+                            {loading ? '保存中...' : '保存'}
                         </Button>
                     </View>
                 </TabContain>

@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, Input, Textarea } from "@tarojs/components"
+import { View, Text, Image, ScrollView } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
 import { useEffect, useState } from "react"
 import Taro, { useRouter } from "@tarojs/taro"
@@ -11,6 +11,7 @@ import { AddressSelectModal } from "@/components/ui/AddressSelectModal"
 import { arrowRight } from "@/assets"
 import { TabContain } from "@/components/layout"
 import { getCache } from "@/actions/qrcode"
+import { Input } from "@/components/ui/Input"
 
 // 订单信息接口
 interface OrderInfo {
@@ -234,9 +235,9 @@ export default function ConfimeOrder() {
 
         try {
             // 获取qrCodeId
-            			const qrCodeId = getCache('qrCodeId')
+            const qrCodeId = getCache('qrCodeId')
             console.log('创建订单时的qrCodeId:', qrCodeId)
-            
+
             // 创建订单数据
             const orderPayload = {
                 recipeId: orderInfo.recipeId,
@@ -461,12 +462,20 @@ export default function ConfimeOrder() {
                         </View>
                     </View>
 
-                    {/* 备注输入 */}
-                    <View className="bg-bg-secondary p-4 mb-3 rounded-lg">
-                        <View className="flex items-center justify-between mb-3">
-                            <Text className="text-sm text-gray-900">订单备注</Text>
-                            <Textarea className="border-2 border-gray-200 resize-none focus:border-gray-400 focus:outline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
+                    {/* 订单备注输入 */}
+                    <View className="bg-bg-secondary p-3 mb-2 mx-3 rounded-lg">
+                        <View className="flex items-center justify-between mb-2">
+                            <Text className="text-sm font-semibold text-gray-900">@订单备注</Text>
+                            <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">请填写订单备注</Text>
                         </View>
+                        <Input
+                            variant="underline"
+                            className=""
+                            placeholder="请输入订单备注（可选）"
+                            value={remark}
+                            onInput={(e) => setRemark(e.detail.value)}
+                            maxlength={50}
+                        />
                     </View>
                 </View>
             </ScrollView>

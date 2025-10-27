@@ -1,5 +1,7 @@
 export { AccordionShowcase } from './AccordionShowcase'
 export { InputShowcase } from './InputShowcase'
+export { TextareaShowcase } from './TextareaShowcase'
+export { SelectShowcase } from './SelectShowcase'
 export { ButtonShowcase } from './ButtonShowcase'
 export { CardShowcase } from './CardShowcase'
 export { ModalShowcase } from './ModalShowcase'

@@ -97,29 +97,31 @@ export default function MyOrders() {
       }}
     >
       {/* Tab切换栏 */}
-      <View className="bg-bg-secondary border-b border-gray-200">
-        <View className="flex px-4">
-          {tabOptions.map((tab) => (
-            <View
+      <View className="flex items-center gap-1 h-10 bg-white border-solid rounded-full border border-gray-100 mx-4 my-4">
+        {tabOptions.map((tab) => {
+          const isActive = activeTab === tab.key
+          
+          return (
+            <View 
               key={tab.key}
-              className={`relative flex-1 text-center py-4 cursor-pointer transition-all duration-200 ${
-                activeTab === tab.key ? '' : 'hover:bg-gray-50'
+              className={`flex-1 h-9 flex items-center justify-center rounded-full transition-all ${
+                isActive ? 'shadow-sm' : ''
               }`}
+              style={isActive ? { backgroundColor: '#737373' } : {}}
               onClick={() => handleTabChange(tab.key as TabKey)}
             >
-              <Text className={`text-sm font-medium transition-colors duration-200 ${
-                activeTab === tab.key ? 'text-blue-600' : 'text-gray-600'
-              }`}>
+              <Text 
+                className={`font-medium ${
+                  isActive
+                    ? 'text-white text-sm' 
+                    : 'text-gray-600 text-xs'
+                }`}
+              >
                 {tab.label}
               </Text>
-              
-              {/* 激活指示器 */}
-              {activeTab === tab.key && (
-                <View className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-0.5 bg-blue-600 rounded-full" />
-              )}
             </View>
-          ))}
-        </View>
+          )
+        })}
       </View>
 
       {/* 订单列表 - 滚动组件 */}

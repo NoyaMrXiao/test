@@ -49,9 +49,9 @@ export function OrderItem({ order, onOrderDetail }: OrderItemProps) {
   }
 
   return (
-    <View className="mb-4">
+    <View className="pb-4 border-b border-border-secondary border-solid">
       <View
-        className="bg-bg-secondary rounded-2xl p-4 border border-gray-100 shadow-sm relative cursor-pointer hover:shadow-md active:scale-98 transition-all duration-200"
+        className="rounded-2xl p-4 relative cursor-pointer hover:shadow-md active:scale-98 transition-all duration-200"
         onClick={() => {
           Taro.navigateTo({
             url: `/packageA/my-orders/order-detail?id=${order.id}&type=${order.type}`

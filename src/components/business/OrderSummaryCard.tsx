@@ -61,9 +61,9 @@ export function OrderSummaryCard({
   ]
 
   return (
-    <View className={`bg-bg-secondary rounded-xl border border-gray-200 overflow-hidden ${className}`}>
+    <View className={`bg-bg-secondary rounded-xl border border-border-primary overflow-hidden ${className}`}>
       {/* 标题栏 */}
-      <View className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+      <View className="flex items-center justify-between px-4 py-3 border-b border-solid border-border-primary">
         <View className="flex items-center gap-2">
           <Image src={cart} className="w-6 h-6" mode="scaleToFill" />
           <Text className="text-base font-medium text-black">我的订单</Text>
@@ -78,7 +78,7 @@ export function OrderSummaryCard({
       </View>
 
       {/* 订单统计 */}
-      <View className="grid grid-cols-4 divide-x divide-gray-100">
+      <View className="grid grid-cols-4">
         {orderItems.map((item) => (
           <View
             key={item.status}

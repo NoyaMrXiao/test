@@ -106,10 +106,8 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
   const experienceButtonText = propExperienceButtonText || getExperienceButton()
 
   return (
-    <Card
-      variant="default"
-      padding="sm"
-      className={cn(`bg-bg-secondary border-0 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow cursor-pointer ${className}`)}
+    <View
+      className={cn(`overflow-hidden p-4 border-b border-border-secondary border-solid cursor-pointer ${className}`)}
       onClick={handleCardClick}
     >
       <View className="relative">
@@ -184,7 +182,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
           </View>
         )}
       </View>
-    </Card>
+    </View>
   )
 }
 

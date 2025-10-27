@@ -3,7 +3,7 @@ import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
 import { generateAppSession, trackEvent } from './actions/api'
 import './app.css'
 import Taro from '@tarojs/taro'
-import { UserInfo, WechatLaunchOptions } from './types'
+import {  WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
 import { performLogin } from './actions/api'
 
@@ -224,9 +224,6 @@ function App({ children }: PropsWithChildren<any>) {
 		}
 		return sceneMap[scene] || `未知方式(scene: ${scene})`
 	}
-
-
-
 
 	// children 是将要会渲染的页面
 	return children

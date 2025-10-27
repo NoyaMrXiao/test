@@ -7,46 +7,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // 基于四种核心颜色的设计系统
-        // 主色调
-        'primary': '#77DEE0',      // 青色 - 主要品牌色
-        'primary-dark': '#5BC8CB', // 深青色
-        'primary-light': '#9EE8EA', // 浅青色
-        'primary-60': 'rgba(119, 222, 224, 0.6)',
-        'primary-30': 'rgba(119, 222, 224, 0.3)',
-        'primary-20': 'rgba(119, 222, 224, 0.2)',
-        'primary-10': 'rgba(119, 222, 224, 0.1)',
-
-        // 橙色
-        'orange': '#FF8A80',
-        'orange-dark': '#FF7043',
-        'orange-light': '#FF5722',
-        'orange-60': 'rgba(255, 138, 128, 0.6)',
-        'orange-30': 'rgba(255, 138, 128, 0.3)',
-        'orange-20': 'rgba(255, 138, 128, 0.2)',
-        'orange-10': 'rgba(255, 138, 128, 0.1)',
-        
-        // 中性色
-        'neutral': '#000000',      // 黑色 - 主要文字和边框
-        'neutral-80': '#333333',
-        'neutral-60': '#666666',
-        'neutral-40': '#999999',
-        'neutral-20': '#CCCCCC',
-        'neutral-10': '#E5E5E5',
-        'neutral-5': '#F5F5F5',
-        
-        // 强调色
-        'accent': '#F971B5',       // 粉色 - 强调和交互
-        'accent-dark': '#E85AA3',  // 深粉色
-        'accent-light': '#FF8BC7', // 浅粉色
-        'accent-60': 'rgba(249, 113, 181, 0.6)',
-        'accent-30': 'rgba(249, 113, 181, 0.3)',
-        'accent-20': 'rgba(249, 113, 181, 0.2)',
-        'accent-10': 'rgba(249, 113, 181, 0.1)',
-        
         // 背景色
-        'bg-primary': '#F7F7F5',   // 白色 - 主要背景
-        'bg-secondary': '#737373', // 黑色透明度2 - 第二背景
+        'bg-primary': '#F7F7F5',   // - 主要背景
+        'bg-secondary': '#F4F4F4', // - 第二背景
         'bg-tertiary': '#F8FAFF',  // 第三背景
         'bg-dark': '#000000',      // 深色背景
         
@@ -64,18 +27,6 @@ module.exports = {
         'warning': '#F971B5',       // 警告色使用粉色
         'error': '#FF6B6B',         // 错误色
         'info': '#4ECDC4',          // 信息色
-        
-        // 玻璃效果
-        'glass-bg': 'rgba(255, 255, 255, 0.8)',
-        'glass-border': 'rgba(119, 222, 224, 0.2)',
-        'glass-bg-light': 'rgba(255, 255, 255, 0.9)',
-        'glass-bg-dark': 'rgba(0, 0, 0, 0.1)',
-        
-        // 发光效果
-        'glow-primary': 'rgba(119, 222, 224, 0.3)',
-        'glow-accent': 'rgba(249, 113, 181, 0.3)',
-        'glow-success': 'rgba(119, 222, 224, 0.4)',
-        'glow-warning': 'rgba(249, 113, 181, 0.4)',
       },
       backgroundImage: {
         // 主要渐变

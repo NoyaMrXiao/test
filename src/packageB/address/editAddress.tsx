@@ -366,7 +366,6 @@ export default function EditAddress() {
                     showBack: true,
                     textColor: '#000'
                 }}
-                backgroundColor="#f8fafc"
             >
                 <View className="flex items-center justify-center h-full">
                     <Text className="text-gray-500">加载中...</Text>
@@ -384,13 +383,12 @@ export default function EditAddress() {
                 showBack: true,
                 textColor: '#000'
             }}
-            backgroundColor="#f8fafc"
         >
             <ScrollView scrollY className="h-full pb-24">
                 <View className="px-4 py-4">
 
                     {/* 表单区域 */}
-                    <View className="bg-white rounded-xl shadow-sm border border-gray-50 overflow-hidden">
+                    <View className="bg-bg-secondary rounded-xl shadow-sm border border-gray-50 overflow-hidden">
                         {/* 收货人信息 */}
                         <View className="p-4 border-b border-gray-50">
                             <View className="space-y-3">
@@ -502,7 +500,7 @@ export default function EditAddress() {
             </ScrollView>
 
             {/* 底部按钮区域 */}
-            <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100">
+            <View className="fixed bottom-0 left-0 right-0 p-4 bg-bg-secondary border-t border-gray-100">
                 <TabContain>
                     <View className="flex gap-3">
                         {/* 删除按钮 */}

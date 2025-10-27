@@ -47,7 +47,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
   showNavigation = false,
   showTabBar = false,
   navigationConfig,
-  backgroundColor = '#ffffff',
+  backgroundColor = 'bg-bg-secondary',
   className = '',
 }) => {
   const defaultNavigationConfig: NavigationConfig = {
@@ -62,7 +62,7 @@ const AppContainer: React.FC<AppContainerProps> = ({
   
   return (
     <View 
-      className={cn('min-h-screen bg-gray-100', className)}
+      className={cn('min-h-screen bg-bg-primary', className)}
     >
       {/* 自定义导航栏 */}
       {showNavigation && (

@@ -174,7 +174,7 @@ export default function BuyPerfume() {
             <ScrollView className="py-2 pb-28">
 
                 {/* 商品图片 */}
-                <View className="bg-white mb-2">
+                <View className="bg-bg-secondary mb-2">
                     <View className="relative">
                         <Swiper
                             className="w-full"
@@ -207,7 +207,7 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 商品信息 */}
-                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                <View className="bg-bg-secondary p-3 mb-2 mx-3 rounded-lg">
                     <View className="mb-2">
                         <Text className="text-lg block font-bold text-gray-900 mb-1">{perfumeData?.name}</Text>
                         <Text className="text-gray-500 text-xs leading-tight">{perfumeData?.nameEn}</Text>
@@ -231,7 +231,7 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 规格选择 */}
-                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                <View className="bg-bg-secondary p-3 mb-2 mx-3 rounded-lg">
                     {priceError ? (
                         <View className="flex items-center justify-center py-4">
                             <Text className="text-gray-500 text-sm">价格信息加载失败</Text>
@@ -284,7 +284,7 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 数量选择 */}
-                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                <View className="bg-bg-secondary p-3 mb-2 mx-3 rounded-lg">
                     <View className="flex items-center justify-between">
                         <Text className="text-sm font-semibold text-gray-900">数量</Text>
                         <View className="flex items-center justify-center">
@@ -316,7 +316,7 @@ export default function BuyPerfume() {
                 </View>
 
                 {/* 祝福语输入 */}
-                <View className="bg-white p-3 mb-2 mx-3 rounded-lg">
+                <View className="bg-bg-secondary p-3 mb-2 mx-3 rounded-lg">
                     <View className="flex items-center justify-between mb-2">
                         <Text className="text-sm font-semibold text-gray-900">@祝福语</Text>
                         <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-md">请填写留言</Text>
@@ -333,7 +333,7 @@ export default function BuyPerfume() {
             </ScrollView>
 
             {/* 底部购买按钮 */}
-            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-white border-t border-gray-200 rounded-t-2xl">
+            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-bg-secondary border-t border-gray-200 rounded-t-2xl">
                 <TabContain>
                     <View className="flex items-center justify-between">
                         <View className="flex flex-col">

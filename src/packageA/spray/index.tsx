@@ -218,8 +218,7 @@ export default function Spray() {
     <AppContainer
       showNavigation={true}
       navigationConfig={navigationConfig}
-      backgroundColor="#f5f5f5"
-      className="flex relative bg-white flex-col h-screen"
+      className="flex relative flex-col h-screen"
     >
       <View className="flex flex-col h-full">
 

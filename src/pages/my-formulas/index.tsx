@@ -254,7 +254,7 @@ export default function MyFormulas() {
       
       {/* 分类标签区域 */}
       <View
-        className="px-4 py-4 bg-white border-b border-slate-100 flex-shrink-0"
+        className="px-4 py-4 bg-bg-secondary border-b border-border-secondary flex-shrink-0"
         style={{ paddingTop: `${statusBarHeight + 12}px` }}
       >
         {/* 分类标签标题 */}
@@ -380,7 +380,7 @@ export default function MyFormulas() {
             {filteredFormulas.map((group, index) => (
               <View key={group.date} className="mb-6">
                 {/* 月份标题 */}
-                <View className="px-2 py-1 bg-slate-100 rounded-t-lg">
+                <View className="px-2 py-1  rounded-t-lg">
                   <Text className="text-sm font-medium text-slate-700">{group.displayDate}</Text>
                 </View>
                 {group.formulas.map((formula, formulaIndex) => (

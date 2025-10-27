@@ -148,11 +148,10 @@ export default function AddressList() {
                 showBack: true,
                 textColor: '#000'
             }}
-            backgroundColor="#f8fafc"
         >
             <ScrollView scrollY className="h-full pb-24">
                 <View className="px-4 py-4">
-                    
+
                     {/* 地址列表 */}
                     {error ? (
                         <View className="flex flex-col items-center justify-center py-16">
@@ -175,7 +174,7 @@ export default function AddressList() {
                             {addressList.map((address) => (
                                 <View
                                     key={address.id}
-                                    className="bg-white rounded-xl shadow-sm border border-gray-50 overflow-hidden"
+                                    className="bg-bg-secondary rounded-xl shadow-sm border border-gray-50 overflow-hidden"
                                     onClick={() => selectAddress(address)}
                                 >
                                     {/* 地址信息 */}
@@ -190,7 +189,7 @@ export default function AddressList() {
                                                     {address.receiverPhone}
                                                 </Text>
                                             </View>
-                                            
+
                                             {/* 默认标签 */}
                                             {address.isDefault && (
                                                 <View className="px-2 py-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full">
@@ -221,7 +220,7 @@ export default function AddressList() {
                                                 >
                                                     <Text className="text-blue-600 text-sm font-medium">编辑</Text>
                                                 </View>
-                                                
+
                                                 {/* 设置默认按钮 - 仅非默认地址显示 */}
                                                 {!address.isDefault && (
                                                     <View
@@ -234,7 +233,7 @@ export default function AddressList() {
                                                         <Text className="text-green-600 text-sm font-medium">设为默认</Text>
                                                     </View>
                                                 )}
-                                                
+
                                                 {/* 删除按钮 */}
                                                 <View
                                                     className="flex items-center gap-1.5 cursor-pointer"
@@ -284,7 +283,7 @@ export default function AddressList() {
 
             {/* 底部添加按钮 - 仅在有地址时显示 */}
             {addressList && addressList.length > 0 && (
-                <View className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100">
+                <View className="fixed bottom-0 left-0 right-0 p-4 bg-bg-secondary border-t border-gray-100">
                     <Button
                         variant="primary"
                         size="lg"

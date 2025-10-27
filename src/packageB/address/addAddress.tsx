@@ -676,7 +676,7 @@ export default function AddAddress() {
             </ScrollView>
 
             {/* 底部保存按钮 */}
-            <View className="fixed w-full bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100">
+            <View className="fixed w-full bottom-0 left-0 right-0 p-4 bg-bg-secondary border-t border-gray-100">
                 <TabContain>
                     <Button
                         variant="primary"

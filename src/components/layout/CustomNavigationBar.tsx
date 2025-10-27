@@ -3,6 +3,7 @@ import { View, Text, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
 import { chevronLeft, navHome } from '../../assets'
+import { cn } from '@/actions/util'
 
 interface CustomNavigationBarProps {
   title: string
@@ -44,8 +45,7 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
   if (statusBarHeight === 0) {
     return (
       <View 
-        className="fixed top-0 left-0 right-0 z-50"
-        style={{ backgroundColor: backgroundColor }}
+        className={cn("fixed top-0 left-0 right-0 z-50", backgroundColor)}
       >
         <View className="h-11"></View>
         <View className="relative flex items-center h-11 px-4">
@@ -62,8 +62,7 @@ const CustomNavigationBar: React.FC<CustomNavigationBarProps> = ({
   return (
     <>
       <View 
-        className="fixed top-0 left-0 right-0"
-        style={{ backgroundColor: backgroundColor }}
+        className={cn("fixed top-0 left-0 right-0", backgroundColor)}
       >
         {/* 状态栏占位 - 使用真实的状态栏高度 */}
         <View style={{ height: `${statusBarHeight}px` }}></View>

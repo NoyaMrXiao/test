@@ -390,14 +390,13 @@ export default function ConfimeOrder() {
             }}
             showNavigation={true}
             showTabBar={false}
-            backgroundColor="#fafafa"
         >
             <ScrollView scrollY className="h-full pb-20">
                 <View className="px-3 py-3 space-y-3">
                     {/* 收货地址选择 */}
-                    <View className="bg-white p-4 mb-3 rounded-lg">
+                    <View className="bg-bg-secondary p-4 mb-3 rounded-lg">
                         <View
-                            className="bg-white active:bg-gray-50"
+                            className="bg-bg-secondary active:bg-gray-50"
                             onClick={selectedAddress ? selectAddress : addAddress}
                         >
                             {selectedAddress ? (
@@ -431,7 +430,7 @@ export default function ConfimeOrder() {
                     </View>
 
                     {/* 商品信息 */}
-                    <View className="bg-white p-4 mb-3 rounded-lg">
+                    <View className="bg-bg-secondary p-4 mb-3 rounded-lg">
                         <View className="flex items-center gap-3">
                             <Image
                                 src={orderInfo.imageUrl}
@@ -450,7 +449,7 @@ export default function ConfimeOrder() {
                     </View>
 
                     {/* 订单金额 */}
-                    <View className="bg-white p-4 mb-3 rounded-lg">
+                    <View className="bg-bg-secondary p-4 mb-3 rounded-lg">
                         <View className="flex text-sm items-center justify-between mb-3">
                             <Text className="text-gray-700">商品总价 共{quantity}件商品</Text>
                             <Text className="text-gray-900 font-bold">¥{formatPrice(getTotalPrice())}</Text>
@@ -463,7 +462,7 @@ export default function ConfimeOrder() {
                     </View>
 
                     {/* 备注输入 */}
-                    <View className="bg-white p-4 mb-3 rounded-lg">
+                    <View className="bg-bg-secondary p-4 mb-3 rounded-lg">
                         <View className="flex items-center justify-between mb-3">
                             <Text className="text-sm text-gray-900">订单备注</Text>
                             <Textarea className="border-2 border-gray-200 resize-none focus:border-gray-400 focus:outline-none transition-all duration-200 text-gray-900 text-xs leading-relaxed rounded-md" placeholder="备注建议提前协商（250字以内）" value={remark} onInput={(e) => setRemark(e.detail.value)} maxlength={250} />
@@ -473,7 +472,7 @@ export default function ConfimeOrder() {
             </ScrollView>
 
             {/* 底部提交订单 */}
-            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-white border-t border-gray-200 shadow-xl rounded-t-2xl">
+            <View className="fixed z-50 bottom-0 left-0 right-0 pt-3 px-3 bg-bg-secondary border-t border-gray-200 shadow-xl rounded-t-2xl">
                 <TabContain>
                     <View className="flex items-center justify-between">
                         <View className="flex flex-col">

@@ -376,7 +376,7 @@ export default function OrderDetail() {
       </View>
 
       {/* 底部支付栏 */}
-      <View className="fixed px-4 bottom-0 w-screen flex-shrink-0 left-0 right-0">
+      <View className="fixed bg-white opacity-90 backdrop-blur-sm px-4 pt-2 bottom-0 w-screen flex-shrink-0 left-0 right-0">
         <TabContain>
           <View className="flex w-full items-center justify-between gap-4">
             <View className="flex items-center gap-4">

@@ -207,7 +207,7 @@ export default function PromotionPage({ resultData, customName, onBack }: Promot
 	const hasUsageCount = Boolean(resultData.usageCount && resultData.usageCount > 0)
 
 	return (
-		<View className={`h-full flex-1 bg-white flex flex-col transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+		<View className={`h-full flex-1 bg-bg-primary flex flex-col transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
 			{/* 主要内容区域 */}
 			<View className="flex-1 flex items-center justify-center px-6">
 				<View className={`w-full max-w-md p-8 transition-all duration-700 ease-out ${showContent ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>

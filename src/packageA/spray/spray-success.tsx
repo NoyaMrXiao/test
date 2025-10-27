@@ -195,7 +195,6 @@ export default function SpraySuccess() {
     title: '体验成功',
     showBack: false,
     showHome: true,
-    backgroundColor: '#ffffff',
     textColor: 'text-gray-800',
     rightButton: {
       text: '✕',
@@ -207,8 +206,7 @@ export default function SpraySuccess() {
     <AppContainer
       showNavigation={true}
       navigationConfig={navigationConfig}
-      backgroundColor="#f8fafc"
-      className="flex relative bg-gradient-to-b from-blue-50 to-white flex-col h-screen"
+      className="flex relative flex-col h-screen"
     >
       <View className="flex flex-col h-full px-6 py-4">
         <Image src={TopIcon} className="w-full mt-10" mode="widthFix" />

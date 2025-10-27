@@ -1,5 +1,4 @@
 import { View, Text, Image } from '@tarojs/components'
-import { Button } from '../../components/ui/Button'
 import { navigateTo, useLoad, useDidShow, } from '@tarojs/taro'
 import { AppContainer } from '../../components/layout'
 import { UserProfileCard, OrderSummaryCard } from '../../components'
@@ -11,7 +10,6 @@ import { settingItems } from '@/data/myPageData'
 import { OrderStatsInfo } from '@/types'
 import { useUserInfo } from '@/usehooks/useUser'
 import Taro from '@tarojs/taro'
-import { QIYE_WX } from '@/data/config'
 import { handleOpenCustomerService } from '@/actions/util'
 
 export default function My() {

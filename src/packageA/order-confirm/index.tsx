@@ -116,8 +116,7 @@ export default function OrderConfirm() {
     <AppContainer
       showNavigation={true}
       navigationConfig={navigationConfig}
-      backgroundColor="#f5f5f5"
-      className="flex relative bg-white flex-col h-screen"
+      className="flex relative flex-col h-screen"
     >
 
       {/* 支付信息区域 */}

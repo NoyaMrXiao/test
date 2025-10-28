@@ -2,10 +2,29 @@ import { memo, useState, useEffect } from 'react'
 import { View, Text, Swiper, SwiperItem, Image, Button as TaroButton } from '@tarojs/components'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage, useRouter } from '@tarojs/taro'
-import { trackEvent } from '@/actions/api'
+import { trackEvent, request } from '@/actions/api'
 import { products } from '@/data/products'
 import { share, chevronUp, chevronDown } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
+import { getCache, setCache } from '@/actions/qrcode'
+import { routes } from '@/data/route'
+import { RequestMethod } from '@/types'
+
+// 产品ID到喷口ID的映射关系（根据实际机器配置调整）
+const PRODUCT_NOZZLE_MAP: Record<number, number> = {
+  0: 1,  // 甜腐 -> 喷口1
+  1: 2,  // 霓虹 -> 喷口2  
+  2: 3,  // 茶雾 -> 喷口3
+  3: 4,  // 烟后 -> 喷口4
+  4: 5,  // 花刃 -> 喷口5
+  5: 6,  // 黑天鹅绒 -> 喷口6
+  6: 7,  // 冻水 -> 喷口7
+  7: 8,  // 生苹果 -> 喷口8
+  8: 9,  // 热灰 -> 喷口9
+  9: 10, // 深蓝 -> 喷口10
+  10: 11, // 淡雾 -> 喷口11
+  11: 12, // 鲜果肉 -> 喷口12
+}
 
 interface ProductItemProps {
   product: typeof products[0]
@@ -14,30 +33,111 @@ interface ProductItemProps {
 
 // 单个产品展示组件
 const ProductItem = memo(({ product, index }: ProductItemProps) => {
-
-  const handleTryIt = () => {
+  
+  const handleTryIt = async () => {
     Taro.vibrateShort()
-    trackEvent('点击试香', {
-      pagePath: '/packageA/free-trial/index',
-      eventProperties: {
-        product_name: product.name,
-        product_index: index
-      }
-    })
+    
+    // 获取扫码绑定的机器ID
+    const qrCodeId = getCache<string>('qrCodeId')
+    
+    if (!qrCodeId) {
+      Taro.showToast({
+        title: '请先扫码绑定设备',
+        icon: 'none'
+      })
+      
+      // 自动触发扫码
+      setTimeout(() => {
+        Taro.scanCode({
+          success: (scanRes) => {
+            const id = scanRes.result.split('?id=')[1]
+            if (id) {
+              setCache('qrCodeId', id)
+              Taro.showToast({
+                title: '绑定成功',
+                icon: 'success'
+              })
+            }
+          }
+        })
+      }, 1500)
+      return
+    }
 
-    Taro.showModal({
-      title: '申请试香',
-      content: `想要试试「${product.name}」吗？\n\n${product.description}`,
-      confirmText: '立即申请',
-      cancelText: '再看看',
-      success: (res) => {
-        if (res.confirm) {
-          Taro.navigateTo({
-            url: '/pages/dev/index'
-          })
+    // 获取对应的喷口ID
+    const nozzleId = PRODUCT_NOZZLE_MAP[index]
+    
+    if (!nozzleId) {
+      Taro.showToast({
+        title: '该产品暂不支持试香',
+        icon: 'none'
+      })
+      return
+    }
+
+    try {
+      Taro.showLoading({
+        title: '正在喷香...',
+        mask: true
+      })
+
+      // 调用免费试香API
+      const response = await request<any>({
+        url: routes.launched.freeTrial.path,
+        dev: true,
+        options: {
+          method: routes.launched.freeTrial.method as RequestMethod,
+          data: {
+            nozzleId: nozzleId,
+            qrCodeId: qrCodeId
+          }
         }
-      }
-    })
+      })
+
+      Taro.hideLoading()
+
+      // 追踪成功事件
+      trackEvent('免费试香成功', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: product.name,
+          product_index: index,
+          nozzle_id: nozzleId,
+          machine_id: qrCodeId,
+          spray_id: response?.sprayId
+        }
+      })
+
+      // 显示成功提示
+      Taro.showToast({
+        title: `${product.name} 试香成功`,
+        icon: 'success',
+        duration: 2000
+      })
+
+    } catch (error) {
+      Taro.hideLoading()
+      
+      console.error('免费试香失败:', error)
+      
+      // 追踪失败事件
+      trackEvent('免费试香失败', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: product.name,
+          product_index: index,
+          nozzle_id: nozzleId,
+          machine_id: qrCodeId,
+          error: error instanceof Error ? error.message : '未知错误'
+        }
+      })
+
+      Taro.showToast({
+        title: error instanceof Error ? error.message : '试香失败',
+        icon: 'none',
+        duration: 2000
+      })
+    }
   }
 
   const handleBuyNow = () => {
@@ -163,7 +263,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
             {/* 操作按钮 */}
             <View className="flex-1 flex flex-row gap-2">
               <Button
-                variant="secondary"
+                variant="success"
                 className="flex-1 h-12"
                 onClick={handleTryIt}
               >

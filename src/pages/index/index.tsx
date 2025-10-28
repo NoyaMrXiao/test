@@ -11,7 +11,7 @@ import { trackEvent } from '@/actions/api'
 const MyPageButton = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
   const { navBarHeight } = useNavBarInfo()
-  const safeTopDistance =  navBarHeight + 10 // 导航栏 + 额外间距
+  const safeTopDistance = navBarHeight + 10 // 导航栏 + 额外间距
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -24,8 +24,8 @@ const MyPageButton = memo(() => {
   return (
     <View
       className={`absolute left-6 z-30 transition-all duration-1000 ${isVisible
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 -translate-y-4'
+        ? 'opacity-100 translate-y-0'
+        : 'opacity-0 -translate-y-4'
         }`}
       style={{
         top: `${safeTopDistance}px`
@@ -69,8 +69,8 @@ const FreeTrialButton = memo(() => {
   return (
     <View
       className={`absolute right-6 z-30 transition-all duration-1000 ${isVisible
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 -translate-y-4'
+        ? 'opacity-100 translate-y-0'
+        : 'opacity-0 -translate-y-4'
         }`}
       style={{
         top: `${safeTopDistance}px`
@@ -111,21 +111,22 @@ const BrandLogo = memo(() => {
 
   return (
     <View className={`flex flex-col items-center justify-center mb-32 transition-all duration-1000 ${isVisible
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 -translate-y-8'
+      ? 'opacity-100 translate-y-0'
+      : 'opacity-0 -translate-y-8'
       }`}>
-      <Image
-        src={logo}
-        className={`w-20 h-20 object-contain transition-all duration-1000 ${isVisible ? 'scale-100 rotate-0' : 'scale-75 rotate-12'
-          }`}
+      <Text className='text-4xl font-bold text-text-primary'>
+        偶的
+      </Text>
+      <Text
         style={{
-          filter: 'brightness(0) invert(1)' // 将logo变为白色
+          lineHeight: '22px',
         }}
-      />
-      <Text className={`text-lg text-white font-medium mt-3 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-        }`}>ODE</Text>
-      <Text className={`text-sm text-white/80 mt-1 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-        }`}>AI个性化香水定制</Text>
+        className={`text-3xl mt-1  text-text-primary font-medium transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
+          }`}>ODE</Text>
+      <Text className={`text-sm mt-8 text-text-primary/60 mb-4 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+        }`}>
+        AI定制 你的专属香水
+      </Text>
     </View>
   )
 })
@@ -143,18 +144,10 @@ const CoreValue = memo(() => {
 
   return (
     <View className={`flex-1 flex flex-col justify-center items-center transition-all duration-1000 ${isVisible
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 translate-y-8'
+      ? 'opacity-100 translate-y-0'
+      : 'opacity-0 translate-y-8'
       }`}>
-      <Text className={`text-2xl font-bold text-white mb-4 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
-        }`}>
-        AI精准匹配 · 立即喷香体验
-      </Text>
 
-      <Text className={`text-white/90 text-center text-base leading-relaxed mb-8 px-4 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}>
-        智能算法分析喜好，<Text className='font-semibold'>2分钟</Text>生成专属配方
-      </Text>
     </View>
   )
 })
@@ -219,34 +212,31 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   return (
     <View className='flex mt-10 flex-col items-center'>
       <View className={`pb-12 w-full flex justify-center gap-4 relative transition-all duration-1000 ${isVisible
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 translate-y-8'
+        ? 'opacity-100 translate-y-0'
+        : 'opacity-0 translate-y-8'
         }`}>
 
         {/* 免费试香按钮 */}
         <Button
-          variant='secondary'
-          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isFreeTrialPressed
-              ? 'scale-95 shadow-xl'
-              : 'scale-100 hover:scale-105'
-            }`} 
+          variant='outline'
+          className={`w-32 bg-white/50 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isFreeTrialPressed
+            ? 'scale-95 shadow-xl'
+            : 'scale-100 hover:scale-105'
+            }`}
           onClick={handleFreeTrialClick}
           onTouchStart={handleFreeTrialPressIn}
           onTouchEnd={handleFreeTrialPressOut}
         >
-          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isFreeTrialPressed ? 'scale-95' : 'scale-100'
-            }`}>
-            免费试香
-          </Text>
+          免费试香
         </Button>
 
         {/* 主按钮 */}
         <Button
           variant='primary'
           className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isPressed
-              ? 'scale-95 shadow-xl'
-              : 'scale-100 hover:scale-105'
-            }`} 
+            ? 'scale-95 shadow-xl'
+            : 'scale-100 hover:scale-105'
+            }`}
           onClick={handleClick}
           onTouchStart={handlePressIn}
           onTouchEnd={handlePressOut}
@@ -277,7 +267,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   )
 })
 
- 
+
 const Index = () => {
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
   const safeTopDistance = statusBarHeight + navBarHeight + 20
@@ -301,13 +291,11 @@ const Index = () => {
       showTabBar={true}
       className='h-screen flex flex-col'
     >
-
       {/* 背景图片 - 添加懒加载和加载状态 */}
       <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/22.gif'
-        className={`w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ${
-          imageLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index2.png'
+        className={`w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
         mode='aspectFill'
         onLoad={() => setImageLoaded(true)}
         onError={() => setImageError(true)}
@@ -317,12 +305,7 @@ const Index = () => {
 
       {/* 加载占位符 */}
       {!imageLoaded && !imageError && (
-        <View className='w-full h-full absolute top-0 left-0 z-0'>
-          <Image
-            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/221.png'
-            className='w-full h-full object-cover'
-            mode='aspectFill'
-          />
+        <View className='w-full h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 absolute top-0 left-0 z-0'>
         </View>
       )}
 
@@ -336,13 +319,12 @@ const Index = () => {
 
       {/* 我的页面入口按钮 */}
       <MyPageButton />
-      
-      {/* 免费试香入口按钮 */}
-      <FreeTrialButton />
+
+      {/* <FreeTrialButton /> */}
 
       {/* 主要内容区域 */}
       <View
-        className='flex-1 flex justify-between flex-col px-6 relative z-20'
+        className='flex-1 h-full flex justify-between flex-col px-6 relative z-20'
         style={{
           paddingTop: `${safeTopDistance}px`,
           paddingBottom: '32px'

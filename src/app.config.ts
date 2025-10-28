@@ -17,7 +17,8 @@ export default defineAppConfig({
         'my-orders/order-detail',
         'my/index',
         'my/edit',
-        'order-confirm/index'
+        'order-confirm/index',
+        'free-trial/index'
       ]
     },
     {

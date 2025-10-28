@@ -52,8 +52,8 @@ const MyPageButton = memo(() => {
   )
 })
 
-// 推荐商品入口按钮
-const ProductsButton = memo(() => {
+// 免费试香入口按钮
+const FreeTrialButton = memo(() => {
   const [isVisible, setIsVisible] = useState(false)
   const { navBarHeight } = useNavBarInfo()
   const safeTopDistance = navBarHeight + 10 // 导航栏 + 额外间距
@@ -77,21 +77,21 @@ const ProductsButton = memo(() => {
       }}
     >
       <View
-        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-300"
+        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-solid border-white/30 hover:bg-white/30 transition-all duration-300"
         onClick={() => {
           Taro.vibrateShort()
-          trackEvent('点击推荐商品入口', {
+          trackEvent('点击免费试香入口', {
             pagePath: '/pages/index/index',
             eventProperties: {
               entry_method: 'top_button'
             }
           })
           Taro.navigateTo({
-            url: '/pages/products/index'
+            url: '/packageA/free-trial/index'
           })
         }}
       >
-        <Text className="text-white text-sm font-bold">香</Text>
+        <Text className="text-white text-sm font-bold">试</Text>
       </View>
     </View>
   )
@@ -161,7 +161,7 @@ const CoreValue = memo(() => {
 
 const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   const [isPressed, setIsPressed] = useState(false)
-  const [isProductsPressed, setIsProductsPressed] = useState(false)
+  const [isFreeTrialPressed, setIsFreeTrialPressed] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
 
   // 页面载入时触发动画
@@ -181,12 +181,12 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
     setIsPressed(false)
   }
 
-  const handleProductsPressIn = () => {
-    setIsProductsPressed(true)
+  const handleFreeTrialPressIn = () => {
+    setIsFreeTrialPressed(true)
   }
 
-  const handleProductsPressOut = () => {
-    setIsProductsPressed(false)
+  const handleFreeTrialPressOut = () => {
+    setIsFreeTrialPressed(false)
   }
 
   const handleClick = () => {
@@ -198,20 +198,20 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
     }, 150)
   }
 
-  const handleProductsClick = () => {
+  const handleFreeTrialClick = () => {
     // 添加点击反馈
-    setIsProductsPressed(true)
+    setIsFreeTrialPressed(true)
     setTimeout(() => {
-      setIsProductsPressed(false)
+      setIsFreeTrialPressed(false)
       Taro.vibrateShort()
-      trackEvent('点击推荐商品入口', {
+      trackEvent('点击免费试香入口', {
         pagePath: '/pages/index/index',
         eventProperties: {
           entry_method: 'bottom_button'
         }
       })
       Taro.navigateTo({
-        url: '/pages/products/index'
+        url: '/packageA/free-trial/index'
       })
     }, 150)
   }
@@ -223,20 +223,20 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
           : 'opacity-0 translate-y-8'
         }`}>
 
-        {/* 推荐商品按钮 */}
+        {/* 免费试香按钮 */}
         <Button
           variant='secondary'
-          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isProductsPressed
+          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isFreeTrialPressed
               ? 'scale-95 shadow-xl'
               : 'scale-100 hover:scale-105'
             }`} 
-          onClick={handleProductsClick}
-          onTouchStart={handleProductsPressIn}
-          onTouchEnd={handleProductsPressOut}
+          onClick={handleFreeTrialClick}
+          onTouchStart={handleFreeTrialPressIn}
+          onTouchEnd={handleFreeTrialPressOut}
         >
-          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isProductsPressed ? 'scale-95' : 'scale-100'
+          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isFreeTrialPressed ? 'scale-95' : 'scale-100'
             }`}>
-            推荐商品
+            免费试香
           </Text>
         </Button>
 
@@ -258,7 +258,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
         </Button>
 
         {/* 点击波纹效果 */}
-        {isProductsPressed && (
+        {isFreeTrialPressed && (
           <View className='absolute left-0 top-0 w-32 h-12 flex items-center justify-center pointer-events-none'>
             <View className='w-32 h-12 bg-white/20 animate-ping' />
             <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
@@ -337,8 +337,8 @@ const Index = () => {
       {/* 我的页面入口按钮 */}
       <MyPageButton />
       
-      {/* 推荐商品入口按钮 */}
-      {/* <ProductsButton /> */}
+      {/* 免费试香入口按钮 */}
+      <FreeTrialButton />
 
       {/* 主要内容区域 */}
       <View

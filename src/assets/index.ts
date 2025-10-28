@@ -8,6 +8,7 @@ export { default as perfumeIconActive } from './tabs/perfume-active.svg'
 
 export { default as chevronLeft } from './icons/chevron-left.svg'
 export { default as chevronDown } from './icons/chevron-down.svg'
+export { default as chevronUp } from './icons/chevron-up.svg'
 export { default as profile } from './profile.svg'
 export { default as wechat } from './wechat.svg'
 export { default as send } from './icons/send.svg'

@@ -49,6 +49,11 @@ export { default as arrowRightWhite } from './icons/arrow-right-white.svg'
 export { default as arrowRightGray } from './icons/arrow-right-gray.svg'
 export { default as check } from './icons/check.svg'
 
+// 发货
+export { default as toship } from './icons/pending_send.svg'
+export { default as shipping } from './icons/pending_receive.svg'
+export { default as pending } from './icons/pending_payment.svg'
+
 // ip相关
 export { default as loginLogo } from './ip/login-logo.svg'
 export { default as loginText } from './ip/login-text.svg'

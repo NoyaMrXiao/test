@@ -6,7 +6,7 @@ import { useTabHeight } from '@/usehooks/useTabHeight'
 
 const tabs = [
   { id: 'home', label: '首页', path: '/pages/index/index', icon: tabbarHome, activeIcon: tabbarHomeActive },
-  { id: 'my-orders', label: '我的', path: '/pages/my-formulas/index', icon: tabbarProfile, activeIcon: tabbarProfileActive },
+  { id: 'my', label: '我的', path: '/pages/my/index', icon: tabbarProfile, activeIcon: tabbarProfileActive },
 ]
 
 export default function BottomTabBar() {

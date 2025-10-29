@@ -10,6 +10,114 @@ import { getCache, setCache } from '@/actions/qrcode'
 import { routes } from '@/data/route'
 import { RequestMethod } from '@/types'
 
+// 单个礼花片组件
+const ConfettiPiece = memo(({ 
+  color, 
+  left, 
+  delay 
+}: { 
+  color: string
+  left: number
+  delay: number
+}) => {
+  const [position, setPosition] = useState({ top: -20, opacity: 1, rotation: 0 })
+
+  useEffect(() => {
+    // 获取屏幕高度
+    const { windowHeight } = Taro.getWindowInfo()
+    const screenHeight = windowHeight || 667 // 默认高度
+    
+    const timer = setTimeout(() => {
+      let frame = 0
+      const totalFrames = 60 // 2秒动画，30fps
+      
+      const animate = () => {
+        frame++
+        const progress = frame / totalFrames
+        
+        setPosition({
+          top: -20 + (screenHeight + 40) * progress,
+          opacity: 1 - progress,
+          rotation: progress * 720
+        })
+
+        if (frame < totalFrames) {
+          setTimeout(() => animate(), 1000 / 30) // 30fps
+        }
+      }
+      
+      animate()
+    }, delay * 1000)
+
+    return () => clearTimeout(timer)
+  }, [delay])
+
+  return (
+    <View
+      className="absolute"
+      style={{
+        left: `${left}%`,
+        top: `${position.top}px`,
+        width: '8px',
+        height: '12px',
+        backgroundColor: color,
+        opacity: position.opacity,
+        transform: `rotate(${position.rotation}deg)`,
+        pointerEvents: 'none',
+        transition: 'none',
+        borderRadius: '2px',
+        boxShadow: `0 0 4px ${color}`
+      }}
+    />
+  )
+})
+
+// 礼花组件
+const Confetti = memo(({ show }: { show: boolean }) => {
+  const [pieces, setPieces] = useState<Array<{
+    id: number
+    color: string
+    left: number
+    delay: number
+  }>>([])
+
+  useEffect(() => {
+    if (show) {
+      // 生成随机礼花片 - 增加数量到50个，让效果更明显
+      const newPieces = Array.from({ length: 50 }, (_, i) => ({
+        id: i,
+        color: ['#FF1493', '#FF69B4', '#FFC312', '#00CED1', '#FF6347', '#9370DB', '#32CD32', '#FF4500'][i % 8],
+        left: 10 + Math.random() * 80, // 集中在中间区域
+        delay: Math.random() * 0.8
+      }))
+      setPieces(newPieces)
+    } else {
+      setPieces([])
+    }
+  }, [show])
+
+  if (!show || pieces.length === 0) return null
+
+  return (
+    <View 
+      className="fixed top-0 left-0 right-0 bottom-0 overflow-hidden"
+      style={{ 
+        zIndex: 9999, 
+        pointerEvents: 'none'
+      }}
+    >
+      {pieces.map((piece) => (
+        <ConfettiPiece
+          key={piece.id}
+          color={piece.color}
+          left={piece.left}
+          delay={piece.delay}
+        />
+      ))}
+    </View>
+  )
+})
+
 // 产品ID到喷口ID的映射关系（根据实际机器配置调整）
 const PRODUCT_NOZZLE_MAP: Record<number, number> = {
   0: 1,  // 甜腐 -> 喷口1
@@ -33,47 +141,48 @@ interface ProductItemProps {
 
 // 单个产品展示组件
 const ProductItem = memo(({ product, index }: ProductItemProps) => {
+  const [showConfetti, setShowConfetti] = useState(false)
   
   const handleTryIt = async () => {
     Taro.vibrateShort()
     
     // 获取扫码绑定的机器ID
-    const qrCodeId = getCache<string>('qrCodeId')
+    // const qrCodeId = getCache<string>('qrCodeId')
     
-    if (!qrCodeId) {
-      Taro.showToast({
-        title: '请先扫码绑定设备',
-        icon: 'none'
-      })
+    // if (!qrCodeId) {
+    //   Taro.showToast({
+    //     title: '请先扫码绑定设备',
+    //     icon: 'none'
+    //   })
       
-      // 自动触发扫码
-      setTimeout(() => {
-        Taro.scanCode({
-          success: (scanRes) => {
-            const id = scanRes.result.split('?id=')[1]
-            if (id) {
-              setCache('qrCodeId', id)
-              Taro.showToast({
-                title: '绑定成功',
-                icon: 'success'
-              })
-            }
-          }
-        })
-      }, 1500)
-      return
-    }
+    //   // 自动触发扫码
+    //   setTimeout(() => {
+    //     Taro.scanCode({
+    //       success: (scanRes) => {
+    //         const id = scanRes.result.split('?id=')[1]
+    //         if (id) {
+    //           setCache('qrCodeId', id)
+    //           Taro.showToast({
+    //             title: '绑定成功',
+    //             icon: 'success'
+    //           })
+    //         }
+    //       }
+    //     })
+    //   }, 1500)
+    //   return
+    // }
 
     // 获取对应的喷口ID
-    const nozzleId = PRODUCT_NOZZLE_MAP[index]
+    // const nozzleId = PRODUCT_NOZZLE_MAP[index]
     
-    if (!nozzleId) {
-      Taro.showToast({
-        title: '该产品暂不支持试香',
-        icon: 'none'
-      })
-      return
-    }
+    // if (!nozzleId) {
+    //   Taro.showToast({
+    //     title: '该产品暂不支持试香',
+    //     icon: 'none'
+    //   })
+    //   return
+    // }
 
     try {
       Taro.showLoading({
@@ -82,35 +191,41 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       })
 
       // 调用免费试香API
-      const response = await request<any>({
-        url: routes.launched.freeTrial.path,
-        dev: true,
-        options: {
-          method: routes.launched.freeTrial.method as RequestMethod,
-          data: {
-            nozzleId: nozzleId,
-            qrCodeId: qrCodeId
-          }
-        }
-      })
+      // const response = await request<any>({
+      //   url: routes.launched.freeTrial.path,
+      //   dev: true,
+      //   options: {
+      //     method: routes.launched.freeTrial.method as RequestMethod,
+      //     data: {
+      //       nozzleId: nozzleId,
+      //       qrCodeId: qrCodeId
+      //     }
+      //   }
+      // })
 
       Taro.hideLoading()
 
+      // 触发礼花效果
+      setShowConfetti(true)
+      setTimeout(() => {
+        setShowConfetti(false)
+      }, 3000)
+
       // 追踪成功事件
-      trackEvent('免费试香成功', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          product_name: product.name,
-          product_index: index,
-          nozzle_id: nozzleId,
-          machine_id: qrCodeId,
-          spray_id: response?.sprayId
-        }
-      })
+      // trackEvent('免费试香成功', {
+      //   pagePath: '/packageA/free-trial/index',
+      //   eventProperties: {
+      //     product_name: product.name,
+      //     product_index: index,
+      //     nozzle_id: nozzleId,
+      //     machine_id: qrCodeId,
+      //     spray_id: response?.sprayId
+      //   }
+      // })
 
       // 显示成功提示
       Taro.showToast({
-        title: `${product.name} 试香成功`,
+        title: `试香成功`,
         icon: 'success',
         duration: 2000
       })
@@ -121,16 +236,16 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       console.error('免费试香失败:', error)
       
       // 追踪失败事件
-      trackEvent('免费试香失败', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          product_name: product.name,
-          product_index: index,
-          nozzle_id: nozzleId,
-          machine_id: qrCodeId,
-          error: error instanceof Error ? error.message : '未知错误'
-        }
-      })
+      // trackEvent('免费试香失败', {
+      //   pagePath: '/packageA/free-trial/index',
+      //   eventProperties: {
+      //     product_name: product.name,
+      //     product_index: index,
+      //     nozzle_id: nozzleId,
+      //     machine_id: qrCodeId,
+      //     error: error instanceof Error ? error.message : '未知错误'
+      //   }
+      // })
 
       Taro.showToast({
         title: error instanceof Error ? error.message : '试香失败',
@@ -160,6 +275,9 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
     <View
       className="w-full h-screen bg-white overflow-hidden relative"
     >
+      {/* 礼花效果 */}
+      <Confetti show={showConfetti} />
+      
       {/* 内容区域 */}
       <View
         className="w-full overflow-hidden pb-20"
@@ -263,19 +381,23 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
             {/* 操作按钮 */}
             <View className="flex-1 flex flex-row gap-2">
               <Button
-                variant="success"
-                className="flex-1 h-12"
+                className="flex-1 h-12 bg-gradient-to-r from-pink-500 to-rose-500 shadow-lg rounded-full border-0 active:scale-95 transition-transform relative overflow-visible"
                 onClick={handleTryIt}
               >
-                <Text className="text-white text-sm font-medium">免费试香</Text>
+                <View className="flex flex-row items-center justify-center gap-1">
+                  <Text className="text-white text-base font-bold">免费试香</Text>
+                  <View className="w-4 h-4 bg-yellow-400 rounded-full flex items-center justify-center -mt-0.5">
+                    <Text className="text-[10px] font-black text-rose-600">免</Text>
+                  </View>
+                </View>
               </Button>
 
               <Button
                 variant="primary"
-                className="flex-1 h-12"
+                className="flex-1 h-12 bg-black shadow-md rounded-full active:scale-95 transition-transform"
                 onClick={handleBuyNow}
               >
-                <Text className="text-white text-sm font-bold">购买</Text>
+                <Text className="text-white text-base font-bold">立即购买</Text>
               </Button>
             </View>
           </View>

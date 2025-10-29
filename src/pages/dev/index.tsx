@@ -2,7 +2,6 @@ import { View } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
-// import { useScan } from '@/usehooks/useScan'
 import { trackEvent } from '@/actions/api'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'

@@ -1,8 +1,11 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
+    'pages/onboarding/index',
     'pages/my-formulas/index',
     'pages/dev/index',
+    'pages/my/edit',
+    'pages/my/index',
     'pages/products/index',
   ],
   subPackages: [
@@ -15,8 +18,6 @@ export default defineAppConfig({
         'formula-detail/index',
         'my-orders/index',
         'my-orders/order-detail',
-        'my/index',
-        'my/edit',
         'order-confirm/index',
         'free-trial/index'
       ]
@@ -57,6 +58,10 @@ export default defineAppConfig({
       {
         pagePath: 'pages/index/index',
         text: '首页',
+      },
+      {
+        pagePath: 'pages/my/index',
+        text: '我的',
       },
       {
         pagePath: 'pages/my-formulas/index',

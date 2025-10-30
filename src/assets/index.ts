@@ -2,8 +2,8 @@
 export { default as codeIcon } from './tabs/sqcode.svg'
 export { default as homeIcon } from './tabs/home.svg'
 export { default as homeIconActive } from './tabs/home-active.svg'
-export { default as perfumeIcon } from './tabs/perfume.svg'
-export { default as perfumeIconActive } from './tabs/perfume-active.svg'
+// export { default as perfumeIcon } from './tabs/perfume.svg'
+// export { default as perfumeIconActive } from './tabs/perfume-active.svg'
 export { default as tabbarHomeActive } from './tabs/tabbar_home_active.svg'
 export { default as tabbarHome } from './tabs/tabbar_home_default.svg'
 export { default as tabbarProfileActive } from './tabs/tabbar_profile_active.svg'
@@ -50,9 +50,8 @@ export { default as arrowRightGray } from './icons/arrow-right-gray.svg'
 export { default as check } from './icons/check.svg'
 
 // 发货
-export { default as toship } from './icons/pending_send.svg'
-export { default as shipping } from './icons/pending_receive.svg'
-export { default as pending } from './icons/pending_payment.svg'
+export { default as fullIcon } from './icons/full.svg'
+export { default as onboardIcon } from './icons/onboard.svg'
 
 // ip相关
 export { default as loginLogo } from './ip/login-logo.svg'

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Taro from '@tarojs/taro'
 import { AppContainer } from '@/components/layout'
 import { trackEvent } from '@/actions/api'
-import { toship, shipping, pending, checkRight, empty } from '@/assets'
+import { toship, shipping, pending, checkRight, empty, fullIcon, onboardIcon } from '@/assets'
 import { edit } from '@/assets'
 
 export default function My() {
@@ -72,7 +72,7 @@ export default function My() {
       className='h-screen'
     >
         {/* 顶部用户信息区域 */}
-        <View className="relative flex flex-col justify-end z-10 h-56 bg-gradient-to-br from-gray-700 via-gray-600 to-gray-500 px-6 pt-16 pb-8">
+        <View className="relative flex flex-col justify-end z-10 h-56 bg-bg-primary px-6 pt-16 pb-8">
           {/* 用户头像和信息 */}
           <View className="flex pb-4 flex-row items-center">
             <Image
@@ -94,32 +94,21 @@ export default function My() {
 
         {/* 订单卡片区域 */}
         <View className="-mt-6">
-          <View className="relative px-4 z-50 bg-white rounded-t-2xl border border-solid border-border-primary py-4">
+          <View className="relative px-4 z-50 bg-white rounded-t-lg py-4">
             {/* 订单状态快捷入口 */}
-            <View className="flex items-center justify-between">
-
+            <View className="flex flex-col items-start">
               <Text className='text-lg  font-bold'>
                 订单
               </Text>
-              <View 
-              onClick={handleViewAllOrders}
-              className="flex items-center gap-1">
-                <Text className='text-text-secondary text-sm'>全部</Text>
-                <Image src={checkRight} className="w-4 h-4" mode="scaleToFill" />
-              </View>
-            </View>
 
-            <View className="flex mt-4 flex-row justify-around">
-              {orderStats.map((item) => (
-                <View
-                  key={item.id}
-                  className="flex flex-col items-center gap-2 active:scale-95 transition-transform"
-                  onClick={() => handleOrderNav(item.path, item.label)}
-                >
-                  <Image src={item.icon} className="w-8 h-8" mode="scaleToFill" />
-                  <Text className="text-text-primary text-xs">{item.label}</Text>
-                </View>
-              ))}
+              <View className="flex items-center gap-2">
+                <Image src={fullIcon} className="w-4 h-4" mode="scaleToFill" />
+                <Text className="text-text-secondary text-sm">整瓶购买订单</Text>
+              </View>
+              <View className="flex items-center gap-2">
+                <Image src={onboardIcon} className="w-4 h-4" mode="scaleToFill" />
+                <Text className="text-text-secondary text-sm">现场体验订单</Text>
+              </View>
             </View>
           </View>
         </View>

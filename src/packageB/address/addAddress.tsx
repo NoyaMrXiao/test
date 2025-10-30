@@ -1,5 +1,5 @@
-import { View, Text, ScrollView, Picker, Textarea, Image } from "@tarojs/components"
-import { Switch, Input } from "@/components"
+import { View, Text, ScrollView, Picker, Image } from "@tarojs/components"
+import { Switch, Input, Textarea } from "@/components"
 import { AppContainer } from "@/components/layout"
 import { useState, useEffect } from "react"
 import { request } from "@/actions/api"
@@ -13,7 +13,6 @@ import { MAP_CONFIG } from "@/data/config"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { TabContain } from "@/components/layout"
 import { AddressPickerModal } from "@/components/business/AddressPickerModal"
-import { map } from "@/assets"
 
 export default function AddAddress() {
     const router = useRouter()
@@ -548,7 +547,7 @@ export default function AddAddress() {
 
                     {/* 收货人信息 */}
                     <View className="mb-6">
-                        <Text className="text-base font-semibold text-gray-900 mb-4">收货人信息</Text>
+                        <Text className="text-base block font-semibold text-gray-900 mb-4">收货人信息</Text>
                         <View className="bg-white rounded-2xl border border-solid border-gray-200 overflow-hidden">
                             <View className="px-4 py-4">
                                 <Input
@@ -577,11 +576,11 @@ export default function AddAddress() {
 
                     {/* 地址信息 */}
                     <View className="mb-6">
-                        <Text className="text-base font-semibold text-gray-900 mb-4">收货地址</Text>
+                        <Text className="text-base block font-semibold text-gray-900 mb-4">收货地址</Text>
                         <View className="bg-white rounded-2xl border border-solid border-gray-200 overflow-hidden">
                             <View className="px-4 py-4 border-b border-solid border-gray-100">
                                 <View className="flex items-center justify-between">
-                                    <Text className="text-sm font-medium text-gray-900">所在地区</Text>
+                                    <Text className="text-sm block font-medium text-gray-900">所在地区</Text>
                                     <Picker
                                         mode="multiSelector"
                                         range={getMultiSelectorData()}
@@ -601,13 +600,13 @@ export default function AddAddress() {
                             <View className="px-4 py-4">
                                 <View className="flex items-start gap-3">
                                     <View className="flex-1">
-                                        <Text className="text-sm font-medium text-gray-900 mb-3">详细地址</Text>
+                                        <Text className="text-sm block font-medium text-gray-900 mb-3">详细地址</Text>
                                         <Textarea
                                             value={formData.detailAddress || ''}
                                             placeholder="街道、楼牌号等详细信息"
-                                            className="w-full px-4 py-3 bg-gray-50 rounded-xl text-gray-900 text-sm border-0 border-solid resize-none"
                                             onInput={(e) => updateFormData('detailAddress', e.detail.value)}
                                             maxlength={100}
+                                            variant="underline"
                                             autoHeight
                                             showConfirmBar={false}
                                             cursorSpacing={50}
@@ -651,8 +650,8 @@ export default function AddAddress() {
                     <View className="bg-white rounded-2xl border border-solid border-gray-200 px-4 py-4">
                         <View className="flex items-center justify-between">
                             <View>
-                                <Text className="text-sm font-medium block text-gray-900">设为默认地址</Text>
-                                <Text className="text-xs text-gray-500 mt-1">每次下单时自动使用此地址</Text>
+                                <Text className="text-sm block font-medium text-gray-900">设为默认地址</Text>
+                                <Text className="text-xs block text-gray-500 mt-1">每次下单时自动使用此地址</Text>
                             </View>
                             <Switch
                                 checked={formData.isDefault}
@@ -664,7 +663,7 @@ export default function AddAddress() {
 
                     {/* 提示信息 */}
                     <View className="mt-4 px-4 py-3 bg-gray-50 rounded-xl border border-solid border-gray-100">
-                        <Text className="text-gray-600 text-xs leading-relaxed">
+                        <Text className="text-gray-600 block text-xs leading-relaxed">
                             💡 请确保收货人姓名与手机号准确无误，以便快递顺利送达
                         </Text>
                     </View>

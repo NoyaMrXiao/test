@@ -18,34 +18,40 @@ export default function BottomTabBar() {
   return (
     <View
       id="bottomTabBar"
-      style={{
-        background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.80) 29.33%, #FFF 100%)'
-      }}
-      className="fixed z-50 px-3 bottom-0 left-0 w-full "
+      className="fixed z-50 bottom-0 left-0 w-full"
     >
-      {/* 主体内容 - 纯色背景 */}
-      <View className="grid grid-cols-2">
-        {tabs.map((tab) => (
-          <Navigator
-            key={tab.id}
-            onClick={() => {
-              Taro.vibrateShort()
-            }}
-            hoverClass="none"
-            url={tab.path}
-            openType="switchTab"
-            className="flex gap-1 hover:scale-105 active:scale-110 transform transition-all duration-200 flex-col items-center rounded-lg py-1.5"
-          >
-            <Image src={currentPath === tab.path ? tab.activeIcon : tab.icon} className="w-8 h-8" />
-            <Text
-              className={`${currentPath === tab.path ? 'text-text-primary font-semibold' : 'text-text-secondary'} text-xs`}>
-              {tab.label}
-            </Text>
-          </Navigator>
-        ))}
+      {/* 磨砂玻璃容器 */}
+      <View 
+        style={{
+          background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.75) 20%, rgba(255, 255, 255, 0.95) 100%)',
+          boxShadow: '0 -4px 24px rgba(0, 0, 0, 0.08)',
+        }}
+        className="px-3 border-t border-solid border-white/30"
+      >
+        {/* Tab 内容 */}
+        <View className="grid grid-cols-2 bg-white/40 rounded-t-2xl">
+          {tabs.map((tab) => (
+            <Navigator
+              key={tab.id}
+              onClick={() => {
+                Taro.vibrateShort()
+              }}
+              hoverClass="none"
+              url={tab.path}
+              openType="switchTab"
+              className="flex gap-1 hover:scale-105 active:scale-110 transform transition-all duration-200 flex-col items-center rounded-lg py-2"
+            >
+              <Image src={currentPath === tab.path ? tab.activeIcon : tab.icon} className="w-8 h-8" />
+              <Text
+                className={`${currentPath === tab.path ? 'text-text-primary font-semibold' : 'text-text-secondary'} text-xs`}>
+                {tab.label}
+              </Text>
+            </Navigator>
+          ))}
+        </View>
+        {/* 底部安全距离 */}
+        <View style={{ height: `${tabHeight}px` }} className="bg-white/60"></View>
       </View>
-      {/* 底部安全距离 */}
-      <View style={{ height: `${tabHeight}px` }}></View>
     </View>
   )
 }

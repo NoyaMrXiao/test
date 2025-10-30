@@ -65,7 +65,7 @@ alwaysApply: true
 
 <Image mode="aspectFill" className="w-32 h-32" lazyLoad src={url} />
 
-当使用到<Text>组件的时候，如果需要换行，记得加上block,
+当使用到<Text>组件的时候，如果需要换行，记得在classname属性加上block,
 当需要使用到border 时，记得声明：border-solid
 
 —————

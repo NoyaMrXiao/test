@@ -17,7 +17,7 @@ export default function Spray() {
   const [sprayStage, setSprayStage] = useState<'idle' | 'preparing' | 'spraying' | 'completed'>('idle')
   const [countdown, setCountdown] = useState(0)
   const [isProcessing, setIsProcessing] = useState(false)
-    const router = useRouter()
+  const router = useRouter()
   const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrCodeId'))
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
 

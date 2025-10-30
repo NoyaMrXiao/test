@@ -1,5 +1,4 @@
 // tabicon
-export { default as codeIcon } from './tabs/sqcode.svg'
 export { default as homeIcon } from './tabs/home.svg'
 export { default as homeIconActive } from './tabs/home-active.svg'
 // export { default as perfumeIcon } from './tabs/perfume.svg'
@@ -16,7 +15,6 @@ export { default as chevronUp } from './icons/chevron-up.svg'
 export { default as profile } from './profile.svg'
 export { default as wechat } from './wechat.svg'
 export { default as send } from './icons/send.svg'
-export { default as logo } from './logo.svg'
 export { default as userIcon } from './icons/user.svg'
 export { default as about } from './icons/about.svg'
 export { default as contact } from './icons/contact.svg'
@@ -41,7 +39,6 @@ export { default as search } from './icons/search.svg'
 export { default as empty } from './ip/empty.svg'
 export { default as TopIcon } from './top.svg'
 export { default as tag } from './icons/tag.svg'
-export { default as bottleCTA } from './icons/bottle-cta.svg'
 export { default as starPurchase } from './icons/star-purchase.svg'
 export { default as sliderDown } from './icons/down.svg'
 export { default as arrowRight } from './icons/arrow-right.svg'
@@ -52,8 +49,4 @@ export { default as check } from './icons/check.svg'
 // 发货
 export { default as fullIcon } from './icons/full.svg'
 export { default as onboardIcon } from './icons/onboard.svg'
-
-// ip相关
-export { default as loginLogo } from './ip/login-logo.svg'
-export { default as loginText } from './ip/login-text.svg'
 

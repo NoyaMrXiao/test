@@ -1,8 +1,11 @@
 export default definePageConfig({
   navigationStyle: 'custom',
-  backgroundTextStyle: 'light',
+  backgroundTextStyle: 'dark',
   enableShareAppMessage: true,
+  navigationBarTextStyle: 'white',
+  navigationBarBackgroundColor: '#000000',
   enableShareTimeline: true,
-  enableScrollBar: 'NO'
+  enablePullDownRefresh: false,
+  disableScroll: true
 })
 

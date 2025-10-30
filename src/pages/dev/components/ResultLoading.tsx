@@ -410,7 +410,7 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			// 延迟跳转，让用户看到结果
 			setTimeout(() => {
 				Taro.redirectTo({
-					url: '/packageA/formula-detail/index?recipeId=' + apiResult.recipeId+'&from=dev',
+					url: '/packageB/product/index?recipeId=' + apiResult.recipeId+'&from=dev',
 				})
 			}, 1000)
 		}

@@ -1,5 +1,5 @@
 import { View } from '@tarojs/components'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
@@ -54,7 +54,6 @@ export interface IResultData {
 }
 
 export default function Dev() {
-	// const { isScan } = useScan()
 
 	// 状态管理
 	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
@@ -70,21 +69,6 @@ export default function Dev() {
 		completedQuestions: 0
 	})
 
-	// 记录扫码进入事件
-	// useEffect(() => {
-	// 	if (isScan) {
-	// 		trackEvent('扫码进入定制页', {
-	// 			pagePath: '/pages/dev/index',
-	// 			eventProperties: {
-	// 				entry_method: 'scan',
-	// 				scan_time: new Date().toISOString()
-	// 			}
-	// 		})
-			
-	// 	} else {
-	// 		trackEvent('进入到定制页')
-	// 	} 
-	// }, [isScan])
 
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
@@ -270,15 +254,12 @@ export default function Dev() {
 					// 这里可以使用Taro.navigateTo跳转到新页面
 					// 或者使用其他导航方式
 					Taro.navigateTo({
-						url: '/packageA/formula-detail/index?recipeId=' + data.recipeId
+						url: '/packageB/product/index?recipeId=' + data.recipeId
 					})
 				} else {
 					console.warn('API返回的数据格式不正确:', data)
 					// 测试完成，记录结束时间
 					completeTest()
-
-					// 跳转到配方详情页面
-					console.log('🎯 准备跳转到配方详情页面（使用默认数据）')
 				}
 			}
 		}

@@ -15,6 +15,7 @@ interface UITextareaProps extends Omit<TextareaProps, 'size'> {
   showCount?: boolean // 是否显示字符计数
   autoHeight?: boolean // 是否自适应内容高度
   minHeight?: number // 最小高度（仅在 autoHeight 为 false 时生效）
+  showConfirmBar?: boolean // 是否显示键盘上方带有"完成"按钮那一栏
 }
 
 export function Textarea({
@@ -38,6 +39,7 @@ export function Textarea({
   onFocus,
   onBlur,
   onInput,
+  showConfirmBar = true,
   ...props
 }: UITextareaProps) {
   const [isFocused, setIsFocused] = useState(false)
@@ -137,7 +139,7 @@ export function Textarea({
       {label && (
         <View className="mb-2">
           <Text className={cn(
-            'text-sm font-medium',
+            'text-sm font-medium block',
             'transition-colors duration-200 ease-in-out',
             error ? 'text-red-500' : isFocused ? 'text-blue-600' : 'text-gray-700'
           )}>
@@ -163,6 +165,7 @@ export function Textarea({
           autoHeight={autoHeight}
           maxlength={maxlength}
           value={value}
+          showConfirmBar={showConfirmBar}
           onFocus={handleFocus}
           onBlur={handleBlur}
           onInput={handleInput}
@@ -176,7 +179,7 @@ export function Textarea({
           {/* 错误信息 */}
           {error && (
             <View className="flex-1 animate-fade-in">
-              <Text className="text-xs text-red-500">{error}</Text>
+              <Text className="text-xs block text-red-500">{error}</Text>
             </View>
           )}
           
@@ -184,7 +187,7 @@ export function Textarea({
           {showCount && (
             <View className="flex-shrink-0">
               <Text className={cn(
-                'text-xs transition-colors duration-200 ease-in-out',
+                'text-xs block transition-colors duration-200 ease-in-out',
                 maxlength > 0 && currentLength >= maxlength
                   ? 'text-red-500'
                   : 'text-gray-400'

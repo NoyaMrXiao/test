@@ -1,10 +1,10 @@
-import { View, Text, Switch, ScrollView, Picker, Textarea } from "@tarojs/components"
+import { View, Text, Switch, ScrollView, Picker } from "@tarojs/components"
 import { AppContainer, TabContain } from "@/components/layout"
 import { useEffect, useState } from "react"
 import { request } from "@/actions/api"
 import { routes } from "@/data/route"
 import Taro, { useRouter } from "@tarojs/taro"
-import { Button, Input } from "@/components"
+import { Button, Input, Textarea } from "@/components"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { areaData } from "@/data/areaData"
 
@@ -402,7 +402,7 @@ export default function EditAddress() {
                                     maxlength={20}
                                 />
                             </View>
-                            
+
                             <View className="px-4 py-4">
                                 <Input
                                     variant="underline"
@@ -443,9 +443,9 @@ export default function EditAddress() {
                             <View className="px-4 py-4">
                                 <Text className="text-sm font-medium text-gray-900 mb-3">详细地址</Text>
                                 <Textarea
+                                    variant="underline"
                                     value={formData.detailAddress}
                                     placeholder="街道、楼牌号等详细信息"
-                                    className="w-full px-4 py-3 bg-gray-50 rounded-xl text-gray-900 text-sm border-0 border-solid resize-none"
                                     onInput={(e) => updateFormData('detailAddress', e.detail.value)}
                                     maxlength={100}
                                     autoHeight

@@ -16,7 +16,6 @@ export default defineAppConfig({
         'share/index',
         'formula-detail/index',
         'my-orders/index',
-        'my-orders/order-detail',
         'order-confirm/index',
         'free-trial/index',
         'onsite-trial/index'
@@ -64,14 +63,6 @@ export default defineAppConfig({
         text: '我的',
       }
     ]
-  },
-  permission: {
-    'scope.userLocation': {
-      desc: '用于获取当前位置以生成地址'
-    },
-    'scope.userLocationBackground': {
-      desc: '用于获取当前位置以生成地址'
-    }
   },
   requiredPrivateInfos: [
     'getLocation'

@@ -1,20 +1,17 @@
 import { PropsWithChildren } from 'react'
 import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
-import { generateAppSession, trackEvent } from './actions/api'
-import { initLogManager, flushLogs } from './actions/logManager'
+import { generateAppSession } from './actions/api'
 import './app.css'
 import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
-import { performLogin } from './actions/api'
-
+import { weChatLogin } from './actions/api_ll'
 
 function App({ children }: PropsWithChildren<any>) {
 
-
 	useLaunch(async () => {
 		// 📊 初始化日志管理器（必须最早初始化）
-		initLogManager()
+		// initLogManager()
 
 		// 加载字体
 		Taro.loadFontFace({
@@ -26,17 +23,13 @@ function App({ children }: PropsWithChildren<any>) {
 		})
 
 		// 检查本地是否已有用户信息
-		const localUserInfo = Taro.getStorageSync('userInfo')
-
-
+		const token = Taro.getStorageSync('token')
 		// 如果本地没有用户信息或者没有 accessToken，则进行登录
-		if (!localUserInfo.accessToken) {
+		if (!token) {
 			console.log('本地无用户信息，开始登录流程...')
-			await performLogin()
+			await weChatLogin()
 		} else {
-			console.log('用户已登录，openId:', localUserInfo.openid)
-			// 可以在这里检查 token 是否过期，如果过期则重新登录
-			// TODO: 添加 token 过期检查逻辑
+			console.log('用户已登录，token:', token)
 		}
 
 		// 🎯 每次启动小程序都生成新的App会话
@@ -106,7 +99,7 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 📱 每次从后台切回前台时追踪
 		try {
-			await trackEvent('应用显示')
+			// await trackEvent('应用显示')
 		} catch (error) {
 			console.error('应用显示追踪失败:', error)
 		}
@@ -115,9 +108,9 @@ function App({ children }: PropsWithChildren<any>) {
 	useDidHide(async () => {
 		// 📱 每次切换到后台时追踪
 		try {
-			await trackEvent('应用隐藏')
+			// await trackEvent('应用隐藏')
 			// 切换到后台时，尝试上传未上传的日志
-			await flushLogs()
+			// await flushLogs()
 		} catch (error) {
 			console.error('应用隐藏处理失败:', error)
 		}
@@ -136,19 +129,7 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 追踪用户进入方式事件（事件名包含scene值）
 		const eventName = `用户进入方式_scene${options.scene || 0}`
-		trackEvent(eventName, {
-			eventProperties: {
-				scene: options.scene,
-				entryMethod: entryMethod,
-				isScanEntry: scanResult.isScanEntry,
-				scanMethod: scanResult.scanMethod,
-				qrCodeId: scanResult.qrCodeId,
-				decodedUrl: scanResult.decodedUrl,
-				query: options.query,
-				referrerInfo: options.referrerInfo,
-				timestamp: new Date().toISOString()
-			}
-		})
+	
 
 		// 如果是扫码进入，保存二维码ID
 		if (scanResult.isScanEntry) {
@@ -175,18 +156,6 @@ function App({ children }: PropsWithChildren<any>) {
 		console.log('🚫 用户通过禁止的方式进入，准备重定向到首页', sceneDescription)
 
 		try {
-			// 先追踪进入方式事件
-			await trackEvent(`用户进入方式_scene${scene}`, {
-				eventProperties: {
-					scene: scene,
-					entryMethod: sceneDescription,
-					isScanEntry: true, // 虽然是禁止的，但仍然是扫码进入
-					scanMethod: 'qrcode_scan',
-					isForbidden: true, // 标记为禁止的进入方式
-					timestamp: new Date().toISOString()
-				}
-			})
-
 			// 显示弹窗告知用户
 			await Taro.showModal({
 				title: '提示',
@@ -200,17 +169,6 @@ function App({ children }: PropsWithChildren<any>) {
 			await Taro.reLaunch({
 				url: '/pages/index/index'
 			})
-
-			// 追踪禁止进入方式重定向事件（事件名包含scene值）
-			await trackEvent(`禁止进入方式重定向_scene${scene}`, {
-				eventProperties: {
-					scene: scene,
-					sceneDescription: sceneDescription,
-					redirectTo: '/pages/index/index',
-					timestamp: new Date().toISOString()
-				}
-			})
-
 		} catch (error) {
 			console.error('处理禁止进入方式失败:', error)
 		}

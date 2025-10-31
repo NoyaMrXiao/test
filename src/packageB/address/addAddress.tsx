@@ -13,6 +13,8 @@ import { MAP_CONFIG } from "@/data/config"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { TabContain } from "@/components/layout"
 import { AddressPickerModal } from "@/components/business/AddressPickerModal"
+import { AddAddressRequest } from "@/types/index_ll"
+import { addAddress } from "@/actions/api_ll"
 
 export default function AddAddress() {
     const router = useRouter()
@@ -429,36 +431,23 @@ export default function AddAddress() {
             // 调试：打印提交的数据
             console.log('提交的地址数据:', formData)
             
-            const res = await request<UserAddressInfo>({
-                url: routes.launched.addAddress.path,
-                isAuthRequired: true,
-                options: {
-                    method: routes.launched.addAddress.method as RequestMethod,
-                    data: formData
-                }
+            await addAddress(
+                {
+                    recipient: formData.receiverName,
+                    phone: formData.receiverPhone,
+                    province: formData.province,
+                    city: formData.city,
+                    district: formData.district,
+                    detailAddress: formData.detailAddress,
+                    isDefault: formData.isDefault ? '1' as '0' | '1' : '0' as '0' | '1'
+                } as AddAddressRequest,
+                false
+            )
+            Taro.showToast({
+                title: '添加成功',
+                icon: 'success',
             })
-
-            if (res) {
-                Taro.showToast({
-                    title: '添加成功',
-                    icon: 'success',
-                })
-
-                // 触发地址添加事件
-                Taro.eventCenter.trigger('addressAdded', res)
-
-                // 如果是从确认订单页面来的，自动选择新地址并返回
-                if (isFromConfirmOrder) {
-                    // 延迟一下，确保事件被触发
-                    setTimeout(() => {
-                        Taro.navigateBack()
-                    }, 500)
-                } else {
-                    Taro.navigateBack()
-                }
-            } else {
-                throw new Error('添加失败')
-            }
+            Taro.navigateBack()
         } catch (error) {
             console.error('添加地址失败:', error)
             Taro.showToast({

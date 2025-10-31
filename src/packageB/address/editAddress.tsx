@@ -7,6 +7,8 @@ import Taro, { useRouter } from "@tarojs/taro"
 import { Button, Input, Textarea } from "@/components"
 import { RequestMethod, UserAddressInfo } from "@/types"
 import { areaData } from "@/data/areaData"
+import { updateAddress } from "@/actions/api_ll"
+import { UpdateAddressRequest } from "@/types/index_ll"
 
 export default function EditAddress() {
     const router = useRouter()
@@ -219,30 +221,24 @@ export default function EditAddress() {
 
             console.log('提交的更新数据:', updateData)
 
-            const res = await request<UserAddressInfo>({
-                url: routes.launched.editAddress.path.replace(':id', formData.id),
-                isAuthRequired: true,
-                options: {
-                    method: routes.launched.editAddress.method as RequestMethod,
-                    data: updateData
-                }
+            await updateAddress(
+                {
+                    recipient: formData.receiverName,
+                    phone: formData.receiverPhone,
+                    province: formData.province,
+                    city: formData.city,
+                    district: formData.district,
+                    detailAddress: formData.detailAddress,
+                    isDefault: formData.isDefault ? '1' as '0' | '1' : '0' as '0' | '1'
+                } as UpdateAddressRequest,
+                false
+            )
+
+            Taro.showToast({
+                title: '编辑成功',
+                icon: 'success',
             })
-
-            if (res) {
-                Taro.showToast({
-                    title: '编辑成功',
-                    icon: 'success',
-                })
-
-                // 触发地址编辑事件，传递更新后的地址信息
-                Taro.eventCenter.trigger('addressEdited', res)
-
-                setTimeout(() => {
-                    Taro.navigateBack()
-                }, 1500)
-            } else {
-                throw new Error('编辑失败')
-            }
+            Taro.navigateBack()
         } catch (error) {
             console.error('编辑地址失败:', error)
             Taro.showToast({

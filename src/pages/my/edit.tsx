@@ -3,26 +3,25 @@ import { View, Text, Image, } from '@tarojs/components'
 import Taro, { showToast, navigateBack } from '@tarojs/taro'
 import { Button, Input } from '../../components'
 import { AppContainer } from '../../components/layout'
-import { request } from '../../actions/api'
-import { routes, BASE_URL_DEV } from '../../data/route'
-import { UpdateUserInfoRequest, UpdateUserInfoResponse } from '../../types'
+import { routes, BASE_URL_PROD } from '../../data/route'
+import { basicRequest } from '@/actions/api_ll'
+import { UpdateUserInfoRequest, UpdateUserInfoResponse } from '@/types/index_ll'
 
 interface UserEditInfo {
-    name: string
+    nickName: string
     avatarUrl?: string
     phone?: string
-    signature?: string
+    personalSignature?: string
 }
 
 export default function Edit() {
     const user = Taro.getStorageSync('userInfo')
-    console.log('从存储获取的用户信息:', user)
     
     const [userInfo, setUserInfo] = useState<UserEditInfo>({
-        name: user?.name || '',
+        nickName: user?.nickName || '',
         avatarUrl: user?.avatar || user?.avatarUrl || '',
         phone: user?.phone || '',
-        signature: user?.signature || '',
+        personalSignature: user?.personalSignature || '',
     }) 
 
 
@@ -49,21 +48,22 @@ export default function Edit() {
                     
                     // 使用新的上传图片接口
                     const uploadRes = await Taro.uploadFile({
-                        url: BASE_URL_DEV + routes.launched.uploadImage.path,
+                        url: BASE_URL_PROD + routes.ll.uploadImage.path,
                         filePath: tempFilePath,
-                        name: 'image', // 使用新的字段名
+                        name: 'file', // 使用新的字段名
                         header: {
-                            'Authorization': `Bearer ${Taro.getStorageSync('token')}`
+                            'Wx-Token': `${Taro.getStorageSync('token')}`
                         }
                     })
+
                     console.log('uploadRes', uploadRes)
-                    
+                //   \{"msg":"æä½æå","code":200,"data":{"fileName":"NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded.png","avatarUrl":"http://www.ode.asia/ode_mini_new/profile/upload/2025/10/31/NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded_20251031161736A005.png","fileSize":110686,"attachmentId":142,"uploadTime":"2025-10-31T16:17:36.282+08:00"}}
                     const uploadData = JSON.parse(uploadRes.data)
                     
-                    if (uploadData.success && uploadData.data?.url) {
+                    if (uploadData.code === 200 && uploadData.data?.avatarUrl) {
                         setUserInfo(prev => ({
                             ...prev,
-                            avatarUrl: uploadData.data.url
+                            avatarUrl: uploadData.data.avatarUrl
                         }))
                         setIsEditing(true)
                         
@@ -72,7 +72,7 @@ export default function Edit() {
                             icon: 'success'
                         })
                     } else {
-                        throw new Error(uploadData.message || '上传失败')
+                        throw new Error(uploadData.msg || '上传失败')
                     }
                 } catch (error) {
                     console.error('头像上传失败:', error)
@@ -95,8 +95,8 @@ export default function Edit() {
             const updateData: UpdateUserInfoRequest = {}
             
             // 只包含有变化的字段
-            if (userInfo.name !== user?.name) {
-                updateData.name = userInfo.name
+            if (userInfo.nickName !== user?.nickName) {
+                updateData.name = userInfo.nickName
             }
             if (userInfo.avatarUrl !== user?.avatar) {
                 updateData.avatar = userInfo.avatarUrl
@@ -113,8 +113,8 @@ export default function Edit() {
                 }
                 updateData.phone = userInfo.phone
             }
-            if (userInfo.signature !== user?.signature) {
-                updateData.signature = userInfo.signature
+            if (userInfo.personalSignature !== user?.personalSignature) {
+                updateData.signature = userInfo.personalSignature
             }
 
             // 如果没有变化，直接返回
@@ -130,11 +130,11 @@ export default function Edit() {
             console.log('提交的用户信息更新数据:', updateData)
 
             // 调用API保存用户信息
-            const response = await request<UpdateUserInfoResponse>({
-                url: routes.launched.updateUserInfo.path,
+            const response = await basicRequest<UpdateUserInfoResponse>({
+                url: routes.ll.updateUserInfo.path,
                 isAuthRequired: true,
                 options: {
-                    method: routes.launched.updateUserInfo.method as any,
+                    method: routes.ll.updateUserInfo.method as any,
                     data: updateData
                 }
             })
@@ -231,7 +231,7 @@ export default function Edit() {
                         />
                     ) : (
                         <Text className="text-gray-400 text-2xl font-medium">
-                            {userInfo.name.charAt(0)}
+                            {userInfo.nickName.charAt(0)}
                         </Text>
                     )}
                     
@@ -256,8 +256,8 @@ export default function Edit() {
                         <Input
                             variant="underline"
                             label="姓名"
-                            value={userInfo.name}
-                            onInput={(e) => handleInputChange('name', e.detail.value)}
+                            value={userInfo.nickName}
+                            onInput={(e) => handleInputChange('nickName', e.detail.value)}
                             placeholder="请输入姓名"
                             maxlength={20}
                         />
@@ -288,8 +288,8 @@ export default function Edit() {
                         <Input
                             variant="underline"
                             label="个性签名"
-                            value={userInfo.signature}
-                            onInput={(e) => handleInputChange('signature', e.detail.value)}
+                            value={userInfo.personalSignature}
+                            onInput={(e) => handleInputChange('personalSignature', e.detail.value)}
                             placeholder="写点什么介绍一下自己..."
                             maxlength={50}
                         />

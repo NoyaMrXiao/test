@@ -1,4 +1,5 @@
 import { View, Text, ScrollView } from '@tarojs/components'
+import Taro from '@tarojs/taro'
 import { useState, useMemo, useCallback } from 'react'
 import { AppContainer } from '@/components/layout'
 import { OrderItem, OrderEmptyState } from '@/components'
@@ -18,7 +19,16 @@ const tabOptions = [
 type TabKey = typeof tabOptions[number]['key']
 
 export default function MyOrders() {
-  const [activeTab, setActiveTab] = useState<TabKey>('all')
+  // 从 URL 参数获取初始 tab，如果没有则默认为 'all'
+  const initTab = (() => {
+    const pages = Taro.getCurrentPages()
+    const currentPage = pages[pages.length - 1]
+    const options = currentPage?.options || {}
+    const tab = options.tab as TabKey | undefined
+    return (tab && tabOptions.some(t => t.key === tab)) ? tab : 'all'
+  })()
+  
+  const [activeTab, setActiveTab] = useState<TabKey>(initTab)
 
   // 使用分页数据加载
   const { 
@@ -144,7 +154,8 @@ export default function MyOrders() {
               {filteredOrders.map((order) => (
                 <OrderItem 
                   key={order.id} 
-                  order={order} 
+                  order={order}
+                  onRefresh={handleRefresh}
                 />
               ))}
               

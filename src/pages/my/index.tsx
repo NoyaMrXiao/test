@@ -1,7 +1,7 @@
 import { View, Text, Image, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
-import { empty, fullIcon, onboardIcon } from '@/assets'
+import { empty, fullIcon, onboardIcon, checkRight } from '@/assets'
 import { edit } from '@/assets'
 import { useUserInfo } from '@/usehooks/useUser'
 import { CustomTabBar } from '@/components/layout'
@@ -20,7 +20,7 @@ export default function My() {
   const defaultAvatar = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar-default.png'
   
   // 获取用户信息，如果不存在则使用默认值
-  const displayName = user?.nickName || '未设置昵称'
+  const displayName = user?.name || '未设置昵称'
   const displaySignature = user?.signature || '未设置签名'
   const displayAvatar = user?.avatar || defaultAvatar
 
@@ -35,40 +35,16 @@ export default function My() {
     })
   }
 
-  const handleScanCode = () => {
+  const handleOrderTypeClick = (type: 'purchase' | 'experience', label: string) => {
     Taro.vibrateShort()
-    trackEvent('点击扫码')
-    Taro.scanCode({
-      success: (res) => {
-        console.log('扫码结果:', res)
-      }
-    })
-  }
-
-  const handleSettings = () => {
-    Taro.vibrateShort()
-    trackEvent('点击设置')
-    Taro.showToast({
-      title: '功能开发中',
-      icon: 'none'
-    })
-  }
-
-  const handleOrderNav = (path: string, label: string) => {
-    Taro.vibrateShort()
-    trackEvent('点击订单快捷入口', {
+    trackEvent('点击订单类型', {
       eventProperties: { type: label }
     })
-    Taro.navigateTo({ url: path })
-  }
-
-  const handleViewAllOrders = () => {
-    Taro.vibrateShort()
-    trackEvent('查看全部订单')
     Taro.navigateTo({
-      url: '/packageA/my-orders/index'
+      url: `/packageA/my-orders/index?tab=${type}`
     })
   }
+
 
   return (
     <
@@ -103,17 +79,29 @@ export default function My() {
         <View className="relative px-4 z-50 bg-white rounded-t-lg py-4">
           {/* 订单状态快捷入口 */}
           <View className="flex flex-col items-start">
-            <Text className='text-lg  font-bold'>
+            <Text className='text-lg font-bold mb-3'>
               订单
             </Text>
 
-            <View className="flex items-center gap-2">
-              <Image src={fullIcon} className="w-4 h-4" mode="scaleToFill" />
-              <Text className="text-text-secondary text-sm">整瓶购买订单</Text>
+            <View 
+              className="flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
+              onClick={() => handleOrderTypeClick('purchase', '整瓶购买订单')}
+            >
+              <View className="flex items-center gap-2">
+                <Image src={fullIcon} className="w-4 h-4" mode="scaleToFill" />
+                <Text className="text-text-secondary text-sm">整瓶购买订单</Text>
+              </View>
+              <Image src={checkRight} className="w-4 h-4" mode="scaleToFill" />
             </View>
-            <View className="flex items-center gap-2">
-              <Image src={onboardIcon} className="w-4 h-4" mode="scaleToFill" />
-              <Text className="text-text-secondary text-sm">现场体验订单</Text>
+            <View 
+              className="flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
+              onClick={() => handleOrderTypeClick('experience', '现场体验订单')}
+            >
+              <View className="flex items-center gap-2">
+                <Image src={onboardIcon} className="w-4 h-4" mode="scaleToFill" />
+                <Text className="text-text-secondary text-sm">现场体验订单</Text>
+              </View>
+              <Image src={checkRight} className="w-4 h-4" mode="scaleToFill" />
             </View>
           </View>
         </View>

@@ -136,6 +136,12 @@ export const routes = {
 
         getQrcodeJumppage: { path: '/qrcode/:id/jumppage', method: 'GET' },
     },
+    ll:{
+        weChatUserLogin: { path: '/weChatUser/login', method: 'POST' },
+        uploadImage: { path: '/weChatUser/avatar', method: 'POST' },
+        updateUserInfo: { path: '/weChatUser/edit', method: 'PUT' },
+        createUserBehaviorEvent: { path: '/tracking/events/batch', method: 'POST' },
+    }
 }
 // http://localhost:30010
 export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'

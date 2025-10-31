@@ -45,7 +45,8 @@ export { default as arrowRight } from './icons/arrow-right.svg'
 export { default as arrowRightWhite } from './icons/arrow-right-white.svg'
 export { default as arrowRightGray } from './icons/arrow-right-gray.svg'
 export { default as check } from './icons/check.svg'
-
+export { default as nose } from './icons/nose.svg'
+export { default as trIcon } from './icons/tr.svg'
 // 发货
 export { default as fullIcon } from './icons/full.svg'
 export { default as onboardIcon } from './icons/onboard.svg'

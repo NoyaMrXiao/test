@@ -2,7 +2,6 @@ export default defineAppConfig({
   pages: [
     'pages/index/index',
     'pages/onboarding/index',
-    'pages/my-formulas/index',
     'pages/dev/index',
     'pages/my/edit',
     'pages/my/index',
@@ -19,7 +18,8 @@ export default defineAppConfig({
         'my-orders/index',
         'my-orders/order-detail',
         'order-confirm/index',
-        'free-trial/index'
+        'free-trial/index',
+        'onsite-trial/index'
       ]
     },
     {
@@ -62,10 +62,6 @@ export default defineAppConfig({
       {
         pagePath: 'pages/my/index',
         text: '我的',
-      },
-      {
-        pagePath: 'pages/my-formulas/index',
-        text: '我的配方',
       }
     ]
   },

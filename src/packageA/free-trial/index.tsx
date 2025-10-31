@@ -2,13 +2,10 @@ import { memo, useState, useEffect } from 'react'
 import { View, Text, Swiper, SwiperItem, Image, Button as TaroButton } from '@tarojs/components'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage, useRouter } from '@tarojs/taro'
-import { trackEvent, request } from '@/actions/api'
+import { trackEvent } from '@/actions/api'
 import { products } from '@/data/products'
 import { share, chevronUp, chevronDown } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
-import { getCache, setCache } from '@/actions/qrcode'
-import { routes } from '@/data/route'
-import { RequestMethod } from '@/types'
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({ 

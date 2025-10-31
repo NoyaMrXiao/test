@@ -1,7 +1,7 @@
 import { memo, useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
-import { logo, profile } from '@/assets'
+import { profile } from '@/assets'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
@@ -318,7 +318,7 @@ const Index = () => {
       <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' />
 
       {/* 我的页面入口按钮 */}
-      <MyPageButton />
+      {/* <MyPageButton /> */}
 
       {/* <FreeTrialButton /> */}
 

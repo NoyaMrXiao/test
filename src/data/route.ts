@@ -52,7 +52,8 @@ export const routes = {
         // 查询商品规格
         getPerfumeSize: { path: '/prices', method: 'GET' },
 
-        // 添加操作日志
+        // 添加操作日志（已废弃，改用批量上传 logsBatch）
+        // @deprecated 请使用 logsBatch 进行批量上传，单个日志上传已统一使用日志管理器
         addOperLog: { path: '/logs', method: 'POST' },
 
         // 新增的 API 端点

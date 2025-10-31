@@ -414,25 +414,10 @@ export async function createUserBehaviorEvent(params: {
 
 /**
  * 专门的追踪请求函数，用于发送用户行为数据（新版本）
- * 使用新的 /logs 接口
+ * 已改为使用日志管理器批量上传，不再立即上传
  * 
- * 请求体结构：
- * {
- *   "eventId": "unique_event_id",
- *   "sessionId": "session_id", 
- *   "eventName": "page_view",
- *   "qrCodeId": "qr_code_string", // 可选：QR码ID，用于关联机器
- *   "pagePath": "/recipes",
- *   "deviceInfo": {
- *     "userAgent": "Taro/...",
- *     "platform": "miniprogram",
- *     "language": "zh-CN"
- *   },
- *   "locationInfo": {
- *     "country": "China",
- *     "region": "Shanghai"
- *   }
- * }
+ * @deprecated 此函数已改为添加到日志队列，不立即上传
+ * 实际上传由日志管理器自动批量处理
  */
 export async function trackUserBehavior(eventData: {
   eventName: string
@@ -441,52 +426,9 @@ export async function trackUserBehavior(eventData: {
   eventProperties?: Record<string, any>
 }) {
   try {
-    const behaviorEvent = await createUserBehaviorEvent(eventData)
-
-    // 获取扫码绑定的二维码ID（如果有的话）
-    const scannedQrcodeId = getCache<string>('qrCodeId')
-
-    // 构建发送给服务器的设备信息
-    const serverDeviceInfo = {
-      userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
-      platform: behaviorEvent.deviceInfo?.platform || 'unknown',
-      language: 'zh-CN',
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      // 额外的设备信息
-      system: behaviorEvent.deviceInfo?.system || 'unknown',
-      model: behaviorEvent.deviceInfo?.model || 'unknown',
-      brand: behaviorEvent.deviceInfo?.brand || 'unknown',
-      screenWidth: behaviorEvent.deviceInfo?.screenWidth || 0,
-      screenHeight: behaviorEvent.deviceInfo?.screenHeight || 0
-    }
-
-
-    // 使用新的 /logs 接口
-    return await request({
-      url: routes.launched.addOperLog.path,
-      dev: true,
-      showLoading: false,
-      options: {
-        method: routes.launched.addOperLog.method as RequestMethod,
-        data: {
-          eventId: behaviorEvent.eventId,
-          sessionId: behaviorEvent.sessionId,
-          eventName: behaviorEvent.eventName,
-          qrCodeId: scannedQrcodeId || undefined, // 可选：QR码ID，用于关联机器
-          pagePath: behaviorEvent.pagePath,
-          elementId: behaviorEvent.elementId,
-          eventProperties: behaviorEvent.eventProperties,
-          userProperties: behaviorEvent.userProperties,
-          deviceInfo: serverDeviceInfo,
-          // 位置信息（可选）
-          // locationInfo: {
-          //   country: 'China',
-          //   region: 'Shanghai'
-          // },
-          timestamp: behaviorEvent.timestamp
-        }
-      }
-    })
+    // 使用日志管理器添加到队列，不立即上传
+    const { addLogToQueue } = await import('./logManager')
+    await addLogToQueue(eventData)
   } catch (error) {
     console.error('用户行为追踪失败:', error)
     // 追踪失败不应该影响主要功能
@@ -496,6 +438,12 @@ export async function trackUserBehavior(eventData: {
 /**
  * 通用事件追踪函数 - 简化版本
  * 替代之前多个专门的追踪函数
+ * 
+ * 现在使用日志管理器批量上传，不会立即发送请求
+ * 日志会在以下情况自动批量上传：
+ * 1. 日志队列达到阈值（默认10条）
+ * 2. 定时上传（默认30秒）
+ * 3. 小程序退出时手动触发
  */
 export async function trackEvent(
   eventName: string,
@@ -505,28 +453,34 @@ export async function trackEvent(
     eventProperties?: Record<string, any>
   } = {}
 ) {
-  const sessionInfo = getCurrentSessionInfo()
+  try {
+    const sessionInfo = getCurrentSessionInfo()
 
-  // 获取扫码绑定的二维码ID（如果有的话）
-  const scannedQrcodeId = getCache<string>('qrCodeId')
+    // 获取扫码绑定的二维码ID（如果有的话）
+    const scannedQrcodeId = getCache<string>('qrCodeId')
 
-  // 自动添加会话信息和设备信息到事件属性中
-  const enhancedProperties = {
-    ...options.eventProperties,
-    app_session_id: sessionInfo.appSessionId,
-    activity_session_id: sessionInfo.activitySessionId,
-    device_id: sessionInfo.deviceId,
-    // 添加二维码相关信息
-    qrcode_id: scannedQrcodeId || null,
-    has_scanned_qrcode: !!scannedQrcodeId
+    // 自动添加会话信息和设备信息到事件属性中
+    const enhancedProperties = {
+      ...options.eventProperties,
+      app_session_id: sessionInfo.appSessionId,
+      activity_session_id: sessionInfo.activitySessionId,
+      device_id: sessionInfo.deviceId,
+      // 添加二维码相关信息
+      qrcode_id: scannedQrcodeId || null,
+      has_scanned_qrcode: !!scannedQrcodeId
+    }
+
+    // 使用日志管理器添加到队列
+    return await trackUserBehavior({
+      eventName,
+      pagePath: options.pagePath,
+      elementId: options.elementId,
+      eventProperties: enhancedProperties
+    })
+  } catch (error) {
+    console.error('追踪事件失败:', error)
+    // 追踪失败不应该影响主要功能
   }
-
-  return await trackUserBehavior({
-    eventName,
-    pagePath: options.pagePath,
-    elementId: options.elementId,
-    eventProperties: enhancedProperties
-  })
 }
 
 

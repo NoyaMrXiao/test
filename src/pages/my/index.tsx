@@ -1,20 +1,31 @@
 import { View, Text, Image, ScrollView } from '@tarojs/components'
-import { useState } from 'react'
 import Taro from '@tarojs/taro'
-import { AppContainer } from '@/components/layout'
 import { trackEvent } from '@/actions/api'
 import { empty, fullIcon, onboardIcon } from '@/assets'
 import { edit } from '@/assets'
+import { useUserInfo } from '@/usehooks/useUser'
+import { CustomTabBar } from '@/components/layout'
+
+interface OrderItem {
+  id: string
+  title: string
+  image: string
+  date: string
+}
 
 export default function My() {
-  const [userInfo] = useState({
-    avatarUrl: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar-default.png',
-    nickName: '未设置签名',
-    signature: ''
-  })
+  const { user } = useUserInfo()
+  
+  // 默认头像
+  const defaultAvatar = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar-default.png'
+  
+  // 获取用户信息，如果不存在则使用默认值
+  const displayName = user?.nickName || '未设置昵称'
+  const displaySignature = user?.signature || '未设置签名'
+  const displayAvatar = user?.avatar || defaultAvatar
 
   // 模拟订单数据
-  const orderList = []
+  const orderList: OrderItem[] = []
 
   const handleEditProfile = () => {
     Taro.vibrateShort()
@@ -60,24 +71,25 @@ export default function My() {
   }
 
   return (
-    <AppContainer
-      showNavigation={false}
-      showTabBar={true}
-      className='h-screen'
+    <
     >
-      {/* 顶部用户信息区域 */}
-      <View className="relative flex flex-col justify-end z-10 h-56 bg-bg-primary px-6 pt-16 pb-8">
+      <ScrollView
+        scrollY
+        className="h-screen"
+      >
+        {/* 顶部用户信息区域 */}
+        <View className="relative flex flex-col justify-end z-10 h-56 bg-bg-primary px-6 pt-16 pb-8">
         {/* 用户头像和信息 */}
         <View className="flex pb-4 flex-row items-center">
           <Image
-            src='http://odefonts.oss-cn-shanghai.aliyuncs.com/users/cmemkihb40000tr3dki6ggtiq/images/1757473937232_wip5t6.jpg'
+            src={displayAvatar}
             className="w-16 h-16 rounded-full border-2 border-solid border-white/30"
             mode="aspectFill"
           />
           <View className="ml-4 flex-1">
-            <Text className="text-text-primary text-xl block mb-1">NAME</Text>
+            <Text className="text-text-primary text-xl block mb-1">{displayName}</Text>
             <View className="flex flex-row items-center gap-2">
-              <Text className="text-text-primary text-base">{userInfo.nickName}</Text>
+              <Text className="text-text-primary text-base">{displaySignature}</Text>
               <View onClick={handleEditProfile}>
                 <Image src={edit} className="w-4 h-4" mode="scaleToFill" />
               </View>
@@ -166,6 +178,8 @@ export default function My() {
           </View>
         )}
       </View>
-    </AppContainer>
+      </ScrollView>
+      <CustomTabBar />
+    </>
   )
 }

@@ -1,6 +1,7 @@
 import { PropsWithChildren } from 'react'
 import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
 import { generateAppSession, trackEvent } from './actions/api'
+import { initLogManager, flushLogs } from './actions/logManager'
 import './app.css'
 import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
@@ -12,7 +13,8 @@ function App({ children }: PropsWithChildren<any>) {
 
 
 	useLaunch(async () => {
-
+		// 📊 初始化日志管理器（必须最早初始化）
+		initLogManager()
 
 		// 加载字体
 		Taro.loadFontFace({
@@ -111,11 +113,13 @@ function App({ children }: PropsWithChildren<any>) {
 	})
 
 	useDidHide(async () => {
-		// 📱 每次从后台切回前台时追踪
+		// 📱 每次切换到后台时追踪
 		try {
 			await trackEvent('应用隐藏')
+			// 切换到后台时，尝试上传未上传的日志
+			await flushLogs()
 		} catch (error) {
-			console.error('应用隐藏追踪失败:', error)
+			console.error('应用隐藏处理失败:', error)
 		}
 	})
 

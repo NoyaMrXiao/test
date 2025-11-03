@@ -1,7 +1,7 @@
 import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components/ui/Button'
 import { contact } from '@/assets'
-import { handleCallCustomerService } from '@/actions/util'
+import { handleOpenCustomerService } from '@/actions/util'
 
 export interface CustomerServiceButtonProps {
   /** 按钮样式类型 */
@@ -43,7 +43,7 @@ export function CustomerServiceButton({
     if (onClick) {
       onClick()
     } else {
-      handleCallCustomerService()
+      handleOpenCustomerService()
     }
   }
 

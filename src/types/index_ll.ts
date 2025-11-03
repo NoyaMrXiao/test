@@ -118,4 +118,185 @@ export interface UpdateAddressRequest {
 export interface UpdateAddressResponse extends AddressInfo {
     // 可以添加其他返回字段
 }
+
+/**
+ * 问卷结果详情 - 香调笔记
+ */
+export interface QuestionnaireNotes {
+    top: string[]
+    middle: string[]
+    base: string[]
+}
+
+/**
+ * 问卷结果详情 - 个性描述
+ */
+export interface QuestionnairePersonality {
+    title: string
+    enTitle: string
+    description: string
+}
+
+/**
+ * 问卷结果详情 - 特性标签
+ */
+export interface QuestionnaireFeature {
+    title: string
+    tags: string[]
+}
+
+/**
+ * 问卷结果详情 - 评价
+ */
+export interface QuestionnaireReview {
+    author: string
+    date: string
+    title: string
+    content: string
+}
+
+/**
+ * 问卷结果详情响应数据
+ */
+export interface QuestionnaireResultDetail {
+    id: string
+    name: string
+    subtitle: string
+    image: string
+    description: string
+    notes: QuestionnaireNotes
+    personalityDesc: string
+    personality: QuestionnairePersonality
+    features: QuestionnaireFeature[]
+    review: QuestionnaireReview
+}
+
+/**
+ * SKU 配置项
+ */
+export interface OdeSkuConfigDto {
+    id: number
+    skuType: string
+}
+
+/**
+ * 创建订单请求参数
+ */
+export interface OrderCreateRequest {
+    addressId?: string
+    productId: string
+    skuId?: string
+    quantity?: string
+    remark?: string
+    odeSkuConfigDtoList?: OdeSkuConfigDto[]
+    orderType: '0' | '1' | '2'
+    // 订单类型：0：喷香体验订单 1：AI定制香水购买订单 2：商城购买订单
+}
+
+/**
+ * 创建订单响应数据
+ */
+export interface OrderCreateResponse {
+    id: string
+}
+
+/**
+ * SKU信息
+ */
+export interface SkuInfo {
+    skuId: number
+    skuName: string
+    price: number
+    giftBox: string
+}
+
+/**
+ * 订单商品项
+ */
+export interface OrderItem {
+    itemId: number
+    productId: number
+    skuId: number
+    productName: string
+    subtitle: string
+    productSpecs: string
+    productSpecsMap: Record<string, any>
+    productImage: string
+    skuCode: string
+    price: number
+    quantity: number
+    subtotal: number
+    scentName: string
+    scentFamily: string
+    scentIntensity: number
+    specText: string
+}
+
+/**
+ * 订单详情
+ */
+export interface OrderDetail {
+    createTime: string
+    id: number
+    orderSn: string
+    status: number
+    orderType: number
+    recipient: string
+    phone: string
+    province: string
+    city: string
+    district: string
+    payAmount: number
+    totalAmount: number
+    orderItems: OrderItem[]
+}
+
+/**
+ * 香调笔记
+ */
+export interface ScentNotes {
+    topNotes: string[]
+    baseNotes: string[]
+    middleNotes: string[]
+    scentFamily: string
+}
+
+/**
+ * 商品信息
+ */
+export interface ProductInfo {
+    productId: number
+    productName: string
+    productCode: string
+    categoryId: number
+    brandId: number
+    subtitle: string
+    scentName: string
+    scentNotes: ScentNotes
+    scentFamily: string
+    scentIntensity: number
+    mainImage: string[]
+    images: string[]
+    isHot: number
+    isNew: number
+    isRecommend: number
+    isExclusive: number
+    isLimited: number
+    status: number
+    sortOrder: number
+    rating: string
+    salesRanking: string
+    price: number
+    marketPrice: number
+}
+
+/**
+ * 微信支付参数响应
+ */
+export interface WechatPayParamsResponse {
+    prepayId: string
+    nonceStr: string
+    timeStamp: number
+    paySign: string
+}
   

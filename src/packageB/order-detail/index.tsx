@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react'
 import { AppContainer, TabContain } from '@/components/layout'
 import Taro, { useRouter } from '@tarojs/taro'
-import { View, Text, Image, ScrollView } from '@tarojs/components'
-import { Button, OrderStatusTabs, OrderInfoDetail, CustomerServiceButton, ProductDetailModal } from '@/components'
+import { View, Text, Image } from '@tarojs/components'
+import { Button, OrderStatusTabs, OrderInfoDetail, CustomerServiceButton } from '@/components'
 import { PurchaseOrderInfo, PurchaseOrderStatus } from '@/types'
-// 以下导入在使用真实 API 时需要
-// import { RequestMethod, WechatPayParams } from '@/types'
-// import { request } from '@/actions/api'
-// import { routes } from '@/data/route'
+import { getOrderDetail, getWechatPayParams } from '@/actions/api_ll'
+import { OrderDetail } from '@/types/index_ll'
+
 
 // 扩展订单类型以包含备注字段
 interface ExtendedPurchaseOrderInfo extends PurchaseOrderInfo {
@@ -18,105 +17,104 @@ interface ExtendedPurchaseOrderInfo extends PurchaseOrderInfo {
   actualAmount?: number
 }
 
-// 模拟订单数据
-const MOCK_ORDER_DATA: ExtendedPurchaseOrderInfo = {
-  id: '12345667789',
-  orderNumber: 'wsa17795692h9231230691',
-  userId: 'user_123',
-  recipeId: 'recipe_456',
-  perfumeName: 'CHANEL香奈儿 粉邂逅',
-  status: 'pending',
-  price: 54700, // 547元 (单位：分)
-  imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=400&fit=crop',
-  description: '包邮香水花朵睛淡香水',
-  trackingNumber: '',
-  quantity: 1,
-  volume: '10ml',
-  giftWrap: false,
-  receiverName: '朱子萍',
-  receiverPhone: '12345667789',
-  province: '上海市',
-  city: '上海市',
-  district: '黄浦区',
-  detailAddress: '南京东路100号港汇恒隆广场L1玛黑技术与亨唯保湿',
-  postalCode: '200000',
-  addressTag: '家',
-  createTime: '2025-10-23T14:30:00.000Z',
-  updatedAt: '2025-10-23T14:30:00.000Z',
-  remark: '备注建议提前协商',
-  paymentStatus: '待支付',
-  paymentTime: '',
-  totalAmount: 547.00,
-  actualAmount: 547.00,
-  user: {
-    id: 'user_123',
-    name: '朱子萍',
-    email: 'user@example.com'
-  }
-}
-
-export default function OrderDetail() {
+export default function PageOrderDetail() {
   const router = useRouter()
-  const orderId = router.params?.id || ''
+  const orderId = router.params?.orderId || router.params?.id || ''
   const [order, setOrder] = useState<ExtendedPurchaseOrderInfo | null>(null)
   const [loading, setLoading] = useState(true)
+
+  // 将订单状态数字映射为 PurchaseOrderStatus
+  const mapOrderStatus = (status: number): PurchaseOrderStatus => {
+    // 根据业务需求映射状态
+    // 1: 待支付, 2: 已支付, 3: 已确认, 4: 处理中, 5: 已发货, 6: 已送达, 7: 已完成, 8: 已取消, 9: 已退款
+    const statusMap: Record<number, PurchaseOrderStatus> = {
+      1: 'pending',
+      2: 'paid',
+      3: 'confirmed',
+      4: 'processing',
+      5: 'shipped',
+      6: 'delivered',
+      7: 'completed',
+      8: 'cancelled',
+      9: 'refunded'
+    }
+    return statusMap[status] || 'pending'
+  }
+
+  // 将 API 返回的 OrderDetail 转换为 ExtendedPurchaseOrderInfo
+  const transformOrderDetail = (detail: OrderDetail): ExtendedPurchaseOrderInfo => {
+    const firstItem = detail.orderItems?.[0]
+    
+    return {
+      id: detail.id.toString(),
+      orderNumber: detail.orderSn,
+      userId: '', // API 未返回 userId
+      recipeId: firstItem?.productId?.toString(),
+      perfumeName: firstItem?.productName || '',
+      status: mapOrderStatus(detail.status),
+      price: detail.payAmount, // API 返回的是分，单位是分
+      imageUrl: firstItem?.productImage,
+      description: firstItem?.subtitle || '',
+      trackingNumber: '', // API 未返回
+      quantity: firstItem?.quantity || 1,
+      volume: firstItem?.skuCode || '', // 使用 SKU 代码作为容量标识
+      giftWrap: false, // API 未返回
+      receiverName: detail.recipient,
+      receiverPhone: detail.phone,
+      province: detail.province,
+      city: detail.city,
+      district: detail.district,
+      detailAddress: '', // API 未返回详细地址
+      postalCode: '', // API 未返回
+      addressTag: '', // API 未返回
+      createTime: detail.createTime,
+      updatedAt: detail.createTime, // 使用创建时间
+      remark: '', // API 未返回备注
+      paymentStatus: detail.status === 1 ? '待支付' : detail.status === 2 ? '已支付' : '已完成',
+      paymentTime: detail.status >= 2 ? detail.createTime : '',
+      totalAmount: detail.totalAmount / 100, // 转换为元
+      actualAmount: detail.payAmount / 100, // 转换为元
+      user: {
+        id: '',
+        name: detail.recipient,
+        email: ''
+      }
+    }
+  }
 
   // 获取订单详情
   useEffect(() => {
     const fetchOrderDetail = async () => {
-      // 使用模拟数据
-      try {
-        setLoading(true)
-
-        // 模拟加载延迟
-        await new Promise(resolve => setTimeout(resolve, 500))
-
-        // 使用模拟数据
-        setOrder(MOCK_ORDER_DATA)
-
-      } catch (error) {
-        console.error('获取订单详情失败', error)
-        Taro.showToast({ title: '加载失败', icon: 'none' })
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchOrderDetail()
-
-    // 真实 API 调用（已注释）
-    /*
-    const fetchOrderDetail = async () => {
       if (!orderId) {
         Taro.showToast({ title: '订单ID不存在', icon: 'none' })
-        Taro.navigateBack()
+        setTimeout(() => {
+          Taro.navigateBack()
+        }, 1500)
         return
       }
 
       try {
         setLoading(true)
-        Taro.showLoading({ title: '加载中...', mask: true })
+        const result = await getOrderDetail(orderId, true)
         
-        const res = await request<ExtendedPurchaseOrderInfo>({
-          url: routes.launched.getOrderDetail.path.replace(':id', orderId),
-          isAuthRequired: true,
-          options: { method: 'GET' }
-        })
-        
-        if (res) {
-          setOrder(res)
+        if (result) {
+          const transformedOrder = transformOrderDetail(result)
+          setOrder(transformedOrder)
+        } else {
+          throw new Error('未获取到订单数据')
         }
       } catch (error) {
         console.error('获取订单详情失败', error)
-        Taro.showToast({ title: '加载失败', icon: 'none' })
+        // 错误提示已在 getOrderDetail 函数内部处理
+        setTimeout(() => {
+          Taro.navigateBack()
+        }, 1500)
       } finally {
         setLoading(false)
-        Taro.hideLoading()
       }
     }
-    
+
     fetchOrderDetail()
-    */
   }, [orderId])
 
   // 根据订单状态获取配送信息
@@ -154,70 +152,25 @@ export default function OrderDetail() {
   }
   // 处理支付
   const handlePayment = async () => {
-    if (!order) return
+    if (!order || !orderId) return
 
-    // 模拟支付流程
-    try {
-      Taro.showLoading({ title: '处理中...', mask: true })
-
-      // 模拟支付延迟
-      await new Promise(resolve => setTimeout(resolve, 1000))
-
-      // 模拟支付成功
-      Taro.hideLoading()
-      Taro.showToast({ title: '支付成功', icon: 'success' })
-
-      // 获取当前时间
-      const now = new Date().toISOString()
-
-      // 更新订单状态为已支付
-      setOrder({
-        ...order,
-        status: 'paid',
-        paymentStatus: '已支付',
-        paymentTime: now
-      })
-
-    } catch (error) {
-      console.error('支付失败:', error)
-      Taro.hideLoading()
-      Taro.showToast({ title: '支付失败', icon: 'none' })
+    // 只有待支付状态才能支付
+    if (order.status !== 'pending') {
+      Taro.showToast({ title: '订单状态不允许支付', icon: 'none' })
+      return
     }
 
-    // 真实支付流程（已注释）
-    /*
     try {
-      Taro.showLoading({ title: '处理中...', mask: true })
-      
-      // 准备支付参数
-      const bodyData = {
-        orderId: order.orderNumber,
-        body: order.perfumeName,
-        totalFee: order.price,
-        openid: order.user?.email,
-        attach: {
-          userId: order.userId,
-          orderType: "PURCHASE_PERFUME"
-        },
-        product_id: order.recipeId
-      }
-      
-      // 获取支付参数
-      const wxPayParams = await request<WechatPayParams>({
-        url: routes.launched.wepay.path,
-        options: {
-          method: routes.launched.wepay.method as RequestMethod,
-          data: bodyData
-        }
-      })
+      // 获取微信支付参数
+      const wxPayParams = await getWechatPayParams(orderId, true)
       
       if (!wxPayParams) {
         throw new Error('获取支付参数失败')
       }
-      
+
       // 调起微信支付
       const res = await Taro.requestPayment({
-        timeStamp: wxPayParams.timeStamp.toString(),
+        timeStamp: wxPayParams.timeStamp,
         nonceStr: wxPayParams.nonceStr,
         package: wxPayParams.package,
         paySign: wxPayParams.paySign,
@@ -226,21 +179,35 @@ export default function OrderDetail() {
       
       if (res.errMsg === 'requestPayment:ok') {
         Taro.showToast({ title: '支付成功', icon: 'success' })
+        
+        // 刷新订单详情
+        try {
+          const result = await getOrderDetail(orderId, false)
+          if (result) {
+            const transformedOrder = transformOrderDetail(result)
+            setOrder(transformedOrder)
+          }
+        } catch (error) {
+          console.error('刷新订单详情失败:', error)
+        }
+
+        // 延迟后返回上一页或刷新页面
         setTimeout(() => {
-          Taro.navigateBack()
+          // 可以选择返回上一页或留在当前页（订单状态已更新）
+          // Taro.navigateBack()
         }, 1500)
       }
     } catch (error: any) {
       console.error('支付失败:', error)
-      if (error.errMsg?.includes('cancel')) {
+      
+      // 处理用户取消支付
+      if (error.errMsg?.includes('cancel') || error.errMsg?.includes('requestPayment:fail cancel')) {
         Taro.showToast({ title: '已取消支付', icon: 'none' })
       } else {
-        Taro.showToast({ title: '支付失败', icon: 'none' })
+        // 其他错误已在 getWechatPayParams 中处理，这里不再重复提示
+        // Taro.showToast({ title: '支付失败', icon: 'none' })
       }
-    } finally {
-      Taro.hideLoading()
     }
-    */
   }
 
   if (loading || !order) {
@@ -386,13 +353,26 @@ export default function OrderDetail() {
                 size="lg"
               />
             </View>
-            <Button
-              className="w-full bg-black text-white font-medium rounded-full border-none"
-              onClick={handlePayment}
-              size="lg"
-            >
-              继续支付
-            </Button>
+            {/* 只有待支付状态才显示支付按钮 */}
+            {order.status === 'pending' ? (
+              <Button
+                className="w-full bg-black text-white font-medium rounded-full border-none"
+                onClick={handlePayment}
+                size="lg"
+              >
+                继续支付
+              </Button>
+            ) : (
+              <Button
+                className="w-full bg-gray-400 text-white font-medium rounded-full border-none"
+                disabled
+                size="lg"
+              >
+                {order.status === 'paid' ? '已支付' : 
+                 order.status === 'completed' ? '已完成' :
+                 order.status === 'cancelled' ? '已取消' : '订单已完成'}
+              </Button>
+            )}
           </View>
         </TabContain>
       </View>

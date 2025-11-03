@@ -1,18 +1,22 @@
 import { memo, useState, useEffect } from 'react'
 import { View, Text, Swiper, SwiperItem, Image, Button as TaroButton } from '@tarojs/components'
 import { Button } from '@/components'
-import Taro, { useShareAppMessage, useRouter } from '@tarojs/taro'
+import Taro, { useShareAppMessage, useRouter, useDidShow } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { products } from '@/data/products'
 import { share, chevronUp, chevronDown } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
+import { useScanQrcode } from '@/usehooks'
+import { ProductDetailModal } from '@/components/business/ProductDetailModal'
+import { getAddressList } from '@/actions/api_ll'
+import { AddressInfo } from '@/types/index_ll'
 
 // 单个礼花片组件
-const ConfettiPiece = memo(({ 
-  color, 
-  left, 
-  delay 
-}: { 
+const ConfettiPiece = memo(({
+  color,
+  left,
+  delay
+}: {
   color: string
   left: number
   delay: number
@@ -23,15 +27,15 @@ const ConfettiPiece = memo(({
     // 获取屏幕高度
     const { windowHeight } = Taro.getWindowInfo()
     const screenHeight = windowHeight || 667 // 默认高度
-    
+
     const timer = setTimeout(() => {
       let frame = 0
       const totalFrames = 60 // 2秒动画，30fps
-      
+
       const animate = () => {
         frame++
         const progress = frame / totalFrames
-        
+
         setPosition({
           top: -20 + (screenHeight + 40) * progress,
           opacity: 1 - progress,
@@ -42,7 +46,7 @@ const ConfettiPiece = memo(({
           setTimeout(() => animate(), 1000 / 30) // 30fps
         }
       }
-      
+
       animate()
     }, delay * 1000)
 
@@ -96,10 +100,10 @@ const Confetti = memo(({ show }: { show: boolean }) => {
   if (!show || pieces.length === 0) return null
 
   return (
-    <View 
+    <View
       className="fixed top-0 left-0 right-0 bottom-0 overflow-hidden"
-      style={{ 
-        zIndex: 9999, 
+      style={{
+        zIndex: 9999,
         pointerEvents: 'none'
       }}
     >
@@ -139,19 +143,105 @@ interface ProductItemProps {
 // 单个产品展示组件
 const ProductItem = memo(({ product, index }: ProductItemProps) => {
   const [showConfetti, setShowConfetti] = useState(false)
-  
+  const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+  const [addressList, setAddressList] = useState<AddressInfo[]>([])
+  const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
+  const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
+
+  // 组件加载时从缓存加载二维码ID
+  useEffect(() => {
+    loadQrcodeFromCache()
+  }, [])
+
+  // 获取地址列表的函数
+  const fetchAddressList = async () => {
+    try {
+      const addresses = await getAddressList(false)
+      setAddressList(addresses || [])
+      
+      // 优先选择默认地址
+      const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
+      if (defaultAddress) {
+        setSelectedAddress(defaultAddress)
+      } else if (addresses && addresses.length > 0) {
+        setSelectedAddress(addresses[0])
+      }
+    } catch (error) {
+      console.error('获取地址列表失败:', error)
+    }
+  }
+
+  // 获取地址列表
+  useEffect(() => {
+    fetchAddressList()
+  }, [])
+
+  // 页面显示时刷新地址列表（从地址选择页面返回时）
+  useDidShow(() => {
+    fetchAddressList()
+  })
+
+  // 监听地址相关事件
+  useEffect(() => {
+    // 监听地址选择事件
+    const handleAddressSelected = (address: AddressInfo) => {
+      console.log('免费试香页：收到地址选择事件，地址:', address)
+      setSelectedAddress(address)
+    }
+
+    // 监听地址添加事件
+    const handleAddressAdded = () => {
+      console.log('免费试香页：监听到地址添加事件')
+      fetchAddressList()
+    }
+
+    // 监听地址编辑事件
+    const handleAddressEdited = (updatedAddress: AddressInfo) => {
+      console.log('免费试香页：监听到地址编辑事件')
+      fetchAddressList()
+      // 如果当前选中的地址被编辑了，更新选中状态
+      if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+        setSelectedAddress(updatedAddress)
+      }
+    }
+
+    // 监听地址删除事件
+    const handleAddressDeleted = (deletedAddressId: string) => {
+      console.log('免费试香页：监听到地址删除事件，删除地址ID:', deletedAddressId)
+      fetchAddressList()
+      // 如果当前选中的地址被删除了，清空选择
+      if (selectedAddress && selectedAddress.id?.toString() === deletedAddressId) {
+        setSelectedAddress(null)
+      }
+    }
+
+    // 添加事件监听
+    Taro.eventCenter.on('addressSelected', handleAddressSelected)
+    Taro.eventCenter.on('addressAdded', handleAddressAdded)
+    Taro.eventCenter.on('addressEdited', handleAddressEdited)
+    Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
+
+    return () => {
+      // 清理事件监听
+      Taro.eventCenter.off('addressSelected', handleAddressSelected)
+      Taro.eventCenter.off('addressAdded', handleAddressAdded)
+      Taro.eventCenter.off('addressEdited', handleAddressEdited)
+      Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
+    }
+  }, [selectedAddress])
+
   const handleTryIt = async () => {
     Taro.vibrateShort()
-    
+
     // 获取扫码绑定的机器ID
     // const qrCodeId = getCache<string>('qrCodeId')
-    
+
     // if (!qrCodeId) {
     //   Taro.showToast({
     //     title: '请先扫码绑定设备',
     //     icon: 'none'
     //   })
-      
+
     //   // 自动触发扫码
     //   setTimeout(() => {
     //     Taro.scanCode({
@@ -172,7 +262,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
 
     // 获取对应的喷口ID
     // const nozzleId = PRODUCT_NOZZLE_MAP[index]
-    
+
     // if (!nozzleId) {
     //   Taro.showToast({
     //     title: '该产品暂不支持试香',
@@ -229,9 +319,9 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
 
     } catch (error) {
       Taro.hideLoading()
-      
+
       console.error('免费试香失败:', error)
-      
+
       // 追踪失败事件
       // trackEvent('免费试香失败', {
       //   pagePath: '/packageA/free-trial/index',
@@ -262,10 +352,73 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       }
     })
 
+    // 检查是否有缓存的二维码ID
+    if (!qrcodeId) {
+      // 如果没有，唤起扫码
+      scanQrcode(
+        {
+          pagePath: '/packageA/free-trial/index',
+          elementId: 'click_buy_now',
+          eventProperties: {
+            product_name: product.name,
+            product_index: index
+          }
+        },
+        undefined,
+        // 扫码成功回调
+        () => {
+          // 扫码成功后，打开购买弹窗
+          setShowPurchaseModal(true)
+        }
+      )
+      return
+    }
+
+    // 如果有二维码ID，直接打开购买弹窗
+    setShowPurchaseModal(true)
+  }
+
+  // 选择地址
+  const handleSelectAddress = () => {
+    if (addressList.length === 0) {
+      // 如果没有地址，跳转到添加地址页面
+      Taro.navigateTo({
+        url: '/packageB/address/addAddress?from=freeTrial'
+      })
+    } else {
+      // 如果有地址，跳转到地址列表页面选择
+      Taro.navigateTo({
+        url: '/packageB/address/addressList?from=freeTrial'
+      })
+    }
+  }
+
+  // 确认购买
+  const handleConfirmPurchase = async (data: {
+    quantity: number
+    volumeId: string
+    totalPrice: number
+    note?: string
+  }) => {
+    // 检查是否有选中的地址
+    if (!selectedAddress || !selectedAddress.id) {
+      Taro.showToast({
+        title: '请先选择收货地址',
+        icon: 'none'
+      })
+      return
+    }
+
+    console.log('购买信息：', data)
+    
+    // TODO: 实现购买逻辑
     Taro.showToast({
       title: '即将上线',
       icon: 'none'
     })
+    
+    // 关闭弹窗
+    setShowPurchaseModal(false)
   }
 
   return (
@@ -274,7 +427,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
     >
       {/* 礼花效果 */}
       <Confetti show={showConfetti} />
-      
+
       {/* 内容区域 */}
       <View
         className="w-full overflow-hidden pb-20"
@@ -378,15 +531,11 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
             {/* 操作按钮 */}
             <View className="flex-1 flex flex-row gap-2">
               <Button
-                className="flex-1 h-12 bg-gradient-to-r from-pink-500 to-rose-500 shadow-lg rounded-full border-0 active:scale-95 transition-transform relative overflow-visible"
                 onClick={handleTryIt}
+                variant="outline"
+                size="lg"
               >
-                <View className="flex flex-row items-center justify-center gap-1">
-                  <Text className="text-white text-base font-bold">免费试香</Text>
-                  <View className="w-4 h-4 bg-yellow-400 rounded-full flex items-center justify-center -mt-0.5">
-                    <Text className="text-[10px] font-black text-rose-600">免</Text>
-                  </View>
-                </View>
+                免费试香
               </Button>
 
               <Button
@@ -400,6 +549,28 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
           </View>
         </TabContain>
       </View>
+
+      {/* 购买弹窗 */}
+      <ProductDetailModal
+        visible={showPurchaseModal}
+        onClose={() => setShowPurchaseModal(false)}
+        product={{
+          id: index.toString(),
+          name: product.name,
+          price: parseFloat(product.price.replace('¥', '')) || 68,
+          imageUrl: product.image,
+          description: product.description
+        }}
+        shippingAddress={selectedAddress ? {
+          id: selectedAddress.id?.toString() || '',
+          province: selectedAddress.province,
+          city: selectedAddress.city,
+          district: selectedAddress.district,
+          addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
+        } : undefined}
+        onConfirm={handleConfirmPurchase}
+        onSelectAddress={handleSelectAddress}
+      />
     </View>
   )
 })
@@ -413,7 +584,7 @@ const FreeTrialPage = () => {
   useEffect(() => {
     // 从 URL 参数中获取 index
     const { index } = router.params
-    
+
     // 延迟一小段时间确保 Swiper 初始化完成
     const timer = setTimeout(() => {
       if (index) {
@@ -421,7 +592,7 @@ const FreeTrialPage = () => {
         // 确保 index 在有效范围内
         if (!isNaN(targetIndex) && targetIndex >= 0 && targetIndex < products.length) {
           setCurrentIndex(targetIndex)
-          
+
           trackEvent('通过分享链接进入', {
             pagePath: '/packageA/free-trial/index',
             eventProperties: {

@@ -35,11 +35,11 @@ export const routes = {
         receiveMessage: { path: '/logs', method: 'POST' },
         uploadAvatar: { path: '/file/upload', method: 'POST' },
         uploadImage: { path: '/upload/image', method: 'POST' },
-        
+
         // 香水商城相关接口
         getPerfumeList: { path: '/recipes/recommended', method: 'GET' },
         getPerfumeDetail: { path: '/recipes', method: 'GET' },
-        
+
         // 地址管理相关接口
         getAddressList: { path: '/addresses', method: 'GET' },
         addAddress: { path: '/addresses', method: 'POST' },
@@ -80,7 +80,7 @@ export const routes = {
         recipesTypes: { path: '/recipes/types', method: 'GET' },
         recipesCreate: { path: '/recipes', method: 'POST' },
         recipesDetail: { path: '/recipes/:id', method: 'GET' },
-        
+
         // 日志相关
         logsBatch: { path: '/logs/batch', method: 'POST' },
         logsStats: { path: '/logs/stats', method: 'GET' },
@@ -136,15 +136,34 @@ export const routes = {
 
         getQrcodeJumppage: { path: '/qrcode/:id/jumppage', method: 'GET' },
     },
-    ll:{
+    ll: {
         weChatUserLogin: { path: '/weChatUser/login', method: 'POST' },
         uploadImage: { path: '/weChatUser/avatar', method: 'POST' },
         updateUserInfo: { path: '/weChatUser/edit', method: 'PUT' },
         createUserBehaviorEvent: { path: '/tracking/events/batch', method: 'POST' },
+        addQuestionnaireResult: { path: '/questionnaireResult/add', method: 'POST' },
+        getQuestionnaireResultDetail: { path: '/questionnaireResult/detail/:id', method: 'GET' },
+        orderCreate: { path: '/order/orderCreate', method: 'POST' },
+        getAddressList: { path: '/address/list', method: 'GET' },
+        // 删除地址
+        deleteAddress: { path: '/address/remove/:id', method: 'DELETE' },
+        // 获取sku列表
+        getSkuList: { path: '/product/skus/:productId', method: 'GET' },
+        // 刷新机器码
+        refreshMachineCode: { path: '/weChatUser/refresh/:id', method: 'GET' },
+
+        // 获取订单详情/wxApi/order/getShopOrderDetail/{id}
+        getOrderDetail: { path: '/order/getShopOrderDetail/:id', method: 'GET' }, 
+
+        // 获取商品列表/product/list
+        getProductList: { path: '/product/list', method: 'GET' },
+
+        // 获取微信支付参数
+        getWechatPayParams: { path: '/order/wechat/pay', method: 'POST' },
     }
 }
+
 // http://localhost:30010
 export const BASE_URL_DEV = 'https://hotel.ode.asia/shabi/api'
 // export const BASE_URL_DEV = 'http://localhost:30010'
 export const BASE_URL_PROD = 'https://www.ode.asia/api/ode_mini_new/wxApi'
- 

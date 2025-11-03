@@ -1,37 +1,75 @@
 import { View, Text, ScrollView } from "@tarojs/components"
 import { AppContainer } from "@/components/layout"
-import { useEffect } from "react"
-import { request } from "@/actions/api"
-import { routes } from "@/data/route"
+import { useEffect, useState } from "react"
 import Taro from "@tarojs/taro"
 import { Button } from "@/components"
-import { RequestMethod, UserAddressInfo } from "@/types"
-import { usePageData } from "@/usehooks"
+import { UserAddressInfo, RequestMethod } from "@/types"
+import { getAddressList, deleteAddress } from "@/actions/api_ll"
+import { AddressInfo } from "@/types/index_ll"
+import { request } from "@/actions/api"
+import { routes } from "@/data/route"
 
 export default function AddressList() {
-    const { data: addressList, error, refresh } = usePageData<UserAddressInfo[]>({
-        url: routes.launched.getAddressList.path,
-        method: routes.launched.getAddressList.method as RequestMethod,
-        pageName: 'AddressList'
-    })
+    const [addressList, setAddressList] = useState<UserAddressInfo[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<Error | null>(null)
+
+    // 将 AddressInfo 转换为 UserAddressInfo
+    const transformAddress = (address: AddressInfo): UserAddressInfo => {
+        return {
+            id: address.id?.toString() || '',
+            userId: '',
+            receiverName: address.recipient,
+            receiverPhone: address.phone,
+            province: address.province,
+            city: address.city,
+            district: address.district,
+            detailAddress: address.detailAddress,
+            isDefault: address.isDefault === "1",
+            isActive: true,
+            createdAt: '',
+            updatedAt: ''
+        }
+    }
+
+    // 获取地址列表
+    const fetchAddressList = async () => {
+        try {
+            setLoading(true)
+            setError(null)
+            const addresses = await getAddressList(true)
+            const transformedAddresses = addresses.map(transformAddress)
+            setAddressList(transformedAddresses)
+        } catch (err) {
+            console.error('获取地址列表失败:', err)
+            setError(err as Error)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    // 页面加载时获取地址列表
+    useEffect(() => {
+        fetchAddressList()
+    }, [])
 
     useEffect(() => {
         // 监听地址添加事件
         const handleAddressAdded = () => {
             // 重新获取地址列表
-            refresh()
+            fetchAddressList()
         }
 
         // 监听地址编辑事件
         const handleAddressEdited = () => {
             // 重新获取地址列表
-            refresh()
+            fetchAddressList()
         }
 
         // 监听地址删除事件
         const handleAddressDeleted = () => {
             // 重新获取地址列表
-            refresh()
+            fetchAddressList()
         }
 
         // 添加事件监听
@@ -45,7 +83,7 @@ export default function AddressList() {
             Taro.eventCenter.off('addressEdited', handleAddressEdited)
             Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
         }
-    }, [refresh])
+    }, [])
 
     // 选择地址
     const selectAddress = (address: UserAddressInfo) => {
@@ -62,7 +100,7 @@ export default function AddressList() {
     }
 
     // 删除地址
-    const deleteAddress = async (addressId: string) => {
+    const handleDeleteAddress = async (addressId: string) => {
         try {
             const result = await Taro.showModal({
                 title: '确认删除',
@@ -70,35 +108,13 @@ export default function AddressList() {
             })
 
             if (result.confirm) {
-                const res = await request<UserAddressInfo>({
-                    url: routes.launched.deleteAddress.path.replace(':id', addressId),
-                    isAuthRequired: true,
-                    options: {
-                        method: routes.launched.deleteAddress.method as RequestMethod,
-                    }
-                })
-
-                if (res) {
-                    Taro.showToast({
-                        title: '删除成功',
-                        icon: 'success',
-                    })
-
-                    // 重新获取地址列表
-                    refresh()
-                } else {
-                    throw new Error('删除失败')
-                }
+                await deleteAddress(addressId, true)
+                // 删除成功后会触发 addressDeleted 事件，fetchAddressList 会自动调用
+                // 如果需要在删除后立即刷新，可以在这里调用 fetchAddressList()
             }
         } catch (error) {
             console.error('删除地址失败:', error)
-            Taro.showToast({
-                title: '删除失败',
-                icon: 'none',
-            })
-        } finally {
-            Taro.hideLoading()
-            Taro.hideToast()
+            // 错误提示已在 deleteAddress 函数内部处理
         }
     }
 
@@ -119,7 +135,7 @@ export default function AddressList() {
                     icon: 'success',
                 })
                 // 重新获取地址列表
-                refresh()
+                fetchAddressList()
             } else {
                 throw new Error('设置失败')
             }
@@ -160,8 +176,15 @@ export default function AddressList() {
                             </View>
                             <Text className="text-gray-600 text-lg mb-2">加载失败</Text>
                             <Text className="text-gray-400 text-sm">请检查网络连接后重试</Text>
+                            <Button
+                                variant="outline"
+                                onClick={fetchAddressList}
+                                className="mt-4"
+                            >
+                                <Text>重试</Text>
+                            </Button>
                         </View>
-                    ) : !addressList ? (
+                    ) : loading ? (
                         <View className="flex flex-col items-center justify-center py-16">
                             <View className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
                                 <Text className="text-2xl">⏳</Text>
@@ -239,7 +262,7 @@ export default function AddressList() {
                                                     className="flex items-center gap-1.5 cursor-pointer"
                                                     onClick={(e) => {
                                                         e.stopPropagation()
-                                                        deleteAddress(address.id as string)
+                                                        handleDeleteAddress(address.id as string)
                                                     }}
                                                 >
                                                     <Text className="text-red-600 text-sm font-medium">删除</Text>

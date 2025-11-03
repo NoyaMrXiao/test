@@ -1,7 +1,7 @@
 import { View, Text } from '@tarojs/components'
 import { useEffect, useState } from 'react'
-import { submitTestData } from '@/actions/api'
 import Taro from '@tarojs/taro'
+import { addQuestionnaireResult } from '@/actions/api_ll'
 
 interface ResultLoadingProps {
 	testData: any
@@ -327,13 +327,13 @@ export default function ResultLoading({ testData, userName }: ResultLoadingProps
 			console.log('🔍 原始testData:', testData)
 
 			// 调用API获取结果
-			const result = await submitTestData(testDataToSend)
+			const result = await addQuestionnaireResult(testDataToSend)
 			
 
 			console.log('📥 ResultLoading组件收到API结果:', result)
 
 			// 保存API结果
-			setApiResult(result)
+			setApiResult({recipeId: result?.id || ''})
 
 		} catch (err) {
 			console.error('❌ ResultLoading组件API请求失败:', err)

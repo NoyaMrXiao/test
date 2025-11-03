@@ -13,7 +13,6 @@ export default defineAppConfig({
       pages: [
         'spray/index',
         'spray/spray-success',
-        'share/index',
         'formula-detail/index',
         'my-orders/index',
         'order-confirm/index',

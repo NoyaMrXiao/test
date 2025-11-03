@@ -1,12 +1,13 @@
 import { View, Text, ScrollView, Image, Button as TaroButton } from '@tarojs/components'
 import { useState, useEffect } from 'react'
-import Taro, { useRouter, useShareAppMessage } from '@tarojs/taro'
+import Taro, { useRouter, useShareAppMessage, useDidShow } from '@tarojs/taro'
 import { TabContain } from '@/components/layout/TabContain'
 import { chevronLeft, navHome, share } from '@/assets'
 import { Button } from '@/components'
-import { ProductDetailModal } from '@/components/business/ProductDetailModal'
-import { useCreateOrder, useNavBarInfo, useScanQrcode } from '@/usehooks'
-import { getCache } from '@/actions/qrcode'
+import { ProductDetailModal, VolumeOption } from '@/components/business/ProductDetailModal'
+import { useNavBarInfo, useScanQrcode } from '@/usehooks'
+import { getQuestionnaireResultDetail, orderCreate, getAddressList, getSkuList, getWechatPayParams } from '@/actions/api_ll'
+import { QuestionnaireResultDetail, AddressInfo, SkuInfo } from '@/types/index_ll'
 
 // 商品数据接口
 interface ProductData {
@@ -45,163 +46,16 @@ interface ProductData {
     }
 }
 
-// 模拟商品数据
-const mockProducts: Record<string, ProductData> = {
-    '1': {
-        id: '1',
-        name: '「反转巴黎」',
-        subtitle: `丰收女神的亲吻
-献给清醒的晨风`,
-        price: 598,
-        originalPrice: 5.99,
-        trialPrice: 0.01,
-        image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg0.png',
-        description: '浆果在腐烂前最甜的那一秒，玫瑰竟有了土壤气。欲望比优雅更迷人。',
-        notes: {
-            top: ['黑加仑', '树莓'],
-            middle: ['保加利亚玫瑰', '橙花'],
-            base: ['广藿香', '麝香']
-        },
-        detailDescription: `在清晨的光里，玫瑰还未完全开放。
-露珠在花瓣上闪着微光，仿佛在练习如何去相信这个世界。
-那是春天的前一刻，空气里带着未成形的甜意，
-也带着时间最温柔的等待。
-
-前调的粉红胡椒与佛手柑——
-像初醒的心绪，有一点跃动的明亮。
-随之展开的千叶玫瑰与白茶，层层叠叠，如一封写给自己的信，
-在芬芳中慢慢学会温柔与坚定。
-香草与麝香的尾调，让香气落回体温，如一场无声的拥抱。
-
-这支香献给那些温柔但不被消解、安静但极有力量的人。
-她提醒你——真正的盛开不需观众，光会找到懂得它的人。
-而你，只需继续生长。
-
-它属于那些温柔却有力量的人，
-他们不声张、不急躁，
-却在自己的节奏里盛放出最完整的自己。`,
-        personality: {
-            title: '温柔觉醒型',
-            enTitle: 'Fresh Spirit',
-            description: `你像一朵不慌不忙的花。
-你的节奏不被世界催促，
-你的温柔有着自己的重量。
-你不追逐炫目的光
-而是让光自己靠近你——
-因为你本身，便是一场温柔光焰的纪事。
-
-你的温度是玫瑰的，不炙热、不冷淡，
-而是介于理性与情感之间的恰好。
-你的存在让人联想到那些安静而完整的清晨，
-一切都恰到好处——
-连风经过你，也变得轻一点、慢一点。
-
-你相信：
-柔软并非妥协，
-而是一种被淬炼出的芬芳的勇气`
-        },
-        features: [
-            {
-                title: '气味特质',
-                tags: ['偏好轻盈透明的气味', '追求自然舒适感', '不喜欢过于甜腻的气味']
-            },
-            {
-                title: '推荐使用',
-                tags: ['晨间出门', '运动后清爽', '约会', '派对']
-            },
-            {
-                title: '不适合使用',
-                tags: ['运动后清爽', '约会', '派对']
-            }
-        ],
-        review: {
-            author: '调香师Emma',
-            date: '2025-10-30',
-            title: '非常适合日常的清新配方',
-            content: '"这是一款非常适合日常的清新配方，海盐的加入让柑橘调更加立体，不会过于甜腻。白茶中调增加了优雅感，适合你的气质"'
-        }
-    },
-    '2': {
-        id: '2',
-        name: '404号房',
-        subtitle: '烟草与威士忌',
-        price: 599,
-        originalPrice: 5.99,
-        trialPrice: 0.01,
-        image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg0.png',
-        description: '这是一款带着秘密气息的香水。开场是烟草与黑胡椒的辛烈，仿佛推开一扇未知的门；随之而来的威士忌与木质调带来微醺和深邃，像夜晚的低语。',
-        notes: {
-            top: ['威士忌', '黑胡椒'],
-            middle: ['烟草', '辛辣'],
-            base: ['皮革', '木质']
-        },
-        detailDescription: `在清晨的光里，玫瑰还未完全开放。
-露珠在花瓣上闪着微光，仿佛在练习如何去相信这个世界。
-那是春天的前一刻，空气里带着未成形的甜意，
-也带着时间最温柔的等待。
-
-前调的粉红胡椒与佛手柑——
-像初醒的心绪，有一点跃动的明亮。
-随之展开的千叶玫瑰与白茶，层层叠叠，如一封写给自己的信，
-在芬芳中慢慢学会温柔与坚定。
-香草与麝香的尾调，让香气落回体温，如一场无声的拥抱。
-
-这支香献给那些温柔但不被消解、安静但极有力量的人。
-她提醒你——真正的盛开不需观众，光会找到懂得它的人。
-而你，只需继续生长。
-
-它属于那些温柔却有力量的人，
-他们不声张、不急躁，
-却在自己的节奏里盛放出最完整的自己。`,
-        personality: {
-            title: '温柔觉醒型',
-            enTitle: 'Fresh Spirit',
-            description: `你像一朵不慌不忙的花。
-你的节奏不被世界催促，
-你的温柔有着自己的重量。
-你不追逐炫目的光
-而是让光自己靠近你——
-因为你本身，便是一场温柔光焰的纪事。
-
-你的温度是玫瑰的，不炙热、不冷淡，
-而是介于理性与情感之间的恰好。
-你的存在让人联想到那些安静而完整的清晨，
-一切都恰到好处——
-连风经过你，也变得轻一点、慢一点。
-
-你相信：
-柔软并非妥协，
-而是一种被淬炼出的芬芳的勇气`
-        },
-        features: [
-            {
-                title: '气味特质',
-                tags: ['偏好轻盈透明的气味', '追求自然舒适感', '不喜欢过于甜腻的气味']
-            },
-            {
-                title: '推荐使用',
-                tags: ['晨间出门', '运动后清爽', '约会', '派对']
-            },
-            {
-                title: '不适合使用',
-                tags: ['运动后清爽', '约会', '派对']
-            }
-        ],
-        review: {
-            author: '调香师Emma',
-            date: '2025-10-30',
-            title: '非常适合日常的清新配方',
-            content: '"这是一款非常适合日常的清新配方，海盐的加入让柑橘调更加立体，不会过于甜腻。白茶中调增加了优雅感，适合你的气质"'
-        }
-    }
-}
-
 export default function ProductDetail() {
     const router = useRouter()
     const { id = '1' } = router.params
     const [product, setProduct] = useState<ProductData | null>(null)
     const [showPurchaseModal, setShowPurchaseModal] = useState(false)
-    const { createOrder } = useCreateOrder()
+    const [loading, setLoading] = useState(true)
+    const [addressList, setAddressList] = useState<AddressInfo[]>([])
+    const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
+    const [skuList, setSkuList] = useState<SkuInfo[]>([])
+    const [volumeOptions, setVolumeOptions] = useState<VolumeOption[]>([])
     const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
     const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight } = useNavBarInfo()
     const [showHome, setShowHome] = useState(true)
@@ -230,38 +84,246 @@ export default function ProductDetail() {
         loadQrcodeFromCache()
     }, [])
 
+    // 获取地址列表的函数
+    const fetchAddressList = async (showLoading = false) => {
+        try {
+            const addresses = await getAddressList(showLoading)
+            setAddressList(addresses || [])
+
+            // 优先选择默认地址
+            const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
+            if (defaultAddress) {
+                setSelectedAddress(defaultAddress)
+            } else if (addresses && addresses.length > 0) {
+                // 如果没有默认地址，选择第一个地址
+                setSelectedAddress(addresses[0])
+            } else {
+                // 如果没有地址，清空选中状态
+                setSelectedAddress(null)
+            }
+        } catch (error) {
+            console.error('获取地址列表失败:', error)
+            // 不显示错误提示，因为 getAddressList 内部已经处理了
+        }
+    }
+
+    // 将SKU列表转换为VolumeOption格式
+    const transformSkuToVolumeOptions = (skus: SkuInfo[]): VolumeOption[] => {
+        return skus.map(sku => ({
+            id: sku.skuId.toString(),
+            label: sku.skuName,
+            volume: sku.skuName,
+            price: sku.price,
+            description: sku.giftBox ? `礼盒选项: ${sku.giftBox}` : undefined
+        }))
+    }
+
+    // 获取SKU列表
+    const fetchSkuList = async (showLoading = false) => {
+        if (!id) {
+            console.warn('产品ID不存在，无法获取SKU列表')
+            return
+        }
+
+        try {
+            const skus = await getSkuList(id, showLoading)
+            setSkuList(skus || [])
+
+            // 转换为VolumeOption格式
+            if (skus && skus.length > 0) {
+                const options = transformSkuToVolumeOptions(skus)
+                setVolumeOptions(options)
+            }
+        } catch (error) {
+            console.error('获取SKU列表失败:', error)
+            // 使用默认选项
+            setVolumeOptions([])
+        }
+    }
+
+    // 页面首次加载时获取地址列表和SKU列表
     useEffect(() => {
-        // 获取商品数据
-        const productData = mockProducts[id]
-        if (productData) {
-            setProduct(productData)
-        } else {
-            Taro.showToast({
-                title: '商品不存在',
-                icon: 'none'
-            })
-            setTimeout(() => {
-                Taro.navigateBack()
-            }, 1500)
+        fetchAddressList(false) // 不显示加载提示，因为页面已经在加载产品数据
+        if (id) {
+            fetchSkuList(false) // 不显示加载提示，因为页面已经在加载产品数据
         }
     }, [id])
 
-    // 现场试闻
-    const handleTrial = () => {
-        createOrder({
-            recipeId: product?.id || '',
-            perfumeName: product?.name || '',
-            price: (product?.trialPrice || 0) * 100,
-            qrCodeId: getCache('qrCodeId'),
-            imageUrl: product?.image || '',
-            dev: true
-        }, {
-            pagePath: '/packageB/product/index',
-            elementId: 'click_trial',
-            eventProperties: {
-                productName: product?.name || '',
+    // 页面显示时刷新地址列表（从地址选择页面返回时）
+    useDidShow(() => {
+        fetchAddressList(false)
+    })
+
+    // 监听地址相关事件
+    useEffect(() => {
+        // 监听地址选择事件
+        const handleAddressSelected = (address: AddressInfo) => {
+            console.log('产品详情页：收到地址选择事件，地址:', address)
+            setSelectedAddress(address)
+        }
+
+        // 监听地址添加事件
+        const handleAddressAdded = () => {
+            console.log('产品详情页：监听到地址添加事件')
+            fetchAddressList(false)
+        }
+
+        // 监听地址编辑事件
+        const handleAddressEdited = (updatedAddress: AddressInfo) => {
+            console.log('产品详情页：监听到地址编辑事件')
+            fetchAddressList(false)
+            // 如果当前选中的地址被编辑了，更新选中状态
+            if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+                setSelectedAddress(updatedAddress)
             }
-        })
+        }
+
+        // 监听地址删除事件
+        const handleAddressDeleted = (deletedAddressId: string) => {
+            console.log('产品详情页：监听到地址删除事件，删除地址ID:', deletedAddressId)
+            fetchAddressList(false)
+            // 如果当前选中的地址被删除了，清空选择
+            if (selectedAddress && selectedAddress.id?.toString() === deletedAddressId) {
+                setSelectedAddress(null)
+            }
+        }
+
+        // 添加事件监听
+        Taro.eventCenter.on('addressSelected', handleAddressSelected)
+        Taro.eventCenter.on('addressAdded', handleAddressAdded)
+        Taro.eventCenter.on('addressEdited', handleAddressEdited)
+        Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
+
+        return () => {
+            // 清理事件监听
+            Taro.eventCenter.off('addressSelected', handleAddressSelected)
+            Taro.eventCenter.off('addressAdded', handleAddressAdded)
+            Taro.eventCenter.off('addressEdited', handleAddressEdited)
+            Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
+        }
+    }, [selectedAddress])
+
+    // 将 API 返回的数据转换为组件所需格式
+    function transformApiData(apiData: QuestionnaireResultDetail): ProductData {
+        return {
+            id: apiData.id,
+            name: apiData.name,
+            subtitle: apiData.subtitle,
+            // 价格信息：暂时使用默认值，后续可根据实际需求从其他接口获取
+            price: 598,
+            originalPrice: 5.99,
+            trialPrice: 0.01,
+            image: apiData.image,
+            description: apiData.description.split('\n')[0] || apiData.description, // 使用第一行作为简短描述
+            notes: apiData.notes,
+            detailDescription: apiData.description,
+            personality: apiData.personality,
+            features: apiData.features,
+            review: apiData.review
+        }
+    }
+
+    useEffect(() => {
+        async function fetchProductData() {
+            if (!id) {
+                Taro.showToast({
+                    title: '产品ID无效',
+                    icon: 'none'
+                })
+                setTimeout(() => {
+                    Taro.navigateBack()
+                }, 1500)
+                return
+            }
+
+            try {
+                setLoading(true)
+                const result = await getQuestionnaireResultDetail(id, true)
+
+                if (result) {
+                    const productData = transformApiData(result)
+                    setProduct(productData)
+                } else {
+                    throw new Error('未获取到产品数据')
+                }
+            } catch (error) {
+                console.error('获取产品详情失败:', error)
+                Taro.showToast({
+                    title: '获取产品详情失败',
+                    icon: 'none'
+                })
+                setTimeout(() => {
+                    Taro.navigateBack()
+                }, 1500)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchProductData()
+    }, [id])
+    // 处理支付
+    const handlePayment = async (orderId: string, orderType: '0' | '1' | '2') => {
+        if (!orderId) return
+
+        try {
+            // 获取微信支付参数
+            const wxPayParams = await getWechatPayParams(orderId, true)
+
+            if (!wxPayParams) {
+                throw new Error('获取支付参数失败')
+            }
+
+            // 调起微信支付
+            const res = await Taro.requestPayment({
+                timeStamp: wxPayParams.timeStamp,
+                nonceStr: wxPayParams.nonceStr,
+                package: wxPayParams.package,
+                paySign: wxPayParams.paySign,
+                signType: wxPayParams.signType as 'RSA' | 'MD5'
+            })
+
+            if (res.errMsg === 'requestPayment:ok') {
+                Taro.showToast({ title: '支付成功', icon: 'success' })
+                setTimeout(() => {
+                    Taro.navigateTo({
+                        url: orderType === '1' ? `/packageB/order-detail/index?orderId=${orderId}` : `/packageA/onsite-trial/index?orderId=${orderId}`
+                    })
+                }, 1000)
+            }
+        } catch (error: any) {
+            console.error('支付失败:', error)
+
+            // 处理用户取消支付
+            if (error.errMsg?.includes('cancel') || error.errMsg?.includes('requestPayment:fail cancel')) {
+                Taro.showToast({ title: '已取消支付', icon: 'none' })
+                setTimeout(() => {
+                    if (orderType === '1') {
+                        Taro.navigateTo({
+                            url: `/packageB/order-detail/index?orderId=${orderId}`
+                        })
+                    }
+                }, 100)
+            } else {
+                // 其他错误已在 getWechatPayParams 中处理，这里不再重复提示
+                // Taro.showToast({ title: '支付失败', icon: 'none' })
+            }
+        }
+    }
+    // 现场试闻
+    const handleTrial = async () => {
+        try {
+            const res = await orderCreate({
+                productId: id,
+                orderType: '0'
+            })
+            if (res) {
+                handlePayment(res.id, '0')
+            }
+        } catch (error) {
+            console.error('创建订单失败:', error)
+            // 错误提示已在 orderCreate 函数内部处理
+        }
     }
 
     // 整瓶购买
@@ -270,25 +332,63 @@ export default function ProductDetail() {
         setShowPurchaseModal(true)
     }
 
+    // 选择地址
+    const handleSelectAddress = () => {
+        if (addressList.length === 0) {
+            // 如果没有地址，跳转到添加地址页面
+            Taro.navigateTo({
+                url: '/packageB/address/addAddress?from=productDetail'
+            })
+        } else {
+            // 如果有地址，跳转到地址列表页面选择
+            Taro.navigateTo({
+                url: '/packageB/address/addressList?from=productDetail'
+            })
+        }
+    }
+
     // 确认购买
-    const handleConfirmPurchase = (data: {
+    const handleConfirmPurchase = async (data: {
         quantity: number
         volumeId: string
         totalPrice: number
         note?: string
     }) => {
+        // 检查是否有选中的地址
+        if (!selectedAddress || !selectedAddress.id) {
+            Taro.showToast({
+                title: '请先选择收货地址',
+                icon: 'none'
+            })
+            return
+        }
+
         console.log('购买信息：', data)
 
-        // 关闭弹窗
-        setShowPurchaseModal(false)
+        try {
+            // 根据选择的容量ID找到对应的SKU
+            const selectedSku = skuList.find(sku => sku.skuId.toString() === data.volumeId)
+            // 待修改：productId 和 skuId 需要从后端获取
+            const res = await orderCreate({
+                addressId: selectedAddress.id.toString(),
+                productId: '2',
+                skuId: '3',
+                quantity: data.quantity.toString(),
+                remark: data.note,
+                odeSkuConfigDtoList: selectedSku ? [{ id: selectedSku.skuId, skuType: selectedSku.skuName }] : [],
+                orderType: '1'
+            })
 
-        // 跳转到订单确认页面
-        Taro.navigateTo({
-            url: `/packageA/order-confirm/index?productId=${product?.id}&type=full&volumeId=${data.volumeId}&quantity=${data.quantity}&note=${encodeURIComponent(data.note || '')}`
-        })
+            if (res) {
+                handlePayment(res.id, '1')
+            }
+        } catch (error) {
+            console.error('创建订单失败:', error)
+            // 错误提示已在 orderCreate 函数内部处理
+        }
     }
 
-    if (!product) {
+    if (loading || !product) {
         return (
             <View className="flex items-center justify-center h-screen">
                 <Text>加载中...</Text>
@@ -481,21 +581,30 @@ export default function ProductDetail() {
 
                         {/* 现场试闻按钮 */}
                         {qrcodeId ? (
-                            <Button
-                                className="flex-1 h-12 flex items-center justify-center"
-                                onClick={handleTrial}
-                                variant="outline"
-                            >
-                                <View className="flex flex-nowrap items-baseline gap-1 whitespace-nowrap">
-                                    <Text className="text-base text-black font-bold whitespace-nowrap">现场试闻</Text>
-                                    <Text className="text-xs text-gray-400 line-through whitespace-nowrap">
-                                        ¥{product.originalPrice}
-                                    </Text>
-                                    <Text className="text-base font-bold text-[#9B0000] whitespace-nowrap">
-                                        ¥{product.trialPrice}
-                                    </Text>
-                                </View>
-                            </Button>
+                            <>
+                                <Button
+                                    className="flex-1 h-12 flex items-center justify-center"
+                                    onClick={handleTrial}
+                                    variant="outline"
+                                >
+                                    <View className="flex flex-nowrap items-baseline gap-1 whitespace-nowrap">
+                                        <Text className="text-base text-black font-bold whitespace-nowrap">现场试闻</Text>
+                                        <Text className="text-xs text-gray-400 line-through whitespace-nowrap">
+                                            ¥{product.originalPrice}
+                                        </Text>
+                                        <Text className="text-base font-bold text-[#9B0000] whitespace-nowrap">
+                                            ¥{product.trialPrice}
+                                        </Text>
+                                    </View>
+                                </Button>
+                                {/* 整瓶购买按钮 */}
+                                <Button
+                                    onClick={handlePurchase}
+                                >
+                                    <Text className="text-white font-medium">整瓶购买</Text>
+                                </Button>
+                            </>
+
                         ) : (
                             <Button
                                 className="flex-1 h-12 flex items-center justify-center"
@@ -515,12 +624,6 @@ export default function ProductDetail() {
                         )}
 
 
-                        {/* 整瓶购买按钮 */}
-                        <Button
-                            onClick={handlePurchase}
-                        >
-                            <Text className="text-white font-medium">整瓶购买</Text>
-                        </Button>
                     </View>
                 </TabContain>
             </View>
@@ -537,7 +640,16 @@ export default function ProductDetail() {
                         imageUrl: product.image,
                         description: product.description
                     }}
+                    shippingAddress={selectedAddress ? {
+                        id: selectedAddress.id?.toString() || '',
+                        province: selectedAddress.province,
+                        city: selectedAddress.city,
+                        district: selectedAddress.district,
+                        addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
+                    } : undefined}
+                    volumeOptions={volumeOptions.length > 0 ? volumeOptions : undefined}
                     onConfirm={handleConfirmPurchase}
+                    onSelectAddress={handleSelectAddress}
                 />
             )}
         </ScrollView>

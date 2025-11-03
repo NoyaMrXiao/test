@@ -1,16 +1,25 @@
 // 李亮后端接口
 import Taro from "@tarojs/taro"
 import { BASE_URL_PROD } from '@/data/route'
-import { RequestMethod } from '@/types'
-import { 
-    RequestConfigOptions, 
-    LLApiResponse, 
+import { RequestMethod, WechatPayParams } from '@/types'
+import {
+    RequestConfigOptions,
+    LLApiResponse,
     WeChatLoginResponse,
     AddAddressRequest,
     AddAddressResponse,
     UpdateAddressRequest,
-    UpdateAddressResponse
+    UpdateAddressResponse,
+    QuestionnaireResultDetail,
+    OrderCreateRequest,
+    OrderCreateResponse,
+    AddressInfo,
+    SkuInfo,
+    OrderDetail,
+    ProductInfo,
+    WechatPayParamsResponse
 } from '@/types/index_ll'
+import { routes } from "@/data/route"
 
 /**
  * 清理认证信息（预留函数，用于将来实现 token 刷新失败时的清理逻辑）
@@ -26,6 +35,45 @@ export function clearAuthInfo() {
 export async function refreshToken(): Promise<boolean> {
     // TODO: 实现 token 刷新逻辑
     return false
+}
+
+/**
+ * 实际发起请求的内部函数
+ */
+async function makeRequest<T>(
+    url: string,
+    isAuthRequired: boolean,
+    options: RequestConfigOptions
+): Promise<Taro.request.SuccessCallbackResult<LLApiResponse<T>>> {
+    // 获取认证 token
+    let token = Taro.getStorageSync('token')
+    
+    // 构建完整 URL
+    const baseUrl = BASE_URL_PROD
+    const requestUrl = baseUrl + url
+
+    console.log('请求URL:', requestUrl)
+    console.log('请求参数:', options.data)
+
+    // 构建请求头
+    const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        ...(options.header || {}),
+    }
+
+    // 添加 Bearer token 认证
+    if (isAuthRequired && token) {
+        headers['Wx-Token'] = token
+    }
+
+    const res = await Taro.request<LLApiResponse<T>>({
+        url: requestUrl,
+        method: options.method || 'GET' as RequestMethod,
+        data: options.data || {},
+        header: headers,
+    })
+
+    return res
 }
 
 /**
@@ -45,79 +93,161 @@ export async function basicRequest<T>({
     options?: RequestConfigOptions
     showLoading?: boolean
 }): Promise<T | null> {
-    try {
-        // 获取认证 token
-        const token = Taro.getStorageSync('token')
+    const MAX_RETRIES = 3
+    let retryCount = 0
 
-        // 构建完整 URL
-        const baseUrl = BASE_URL_PROD
-        const requestUrl = baseUrl + url
-
-        console.log('请求URL:', requestUrl)
-        console.log('请求参数:', options.data)
-
-        if (showLoading) {
-            Taro.showLoading({
-                title: '加载中...',
-            })
-        }
-
-        // 构建请求头
-        const headers: Record<string, string> = {
-            'Content-Type': 'application/json',
-            ...(options.header || {}),
-        }
-
-        // 添加 Bearer token 认证
-        if (isAuthRequired && token) {
-            headers['Wx-Token'] = token
-        }
-
-        const res = await Taro.request<LLApiResponse<T>>({
-            url: requestUrl,
-            method: options.method || 'GET' as RequestMethod,
-            data: options.data || {},
-            header: headers,
-        })
-
-        // 根据返回的 code 判断是否成功（200 表示成功）
-        if (res.data.code === 200) {
-            if (res.data.data !== undefined) {
-                return res.data.data
-            } else {
-                return null
+    while (retryCount < MAX_RETRIES) {
+        try {
+            // 只在首次请求时显示 loading
+            if (showLoading && retryCount === 0) {
+                Taro.showLoading({
+                    title: '加载中...',
+                })
             }
-        } else {
-            if (res.statusCode === 429) {
+
+            // 首次检查 token，如果没有则登录
+            if (isAuthRequired) {
+                let token = Taro.getStorageSync('token')
+                if (!token) {
+                    console.log('未找到token，开始登录...')
+                    await weChatLogin(false) // 登录请求不显示loading
+                }
+            }
+
+            // 发起实际请求
+            const res = await makeRequest<T>(url, isAuthRequired, options)
+
+            // 检查 HTTP 状态码 401（未授权）
+            if (res.statusCode === 401) {
+                console.log('收到401未授权响应，尝试重新登录...')
+                retryCount++
+                
+                if (retryCount < MAX_RETRIES) {
+                    // 清理旧的token
+                    Taro.removeStorageSync('token')
+                    // 重新登录
+                    await weChatLogin(false)
+                    // 继续下一次循环重试
+                    continue
+                } else {
+                    // 超过最大重试次数
+                    Taro.showToast({
+                        title: '登录失败，请稍后重试',
+                        icon: 'none',
+                    })
+                    return Promise.reject(new Error('登录失败，请稍后重试'))
+                }
+            }
+
+            // 检查业务状态码（200 表示成功）
+            if (res.data.code === 200) {
+                if (showLoading) {
+                    Taro.hideLoading()
+                }
+                if (res.data.data !== undefined) {
+                    return res.data.data
+                } else {
+                    return null
+                }
+            } else {
+                // 检查是否是401业务错误码
+                if (res.data.code === 401) {
+                    console.log('收到401业务错误码，尝试重新登录...')
+                    retryCount++
+                    
+                    if (retryCount < MAX_RETRIES) {
+                        // 清理旧的token
+                        Taro.removeStorageSync('token')
+                        // 重新登录
+                        await weChatLogin(false)
+                        // 继续下一次循环重试
+                        continue
+                    } else {
+                        // 超过最大重试次数
+                        Taro.showToast({
+                            title: '登录失败，请稍后重试',
+                            icon: 'none',
+                        })
+                        return Promise.reject(new Error('登录失败，请稍后重试'))
+                    }
+                }
+
+                // 其他业务错误
+                if (res.statusCode === 429) {
+                    if (showLoading) {
+                        Taro.hideLoading()
+                    }
+                    Taro.showToast({
+                        title: '请求过于频繁，请稍后再试',
+                        icon: 'none',
+                    })
+                    return Promise.reject(new Error('请求过于频繁，请稍后再试'))
+                }
+
+                // 后端接口返回错误
+                if (showLoading) {
+                    Taro.hideLoading()
+                }
+                const errorMsg = res.data.msg || '网络错误，请稍后重试'
                 Taro.showToast({
-                    title: '请求过于频繁，请稍后再试',
+                    title: errorMsg,
                     icon: 'none',
                 })
-                return Promise.reject(new Error('请求过于频繁，请稍后再试'))
+                return Promise.reject(new Error(errorMsg))
             }
 
-            // 后端接口返回错误
-            const errorMsg = res.data.msg || '网络错误，请稍后重试'
+        } catch (err: any) {
+            // 网络错误、断网、超时等
+            console.error('请求失败:', err)
+            
+            // 检查是否是 401 错误（可能是 HTTP 错误或业务错误）
+            const is401Error = 
+                err?.statusCode === 401 || 
+                (err?.data?.code === 401) ||
+                (err?.response?.statusCode === 401)
+            
+            // 如果是401错误且还有重试次数，且是认证请求，可以尝试重新登录后重试
+            if (isAuthRequired && is401Error) {
+                retryCount++
+                console.log('网络请求401错误，尝试重新登录后重试...')
+                
+                if (retryCount < MAX_RETRIES) {
+                    // 清理旧的token
+                    Taro.removeStorageSync('token')
+                    // 重新登录
+                    await weChatLogin(false)
+                    // 继续下一次循环重试
+                    continue
+                } else {
+                    // 超过最大重试次数
+                    if (showLoading) {
+                        Taro.hideLoading()
+                    }
+                    Taro.showToast({
+                        title: '登录失败，请稍后重试',
+                        icon: 'none',
+                    })
+                    return Promise.reject(new Error('登录失败，请稍后重试'))
+                }
+            }
+
+            // 其他错误直接返回
+            if (showLoading) {
+                Taro.hideLoading()
+            }
             Taro.showToast({
-                title: errorMsg,
+                title: '网络异常',
                 icon: 'none',
             })
-            return Promise.reject(new Error(errorMsg))
-        }
-
-    } catch (err: any) {
-        // 网络错误、断网、超时等
-        console.error('请求失败:', err)
-        Taro.showToast({
-            title: '网络异常',
-            icon: 'none',
-        })
-        return Promise.reject(err)
-    } finally {
-        if (showLoading) {
-            Taro.hideLoading()
+            return Promise.reject(err)
         }
     }
+
+    // 理论上不会到达这里，但为了类型安全
+    if (showLoading) {
+        Taro.hideLoading()
+    }
+    return Promise.reject(new Error('请求失败，超过最大重试次数'))
 }
 
 /**
@@ -179,14 +309,14 @@ export async function weChatLogin(
         return result
     } catch (error: any) {
         console.error('微信登录失败:', error)
-        
+
         // 显示错误提示
         const errorMsg = error?.message || '登录失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none',
         })
-        
+
         return Promise.reject(error)
     }
 }
@@ -232,14 +362,14 @@ export async function addAddress(
         return result || (addressData as any as AddAddressResponse)
     } catch (error: any) {
         console.error('添加地址失败:', error)
-        
+
         // 显示错误提示
         const errorMsg = error?.message || '添加地址失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none',
         })
-        
+
         return Promise.reject(error)
     }
 }
@@ -285,14 +415,408 @@ export async function updateAddress(
         return result || (addressData as any as UpdateAddressResponse)
     } catch (error: any) {
         console.error('更新地址失败:', error)
-        
+
         // 显示错误提示
         const errorMsg = error?.message || '更新地址失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none',
         })
-        
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 删除地址
+ * @param addressId 地址ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<boolean> 删除成功返回 true
+ */
+export async function deleteAddress(
+    addressId: string,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<boolean>({
+            url: routes.ll.deleteAddress.path.replace(':id', addressId),
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'DELETE'
+            }
+        })
+
+        // DELETE 请求成功，显示成功提示
+        Taro.showToast({
+            title: '删除地址成功',
+            icon: 'success'
+        })
+
+        // 触发地址删除事件，通知其他页面更新
+        Taro.eventCenter.trigger('addressDeleted', addressId)
+
+        return true
+    } catch (error: any) {
+        console.error('删除地址失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '删除地址失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 根据问题答案生成产品id
+ * @param testData 问题答案
+ * @returns Promise<string>
+ */
+export async function addQuestionnaireResult(testData: {
+    answers: Array<{
+        questionId: string
+        question: string
+        answer: string
+        selectedOption: string
+        timestamp: number
+    }>
+    startTime: number
+    endTime?: number
+    totalQuestions: number
+    completedQuestions: number
+    userName?: string
+}) {
+
+    try {
+
+        const response = await basicRequest<{
+            id: string
+        }>({
+            url: routes.ll.addQuestionnaireResult.path,
+            showLoading: false,
+            options: {
+                method: routes.ll.addQuestionnaireResult.method as RequestMethod,
+                data: {
+                    content: JSON.stringify(testData),
+                }
+            }
+        })
+
+        return response
+    } catch (error) {
+        console.error('提交测试数据失败:', error)
+        throw error
+    }
+}
+
+/**
+ * 根据产品id获取问卷结果详情
+ * @param productId 产品id
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<QuestionnaireResultDetail>
+ */
+export async function getQuestionnaireResultDetail(
+    productId: string,
+    showLoading: boolean = true
+): Promise<QuestionnaireResultDetail> {
+    try {
+        const result = await basicRequest<QuestionnaireResultDetail>({
+            url: routes.ll.getQuestionnaireResultDetail.path.replace(':id', productId),
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('获取问卷结果详情失败，未返回数据')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('获取问卷结果详情失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取详情失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+
+/**
+ * 创建订单
+ * @param orderData 订单数据
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderCreateResponse>
+ */
+export async function orderCreate(
+    orderData: OrderCreateRequest,
+    showLoading: boolean = true
+): Promise<OrderCreateResponse> {
+    try {
+        const result = await basicRequest<OrderCreateResponse>({
+            url: routes.ll.orderCreate.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    addressId: orderData.addressId,
+                    productId: orderData.productId,
+                    skuId: orderData.skuId,
+                    quantity: orderData.quantity,
+                    remark: orderData.remark || '',
+                    orderType: orderData.orderType,
+                }
+            }
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('创建订单失败，未返回数据')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('创建订单失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '创建订单失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 获取收货地址列表
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<AddressInfo[]> 返回地址列表数组
+ */
+export async function getAddressList(
+    showLoading: boolean = true
+): Promise<AddressInfo[]> {
+    try {
+        const result = await basicRequest<AddressInfo[]>({
+            url: routes.ll.getAddressList.path,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，返回空数组
+        return result || []
+    } catch (error: any) {
+        console.error('获取收货地址列表失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取地址列表失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 获取SKU列表
+ * @param productId 产品ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<SkuInfo[]> 返回SKU列表数组
+ */
+export async function getSkuList(
+    productId: string,
+    showLoading: boolean = true
+): Promise<SkuInfo[]> {
+    try {
+        const result = await basicRequest<SkuInfo[]>({
+            url: routes.ll.getSkuList.path.replace(':productId', productId),
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，返回空数组
+        return result || []
+    } catch (error: any) {
+        console.error('获取SKU列表失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取SKU列表失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 刷新机器码
+ * @param machineId 机器ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<boolean> 刷新成功返回 true
+ */
+export async function refreshMachineCode(
+    machineId: string,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.refreshMachineCode.path.replace(':id', machineId),
+            isAuthRequired: true,
+            showLoading
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('刷新机器码失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '刷新机器码失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 获取订单详情
+ * @param orderId 订单ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderDetail> 返回订单详情
+ */
+export async function getOrderDetail(
+    orderId: string,
+    showLoading: boolean = true
+): Promise<OrderDetail> {
+    try {
+        const result = await basicRequest<OrderDetail>({
+            url: routes.ll.getOrderDetail.path.replace(':id', orderId),
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('获取订单详情失败，未返回数据')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('获取订单详情失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取订单详情失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 获取商品列表
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<ProductInfo[]> 返回商品列表数组
+ */
+export async function getProductList(
+    showLoading: boolean = true
+): Promise<ProductInfo[]> {
+    try {
+        const result = await basicRequest<ProductInfo[]>({
+            url: routes.ll.getProductList.path,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，返回空数组
+        return result || []
+    } catch (error: any) {
+        console.error('获取商品列表失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取商品列表失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+
+/**
+ * 获取微信支付参数
+ * @param orderId 订单ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<WechatPayParams> 返回微信支付参数
+ */
+export async function getWechatPayParams(
+    orderId: string,
+    showLoading: boolean = true
+): Promise<WechatPayParams> {
+    try {
+        // 获取小程序 appId
+        const accountInfo = Taro.getAccountInfoSync()
+        const appId = accountInfo?.miniProgram?.appId || ''
+
+        const result = await basicRequest<WechatPayParamsResponse>({
+            url: routes.ll.getWechatPayParams.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    id: orderId
+                }
+            }
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('获取微信支付参数失败，未返回数据')
+        }
+
+        // 将 API 返回的数据转换为 WechatPayParams 格式
+        const payParams: WechatPayParams = {
+            appId: appId,
+            timeStamp: result.timeStamp.toString(),
+            nonceStr: result.nonceStr,
+            package: `prepay_id=${result.prepayId}`,
+            signType: 'RSA', // 默认使用 RSA 签名类型
+            paySign: result.paySign
+        }
+
+        return payParams
+    } catch (error: any) {
+        console.error('获取微信支付参数失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取支付参数失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
         return Promise.reject(error)
     }
 }

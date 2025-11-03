@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { setCache, getCache } from '@/actions/qrcode'
-
+import { refreshMachineCode } from '@/actions/api_ll'
 /**
  * 扫码成功回调参数
  */
@@ -145,7 +145,7 @@ export function useScanQrcode() {
                 }
 
                 console.log('提取的ID:', id)
-
+                refreshMachineCode(id)
                 // 保存到缓存
                 if (autoSaveToCache) {
                     setCache(cacheKey, id)

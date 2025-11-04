@@ -171,12 +171,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
     }
   }
 
-  // 获取地址列表
-  useEffect(() => {
-    fetchAddressList()
-  }, [])
-
-  // 页面显示时刷新地址列表（从地址选择页面返回时）
+  // 页面显示时获取/刷新地址列表（首次显示和从其他页面返回时）
   useDidShow(() => {
     fetchAddressList()
   })
@@ -233,43 +228,49 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
   const handleTryIt = async () => {
     Taro.vibrateShort()
 
-    // 获取扫码绑定的机器ID
-    // const qrCodeId = getCache<string>('qrCodeId')
+    // 检查是否已扫码绑定设备
+    if (!qrcodeId) {
+      Taro.showToast({
+        title: '请先扫码绑定设备',
+        icon: 'none'
+      })
 
-    // if (!qrCodeId) {
-    //   Taro.showToast({
-    //     title: '请先扫码绑定设备',
-    //     icon: 'none'
-    //   })
+      // 唤起扫码
+      scanQrcode(
+        {
+          pagePath: '/packageA/free-trial/index',
+          elementId: 'click_free_trial',
+          eventProperties: {
+            product_name: product.name,
+            product_index: index
+          }
+        },
+        undefined,
+        // 扫码成功回调 - 扫码成功后自动执行试香
+        async () => {
+          // 执行试香逻辑
+          await executeTryIt()
+        }
+      )
+      return
+    }
 
-    //   // 自动触发扫码
-    //   setTimeout(() => {
-    //     Taro.scanCode({
-    //       success: (scanRes) => {
-    //         const id = scanRes.result.split('?id=')[1]
-    //         if (id) {
-    //           setCache('qrCodeId', id)
-    //           Taro.showToast({
-    //             title: '绑定成功',
-    //             icon: 'success'
-    //           })
-    //         }
-    //       }
-    //     })
-    //   }, 1500)
-    //   return
-    // }
+    // 如果有二维码ID，直接执行试香
+    await executeTryIt()
+  }
 
+  // 执行试香的逻辑
+  const executeTryIt = async () => {
     // 获取对应的喷口ID
-    // const nozzleId = PRODUCT_NOZZLE_MAP[index]
+    const nozzleId = PRODUCT_NOZZLE_MAP[index]
 
-    // if (!nozzleId) {
-    //   Taro.showToast({
-    //     title: '该产品暂不支持试香',
-    //     icon: 'none'
-    //   })
-    //   return
-    // }
+    if (!nozzleId) {
+      Taro.showToast({
+        title: '该产品暂不支持试香',
+        icon: 'none'
+      })
+      return
+    }
 
     try {
       Taro.showLoading({
@@ -285,7 +286,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       //     method: routes.launched.freeTrial.method as RequestMethod,
       //     data: {
       //       nozzleId: nozzleId,
-      //       qrCodeId: qrCodeId
+      //       qrCodeId: qrcodeId
       //     }
       //   }
       // })
@@ -305,7 +306,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       //     product_name: product.name,
       //     product_index: index,
       //     nozzle_id: nozzleId,
-      //     machine_id: qrCodeId,
+      //     machine_id: qrcodeId,
       //     spray_id: response?.sprayId
       //   }
       // })
@@ -329,7 +330,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       //     product_name: product.name,
       //     product_index: index,
       //     nozzle_id: nozzleId,
-      //     machine_id: qrCodeId,
+      //     machine_id: qrcodeId,
       //     error: error instanceof Error ? error.message : '未知错误'
       //   }
       // })
@@ -352,29 +353,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       }
     })
 
-    // 检查是否有缓存的二维码ID
-    if (!qrcodeId) {
-      // 如果没有，唤起扫码
-      scanQrcode(
-        {
-          pagePath: '/packageA/free-trial/index',
-          elementId: 'click_buy_now',
-          eventProperties: {
-            product_name: product.name,
-            product_index: index
-          }
-        },
-        undefined,
-        // 扫码成功回调
-        () => {
-          // 扫码成功后，打开购买弹窗
-          setShowPurchaseModal(true)
-        }
-      )
-      return
-    }
-
-    // 如果有二维码ID，直接打开购买弹窗
+    // 直接打开购买弹窗，不需要检查扫码
     setShowPurchaseModal(true)
   }
 

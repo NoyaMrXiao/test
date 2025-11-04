@@ -6,12 +6,13 @@ import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
 import { weChatLogin } from './actions/api_ll'
+import { initLogManager, flushLogs } from './actions/logManager_ll'
 
 function App({ children }: PropsWithChildren<any>) {
 
 	useLaunch(async () => {
 		// 📊 初始化日志管理器（必须最早初始化）
-		// initLogManager()
+		initLogManager()
 
 		// 加载字体
 		Taro.loadFontFace({
@@ -110,7 +111,7 @@ function App({ children }: PropsWithChildren<any>) {
 		try {
 			// await trackEvent('应用隐藏')
 			// 切换到后台时，尝试上传未上传的日志
-			// await flushLogs()
+			await flushLogs()
 		} catch (error) {
 			console.error('应用隐藏处理失败:', error)
 		}

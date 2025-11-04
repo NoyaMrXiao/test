@@ -427,7 +427,7 @@ export async function trackUserBehavior(eventData: {
 }) {
   try {
     // 使用日志管理器添加到队列，不立即上传
-    const { addLogToQueue } = await import('./logManager')
+    const { addLogToQueue } = await import('./logManager_ll')
     await addLogToQueue(eventData)
   } catch (error) {
     console.error('用户行为追踪失败:', error)

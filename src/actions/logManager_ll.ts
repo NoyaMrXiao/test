@@ -8,17 +8,19 @@ import { basicRequest } from './api_ll'
 
 /**
  * 日志管理器 - 负责收集、缓存和批量上传用户行为日志
+ * 
+ * 上传触发条件：
+ * 1. 日志队列达到阈值（默认10条）时自动上传
+ * 2. 用户退出小程序时手动调用 flushLogs() 上传
  */
 
 // 日志存储键名
 const LOG_STORAGE_KEY = 'pending_user_logs'
 const LOG_UPLOAD_THRESHOLD = 10 // 达到这个数量时自动上传
-const LOG_UPLOAD_INTERVAL = 30000 // 30秒自动上传一次
 const MAX_LOG_AGE = 7 * 24 * 60 * 60 * 1000 // 7天，超过这个时间的日志会被清理
 
 // 待上传的日志队列
 let logQueue: Array<any> = []
-let uploadTimer: NodeJS.Timeout | null = null
 let isUploading = false
 
 /**
@@ -29,9 +31,6 @@ export function initLogManager() {
   
   // 从本地存储加载未上传的日志
   loadPendingLogs()
-  
-  // 启动定时上传
-  startAutoUpload()
   
   // 监听小程序生命周期
   setupLifecycleListeners()
@@ -186,42 +185,11 @@ export async function uploadLogsBatch(): Promise<void> {
 }
 
 /**
- * 启动定时上传
- */
-function startAutoUpload() {
-  // 清除之前的定时器
-  if (uploadTimer) {
-    clearInterval(uploadTimer)
-  }
-  
-  // 设置定时上传
-  uploadTimer = setInterval(async () => {
-    if (logQueue.length > 0) {
-      console.log(`⏰ 定时上传触发，队列中有 ${logQueue.length} 条日志`)
-      await uploadLogsBatch()
-    }
-  }, LOG_UPLOAD_INTERVAL)
-  
-  console.log(`⏰ 已启动定时上传，间隔 ${LOG_UPLOAD_INTERVAL / 1000} 秒`)
-}
-
-/**
- * 停止定时上传
- */
-function stopAutoUpload() {
-  if (uploadTimer) {
-    clearInterval(uploadTimer)
-    uploadTimer = null
-  }
-}
-
-/**
  * 设置小程序生命周期监听
  */
 function setupLifecycleListeners() {
   // 小程序退出时上传
-  // 注意：小程序退出时可能来不及上传，所以主要依赖定时上传
-  // 但我们可以尝试在页面隐藏时上传
+  // 注意：Taro 小程序环境下，需要在 app.ts 的 useDidHide 中手动调用 flushLogs()
   
   // 获取当前页面栈
   const pages = Taro.getCurrentPages()
@@ -236,7 +204,6 @@ function setupLifecycleListeners() {
  */
 export async function flushLogs(): Promise<void> {
   console.log('🔄 手动触发日志上传')
-  stopAutoUpload() // 停止定时器
   await uploadLogsBatch() // 立即上传
 }
 

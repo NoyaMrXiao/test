@@ -36,6 +36,7 @@ export interface WeChatLoginResponse {
     nickName: string
     openId: string
     token: string
+    avatar: string
     delFlag: number
     lastLoginTime: string
 }
@@ -298,5 +299,26 @@ export interface WechatPayParamsResponse {
     nonceStr: string
     timeStamp: number
     paySign: string
+}
+
+/**
+ * 订单列表项（简化版，用于列表展示）
+ */
+export interface OrderInfo {
+    createTime: string                // 创建时间
+    id: number                         // 订单ID
+    status: number                     // 订单状态码
+    orderType: number                  // 订单类型：0：喷香体验订单 1：AI定制香水购买订单 2：商城购买订单
+    payAmount: number                  // 支付金额（分为单位）
+    quantity: number                   // 数量
+    orderTypeLabel: string             // 订单类型标签
+    productImage: string               // 商品图片
+    productName: string                // 商品名称
+    subtitle: string                   // 商品副标题
+    orderStatus: string                // 订单状态文本
+    price: string                      // 价格（字符串格式，如 "129.00"）
+    storeName: string                  // 店铺名称
+    productSpecs: string               // 商品规格（JSON字符串）
+    [key: string]: any                // 允许其他字段
 }
   

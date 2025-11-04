@@ -7,6 +7,7 @@ import { Button } from '../ui/Button'
 import { cn } from '@/actions/util'
 import { calendar, map } from '@/assets'
 import { RecipeSummary } from '@/types'
+import { formatTime } from '@/utils/dateUtils'
 
 export interface FormulaCardProps {
   /** 配方数据 */
@@ -36,22 +37,6 @@ const getDescription = (recipe: RecipeSummary): string => {
 }
 
 
-// 格式化时间，只显示到分钟
-const formatTime = (timeString: string): string => {
-  if (!timeString) return '未知时间'
-  try {
-    const date = new Date(timeString)
-    if (isNaN(date.getTime())) return '未知时间'
-    const year = date.getFullYear()
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const day = String(date.getDate()).padStart(2, '0')
-    const hours = String(date.getHours()).padStart(2, '0')
-    const minutes = String(date.getMinutes()).padStart(2, '0')
-    return `${year}-${month}-${day} ${hours}:${minutes}`
-  } catch (error) {
-    return '未知时间'
-  }
-}
 
 export const FormulaCard: React.FC<FormulaCardProps> = ({
   formula: recipeSummary,
@@ -144,7 +129,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({
             {/* 时间和地址 */}
             <View className="flex flex-row items-center">
               <Image src={calendar} className="w-3 h-3 mr-1" mode="scaleToFill" />
-              <Text className="text-xs text-gray-600">{formatTime(recipeSummary.createdAt || '')}</Text>
+              <Text className="text-xs text-gray-600">{formatTime(recipeSummary.createdAt) || '未知时间'}</Text>
             </View>
           </View>
         </View>

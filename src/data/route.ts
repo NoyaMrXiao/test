@@ -154,6 +154,9 @@ export const routes = {
 
         // 获取订单详情/wxApi/order/getShopOrderDetail/{id}
         getOrderDetail: { path: '/order/getShopOrderDetail/:id', method: 'GET' }, 
+        
+        // 获取订单列表/wxApi/order/selectShopOrderList
+        getOrderList: { path: '/order/selectShopOrderList', method: 'GET' },
 
         // 获取商品列表/product/list
         getProductList: { path: '/product/list', method: 'GET' },

@@ -17,7 +17,8 @@ import {
     SkuInfo,
     OrderDetail,
     ProductInfo,
-    WechatPayParamsResponse
+    WechatPayParamsResponse,
+    OrderInfo
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -299,6 +300,7 @@ export async function weChatLogin(
             userId: result.userId,
             nickName: result.nickName,
             openId: result.openId,
+            avatar: result.avatar,
             createTime: result.createTime,
             lastLoginTime: result.lastLoginTime
         }
@@ -812,6 +814,38 @@ export async function getWechatPayParams(
 
         // 显示错误提示
         const errorMsg = error?.message || '获取支付参数失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+
+/**
+ * 获取订单列表
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderInfo[]> 返回订单列表数组
+ */
+export async function getOrderList(
+    showLoading: boolean = true
+): Promise<OrderInfo[]> {
+    try {
+        const result = await basicRequest<OrderInfo[]>({
+            url: routes.ll.getOrderList.path,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，返回空数组
+        return result || []
+    } catch (error: any) {
+        console.error('获取订单列表失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取订单列表失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none',

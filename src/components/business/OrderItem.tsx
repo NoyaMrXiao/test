@@ -5,6 +5,7 @@ import { routes } from '@/data/route'
 import { RequestMethod } from '@/types'
 import { Button } from '@/components'
 import { trackEvent } from '@/actions/api'
+import { formatTime } from '@/utils/dateUtils'
 
 export interface OrderItemProps {
   order: any
@@ -14,32 +15,28 @@ export interface OrderItemProps {
 
 export function OrderItem({ order, onRefresh }: OrderItemProps) {
   
-
-  // 格式化时间
-  const formatTime = (timeString?: string): string => {
-    if (!timeString) return ''
-    try {
-      // iOS 兼容性处理：将 "yyyy-MM-dd HH:mm:ss" 格式转换为 "yyyy-MM-ddTHH:mm:ss" 格式
-      // iOS 只支持特定格式，需要将空格替换为 T
-      let normalizedTime = timeString.trim()
-
-      // 匹配 "yyyy-MM-dd HH:mm:ss" 或 "yyyy-MM-dd HH:mm" 格式，将第一个空格替换为 T
-      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(normalizedTime)) {
-        normalizedTime = normalizedTime.replace(/\s+/, 'T')
-      }
-
-      const date = new Date(normalizedTime)
-      if (isNaN(date.getTime())) return timeString
-      const year = date.getFullYear()
-      const month = String(date.getMonth() + 1).padStart(2, '0')
-      const day = String(date.getDate()).padStart(2, '0')
-      const hours = String(date.getHours()).padStart(2, '0')
-      const minutes = String(date.getMinutes()).padStart(2, '0')
-      return `${year}-${month}-${day} ${hours}:${minutes}`
-    } catch {
-      return timeString
+  // 状态码到文字的映射
+  const getStatusText = (status: number | string): string => {
+    // 如果已经是文字，直接返回
+    if (typeof status === 'string') {
+      return status
     }
+    
+    // 状态码映射
+    const statusMap: Record<number, string> = {
+      0: '待支付',
+      1: '待支付',
+      2: '已支付',
+      3: '已发货',
+      4: '已完成',
+      5: '已取消',
+      6: '已退款',
+      7: '退款中'
+    }
+    
+    return statusMap[status] || '未知状态'
   }
+
 
   // 处理继续支付
   const handleContinuePayment = () => {
@@ -147,29 +144,38 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
       <View className="flex flex-row items-start justify-between mb-2 px-4">
         <View className="flex flex-col gap-1">
           <Text className={`text-sm font-medium`}>
-            {order.typeText || (order.type === 'experience' ? '喷香体验' : order.type === 'purchase' ? '香水购买' : '订单')}
+            {order.orderTypeLabel || order.typeText || (order.orderType === 0 ? '喷香体验' : order.orderType === 1 ? 'AI定制购买' : order.orderType === 2 ? '商城购买' : order.type === 'experience' ? '喷香体验' : order.type === 'purchase' ? '香水购买' : '订单')}
           </Text>
           <Text className="text-gray-500 text-xs">
             {formatTime(order.createTime)}
           </Text>
         </View>
         <Text className={`text-sm font-medium`}>
-          {order.statusText || order.status}
+          {order.orderStatus || getStatusText(order.status) || order.statusText || order.status}
         </Text>
       </View>
 
       <View
         className="rounded-2xl px-4 relative cursor-pointer hover:shadow-md active:scale-98 transition-all duration-200"
         onClick={() => {
+          // 根据 orderType 确定跳转类型
+          let orderTypeParam = order.type
+          if (order.orderType !== undefined) {
+            if (order.orderType === 0) {
+              orderTypeParam = 'experience'
+            } else if (order.orderType === 1 || order.orderType === 2) {
+              orderTypeParam = 'purchase'
+            }
+          }
           Taro.navigateTo({
-            url: `/packageB/order-detail/index?id=${order.id}&type=${order.type}`
+            url: `/packageB/order-detail/index?id=${order.id}&type=${orderTypeParam || 'purchase'}`
           })
         }}
       >
         <View className="flex items-start gap-3">
           <View className="w-20 h-20 bg-white bg-center bg-no-repeat bg-cover  flex-shrink-0 shadow-sm">
             <Image
-              src={order.imageUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E7%8E%AB%E7%91%B0%E7%BB%BF%E8%8C%B6.png'}
+              src={order.productImage || order.imageUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E7%8E%AB%E7%91%B0%E7%BB%BF%E8%8C%B6.png'}
               className="w-full h-full object-cover"
               mode="aspectFill"
               onError={() => {
@@ -178,15 +184,20 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
             />
           </View>
           <View className="flex-1 flex flex-col gap-1">
-            <Text className="text-black text-base font-bold">
-              {order.perfumeName}
+            <Text className="text-black text-base font-bold block">
+              {order.productName || order.perfumeName}
             </Text>
+            {order.subtitle && (
+              <Text className="text-gray-500 text-xs block">
+                {order.subtitle}
+              </Text>
+            )}
             <View className="flex items-center gap-2">
               <Text className="text-gray-500 text-xs font-medium flex-shrink-0">
                 订单金额：
               </Text>
               <Text className="text-base font-bold">
-                ¥{order.price / 100}
+                ¥{order.price || (order.payAmount ? (order.payAmount / 100).toFixed(2) : '0.00')}
               </Text>
             </View>
           </View>
@@ -194,47 +205,61 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
       </View>
 
       {/* 按钮区域 */}
-      {shouldShowButton(order.status) && (
-        <View
-          className="flex flex-row justify-end gap-3 mt-3 px-4"
-          onClick={(e) => {
-            // 阻止事件冒泡到订单卡片
-            if (e && e.stopPropagation) {
-              e.stopPropagation()
-            }
-          }}
-        >
-          {order.status === 'pending' && (
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleContinuePayment}
+      {(() => {
+        // 获取状态值（支持数字和字符串）
+        const statusValue = typeof order.status === 'number' 
+          ? getStatusText(order.status) 
+          : (order.orderStatus || order.status)
+        
+        const isPending = statusValue === '待支付' || statusValue === 'pending'
+        const isShipped = statusValue === '已发货' || statusValue === 'shipped'
+        const isCompleted = statusValue === '已完成' || statusValue === 'completed'
+        
+        if (isPending || isShipped || isCompleted) {
+          return (
+            <View
+              className="flex flex-row justify-end gap-3 mt-3 px-4"
+              onClick={(e) => {
+                // 阻止事件冒泡到订单卡片
+                if (e && e.stopPropagation) {
+                  e.stopPropagation()
+                }
+              }}
             >
-              继续支付
-            </Button>
-          )}
+              {isPending && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={handleContinuePayment}
+                >
+                  继续支付
+                </Button>
+              )}
 
-          {order.status === 'shipped' && (
-            <Button
-              variant="success"
-              size="sm"
-              onClick={handleConfirmDelivery}
-            >
-              确认收货
-            </Button>
-          )}
+              {isShipped && (
+                <Button
+                  variant="success"
+                  size="sm"
+                  onClick={handleConfirmDelivery}
+                >
+                  确认收货
+                </Button>
+              )}
 
-          {order.status === 'completed' && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleReorder}
-            >
-              再来一单
-            </Button>
-          )}
-        </View>
-      )}
+              {isCompleted && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleReorder}
+                >
+                  再来一单
+                </Button>
+              )}
+            </View>
+          )
+        }
+        return null
+      })()}
     </View>
   )
 } 

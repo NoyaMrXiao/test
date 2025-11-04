@@ -1,11 +1,10 @@
 import { View, Text, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { AppContainer } from '@/components/layout'
 import { OrderItem, OrderEmptyState } from '@/components'
-import { routes } from '@/data/route'
-import { usePaginatedData } from '@/usehooks/usePageData'
-import { RequestMethod } from '@/types'
+import { getOrderList } from '@/actions/api_ll'
+import { OrderInfo } from '@/types/index_ll'
 
 // 根据新的订单类型重新定义 tabOptions
 const tabOptions = [
@@ -29,49 +28,70 @@ export default function MyOrders() {
   })()
   
   const [activeTab, setActiveTab] = useState<TabKey>(initTab)
+  const [orders, setOrders] = useState<OrderInfo[]>([])
+  const [isLoading, setIsLoading] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  // 使用分页数据加载
-  const { 
-    data: orders, 
-    pagination, 
-    error, 
-    refresh, 
-    loadMore 
-  } = usePaginatedData<any>({
-    url: routes.launched.ordersAll.path,
-    method: routes.launched.ordersAll.method as RequestMethod,
-    pageSize: 20,
-    initialPage: 1,
-    pageName: 'my-orders',
-    isAuthRequired: true,
-    postData: {
-      // 可以根据tab类型添加筛选参数
+  // 加载订单列表
+  const loadOrders = useCallback(async (showLoading = true) => {
+    try {
+      if (showLoading) {
+        setIsLoading(true)
+      } else {
+        setIsRefreshing(true)
+      }
+      setError(null)
+      
+      const result = await getOrderList(showLoading)
+      setOrders(result || [])
+    } catch (err: any) {
+      console.error('加载订单列表失败:', err)
+      setError(err?.message || '加载订单列表失败')
+      setOrders([])
+    } finally {
+      setIsLoading(false)
+      setIsRefreshing(false)
     }
-  })
+  }, [])
 
-  console.log('我的订单页面加载', { orders, pagination, error })
+  // 页面加载时获取数据
+  useEffect(() => {
+    loadOrders(true)
+  }, [loadOrders])
 
-  // 根据选中的 tab 筛选订单（客户端筛选，适用于小数据量）
+  // 刷新数据
+  const refresh = useCallback(() => {
+    loadOrders(false)
+  }, [loadOrders])
+
+  console.log('我的订单页面加载', { orders, isLoading, error })
+
+  // 根据选中的 tab 筛选订单（客户端筛选）
   const filteredOrders = useMemo(() => {
-    if (!orders) return []
+    if (!orders || orders.length === 0) return []
     
     switch (activeTab) {
       case 'all':
         return orders
       case 'experience':
-        return orders.filter(order => order.type === 'experience')
+        // orderType: 0 = 喷香体验订单
+        return orders.filter(order => order.orderType === 0)
       case 'purchase':
-        return orders.filter(order => order.type === 'purchase')
+        // orderType: 1 = AI定制香水购买订单, 2 = 商城购买订单
+        return orders.filter(order => order.orderType === 1 || order.orderType === 2)
       case 'completed':
-        return orders.filter(order => 
-          order.status === 'completed' || 
-          order.status === 'delivered'
-        )
+        // status: 根据实际状态码判断，可能需要根据后端定义调整
+        // 假设已完成状态码为特定值（需要根据实际API返回调整）
+        return orders.filter(order => {
+          // 这里需要根据实际的状态码定义来判断
+          // 暂时使用 orderStatus 文本判断
+          return order.orderStatus === '已完成' || order.orderStatus === '已发货'
+        })
       case 'cancelled':
-        return orders.filter(order => 
-          order.status === 'cancelled' || 
-          order.status === 'refunded'
-        )
+        return orders.filter(order => {
+          return order.orderStatus === '已取消' || order.orderStatus === '已退款'
+        })
       default:
         return orders
     }
@@ -79,17 +99,8 @@ export default function MyOrders() {
 
   const handleTabChange = useCallback((tab: TabKey) => {
     setActiveTab(tab)
-    // 切换tab时重置分页并刷新数据
-    refresh()
-  }, [refresh])
-
-  // 处理滚动到底部加载更多
-  const handleScrollToLower = useCallback(() => {
-    if (pagination.hasMore && !pagination.isLoading) {
-      console.log('滚动到底部，加载更多订单')
-      loadMore()
-    }
-  }, [pagination.hasMore, pagination.isLoading, loadMore])
+    // 切换tab时不需要重新加载数据，因为已经在前端筛选
+  }, [])
 
   // 处理下拉刷新
   const handleRefresh = useCallback(() => {
@@ -143,35 +154,24 @@ export default function MyOrders() {
         bounces={false}
         showScrollbar={false}
         enableBackToTop
-        onScrollToLower={handleScrollToLower}
         refresherEnabled={true}
-        refresherTriggered={pagination.isRefreshing}
+        refresherTriggered={isRefreshing}
         onRefresherRefresh={handleRefresh}
       >
         <View className="p-4">
-          {filteredOrders && filteredOrders.length > 0 ? (
+          {isLoading ? (
+            <View className="flex justify-center items-center py-8">
+              <Text className="text-gray-500 text-sm">加载中...</Text>
+            </View>
+          ) : filteredOrders && filteredOrders.length > 0 ? (
             <>
               {filteredOrders.map((order) => (
                 <OrderItem 
                   key={order.id} 
                   order={order}
-                  onRefresh={handleRefresh}
+                  onRefresh={refresh}
                 />
               ))}
-              
-              {/* 加载更多状态 */}
-              {pagination.isLoading && (
-                <View className="flex justify-center items-center py-4">
-                  <Text className="text-gray-500 text-sm">加载中...</Text>
-                </View>
-              )}
-              
-              {/* 没有更多数据提示 */}
-              {!pagination.hasMore && filteredOrders.length > 0 && (
-                <View className="flex justify-center items-center py-4">
-                  <Text className="text-gray-400 text-sm">没有更多订单了</Text>
-                </View>
-              )}
             </>
           ) : (
             <OrderEmptyState 

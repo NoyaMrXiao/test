@@ -6,6 +6,7 @@ import { Button, OrderStatusTabs, OrderInfoDetail, CustomerServiceButton } from 
 import { PurchaseOrderInfo, PurchaseOrderStatus } from '@/types'
 import { getOrderDetail, getWechatPayParams } from '@/actions/api_ll'
 import { OrderDetail } from '@/types/index_ll'
+import { formatTime } from '@/utils/dateUtils'
 
 
 // 扩展订单类型以包含备注字段
@@ -135,21 +136,6 @@ export default function PageOrderDetail() {
     }
   }
 
-  // 格式化时间
-  const formatTime = (timeString?: string): string => {
-    if (!timeString) return ''
-    try {
-      const date = new Date(timeString)
-      const year = date.getFullYear()
-      const month = String(date.getMonth() + 1).padStart(2, '0')
-      const day = String(date.getDate()).padStart(2, '0')
-      const hours = String(date.getHours()).padStart(2, '0')
-      const minutes = String(date.getMinutes()).padStart(2, '0')
-      return `${year}.${month}.${day} ${hours}:${minutes}`
-    } catch {
-      return timeString
-    }
-  }
   // 处理支付
   const handlePayment = async () => {
     if (!order || !orderId) return
@@ -332,9 +318,9 @@ export default function PageOrderDetail() {
         <View className="mt-2">
           <OrderInfoDetail
             orderNumber={order.orderNumber}
-            createTime={formatTime(order.createTime)}
+            createTime={formatTime(order.createTime, 'dot')}
             paymentStatus={order.paymentStatus}
-            paymentTime={order.paymentTime ? formatTime(order.paymentTime) : undefined}
+            paymentTime={order.paymentTime ? formatTime(order.paymentTime, 'dot') : undefined}
             totalAmount={order.totalAmount}
             actualAmount={order.actualAmount}
           />

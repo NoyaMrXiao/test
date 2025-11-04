@@ -1,11 +1,13 @@
 import { View, Text, Image, ScrollView, Textarea } from '@tarojs/components'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CommonBottomSheet } from '@/components/ui/BottomSheet'
 import { Button } from '@/components/ui/Button'
 import Taro from '@tarojs/taro'
 import { map, checkRight } from '@/assets'
 import { CustomerServiceButton } from './CustomerServiceButton'
 import { TabContain } from '../layout/TabContain'
+import { SkuInfo } from '@/types/index_ll'
+import { getSkuList } from '@/actions/api_ll'
 
 // 容量规格选项
 export interface VolumeOption {
@@ -18,6 +20,7 @@ export interface VolumeOption {
 }
 
 export interface ProductDetailModalProps {
+    productId: string
     /** 是否显示弹窗 */
     visible: boolean
     /** 关闭弹窗回调 */
@@ -40,8 +43,6 @@ export interface ProductDetailModalProps {
         postalCode?: string
         addressTag?: string
     }
-    /** 容量规格选项 */
-    volumeOptions?: VolumeOption[]
     /** 确认购买回调 */
     onConfirm: (data: {
         quantity: number
@@ -53,13 +54,6 @@ export interface ProductDetailModalProps {
     onSelectAddress?: () => void
 }
 
-// 默认容量规格选项
-const DEFAULT_VOLUME_OPTIONS: VolumeOption[] = [
-    { id: '5ml', label: '5ml', volume: '5ml', price: 128, description: '适合初次试香' },
-    { id: '10ml', label: '10ml', volume: '10ml', price: 368, description: '日常使用约1个月' },
-    { id: '15ml', label: '15ml', volume: '15ml', price: 568, description: '日常使用约2个月' },
-    { id: '50ml', label: '50ml', volume: '50ml', price: 998, description: '长期使用或收藏' }
-]
 
 /**
  * 商品详情弹窗组件
@@ -70,15 +64,77 @@ export function ProductDetailModal({
     onClose,
     product,
     shippingAddress,
-    volumeOptions = DEFAULT_VOLUME_OPTIONS,
+    productId,
     onConfirm,
     onSelectAddress
 }: ProductDetailModalProps) {
 
     const [quantity, setQuantity] = useState(1)
-    const [selectedVolumeId, setSelectedVolumeId] = useState(volumeOptions[1]?.id || '')
+    const [selectedVolumeId, setSelectedVolumeId] = useState('')
     const [isNoticeExpanded, setIsNoticeExpanded] = useState(false) // 用户须知展开状态，默认折叠
     const [orderNote, setOrderNote] = useState('') // 订单备注
+    const [volumeOptions, setVolumeOptions] = useState<VolumeOption[]>([])
+    const [isLoadingSku, setIsLoadingSku] = useState(false)
+
+    // 当 modal 打开且 productId 存在时获取 SKU 列表
+    useEffect(() => {
+        if (visible && productId) {
+            fetchSkuList(false)
+        }
+    }, [visible, productId])
+
+    // 将SKU列表转换为VolumeOption格式
+    const transformSkuToVolumeOptions = (skus: SkuInfo[]): VolumeOption[] => {
+        return skus.map(sku => ({
+            id: sku.skuId.toString(),
+            label: sku.skuName,
+            volume: sku.skuName,
+            price: sku.price,
+            description: sku.giftBox ? `礼盒选项: ${sku.giftBox}` : undefined
+        }))
+    }
+
+    
+    // 获取SKU列表
+    const fetchSkuList = async (showLoading = false) => {
+        if (!productId) {
+            console.warn('产品ID不存在，无法获取SKU列表')
+            return
+        }
+
+        try {
+            setIsLoadingSku(true)
+            const skus = await getSkuList(productId, showLoading)
+
+            // 转换为VolumeOption格式
+            if (skus && skus.length > 0) {
+                const options = transformSkuToVolumeOptions(skus)
+                setVolumeOptions(options)
+                // 如果没有选中的规格，默认选择第一个
+                if (!selectedVolumeId && options.length > 0) {
+                    setSelectedVolumeId(options[0].id)
+                }
+            } else {
+                setVolumeOptions([])
+            }
+        } catch (error) {
+            console.error('获取SKU列表失败:', error)
+            // 获取失败时使用空数组
+            setVolumeOptions([])
+        } finally {
+            setIsLoadingSku(false)
+        }
+    }
+
+    // 当 modal 关闭时重置状态
+    useEffect(() => {
+        if (!visible) {
+            setQuantity(1)
+            setSelectedVolumeId('')
+            setOrderNote('')
+            setIsNoticeExpanded(false)
+        }
+    }, [visible])
 
     // 获取选中的容量选项
     const selectedVolume = volumeOptions.find(v => v.id === selectedVolumeId)
@@ -86,10 +142,14 @@ export function ProductDetailModal({
     // 计算总价
     const totalPrice = (selectedVolume?.price || product.price) * quantity
 
+
     // 数量增加
     const handleIncrement = () => {
         setQuantity(prev => prev + 1)
     }
+
+       
+       
 
     // 数量减少
     const handleDecrement = () => {
@@ -225,35 +285,45 @@ export function ProductDetailModal({
                         <View className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3">
                             容量规格
                         </View>
-                        <View className="grid grid-cols-2 gap-3">
-                            {volumeOptions.map(option => (
-                                <View
-                                    key={option.id}
-                                    className={`border rounded-2xl p-3 ${selectedVolumeId === option.id
-                                        ? 'border-black bg-gray-50'
-                                        : 'border-border-primary'
-                                        }`}
-                                    onClick={() => setSelectedVolumeId(option.id)}
-                                >
-                                    <View className="flex items-center justify-between mb-1">
-                                        <Text className={`text-base font-medium}`}>
-                                            {option.label} {option.volume}
-                                        </Text>
-                                        <Text className={`text-sm ${selectedVolumeId === option.id
-                                            ? 'text-black font-medium'
-                                            : 'text-text-secondary'
-                                            }`}>
-                                            ¥{option.price}
-                                        </Text>
+                        {isLoadingSku ? (
+                            <View className="flex items-center justify-center py-8">
+                                <Text className="text-text-secondary text-sm">加载中...</Text>
+                            </View>
+                        ) : volumeOptions.length > 0 ? (
+                            <View className="grid grid-cols-2 gap-3">
+                                {volumeOptions.map(option => (
+                                    <View
+                                        key={option.id}
+                                        className={`border rounded-2xl p-3 ${selectedVolumeId === option.id
+                                            ? 'border-black bg-gray-50'
+                                            : 'border-border-primary'
+                                            }`}
+                                        onClick={() => setSelectedVolumeId(option.id)}
+                                    >
+                                        <View className="flex items-center justify-between mb-1">
+                                            <Text className={`text-base font-medium}`}>
+                                                {option.label} {option.volume}
+                                            </Text>
+                                            <Text className={`text-sm ${selectedVolumeId === option.id
+                                                ? 'text-black font-medium'
+                                                : 'text-text-secondary'
+                                                }`}>
+                                                ¥{option.price}
+                                            </Text>
+                                        </View>
+                                        {option.description && (
+                                            <Text className="text-xs text-text-secondary">
+                                                {option.description}
+                                            </Text>
+                                        )}
                                     </View>
-                                    {option.description && (
-                                        <Text className="text-xs text-text-secondary">
-                                            {option.description}
-                                        </Text>
-                                    )}
-                                </View>
-                            ))}
-                        </View>
+                                ))}
+                            </View>
+                        ) : (
+                            <View className="flex items-center justify-center py-8">
+                                <Text className="text-text-secondary text-sm">暂无可用规格</Text>
+                            </View>
+                        )}
                     </View>
 
                     {/* 订单备注 */}
@@ -346,4 +416,5 @@ export function ProductDetailModal({
         </CommonBottomSheet>
     )
 }
+
 

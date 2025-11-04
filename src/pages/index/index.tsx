@@ -1,267 +1,79 @@
 import { memo, useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
-import { profile } from '@/assets'
 import { Button } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
 import { trackEvent } from '@/actions/api'
-
-// 我的页面入口按钮
-const MyPageButton = memo(() => {
-  const [isVisible, setIsVisible] = useState(false)
-  const { navBarHeight } = useNavBarInfo()
-  const safeTopDistance = navBarHeight + 10 // 导航栏 + 额外间距
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 300) // 延迟300ms开始动画
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  return (
-    <View
-      className={`absolute left-6 z-30 transition-all duration-1000 ${isVisible
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 -translate-y-4'
-        }`}
-      style={{
-        top: `${safeTopDistance}px`
-      }}
-    >
-      <View
-        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-300"
-        onClick={() => {
-          Taro.vibrateShort()
-          Taro.navigateTo({
-            url: '/packageA/my/index'
-          })
-        }}
-      >
-        <Image
-          src={profile}
-          className="w-6 h-6"
-          style={{
-            filter: 'brightness(0) invert(1)' // 将图标变为白色
-          }}
-        />
-      </View>
-    </View>
-  )
-})
-
-// 免费试香入口按钮
-const FreeTrialButton = memo(() => {
-  const [isVisible, setIsVisible] = useState(false)
-  const { navBarHeight } = useNavBarInfo()
-  const safeTopDistance = navBarHeight + 10 // 导航栏 + 额外间距
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 400) // 延迟400ms开始动画，比我的页面按钮稍晚
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  return (
-    <View
-      className={`absolute right-6 z-30 transition-all duration-1000 ${isVisible
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 -translate-y-4'
-        }`}
-      style={{
-        top: `${safeTopDistance}px`
-      }}
-    >
-      <View
-        className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-solid border-white/30 hover:bg-white/30 transition-all duration-300"
-        onClick={() => {
-          Taro.vibrateShort()
-          trackEvent('点击免费试香入口', {
-            pagePath: '/pages/index/index',
-            eventProperties: {
-              entry_method: 'top_button'
-            }
-          })
-          Taro.navigateTo({
-            url: '/packageA/free-trial/index'
-          })
-        }}
-      >
-        <Text className="text-white text-sm font-bold">试</Text>
-      </View>
-    </View>
-  )
-})
-
 // 使用memo优化组件渲染
 const BrandLogo = memo(() => {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 200) // 延迟200ms开始动画
-
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <View className={`flex flex-col items-center justify-center mb-32 transition-all duration-1000 ${isVisible
-      ? 'opacity-100 translate-y-0'
-      : 'opacity-0 -translate-y-8'
-      }`}>
-      <Text className='text-4xl font-bold text-text-primary'>
+    <View className="flex flex-col items-center justify-center mb-10">
+      <View className='text-4xl mb-1 font-bold text-text-primary'>
         偶的
-      </Text>
+      </View>
+
       <Text
         style={{
           lineHeight: '22px',
         }}
-        className={`text-3xl mt-1  text-text-primary font-medium transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-          }`}>ODE</Text>
-      <Text className={`text-sm mt-8 text-text-primary/60 mb-4 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
-        }`}>
-        AI定制 你的专属香水
+        className="text-xl mt-1 text-text-secondary font-medium">ODE</Text>
+      <Text className="text-2xl text-text-secondary mb-4 text-center">
+        AI调香体验机
       </Text>
+      <View
+        className='text-2xl font-bold whitespace-pre-line'
+      >
+        {`选择你想要
+        体验的模式`}
+      </View>
     </View>
   )
 })
 
-const CoreValue = memo(() => {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 500) // 延迟500ms开始动画
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  return (
-    <View className={`flex-1 flex flex-col justify-center items-center transition-all duration-1000 ${isVisible
-      ? 'opacity-100 translate-y-0'
-      : 'opacity-0 translate-y-8'
-      }`}>
-
-    </View>
-  )
-})
 
 const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
-  const [isPressed, setIsPressed] = useState(false)
-  const [isFreeTrialPressed, setIsFreeTrialPressed] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-
-  // 页面载入时触发动画
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true)
-    }, 800) // 延迟800ms开始动画
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  const handlePressIn = () => {
-    setIsPressed(true)
-  }
-
-  const handlePressOut = () => {
-    setIsPressed(false)
-  }
-
-  const handleFreeTrialPressIn = () => {
-    setIsFreeTrialPressed(true)
-  }
-
-  const handleFreeTrialPressOut = () => {
-    setIsFreeTrialPressed(false)
-  }
-
-  const handleClick = () => {
-    // 添加点击反馈
-    setIsPressed(true)
-    setTimeout(() => {
-      setIsPressed(false)
-      onStartTest()
-    }, 150)
-  }
-
-  const handleFreeTrialClick = () => {
-    // 添加点击反馈
-    setIsFreeTrialPressed(true)
-    setTimeout(() => {
-      setIsFreeTrialPressed(false)
-      Taro.vibrateShort()
-      trackEvent('点击免费试香入口', {
-        pagePath: '/pages/index/index',
-        eventProperties: {
-          entry_method: 'bottom_button'
-        }
-      })
-      Taro.navigateTo({
-        url: '/packageA/free-trial/index'
-      })
-    }, 150)
-  }
-
   return (
-    <View className='flex mt-10 flex-col items-center'>
-      <View className={`pb-12 w-full flex justify-center gap-4 relative transition-all duration-1000 ${isVisible
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 translate-y-8'
-        }`}>
-
-        {/* 免费试香按钮 */}
-        <Button
-          variant='outline'
-          className={`w-32 bg-white/50 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isFreeTrialPressed
-            ? 'scale-95 shadow-xl'
-            : 'scale-100 hover:scale-105'
-            }`}
-          onClick={handleFreeTrialClick}
-          onTouchStart={handleFreeTrialPressIn}
-          onTouchEnd={handleFreeTrialPressOut}
-        >
-          免费试香
-        </Button>
-
-        {/* 主按钮 */}
+    <View className='flex gap-4 flex-col items-center'>
+      <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
+        <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        <View 
+        style={{
+          lineHeight: '22px',
+        }}
+        className='text-2xl text-white whitespace-pre-line font-bold text-center'>
+         {`三分钟，AI调香师
+          生成你的专属香气`}
+        </View>
         <Button
           variant='primary'
-          className={`w-32 h-12 shadow-lg flex items-center justify-center relative z-10 transition-all duration-500 ${isPressed
-            ? 'scale-95 shadow-xl'
-            : 'scale-100 hover:scale-105'
-            }`}
-          onClick={handleClick}
-          onTouchStart={handlePressIn}
-          onTouchEnd={handlePressOut}
+          className='w-32 bg-white text-black hover:bg-white/80'
+          onClick={onStartTest}
         >
-          <Text className={`text-white text-base font-bold text-center transition-all duration-200 ${isPressed ? 'scale-95' : 'scale-100'
-            }`}>
-            开始定制
-          </Text>
+          立刻定制
         </Button>
-
-        {/* 点击波纹效果 */}
-        {isFreeTrialPressed && (
-          <View className='absolute left-0 top-0 w-32 h-12 flex items-center justify-center pointer-events-none'>
-            <View className='w-32 h-12 bg-white/20 animate-ping' />
-            <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
-          </View>
-        )}
-
-        {isPressed && (
-          <View className='absolute right-0 top-0 w-32 h-12 flex items-center justify-center pointer-events-none'>
-            <View className='w-32 h-12 bg-white/20 animate-ping' />
-            <View className='absolute w-40 h-16 bg-white/10 animate-ping' style={{ animationDelay: '0.2s' }} />
-          </View>
-        )}
-
+      </View>
+      <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
+        <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        <View 
+        style={{
+          lineHeight: '22px',
+        }}
+        className='text-2xl  text-white whitespace-pre-line font-bold text-center'>
+          {`一秒钟
+          试试我们为你准备的香`}
+        </View>
+        <Button
+          variant='primary'
+          className='w-32 bg-white text-black hover:bg-white/80'
+          onClick={() => {
+            Taro.navigateTo({
+              url: '/packageA/free-trial/index'
+            })
+          }}
+        >
+          免费试喷
+        </Button>
       </View>
     </View>
   )
@@ -278,7 +90,7 @@ const Index = () => {
     return {
       title: 'ODE - AI个性化香水定制',
       path: '/pages/index/index',
-      imageUrl: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/%E6%88%AA%E5%B1%8F2025-08-19%2011.51.06.png'
+      imageUrl: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.svg'
     }
   })
 
@@ -293,10 +105,9 @@ const Index = () => {
     >
       {/* 背景图片 - 添加懒加载和加载状态 */}
       <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index2.png'
-        className={`w-full h-full object-cover absolute top-0 left-0 z-0 transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        mode='aspectFill'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.svg'
+        className="w-full object-cover absolute top-0 left-0 z-0"
+        mode='widthFix'
         onLoad={() => setImageLoaded(true)}
         onError={() => setImageError(true)}
         lazyLoad={true}
@@ -315,23 +126,18 @@ const Index = () => {
       )}
 
       {/* 背景遮罩 */}
-      <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' />
+      {/* <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' /> */}
 
-      {/* 我的页面入口按钮 */}
-      {/* <MyPageButton /> */}
-
-      {/* <FreeTrialButton /> */}
 
       {/* 主要内容区域 */}
       <View
-        className='flex-1 h-full flex justify-between flex-col px-6 relative z-20'
+        className='h-full flex flex-col px-8 relative z-20'
         style={{
           paddingTop: `${safeTopDistance}px`,
           paddingBottom: '32px'
         }}
       >
         <BrandLogo />
-        <CoreValue />
         <BottomSection onStartTest={() => {
           trackEvent('点击开始定制', {
             pagePath: '/pages/index/index',

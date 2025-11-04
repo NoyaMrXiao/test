@@ -49,7 +49,7 @@ export interface UpdateUserInfoRequest {
     avatar?: string;      // 头像URL（可选）
     email?: string;       // 邮箱（可选）
     phone?: string;       // 手机号（可选）
-    signature?: string;   // 个性签名（可选）
+    personalSignature?: string;   // 个性签名（可选）
   }
 
 // 更新用户信息响应接口

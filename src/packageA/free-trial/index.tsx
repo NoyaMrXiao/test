@@ -1,15 +1,14 @@
 import { memo, useState, useEffect } from 'react'
 import { View, Text, Swiper, SwiperItem, Image, Button as TaroButton } from '@tarojs/components'
 import { Button } from '@/components'
-import Taro, { useShareAppMessage, useRouter, useDidShow } from '@tarojs/taro'
+import Taro, { useShareAppMessage, useRouter } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
-import { products } from '@/data/products'
 import { share, chevronUp, chevronDown } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
 import { useScanQrcode } from '@/usehooks'
 import { ProductDetailModal } from '@/components/business/ProductDetailModal'
-import { getAddressList } from '@/actions/api_ll'
-import { AddressInfo } from '@/types/index_ll'
+import { getAddressList, getProductList } from '@/actions/api_ll'
+import { AddressInfo, ProductInfo } from '@/types/index_ll'
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({
@@ -135,8 +134,50 @@ const PRODUCT_NOZZLE_MAP: Record<number, number> = {
   11: 12, // 鲜果肉 -> 喷口12
 }
 
+// 适配后的产品数据结构（用于组件内部使用）
+interface AdaptedProduct {
+  id: string
+  name: string
+  subtitle: string
+  image: string
+  price: string
+  description: string
+  tags: string[]
+  notes: Array<{
+    name: string
+    notes: string[]
+  }>
+}
+
+// 将 API 返回的 ProductInfo 转换为组件使用的格式
+function adaptProductInfo(product: ProductInfo): AdaptedProduct {
+  return {
+    id: product.productId.toString(),
+    name: product.productName || product.scentName || '',
+    subtitle: product.subtitle || '',
+    image: product.mainImage?.[0] || product.images?.[0] || '',
+    price: `¥${product.price || 0}`,
+    description: product.subtitle || '',
+    tags: [], // API 中没有 tags 字段，可以根据需要从其他字段推导
+    notes: [
+      {
+        name: 'Top',
+        notes: product.scentNotes?.topNotes || []
+      },
+      {
+        name: 'Middle',
+        notes: product.scentNotes?.middleNotes || []
+      },
+      {
+        name: 'Base',
+        notes: product.scentNotes?.baseNotes || []
+      }
+    ]
+  }
+}
+
 interface ProductItemProps {
-  product: typeof products[0]
+  product: AdaptedProduct
   index: number
 }
 
@@ -151,30 +192,8 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
   // 组件加载时从缓存加载二维码ID
   useEffect(() => {
     loadQrcodeFromCache()
-  }, [])
-
-  // 获取地址列表的函数
-  const fetchAddressList = async () => {
-    try {
-      const addresses = await getAddressList(false)
-      setAddressList(addresses || [])
-      
-      // 优先选择默认地址
-      const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
-      if (defaultAddress) {
-        setSelectedAddress(defaultAddress)
-      } else if (addresses && addresses.length > 0) {
-        setSelectedAddress(addresses[0])
-      }
-    } catch (error) {
-      console.error('获取地址列表失败:', error)
-    }
-  }
-
-  // 页面显示时获取/刷新地址列表（首次显示和从其他页面返回时）
-  useDidShow(() => {
     fetchAddressList()
-  })
+  }, [])
 
   // 监听地址相关事件
   useEffect(() => {
@@ -224,6 +243,24 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
       Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
     }
   }, [selectedAddress])
+
+  // 获取地址列表的函数
+  const fetchAddressList = async () => {
+    try {
+      const addresses = await getAddressList(false)
+      setAddressList(addresses || [])
+      
+      // 优先选择默认地址
+      const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
+      if (defaultAddress) {
+        setSelectedAddress(defaultAddress)
+      } else if (addresses && addresses.length > 0) {
+        setSelectedAddress(addresses[0])
+      }
+    } catch (error) {
+      console.error('获取地址列表失败:', error)
+    }
+  }
 
   const handleTryIt = async () => {
     Taro.vibrateShort()
@@ -531,10 +568,11 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
 
       {/* 购买弹窗 */}
       <ProductDetailModal
+        productId={product.id}
         visible={showPurchaseModal}
         onClose={() => setShowPurchaseModal(false)}
         product={{
-          id: index.toString(),
+          id: product.id,
           name: product.name,
           price: parseFloat(product.price.replace('¥', '')) || 68,
           imageUrl: product.image,
@@ -558,34 +596,69 @@ const FreeTrialPage = () => {
   const router = useRouter()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isReady, setIsReady] = useState(false)
+  const [products, setProducts] = useState<AdaptedProduct[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  // 获取产品列表
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setIsLoading(true)
+        const productList = await getProductList(true)
+        
+        if (productList && productList.length > 0) {
+          // 将 API 返回的数据转换为组件使用的格式
+          const adaptedProducts = productList.map(adaptProductInfo)
+          setProducts(adaptedProducts)
+        } else {
+          Taro.showToast({
+            title: '暂无产品数据',
+            icon: 'none'
+          })
+        }
+      } catch (error) {
+        console.error('获取产品列表失败:', error)
+        Taro.showToast({
+          title: '加载产品失败',
+          icon: 'none'
+        })
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
 
   // 页面加载时获取 URL 参数中的 index
   useEffect(() => {
-    // 从 URL 参数中获取 index
-    const { index } = router.params
+    if (!isReady && products.length > 0) {
+      // 从 URL 参数中获取 index
+      const { index } = router.params
 
-    // 延迟一小段时间确保 Swiper 初始化完成
-    const timer = setTimeout(() => {
-      if (index) {
-        const targetIndex = parseInt(index, 10)
-        // 确保 index 在有效范围内
-        if (!isNaN(targetIndex) && targetIndex >= 0 && targetIndex < products.length) {
-          setCurrentIndex(targetIndex)
+      // 延迟一小段时间确保 Swiper 初始化完成
+      const timer = setTimeout(() => {
+        if (index) {
+          const targetIndex = parseInt(index, 10)
+          // 确保 index 在有效范围内
+          if (!isNaN(targetIndex) && targetIndex >= 0 && targetIndex < products.length) {
+            setCurrentIndex(targetIndex)
 
-          trackEvent('通过分享链接进入', {
-            pagePath: '/packageA/free-trial/index',
-            eventProperties: {
-              target_index: targetIndex,
-              product_name: products[targetIndex]?.name
-            }
-          })
+            trackEvent('通过分享链接进入', {
+              pagePath: '/packageA/free-trial/index',
+              eventProperties: {
+                target_index: targetIndex,
+                product_name: products[targetIndex]?.name
+              }
+            })
+          }
         }
-      }
-      setIsReady(true)
-    }, 300) // 延迟 300ms
+        setIsReady(true)
+      }, 300) // 延迟 300ms
 
-    return () => clearTimeout(timer)
-  }, [router.params])
+      return () => clearTimeout(timer)
+    }
+  }, [router.params, products, isReady])
 
   useShareAppMessage(() => {
     const currentProduct = products[currentIndex]
@@ -640,6 +713,15 @@ const FreeTrialPage = () => {
     }
   }
 
+  // 如果正在加载或没有产品数据，显示加载状态
+  if (isLoading || products.length === 0) {
+    return (
+      <View className="w-full h-screen bg-white flex items-center justify-center">
+        <Text className="text-gray-500 text-sm">加载中...</Text>
+      </View>
+    )
+  }
+
   return (
     <View className="w-full h-screen" >
       {/* 加载状态 */}
@@ -688,7 +770,7 @@ const FreeTrialPage = () => {
         skipHiddenItemLayout
       >
         {products.map((product, index) => (
-          <SwiperItem key={index}>
+          <SwiperItem key={product.id || index}>
             <ProductItem product={product} index={index} />
           </SwiperItem>
         ))}

@@ -21,7 +21,7 @@ export default function Edit() {
         nickName: user?.nickName || '',
         avatarUrl: user?.avatar || user?.avatarUrl || '',
         phone: user?.phone || '',
-        personalSignature: user?.personalSignature || '',
+        personalSignature: user?.signature || '',
     }) 
 
 
@@ -113,8 +113,8 @@ export default function Edit() {
                 }
                 updateData.phone = userInfo.phone
             }
-            if (userInfo.personalSignature !== user?.personalSignature) {
-                updateData.signature = userInfo.personalSignature
+            if (userInfo.personalSignature !== user?.signature) {
+                updateData.personalSignature = userInfo.personalSignature
             }
 
             // 如果没有变化，直接返回
@@ -147,7 +147,7 @@ export default function Edit() {
                     ...updateData,
                     // 确保字段名称一致
                     avatar: updateData.avatar || user?.avatar,
-                    avatarUrl: updateData.avatar || user?.avatarUrl || user?.avatar
+                    personalSignature: updateData.personalSignature || user?.signature
                 }
                 console.log('更新前的用户信息:', user)
                 console.log('更新数据:', updateData)

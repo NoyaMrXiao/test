@@ -85,7 +85,7 @@ async function makeRequest<T>(
  */
 export async function basicRequest<T>({
     url,
-    isAuthRequired = false,
+    isAuthRequired = true,
     options = {},
     showLoading = true
 }: {
@@ -494,7 +494,6 @@ export async function addQuestionnaireResult(testData: {
 }) {
 
     try {
-
         const response = await basicRequest<{
             id: string
         }>({

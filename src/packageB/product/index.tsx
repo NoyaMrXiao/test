@@ -1,13 +1,13 @@
 import { View, Text, ScrollView, Image, Button as TaroButton } from '@tarojs/components'
 import { useState, useEffect } from 'react'
-import Taro, { useRouter, useShareAppMessage, useDidShow } from '@tarojs/taro'
+import Taro, { useRouter, useShareAppMessage } from '@tarojs/taro'
 import { TabContain } from '@/components/layout/TabContain'
 import { chevronLeft, navHome, share } from '@/assets'
 import { Button } from '@/components'
-import { ProductDetailModal, VolumeOption } from '@/components/business/ProductDetailModal'
+import { ProductDetailModal } from '@/components/business/ProductDetailModal'
 import { useNavBarInfo, useScanQrcode } from '@/usehooks'
-import { getQuestionnaireResultDetail, orderCreate, getAddressList, getSkuList, getWechatPayParams } from '@/actions/api_ll'
-import { QuestionnaireResultDetail, AddressInfo, SkuInfo } from '@/types/index_ll'
+import { getQuestionnaireResultDetail, orderCreate, getAddressList, getWechatPayParams } from '@/actions/api_ll'
+import { QuestionnaireResultDetail, AddressInfo } from '@/types/index_ll'
 
 // 商品数据接口
 interface ProductData {
@@ -54,21 +54,12 @@ export default function ProductDetail() {
     const [loading, setLoading] = useState(true)
     const [addressList, setAddressList] = useState<AddressInfo[]>([])
     const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
-    const [skuList, setSkuList] = useState<SkuInfo[]>([])
-    const [volumeOptions, setVolumeOptions] = useState<VolumeOption[]>([])
     const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
     const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight } = useNavBarInfo()
     const [showHome, setShowHome] = useState(true)
     const [showBack, setShowBack] = useState(false)
     // 导航栏背景透明度
     const [navBarOpacity, setNavBarOpacity] = useState(0)
-
-    // 监听滚动事件
-    const handleScroll = (e) => {
-        const scrollTop = e.detail.scrollTop
-        const opacity = Math.min(scrollTop / 500, 1)
-        setNavBarOpacity(opacity)
-    }
 
     // 配置分享
     useShareAppMessage(() => {
@@ -79,80 +70,11 @@ export default function ProductDetail() {
         }
     })
 
-    // 页面加载时从缓存加载二维码ID
-    useEffect(() => {
-        loadQrcodeFromCache()
-    }, [])
-
-    // 获取地址列表的函数
-    const fetchAddressList = async (showLoading = false) => {
-        try {
-            const addresses = await getAddressList(showLoading)
-            setAddressList(addresses || [])
-
-            // 优先选择默认地址
-            const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
-            if (defaultAddress) {
-                setSelectedAddress(defaultAddress)
-            } else if (addresses && addresses.length > 0) {
-                // 如果没有默认地址，选择第一个地址
-                setSelectedAddress(addresses[0])
-            } else {
-                // 如果没有地址，清空选中状态
-                setSelectedAddress(null)
-            }
-        } catch (error) {
-            console.error('获取地址列表失败:', error)
-            // 不显示错误提示，因为 getAddressList 内部已经处理了
-        }
-    }
-
-    // 将SKU列表转换为VolumeOption格式
-    const transformSkuToVolumeOptions = (skus: SkuInfo[]): VolumeOption[] => {
-        return skus.map(sku => ({
-            id: sku.skuId.toString(),
-            label: sku.skuName,
-            volume: sku.skuName,
-            price: sku.price,
-            description: sku.giftBox ? `礼盒选项: ${sku.giftBox}` : undefined
-        }))
-    }
-
-    // 获取SKU列表
-    const fetchSkuList = async (showLoading = false) => {
-        if (!id) {
-            console.warn('产品ID不存在，无法获取SKU列表')
-            return
-        }
-
-        try {
-            const skus = await getSkuList(id, showLoading)
-            setSkuList(skus || [])
-
-            // 转换为VolumeOption格式
-            if (skus && skus.length > 0) {
-                const options = transformSkuToVolumeOptions(skus)
-                setVolumeOptions(options)
-            }
-        } catch (error) {
-            console.error('获取SKU列表失败:', error)
-            // 使用默认选项
-            setVolumeOptions([])
-        }
-    }
-
     // 页面首次加载时获取地址列表和SKU列表
     useEffect(() => {
+        loadQrcodeFromCache()
         fetchAddressList(false) // 不显示加载提示，因为页面已经在加载产品数据
-        if (id) {
-            fetchSkuList(false) // 不显示加载提示，因为页面已经在加载产品数据
-        }
     }, [id])
-
-    // 页面显示时刷新地址列表（从地址选择页面返回时）
-    useDidShow(() => {
-        fetchAddressList(false)
-    })
 
     // 监听地址相关事件
     useEffect(() => {
@@ -203,26 +125,6 @@ export default function ProductDetail() {
         }
     }, [selectedAddress])
 
-    // 将 API 返回的数据转换为组件所需格式
-    function transformApiData(apiData: QuestionnaireResultDetail): ProductData {
-        return {
-            id: apiData.id,
-            name: apiData.name,
-            subtitle: apiData.subtitle,
-            // 价格信息：暂时使用默认值，后续可根据实际需求从其他接口获取
-            price: 598,
-            originalPrice: 5.99,
-            trialPrice: 0.01,
-            image: apiData.image,
-            description: apiData.description.split('\n')[0] || apiData.description, // 使用第一行作为简短描述
-            notes: apiData.notes,
-            detailDescription: apiData.description,
-            personality: apiData.personality,
-            features: apiData.features,
-            review: apiData.review
-        }
-    }
-
     useEffect(() => {
         async function fetchProductData() {
             if (!id) {
@@ -262,6 +164,60 @@ export default function ProductDetail() {
 
         fetchProductData()
     }, [id])
+
+
+    // 监听滚动事件
+    const handleScroll = (e) => {
+        const scrollTop = e.detail.scrollTop
+        const opacity = Math.min(scrollTop / 500, 1)
+        setNavBarOpacity(opacity)
+    }
+
+    // 将 API 返回的数据转换为组件所需格式
+    function transformApiData(apiData: QuestionnaireResultDetail): ProductData {
+        return {
+            id: apiData.id,
+            name: apiData.name,
+            subtitle: apiData.subtitle,
+            // 价格信息：暂时使用默认值，后续可根据实际需求从其他接口获取
+            price: 598,
+            originalPrice: 5.99,
+            trialPrice: 0.01,
+            image: apiData.image,
+            description: apiData.description.split('\n')[0] || apiData.description, // 使用第一行作为简短描述
+            notes: apiData.notes,
+            detailDescription: apiData.description,
+            personality: apiData.personality,
+            features: apiData.features,
+            review: apiData.review
+        }
+    }
+
+
+    // 获取地址列表的函数
+    const fetchAddressList = async (showLoading = false) => {
+        try {
+            const addresses = await getAddressList(showLoading)
+            setAddressList(addresses || [])
+
+            // 优先选择默认地址
+            const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
+            if (defaultAddress) {
+                setSelectedAddress(defaultAddress)
+            } else if (addresses && addresses.length > 0) {
+                // 如果没有默认地址，选择第一个地址
+                setSelectedAddress(addresses[0])
+            } else {
+                // 如果没有地址，清空选中状态
+                setSelectedAddress(null)
+            }
+        } catch (error) {
+            console.error('获取地址列表失败:', error)
+            // 不显示错误提示，因为 getAddressList 内部已经处理了
+        }
+    }
+
+
     // 处理支付
     const handlePayment = async (orderId: string, orderType: '0' | '1' | '2') => {
         if (!orderId) return
@@ -363,23 +319,32 @@ export default function ProductDetail() {
             return
         }
 
+        // 检查是否有产品ID
+        if (!product || !product.id) {
+            Taro.showToast({
+                title: '产品信息不完整',
+                icon: 'none'
+            })
+            return
+        }
+
         console.log('购买信息：', data)
 
         try {
-            // 根据选择的容量ID找到对应的SKU
-            const selectedSku = skuList.find(sku => sku.skuId.toString() === data.volumeId)
-            // 待修改：productId 和 skuId 需要从后端获取
+            // volumeId 就是 SKU ID，productId 使用当前产品的 ID
             const res = await orderCreate({
                 addressId: selectedAddress.id.toString(),
-                productId: '2',
-                skuId: '3',
+                productId: product.id,
+                skuId: data.volumeId,
                 quantity: data.quantity.toString(),
-                remark: data.note,
-                odeSkuConfigDtoList: selectedSku ? [{ id: selectedSku.skuId, skuType: selectedSku.skuName }] : [],
+                remark: data.note || '',
                 orderType: '1'
             })
 
             if (res) {
+                // 关闭购买弹窗
+                setShowPurchaseModal(false)
+                // 处理支付
                 handlePayment(res.id, '1')
             }
         } catch (error) {
@@ -633,6 +598,7 @@ export default function ProductDetail() {
                 <ProductDetailModal
                     visible={showPurchaseModal}
                     onClose={() => setShowPurchaseModal(false)}
+                    productId={product.id}
                     product={{
                         id: product.id,
                         name: product.name,
@@ -647,7 +613,6 @@ export default function ProductDetail() {
                         district: selectedAddress.district,
                         addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
                     } : undefined}
-                    volumeOptions={volumeOptions.length > 0 ? volumeOptions : undefined}
                     onConfirm={handleConfirmPurchase}
                     onSelectAddress={handleSelectAddress}
                 />

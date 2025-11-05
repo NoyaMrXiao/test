@@ -73,8 +73,11 @@ export default function ProductDetail() {
 
     // 页面首次加载时获取地址列表和SKU列表
     useEffect(() => {
-        loadQrcodeFromCache()
-        fetchAddressList(false) // 不显示加载提示，因为页面已经在加载产品数据
+        if (id) {
+            loadQrcodeFromCache()
+            fetchAddressList(false) // 不显示加载提示，因为页面已经在加载产品数据
+            fetchProductData()
+        }
     }, [id])
 
     // 监听地址相关事件
@@ -126,46 +129,41 @@ export default function ProductDetail() {
         }
     }, [selectedAddress])
 
-    useEffect(() => {
-        async function fetchProductData() {
-            if (!id) {
-                Taro.showToast({
-                    title: '产品ID无效',
-                    icon: 'none'
-                })
-                setTimeout(() => {
-                    Taro.navigateBack()
-                }, 1500)
-                return
-            }
-
-            try {
-                setLoading(true)
-                const result = await getQuestionnaireResultDetail(id, true)
-
-                if (result) {
-                    const productData = transformApiData(result)
-                    setProduct(productData)
-                } else {
-                    throw new Error('未获取到产品数据')
-                }
-            } catch (error) {
-                console.error('获取产品详情失败:', error)
-                Taro.showToast({
-                    title: '获取产品详情失败',
-                    icon: 'none'
-                })
-                setTimeout(() => {
-                    Taro.navigateBack()
-                }, 1500)
-            } finally {
-                setLoading(false)
-            }
+    async function fetchProductData() {
+        if (!id) {
+            Taro.showToast({
+                title: '产品ID无效',
+                icon: 'none'
+            })
+            setTimeout(() => {
+                Taro.navigateBack()
+            }, 1500)
+            return
         }
 
-        fetchProductData()
-    }, [id])
+        try {
+            setLoading(true)
+            const result = await getQuestionnaireResultDetail(id, true)
 
+            if (result) {
+                const productData = transformApiData(result)
+                setProduct(productData)
+            } else {
+                throw new Error('未获取到产品数据')
+            }
+        } catch (error) {
+            console.error('获取产品详情失败:', error)
+            Taro.showToast({
+                title: '获取产品详情失败',
+                icon: 'none'
+            })
+            setTimeout(() => {
+                Taro.navigateBack()
+            }, 1500)
+        } finally {
+            setLoading(false)
+        }
+    }
 
     // 监听滚动事件
     const handleScroll = (e) => {
@@ -454,7 +452,7 @@ export default function ProductDetail() {
                         {product.subtitle.split(/([。，、；：！？\n])/).reduce((acc: string[], segment: string) => {
                             // 跳过空字符串和纯空白
                             if (!segment.trim()) return acc
-                            
+
                             // 如果当前片段是标点符号，将其追加到上一个片段
                             const isPunctuation = /^[。，、；：！？\n]$/.test(segment)
                             if (isPunctuation && acc.length > 0) {

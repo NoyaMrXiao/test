@@ -158,19 +158,19 @@ function adaptProductInfo(product: ProductInfo): AdaptedProduct {
     image: product.mainImage?.[0] || product.images?.[0] || '',
     price: `¥${product.price || 0}`,
     description: product.subtitle || '',
-    tags: [], // API 中没有 tags 字段，可以根据需要从其他字段推导
+    tags: product.scentTags || [],
     notes: [
       {
         name: 'Top',
-        notes: product.scentNotes?.topNotes || []
+        notes: product.scentNotes?.top ? [product.scentNotes.top] : []
       },
       {
         name: 'Middle',
-        notes: product.scentNotes?.middleNotes || []
+        notes: product.scentNotes?.middle ? [product.scentNotes.middle] : []
       },
       {
         name: 'Base',
-        notes: product.scentNotes?.baseNotes || []
+        notes: product.scentNotes?.base ? [product.scentNotes.base] : []
       }
     ]
   }
@@ -179,88 +179,15 @@ function adaptProductInfo(product: ProductInfo): AdaptedProduct {
 interface ProductItemProps {
   product: AdaptedProduct
   index: number
+  selectedAddress: AddressInfo | null
+  onSelectAddress: () => void
 }
 
 // 单个产品展示组件
-const ProductItem = memo(({ product, index }: ProductItemProps) => {
+const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: ProductItemProps) => {
   const [showConfetti, setShowConfetti] = useState(false)
   const [showPurchaseModal, setShowPurchaseModal] = useState(false)
-  const [addressList, setAddressList] = useState<AddressInfo[]>([])
-  const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
-  const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
-
-  // 组件加载时从缓存加载二维码ID
-  useEffect(() => {
-    loadQrcodeFromCache()
-    fetchAddressList()
-  }, [])
-
-  // 监听地址相关事件
-  useEffect(() => {
-    // 监听地址选择事件
-    const handleAddressSelected = (address: AddressInfo) => {
-      console.log('免费试香页：收到地址选择事件，地址:', address)
-      setSelectedAddress(address)
-    }
-
-    // 监听地址添加事件
-    const handleAddressAdded = () => {
-      console.log('免费试香页：监听到地址添加事件')
-      fetchAddressList()
-    }
-
-    // 监听地址编辑事件
-    const handleAddressEdited = (updatedAddress: AddressInfo) => {
-      console.log('免费试香页：监听到地址编辑事件')
-      fetchAddressList()
-      // 如果当前选中的地址被编辑了，更新选中状态
-      if (selectedAddress && selectedAddress.id === updatedAddress.id) {
-        setSelectedAddress(updatedAddress)
-      }
-    }
-
-    // 监听地址删除事件
-    const handleAddressDeleted = (deletedAddressId: string) => {
-      console.log('免费试香页：监听到地址删除事件，删除地址ID:', deletedAddressId)
-      fetchAddressList()
-      // 如果当前选中的地址被删除了，清空选择
-      if (selectedAddress && selectedAddress.id?.toString() === deletedAddressId) {
-        setSelectedAddress(null)
-      }
-    }
-
-    // 添加事件监听
-    Taro.eventCenter.on('addressSelected', handleAddressSelected)
-    Taro.eventCenter.on('addressAdded', handleAddressAdded)
-    Taro.eventCenter.on('addressEdited', handleAddressEdited)
-    Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
-
-    return () => {
-      // 清理事件监听
-      Taro.eventCenter.off('addressSelected', handleAddressSelected)
-      Taro.eventCenter.off('addressAdded', handleAddressAdded)
-      Taro.eventCenter.off('addressEdited', handleAddressEdited)
-      Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
-    }
-  }, [selectedAddress])
-
-  // 获取地址列表的函数
-  const fetchAddressList = async () => {
-    try {
-      const addresses = await getAddressList(false)
-      setAddressList(addresses || [])
-      
-      // 优先选择默认地址
-      const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
-      if (defaultAddress) {
-        setSelectedAddress(defaultAddress)
-      } else if (addresses && addresses.length > 0) {
-        setSelectedAddress(addresses[0])
-      }
-    } catch (error) {
-      console.error('获取地址列表失败:', error)
-    }
-  }
+  const { qrcodeId, scanQrcode } = useScanQrcode()
 
   const handleTryIt = async () => {
     Taro.vibrateShort()
@@ -394,20 +321,6 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
     setShowPurchaseModal(true)
   }
 
-  // 选择地址
-  const handleSelectAddress = () => {
-    if (addressList.length === 0) {
-      // 如果没有地址，跳转到添加地址页面
-      Taro.navigateTo({
-        url: '/packageB/address/addAddress?from=freeTrial'
-      })
-    } else {
-      // 如果有地址，跳转到地址列表页面选择
-      Taro.navigateTo({
-        url: '/packageB/address/addressList?from=freeTrial'
-      })
-    }
-  }
 
   // 确认购买
   const handleConfirmPurchase = async (data: {
@@ -426,13 +339,13 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
     }
 
     console.log('购买信息：', data)
-    
+
     // TODO: 实现购买逻辑
     Taro.showToast({
       title: '即将上线',
       icon: 'none'
     })
-    
+
     // 关闭弹窗
     setShowPurchaseModal(false)
   }
@@ -586,7 +499,7 @@ const ProductItem = memo(({ product, index }: ProductItemProps) => {
           addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
         } : undefined}
         onConfirm={handleConfirmPurchase}
-        onSelectAddress={handleSelectAddress}
+        onSelectAddress={onSelectAddress}
       />
     </View>
   )
@@ -598,37 +511,125 @@ const FreeTrialPage = () => {
   const [isReady, setIsReady] = useState(false)
   const [products, setProducts] = useState<AdaptedProduct[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [addressList, setAddressList] = useState<AddressInfo[]>([])
+  const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
+  const { loadQrcodeFromCache } = useScanQrcode()
 
-  // 获取产品列表
+  // 获取地址列表的函数
+  const fetchAddressList = async () => {
+    try {
+      const addresses = await getAddressList(false)
+      setAddressList(addresses || [])
+
+      // 优先选择默认地址
+      const defaultAddress = addresses?.find(addr => addr.isDefault === "1")
+      if (defaultAddress) {
+        setSelectedAddress(defaultAddress)
+      } else if (addresses && addresses.length > 0) {
+        setSelectedAddress(addresses[0])
+      }
+    } catch (error) {
+      console.error('获取地址列表失败:', error)
+    }
+  }
+
+  // 组件加载时从缓存加载二维码ID并获取地址列表
   useEffect(() => {
-    async function fetchProducts() {
-      try {
-        setIsLoading(true)
-        const productList = await getProductList(true)
-        
-        if (productList && productList.length > 0) {
-          // 将 API 返回的数据转换为组件使用的格式
-          const adaptedProducts = productList.map(adaptProductInfo)
-          setProducts(adaptedProducts)
-        } else {
-          Taro.showToast({
-            title: '暂无产品数据',
-            icon: 'none'
-          })
-        }
-      } catch (error) {
-        console.error('获取产品列表失败:', error)
+    loadQrcodeFromCache()
+    fetchAddressList()
+    fetchProducts()
+  }, [])
+
+  // 选择地址
+  const handleSelectAddress = () => {
+    if (addressList.length === 0) {
+      // 如果没有地址，跳转到添加地址页面
+      Taro.navigateTo({
+        url: '/packageB/address/addAddress?from=freeTrial'
+      })
+    } else {
+      // 如果有地址，跳转到地址列表页面选择
+      Taro.navigateTo({
+        url: '/packageB/address/addressList?from=freeTrial'
+      })
+    }
+  }
+
+  async function fetchProducts() {
+    try {
+      setIsLoading(true)
+      const productList = await getProductList(true)
+      console.log('productList', productList)
+
+      if (productList && productList.length > 0) {
+        // 将 API 返回的数据转换为组件使用的格式
+        const adaptedProducts = productList.map(adaptProductInfo)
+        console.log('adaptedProducts', adaptedProducts)
+        setProducts(adaptedProducts)
+      } else {
         Taro.showToast({
-          title: '加载产品失败',
+          title: '暂无产品数据',
           icon: 'none'
         })
-      } finally {
-        setIsLoading(false)
+      }
+    } catch (error) {
+      console.error('获取产品列表失败:', error)
+      Taro.showToast({
+        title: '加载产品失败',
+        icon: 'none'
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+  // 监听地址相关事件
+  useEffect(() => {
+    // 监听地址选择事件
+    const handleAddressSelected = (address: AddressInfo) => {
+      console.log('免费试香页：收到地址选择事件，地址:', address)
+      setSelectedAddress(address)
+    }
+
+    // 监听地址添加事件
+    const handleAddressAdded = () => {
+      console.log('免费试香页：监听到地址添加事件')
+      fetchAddressList()
+    }
+
+    // 监听地址编辑事件
+    const handleAddressEdited = (updatedAddress: AddressInfo) => {
+      console.log('免费试香页：监听到地址编辑事件')
+      fetchAddressList()
+      // 如果当前选中的地址被编辑了，更新选中状态
+      if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+        setSelectedAddress(updatedAddress)
       }
     }
 
-    fetchProducts()
-  }, [])
+    // 监听地址删除事件
+    const handleAddressDeleted = (deletedAddressId: string) => {
+      console.log('免费试香页：监听到地址删除事件，删除地址ID:', deletedAddressId)
+      fetchAddressList()
+      // 如果当前选中的地址被删除了，清空选择
+      if (selectedAddress && selectedAddress.id?.toString() === deletedAddressId) {
+        setSelectedAddress(null)
+      }
+    }
+
+    // 添加事件监听
+    Taro.eventCenter.on('addressSelected', handleAddressSelected)
+    Taro.eventCenter.on('addressAdded', handleAddressAdded)
+    Taro.eventCenter.on('addressEdited', handleAddressEdited)
+    Taro.eventCenter.on('addressDeleted', handleAddressDeleted)
+
+    return () => {
+      // 清理事件监听
+      Taro.eventCenter.off('addressSelected', handleAddressSelected)
+      Taro.eventCenter.off('addressAdded', handleAddressAdded)
+      Taro.eventCenter.off('addressEdited', handleAddressEdited)
+      Taro.eventCenter.off('addressDeleted', handleAddressDeleted)
+    }
+  }, [selectedAddress])
 
   // 页面加载时获取 URL 参数中的 index
   useEffect(() => {
@@ -771,7 +772,12 @@ const FreeTrialPage = () => {
       >
         {products.map((product, index) => (
           <SwiperItem key={product.id || index}>
-            <ProductItem product={product} index={index} />
+            <ProductItem
+              product={product}
+              index={index}
+              selectedAddress={selectedAddress}
+              onSelectAddress={handleSelectAddress}
+            />
           </SwiperItem>
         ))}
       </Swiper>

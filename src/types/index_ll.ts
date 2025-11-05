@@ -257,9 +257,9 @@ export interface OrderDetail {
  * 香调笔记
  */
 export interface ScentNotes {
-    topNotes: string[]
-    baseNotes: string[]
-    middleNotes: string[]
+    top: string
+    base: string
+    middle: string
     scentFamily: string
 }
 
@@ -276,6 +276,7 @@ export interface ProductInfo {
     scentName: string
     scentNotes: ScentNotes
     scentFamily: string
+    scentTags: string[]
     scentIntensity: number
     mainImage: string[]
     images: string[]

@@ -13,6 +13,7 @@ import { QuestionnaireResultDetail, AddressInfo } from '@/types/index_ll'
 interface ProductData {
     id: string
     name: string
+    englishName: string
     subtitle: string
     price: number
     originalPrice: number
@@ -48,7 +49,7 @@ interface ProductData {
 
 export default function ProductDetail() {
     const router = useRouter()
-    const { id = '1' } = router.params
+    const id = router.params.id || ''
     const [product, setProduct] = useState<ProductData | null>(null)
     const [showPurchaseModal, setShowPurchaseModal] = useState(false)
     const [loading, setLoading] = useState(true)
@@ -178,6 +179,7 @@ export default function ProductDetail() {
         return {
             id: apiData.id,
             name: apiData.name,
+            englishName: apiData.englishName,
             subtitle: apiData.subtitle,
             // 价格信息：暂时使用默认值，后续可根据实际需求从其他接口获取
             price: 598,
@@ -427,23 +429,43 @@ export default function ProductDetail() {
                     />
                 </View>
 
-                {/* 顶部副标题区域 - 带渐变遮罩 */}
+                {/* 全屏轻微蒙版 - 提升文字可读性 */}
                 <View
-                    className="absolute top-0 left-0 w-full outline-none"
+                    className="absolute top-0 left-0 w-full h-full pointer-events-none"
                     style={{
-                        background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)'
+                        background: 'rgba(0, 0, 0, 0.15)'
                     }}
-                >
+                />
+
+                {/* 顶部副标题区域 */}
+                <View className="absolute top-0 left-0 w-full outline-none">
                     <View
                         style={{
                             height: `${totalHeight}px`
                         }}
                     />
-                    <View className="flex items-center justify-center">
-                        <Text className="text-3xl text-white">{product.name}</Text>
+                    <View className="relative flex items-center justify-center">
+                        <Text className="text-3xl text-white font-bold" style={{ textShadow: '0 2px 8px rgba(0, 0, 0, 0.6)' }}>{product.name}</Text>
                     </View>
-                    <View className="text-center pt-4 pb-8">
-                        <Text className="text-sm text-white">{product.subtitle}</Text>
+                    <View className="text-center pt-4 pb-8 relative">
+                        <Text className="text-sm text-white" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.6)' }}>{product.englishName}</Text>
+                    </View>
+                    <View className="text-center pt-6 pb-8 relative">
+                        {product.subtitle.split(/([。，、；：！？\n])/).reduce((acc: string[], segment: string) => {
+                            // 跳过空字符串和纯空白
+                            if (!segment.trim()) return acc
+                            
+                            // 如果当前片段是标点符号，将其追加到上一个片段
+                            const isPunctuation = /^[。，、；：！？\n]$/.test(segment)
+                            if (isPunctuation && acc.length > 0) {
+                                acc[acc.length - 1] += segment
+                            } else {
+                                acc.push(segment)
+                            }
+                            return acc
+                        }, []).map((line, index) => (
+                            <Text key={index} className="text-sm text-white block" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.6)' }}>{line.trim()}</Text>
+                        ))}
                     </View>
                 </View>
 

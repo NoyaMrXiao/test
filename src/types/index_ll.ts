@@ -162,6 +162,7 @@ export interface QuestionnaireReview {
 export interface QuestionnaireResultDetail {
     id: string
     name: string
+    englishName: string
     subtitle: string
     image: string
     description: string

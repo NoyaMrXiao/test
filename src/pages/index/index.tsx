@@ -113,7 +113,7 @@ const Index = () => {
         lazyLoad={true}
         showMenuByLongpress={false}
       />
-
+	
       {/* 加载占位符 */}
       {!imageLoaded && !imageError && (
         <View className='w-full h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 absolute top-0 left-0 z-0'>

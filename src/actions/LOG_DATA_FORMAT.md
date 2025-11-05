@@ -200,3 +200,7 @@ interface UserBehaviorEvent {
 3. 超过 7 天的日志会被自动清理
 4. 所有日志操作都是异步的，不会阻塞主流程
 
+
+
+
+

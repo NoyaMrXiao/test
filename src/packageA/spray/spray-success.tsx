@@ -5,7 +5,7 @@ import { AppContainer } from '../../components/layout'
 import { trackEvent } from '../../actions/api'
 import Taro from '@tarojs/taro'
 import { Button, PurchaseModal, ShareModal } from '@/components'
-import { TopIcon } from '@/assets'
+// import { TopIcon } from '@/assets'
 import { BuyBottleCard } from '@/components/business/PurchaseSection'
 
 interface SprayInfo {
@@ -209,7 +209,7 @@ export default function SpraySuccess() {
       className="flex relative flex-col h-screen"
     >
       <View className="flex flex-col h-full px-6 py-4">
-        <Image src={TopIcon} className="w-full mt-10" mode="widthFix" />
+        {/* <Image src={TopIcon} className="w-full mt-10" mode="widthFix" /> */}
         {/* 底部操作区 */}
         <View className="mt-auto mb-6 space-y-4">
           {/* 购买同款香水卡片 */}

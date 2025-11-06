@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
+import { changeLightEffect } from '@/actions/api_ll'
+
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
 

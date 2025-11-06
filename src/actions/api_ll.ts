@@ -853,3 +853,108 @@ export async function getOrderList(
         return Promise.reject(error)
     }
 }
+
+
+// 付费订单喷香
+export async function paidSpray(
+    orderId: string,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.paidSpray.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    id: orderId
+                }
+            }
+        })
+
+        // 请求成功，显示成功提示
+        Taro.showToast({
+            title: '喷香成功',
+            icon: 'success'
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('付费订单喷香失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '喷香失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+// 免费喷香
+export async function freeSpray(
+    productId: string,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.freeSpray.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    productId: productId
+                }
+            }
+        })
+
+        // 请求成功，显示成功提示
+        Taro.showToast({
+            title: '喷香成功',
+            icon: 'success'
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('免费喷香失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '喷香失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+
+// 更改灯光效果
+export async function changeLightEffect(
+    index: number,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.changeLightEffect.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    index: index
+                }
+            }
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('更改灯光效果失败:', error)
+        return Promise.reject(error)
+    }
+}

@@ -7,6 +7,7 @@ import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
 import { nose, trIcon } from '@/assets'
+import { paidSpray } from '@/actions/api_ll'
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({ 
@@ -123,7 +124,7 @@ export default function OnsiteTrial() {
     // const { createOrder } = useCreateOrder()
 
     // 从路由参数获取配方信息
-    const recipeId = router.params.recipeId || ''
+    const recipeId = router.params.orderId || ''
     const perfumeName = router.params.perfumeName || router.params.name || '专属香氛'
     const description = router.params.description || '浆果在腐烂前最甜的那一秒,玫瑰裹着广藿香的土腥气,欲望比优雅更诚实。'
     const imageUrl = router.params.imageUrl || router.params.image || ''
@@ -163,7 +164,7 @@ export default function OnsiteTrial() {
 
         setIsProcessing(true)
         Taro.vibrateShort()
-
+        await paidSpray(recipeId)
         // 调试模式：直接触发礼花效果，不创建订单
         setShowConfetti(true)
         

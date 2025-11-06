@@ -7,9 +7,8 @@ import { share, chevronUp, chevronDown } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
 import { useScanQrcode } from '@/usehooks'
 import { ProductDetailModal } from '@/components/business/ProductDetailModal'
-import { getAddressList, getProductList } from '@/actions/api_ll'
+import { getAddressList, getProductList, freeSpray } from '@/actions/api_ll'
 import { AddressInfo, ProductInfo } from '@/types/index_ll'
-
 // 单个礼花片组件
 const ConfettiPiece = memo(({
   color,
@@ -237,26 +236,7 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
     }
 
     try {
-      Taro.showLoading({
-        title: '正在喷香...',
-        mask: true
-      })
-
-      // 调用免费试香API
-      // const response = await request<any>({
-      //   url: routes.launched.freeTrial.path,
-      //   dev: true,
-      //   options: {
-      //     method: routes.launched.freeTrial.method as RequestMethod,
-      //     data: {
-      //       nozzleId: nozzleId,
-      //       qrCodeId: qrcodeId
-      //     }
-      //   }
-      // })
-
-      Taro.hideLoading()
-
+      await freeSpray(product.id)
       // 触发礼花效果
       setShowConfetti(true)
       setTimeout(() => {
@@ -264,16 +244,15 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
       }, 3000)
 
       // 追踪成功事件
-      // trackEvent('免费试香成功', {
-      //   pagePath: '/packageA/free-trial/index',
-      //   eventProperties: {
-      //     product_name: product.name,
-      //     product_index: index,
-      //     nozzle_id: nozzleId,
-      //     machine_id: qrcodeId,
-      //     spray_id: response?.sprayId
-      //   }
-      // })
+      trackEvent('免费试香成功', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: product.name,
+          product_index: index,
+          nozzle_id: nozzleId,
+          machine_id: qrcodeId,
+        }
+      })
 
       // 显示成功提示
       Taro.showToast({
@@ -283,21 +262,19 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
       })
 
     } catch (error) {
-      Taro.hideLoading()
-
       console.error('免费试香失败:', error)
 
       // 追踪失败事件
-      // trackEvent('免费试香失败', {
-      //   pagePath: '/packageA/free-trial/index',
-      //   eventProperties: {
-      //     product_name: product.name,
-      //     product_index: index,
-      //     nozzle_id: nozzleId,
-      //     machine_id: qrcodeId,
-      //     error: error instanceof Error ? error.message : '未知错误'
-      //   }
-      // })
+      trackEvent('免费试香失败', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: product.name,
+          product_index: index,
+          nozzle_id: nozzleId,
+          machine_id: qrcodeId,
+          error: error instanceof Error ? error.message : '未知错误'
+        }
+      })
 
       Taro.showToast({
         title: error instanceof Error ? error.message : '试香失败',
@@ -321,34 +298,6 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
     setShowPurchaseModal(true)
   }
 
-
-  // 确认购买
-  const handleConfirmPurchase = async (data: {
-    quantity: number
-    volumeId: string
-    totalPrice: number
-    note?: string
-  }) => {
-    // 检查是否有选中的地址
-    if (!selectedAddress || !selectedAddress.id) {
-      Taro.showToast({
-        title: '请先选择收货地址',
-        icon: 'none'
-      })
-      return
-    }
-
-    console.log('购买信息：', data)
-
-    // TODO: 实现购买逻辑
-    Taro.showToast({
-      title: '即将上线',
-      icon: 'none'
-    })
-
-    // 关闭弹窗
-    setShowPurchaseModal(false)
-  }
 
   return (
     <View
@@ -491,14 +440,7 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
           imageUrl: product.image,
           description: product.description
         }}
-        shippingAddress={selectedAddress ? {
-          id: selectedAddress.id?.toString() || '',
-          province: selectedAddress.province,
-          city: selectedAddress.city,
-          district: selectedAddress.district,
-          addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
-        } : undefined}
-        onConfirm={handleConfirmPurchase}
+        selectedAddress={selectedAddress}
         onSelectAddress={onSelectAddress}
       />
     </View>

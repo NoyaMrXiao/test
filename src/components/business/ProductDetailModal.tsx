@@ -6,8 +6,8 @@ import Taro from '@tarojs/taro'
 import { map, checkRight } from '@/assets'
 import { CustomerServiceButton } from './CustomerServiceButton'
 import { TabContain } from '../layout/TabContain'
-import { SkuInfo } from '@/types/index_ll'
-import { getSkuList } from '@/actions/api_ll'
+import { SkuInfo, AddressInfo } from '@/types/index_ll'
+import { getSkuList, orderCreate, getWechatPayParams } from '@/actions/api_ll'
 
 // 容量规格选项
 export interface VolumeOption {
@@ -35,23 +35,11 @@ export interface ProductDetailModalProps {
         description?: string
     }
     /** 收货地址 */
-    shippingAddress?: {
-        id: string
-        province: string
-        city: string
-        district: string
-        postalCode?: string
-        addressTag?: string
-    }
-    /** 确认购买回调 */
-    onConfirm: (data: {
-        quantity: number
-        volumeId: string
-        totalPrice: number
-        note?: string
-    }) => void
+    selectedAddress?: AddressInfo | null
     /** 选择地址回调 */
     onSelectAddress?: () => void
+    /** 订单创建成功后的回调（可选） */
+    onOrderCreated?: (orderId: string) => void
 }
 
 
@@ -63,10 +51,10 @@ export function ProductDetailModal({
     visible,
     onClose,
     product,
-    shippingAddress,
+    selectedAddress,
     productId,
-    onConfirm,
-    onSelectAddress
+    onSelectAddress,
+    onOrderCreated
 }: ProductDetailModalProps) {
 
     const [quantity, setQuantity] = useState(1)
@@ -158,8 +146,56 @@ export function ProductDetailModal({
         }
     }
 
+    // 处理支付
+    const handlePayment = async (orderId: string, orderType: '0' | '1' | '2') => {
+        if (!orderId) return
+
+        try {
+            // 获取微信支付参数
+            const wxPayParams = await getWechatPayParams(orderId, true)
+
+            if (!wxPayParams) {
+                throw new Error('获取支付参数失败')
+            }
+
+            // 调起微信支付
+            const res = await Taro.requestPayment({
+                timeStamp: wxPayParams.timeStamp,
+                nonceStr: wxPayParams.nonceStr,
+                package: wxPayParams.package,
+                paySign: wxPayParams.paySign,
+                signType: wxPayParams.signType as 'RSA' | 'MD5'
+            })
+
+            if (res.errMsg === 'requestPayment:ok') {
+                Taro.showToast({ title: '支付成功', icon: 'success' })
+                setTimeout(() => {
+                    Taro.navigateTo({
+                        url: orderType === '1' ? `/packageB/order-detail/index?orderId=${orderId}` : `/packageA/onsite-trial/index?orderId=${orderId}`
+                    })
+                }, 1000)
+            }
+        } catch (error: any) {
+            console.error('支付失败:', error)
+
+            // 处理用户取消支付
+            if (error.errMsg?.includes('cancel') || error.errMsg?.includes('requestPayment:fail cancel')) {
+                Taro.showToast({ title: '已取消支付', icon: 'none' })
+                setTimeout(() => {
+                    if (orderType === '1') {
+                        Taro.navigateTo({
+                            url: `/packageB/order-detail/index?orderId=${orderId}`
+                        })
+                    }
+                }, 100)
+            } else {
+                // 其他错误已在 getWechatPayParams 中处理，这里不再重复提示
+            }
+        }
+    }
+
     // 确认购买
-    const handleConfirm = () => {
+    const handleConfirm = async () => {
         if (!selectedVolumeId) {
             Taro.showToast({
                 title: '请选择容量规格',
@@ -168,12 +204,38 @@ export function ProductDetailModal({
             return
         }
 
-        onConfirm({
-            quantity,
-            volumeId: selectedVolumeId,
-            totalPrice,
-            note: orderNote
-        })
+        // 检查是否有选中的地址
+        if (!selectedAddress || !selectedAddress.id) {
+            Taro.showToast({
+                title: '请先选择收货地址',
+                icon: 'none'
+            })
+            return
+        }
+
+        try {
+            // volumeId 就是 SKU ID，productId 使用当前产品的 ID
+            const res = await orderCreate({
+                addressId: selectedAddress.id.toString(),
+                productId: product.id,
+                skuId: selectedVolumeId,
+                quantity: quantity.toString(),
+                remark: orderNote || '',
+                orderType: '1'
+            })
+
+            if (res) {
+                // 调用订单创建成功回调
+                if (onOrderCreated) {
+                    onOrderCreated(res.id)
+                }
+                // 处理支付
+                await handlePayment(res.id, '1')
+            }
+        } catch (error) {
+            console.error('创建订单失败:', error)
+            // 错误提示已在 orderCreate 函数内部处理
+        }
     }
 
     // 选择地址
@@ -183,7 +245,7 @@ export function ProductDetailModal({
             onSelectAddress()
         } else {
             // 如果没有提供回调，根据是否有地址决定跳转页面
-            if (shippingAddress) {
+            if (selectedAddress) {
                 // 有地址，跳转到地址列表页面
                 Taro.navigateTo({
                     url: '/packageB/address/addressList'
@@ -206,7 +268,7 @@ export function ProductDetailModal({
         >
             <View className="flex flex-col h-full">
                 {/* 收货地址 */}
-                {shippingAddress ? (
+                {selectedAddress ? (
                     <View
                         className="flex items-center justify-between px-4 py-3 mb-3 border-b border-border-secondary border-solid"
                         onClick={handleSelectAddress}
@@ -214,7 +276,7 @@ export function ProductDetailModal({
                         <View className="flex items-center gap-2">
                             <Image src={map} className="w-4 h-4" mode="aspectFill" />
                             <Text className="text-text-primary truncate text-sm font-medium">
-                                {shippingAddress.province} {shippingAddress.city} {shippingAddress.district}
+                                {selectedAddress.province} {selectedAddress.city} {selectedAddress.district}
                             </Text>
                         </View>
                         <Text className="text-text-secondary">›</Text>

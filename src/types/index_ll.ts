@@ -161,6 +161,7 @@ export interface QuestionnaireReview {
  */
 export interface QuestionnaireResultDetail {
     id: string
+    productId: string
     name: string
     englishName: string
     subtitle: string

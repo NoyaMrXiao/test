@@ -163,6 +163,16 @@ export const routes = {
 
         // 获取微信支付参数
         getWechatPayParams: { path: '/order/wechat/pay', method: 'POST' },
+
+        // 免费喷香
+        freeSpray: { path: '/order/freeTrialClick', method: 'POST' },
+        // 订单体验喷香
+        spray: { path: '/order/paidClick', method: 'POST' },
+        // 付费订单喷香
+        paidSpray: { path: '/order/paidClick', method: 'POST' },
+
+        // 更改灯光效果
+        changeLightEffect: { path: '/order/changeLightEffect', method: 'POST' },
     }
 }
 

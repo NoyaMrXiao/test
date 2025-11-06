@@ -6,7 +6,7 @@ import { chevronLeft, navHome, share } from '@/assets'
 import { Button } from '@/components'
 import { ProductDetailModal } from '@/components/business/ProductDetailModal'
 import { useNavBarInfo, useScanQrcode } from '@/usehooks'
-import { getQuestionnaireResultDetail, orderCreate, getAddressList, getWechatPayParams } from '@/actions/api_ll'
+import { getQuestionnaireResultDetail, getAddressList, orderCreate, getWechatPayParams } from '@/actions/api_ll'
 import { QuestionnaireResultDetail, AddressInfo } from '@/types/index_ll'
 
 // 商品数据接口
@@ -15,6 +15,7 @@ interface ProductData {
     name: string
     englishName: string
     subtitle: string
+    productId: string
     price: number
     originalPrice: number
     trialPrice: number
@@ -179,6 +180,7 @@ export default function ProductDetail() {
             name: apiData.name,
             englishName: apiData.englishName,
             subtitle: apiData.subtitle,
+            productId: apiData.productId,
             // 价格信息：暂时使用默认值，后续可根据实际需求从其他接口获取
             price: 598,
             originalPrice: 5.99,
@@ -303,55 +305,6 @@ export default function ProductDetail() {
         }
     }
 
-    // 确认购买
-    const handleConfirmPurchase = async (data: {
-        quantity: number
-        volumeId: string
-        totalPrice: number
-        note?: string
-    }) => {
-        // 检查是否有选中的地址
-        if (!selectedAddress || !selectedAddress.id) {
-            Taro.showToast({
-                title: '请先选择收货地址',
-                icon: 'none'
-            })
-            return
-        }
-
-        // 检查是否有产品ID
-        if (!product || !product.id) {
-            Taro.showToast({
-                title: '产品信息不完整',
-                icon: 'none'
-            })
-            return
-        }
-
-        console.log('购买信息：', data)
-
-        try {
-            // volumeId 就是 SKU ID，productId 使用当前产品的 ID
-            const res = await orderCreate({
-                addressId: selectedAddress.id.toString(),
-                productId: product.id,
-                skuId: data.volumeId,
-                quantity: data.quantity.toString(),
-                remark: data.note || '',
-                orderType: '1'
-            })
-
-            if (res) {
-                // 关闭购买弹窗
-                setShowPurchaseModal(false)
-                // 处理支付
-                handlePayment(res.id, '1')
-            }
-        } catch (error) {
-            console.error('创建订单失败:', error)
-            // 错误提示已在 orderCreate 函数内部处理
-        }
-    }
 
     if (loading || !product) {
         return (
@@ -626,14 +579,7 @@ export default function ProductDetail() {
                         imageUrl: product.image,
                         description: product.description
                     }}
-                    shippingAddress={selectedAddress ? {
-                        id: selectedAddress.id?.toString() || '',
-                        province: selectedAddress.province,
-                        city: selectedAddress.city,
-                        district: selectedAddress.district,
-                        addressTag: selectedAddress.isDefault === "1" ? "默认" : undefined
-                    } : undefined}
-                    onConfirm={handleConfirmPurchase}
+                    selectedAddress={selectedAddress}
                     onSelectAddress={handleSelectAddress}
                 />
             )}

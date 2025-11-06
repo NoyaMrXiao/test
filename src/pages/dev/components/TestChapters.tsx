@@ -2,6 +2,7 @@ import { View, Text } from '@tarojs/components'
 import { useState, useEffect, useRef } from 'react'
 import { Chapter1, Chapter2, Chapter3, Chapter4 /* , Chapter5 */ } from './chapters'
 import { trackEvent } from '@/actions/api'
+import { changeLightEffect } from '@/actions/api_ll'
 
 interface TestChaptersProps {
 	testData?: any
@@ -171,6 +172,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 	}
 
 	const renderChapterByIndex = (index: number) => {
+		changeLightEffect(index)
 		const commonProps = {
 			onComplete: (data: any) => handleChapterComplete(index, data),
 			onBack: index > 1 ? handleChapterBack : undefined,

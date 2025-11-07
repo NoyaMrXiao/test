@@ -1,16 +1,14 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
-    'pages/onboarding/index',
-    'pages/dev/index',
     'pages/my/edit',
     'pages/my/index',
-    'pages/products/index',
   ],
   subPackages: [
     {
       root: 'packageA',
       pages: [
+        'dev/index',
         'spray/index',
         'spray/spray-success',
         'formula-detail/index',
@@ -23,6 +21,8 @@ export default defineAppConfig({
     {
       root: 'packageB',
       pages: [
+        'products/index',
+        'onboarding/index',
         'buyPerfume/buyPerfume',
         'buyPerfume/paySuccess',
         'address/addressList',

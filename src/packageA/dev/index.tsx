@@ -1,9 +1,9 @@
 import { View } from '@tarojs/components'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
-import { changeLightEffect } from '@/actions/api_ll'
+import { keepQuestionnaireAlive } from '@/actions/api_ll'
 
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
@@ -63,6 +63,7 @@ export default function Dev() {
 	const [customName, setCustomName] = useState<string>('')
 	const [stepStartTime, setStepStartTime] = useState<number>(Date.now())
 	const [cachedVideoPath, setCachedVideoPath] = useState<string | null>(null)
+	const keepAliveSentRef = useRef(false)
 
 	// 答题结果记录
 	const [testResult, setTestResult] = useState<TestResult>({
@@ -138,7 +139,6 @@ export default function Dev() {
 			completedQuestions: 0,
 			answers: []
 		}))
-
 		// 记录开始测试日志
 		trackEvent('点击开始测试', {
 			pagePath: '/pages/dev/index',
@@ -298,6 +298,49 @@ export default function Dev() {
 			}
 		}
 	}
+
+	useEffect(() => {
+		let timer: ReturnType<typeof setInterval> | undefined
+
+		const triggerKeepAlive = async () => {
+			if (!testResult.startTime) {
+				return
+			}
+			const elapsed = Date.now() - testResult.startTime
+			if (elapsed >= 150000 && !keepAliveSentRef.current) {
+				keepAliveSentRef.current = true
+				try {
+					await keepQuestionnaireAlive(false)
+				} catch (error: any) {
+					const statusCode = error?.statusCode || error?.data?.code || error?.code
+					const message: string = error?.message || ''
+					if (statusCode === 500 || message.includes('500')) {
+						Taro.showToast({ title: '系统繁忙，请重新开始', icon: 'none' })
+						setTimeout(() => {
+							Taro.redirectTo({ url: '/pages/index/index' })
+						}, 500)
+					}
+				}
+			}
+		}
+
+		if (currentStep === 'test-chapters') {
+			keepAliveSentRef.current = false
+			timer = setInterval(() => {
+				void triggerKeepAlive()
+			}, 10000)
+		} else {
+			if (!keepAliveSentRef.current) {
+				void triggerKeepAlive()
+			}
+		}
+
+		return () => {
+			if (timer) {
+				clearInterval(timer)
+			}
+		}
+	}, [currentStep, testResult.startTime])
 
 	const renderCurrentStep = () => {
 		switch (currentStep) {

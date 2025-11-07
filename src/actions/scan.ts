@@ -19,7 +19,6 @@ export const onScanQrcode = () => {
             console.log('id', id)
             // 调用绑定设备接口
             setCache('qrCodeId', id)
-            setQrcodeId(id)
         },
         fail: (err) => {
             console.error('扫码失败:', err)

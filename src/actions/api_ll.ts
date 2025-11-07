@@ -947,7 +947,8 @@ export async function changeLightEffect(
             options: {
                 method: 'POST',
                 data: {
-                    index: index
+                    questionNumber: index,
+                    color: index
                 }
             }
         })
@@ -955,6 +956,75 @@ export async function changeLightEffect(
         return true
     } catch (error: any) {
         console.error('更改灯光效果失败:', error)
+        return Promise.reject(error)
+    }
+}
+
+// 问卷流程：开始占用机器
+export async function startQuestionnaire(
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.startQuestionnaire.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: routes.ll.startQuestionnaire.method as RequestMethod
+            }
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('开始问卷失败:', error)
+        return Promise.reject(error)
+    }
+}
+
+// 问卷流程：心跳保活
+export async function keepQuestionnaireAlive(
+    showLoading: boolean = false
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.heartbeat.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: routes.ll.heartbeat.method as RequestMethod
+            }
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('问卷心跳失败:', error)
+        return Promise.reject(error)
+    }
+}
+
+// 问卷流程：立即释放机器
+export async function releaseQuestionnaire(
+    reason: string = 'user_leave',
+    timestamp: string = new Date().toISOString(),
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.userLeave.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: routes.ll.userLeave.method as RequestMethod,
+                data: {
+                    reason,
+                    timestamp
+                }
+            }
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('释放问卷资源失败:', error)
         return Promise.reject(error)
     }
 }

@@ -86,6 +86,7 @@ const Index = () => {
   const safeTopDistance = statusBarHeight + navBarHeight + 20
   const [imageLoaded, setImageLoaded] = useState(false)
   const [imageError, setImageError] = useState(false)
+  const [isReady, setIsReady] = useState(false)
 
   useShareAppMessage(() => {
     return {
@@ -99,59 +100,72 @@ const Index = () => {
     trackEvent('进入到首页')
   }, [])
 
+  useEffect(() => {
+    const timer = setTimeout(() => setIsReady(true), 1000)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <AppContainer
       showTabBar={true}
       className='h-screen flex flex-col'
     >
-      {/* 背景图片 - 添加懒加载和加载状态 */}
-      <Image
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.svg'
-        className="w-full object-cover absolute top-0 left-0 z-0"
-        mode='widthFix'
-        onLoad={() => setImageLoaded(true)}
-        onError={() => setImageError(true)}
-        lazyLoad={true}
-        showMenuByLongpress={false}
-      />
-	
-      {/* 加载占位符 */}
-      {!imageLoaded && !imageError && (
-        <View className='w-full h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 absolute top-0 left-0 z-0'>
+      {!isReady ? (
+        <View className='flex-1 h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50'>
+          <Text className='text-base text-gray-500'>加载中...</Text>
         </View>
+      ) : (
+        <>
+          {/* 背景图片 - 添加懒加载和加载状态 */}
+          <Image
+            src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.svg'
+            className="w-full object-cover absolute top-0 left-0 z-0"
+            mode='widthFix'
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            lazyLoad={true}
+            showMenuByLongpress={false}
+          />
+  
+          {/* 加载占位符 */}
+          {!imageLoaded && !imageError && (
+            <View className='w-full h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 absolute top-0 left-0 z-0'>
+            </View>
+          )}
+  
+          {/* 错误状态占位符 */}
+          {imageError && (
+            <View className='w-full h-full absolute top-0 left-0 z-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50' />
+          )}
+  
+          {/* 背景遮罩 */}
+          {/* <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' /> */}
+  
+  
+          {/* 主要内容区域 */}
+          <View
+            className='h-full flex flex-col px-8 relative z-20'
+            style={{
+              paddingTop: `${safeTopDistance}px`,
+              paddingBottom: '32px'
+            }}
+          >
+            <BrandLogo />
+  
+            <BottomSection onStartTest={() => {
+              trackEvent('点击开始定制', {
+                pagePath: '/pages/index/index',
+                eventProperties: {
+                  entry_method: 'direct'
+                  }
+                })
+                Taro.navigateTo({
+                  url: '/packageA/dev/index'
+                })
+            }} />
+          </View>
+        </>
       )}
-
-      {/* 错误状态占位符 */}
-      {imageError && (
-        <View className='w-full h-full absolute top-0 left-0 z-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50' />
-      )}
-
-      {/* 背景遮罩 */}
-      {/* <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' /> */}
-
-
-      {/* 主要内容区域 */}
-      <View
-        className='h-full flex flex-col px-8 relative z-20'
-        style={{
-          paddingTop: `${safeTopDistance}px`,
-          paddingBottom: '32px'
-        }}
-      >
-        <BrandLogo />
-
-        <BottomSection onStartTest={() => {
-          trackEvent('点击开始定制', {
-            pagePath: '/pages/index/index',
-            eventProperties: {
-              entry_method: 'direct'
-            }
-          })
-          Taro.navigateTo({
-            url: '/pages/dev/index'
-          })
-        }} />
-      </View>
 
     </AppContainer>
   )

@@ -2,7 +2,7 @@ import { AppContainer } from "@/components/layout";
 import { usePageData } from "@/usehooks";
 import { routes } from "@/data";
 import Taro from "@tarojs/taro";
-import { ResultDisplay } from "@/pages/dev/components";
+import { ResultDisplay } from "@/packageA/dev/components";
 
 // 接口
 export interface IFormula {

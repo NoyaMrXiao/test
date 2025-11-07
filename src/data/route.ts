@@ -172,7 +172,14 @@ export const routes = {
         paidSpray: { path: '/order/paidClick', method: 'POST' },
 
         // 更改灯光效果
-        changeLightEffect: { path: '/order/changeLightEffect', method: 'POST' },
+        changeLightEffect: { path: '/order/questionnaire/submit', method: 'POST' },
+
+        // 开始答题
+        startQuestionnaire: { path: '/order/questionnaire/start', method: 'GET' },
+        // 心跳包活/wxApi/order/questionnaire/keepAlive
+        heartbeat: { path: '/order/questionnaire/keepAlive', method: 'GET' },
+        // 用户离开/wxApi/order/questionnaire/immediateRelease
+        userLeave: { path: '/order/questionnaire/immediateRelease', method: 'POST' },
     }
 }
 

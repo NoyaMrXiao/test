@@ -2,24 +2,40 @@ import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components'
 import { imgUrl } from '@/data/imgUrl'
 import './TestEntry.css'
+import { startQuestionnaire } from '@/actions/api_ll'
+import Taro from '@tarojs/taro'
 
 interface TestEntryProps {
 	onStart: () => void
 }
 
 export default function TestEntry({ onStart }: TestEntryProps) {
-	const handleStart = () => {
-		onStart()
+	const handleStart = async () => {
+		try {
+			const res = await startQuestionnaire()
+			if (res) {
+				onStart()
+			}else{
+				Taro.showToast({
+					title: '检测到有人正在使用该设备，请稍后再试',
+					icon: 'none'
+				})
+			}
+
+		} catch (error) {
+			console.error('开始问卷失败:', error)
+		}
+
 	}
 
 	return (
 		<View className="h-screen text-white bg-[#623E9C] flex flex-col relative overflow-hidden">
 			{/* 背景 */}
 			<View className="absolute  mt-40 inset-0">
-				<Image 
-					src={imgUrl.quizBg} 
-					mode="widthFix" 
-					className="absolute top-0 left-0 w-full bg-fade-in" 
+				<Image
+					src={imgUrl.quizBg}
+					mode="widthFix"
+					className="absolute top-0 left-0 w-full bg-fade-in"
 					style={{
 						animationDelay: '0.1s'
 					}}

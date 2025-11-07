@@ -1,5 +1,5 @@
 import { View } from '@tarojs/components'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
@@ -62,6 +62,7 @@ export default function Dev() {
 	const [testData, setTestData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
 	const [stepStartTime, setStepStartTime] = useState<number>(Date.now())
+	const [cachedVideoPath, setCachedVideoPath] = useState<string | null>(null)
 
 	// 答题结果记录
 	const [testResult, setTestResult] = useState<TestResult>({
@@ -71,6 +72,42 @@ export default function Dev() {
 		completedQuestions: 0
 	})
 
+	// 预加载视频文件
+	useEffect(() => {
+		const videoUrl = 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/loading.mp4'
+		const cacheKey = 'loading_video_path'
+
+		// 先检查本地缓存
+		const cachedPath = Taro.getStorageSync(cacheKey)
+		if (cachedPath) {
+			console.log('使用缓存的视频路径:', cachedPath)
+			setCachedVideoPath(cachedPath)
+			return
+		}
+
+		// 开始下载视频
+		console.log('开始预加载视频:', videoUrl)
+		Taro.downloadFile({
+			url: videoUrl,
+			success: (res) => {
+				if (res.statusCode === 200) {
+					console.log('视频下载成功:', res.tempFilePath)
+					// 保存到本地存储
+					Taro.setStorageSync(cacheKey, res.tempFilePath)
+					setCachedVideoPath(res.tempFilePath)
+				} else {
+					console.warn('视频下载失败，状态码:', res.statusCode)
+					// 下载失败时使用原始URL
+					setCachedVideoPath(videoUrl)
+				}
+			},
+			fail: (err) => {
+				console.error('视频下载失败:', err)
+				// 下载失败时使用原始URL
+				setCachedVideoPath(videoUrl)
+			}
+		})
+	}, [])
 
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
@@ -253,11 +290,6 @@ export default function Dev() {
 
 					// 跳转到配方详情页面
 					console.log('🎯 准备跳转到配方详情页面', data)
-					// 这里可以使用Taro.navigateTo跳转到新页面
-					// 或者使用其他导航方式
-					Taro.navigateTo({
-						url: '/packageB/product/index?recipeId=' + data.recipeId
-					})
 				} else {
 					console.warn('API返回的数据格式不正确:', data)
 					// 测试完成，记录结束时间
@@ -286,6 +318,7 @@ export default function Dev() {
 					<ResultLoading
 						testData={testData}
 						userName={customName}
+						videoPath={cachedVideoPath}
 					/>
 				)
 			case 'custom-name':

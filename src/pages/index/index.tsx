@@ -5,7 +5,6 @@ import { Button } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useNavBarInfo } from '../../hooks/useSystemInfo'
 import { trackEvent } from '@/actions/api'
-import { Search } from 'lucide-taro-react'
 
 // 使用memo优化组件渲染
 const BrandLogo = memo(() => {
@@ -140,7 +139,6 @@ const Index = () => {
         }}
       >
         <BrandLogo />
-        <Search className='w-4 h-4' />
 
         <BottomSection onStartTest={() => {
           trackEvent('点击开始定制', {

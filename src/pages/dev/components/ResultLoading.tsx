@@ -7,68 +7,71 @@ import { Video } from '@tarojs/components'
 interface ResultLoadingProps {
 	testData: any
 	userName?: string
+	videoPath?: string | null
 }
 
-export default function ResultLoading({ testData, userName }: ResultLoadingProps) {
+export default function ResultLoading({ testData, userName, videoPath }: ResultLoadingProps) {
 	const [isLoading, setIsLoading] = useState(false)
 	const [error, setError] = useState<string | null>(null)
-	
-// 发送测试数据到API
-const sendTestDataToAPI = async () => {
-	if (isLoading) return
 
-	setIsLoading(true)
-	setError(null)
+	// 发送测试数据到API
+	const sendTestDataToAPI = async () => {
+		if (isLoading) return
 
-	try {
-		// 检查testData是否存在
-		if (!testData) {
-			console.warn('⚠️  testData为null或undefined，无法发送API请求')
-			setError('测试数据缺失，无法生成个性化结果')
-			return
+		setIsLoading(true)
+		setError(null)
+
+		try {
+			// 检查testData是否存在
+			if (!testData) {
+				console.warn('⚠️  testData为null或undefined，无法发送API请求')
+				setError('测试数据缺失，无法生成个性化结果')
+				return
+			}
+
+			// 构建测试数据
+			const testDataToSend = {
+				answers: testData.answers || [],
+				startTime: testData.startTime || Date.now(),
+				endTime: Date.now(),
+				totalQuestions: testData.totalQuestions || 0,
+				completedQuestions: testData.completedQuestions || 0,
+				userName: userName || ''
+			}
+
+			console.log('📤 ResultLoading组件开始发送测试数据到API:', testDataToSend)
+			console.log('🔍 原始testData:', testData)
+
+			// 调用API获取结果
+			const result = await addQuestionnaireResult(testDataToSend)
+
+
+			console.log('📥 ResultLoading组件收到API结果:', result)
+
+			setTimeout(() => {
+			// 保存API结果
+				Taro.navigateTo({
+					url: '/packageB/product/index?id=' + result?.id.toString()
+				})
+			}, 6000)
+
+		} catch (err) {
+			console.error('❌ ResultLoading组件API请求失败:', err)
+			console.error('🚨 错误详情:', {
+				error: err,
+				testData: testData,
+				userName: userName
+			})
+			setError('获取结果失败，请稍后重试')
+		} finally {
+			setIsLoading(false)
 		}
-
-		// 构建测试数据
-		const testDataToSend = {
-			answers: testData.answers || [],
-			startTime: testData.startTime || Date.now(),
-			endTime: Date.now(),
-			totalQuestions: testData.totalQuestions || 0,
-			completedQuestions: testData.completedQuestions || 0,
-			userName: userName || ''
-		}
-
-		console.log('📤 ResultLoading组件开始发送测试数据到API:', testDataToSend)
-		console.log('🔍 原始testData:', testData)
-
-		// 调用API获取结果
-		const result = await addQuestionnaireResult(testDataToSend)
-
-
-		console.log('📥 ResultLoading组件收到API结果:', result)
-
-		// 保存API结果
-		Taro.navigateTo({
-			url: '/packageB/product/index?id=' + result?.id.toString()
-		})
-
-	} catch (err) {
-		console.error('❌ ResultLoading组件API请求失败:', err)
-		console.error('🚨 错误详情:', {
-			error: err,
-			testData: testData,
-			userName: userName
-		})
-		setError('获取结果失败，请稍后重试')
-	} finally {
-		setIsLoading(false)
 	}
-}
 	useEffect(() => {
 		sendTestDataToAPI()
 	}, [])
 
-	
+
 
 
 	return (
@@ -76,7 +79,7 @@ const sendTestDataToAPI = async () => {
 			{/* 背景视频 */}
 			<View className="absolute top-0 left-0 w-screen h-screen z-10 overflow-hidden">
 				<Video
-					src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/loading.mp4"
+					src={videoPath || "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/loading.mp4"}
 					autoplay={true}
 					loop={true}
 					controls={false}

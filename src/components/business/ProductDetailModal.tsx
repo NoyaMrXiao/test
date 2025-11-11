@@ -78,7 +78,7 @@ export function ProductDetailModal({
             label: sku.skuName,
             volume: sku.skuName,
             price: sku.price,
-            description: sku.giftBox ? `礼盒选项: ${sku.giftBox}` : undefined
+            description: sku.description
         }))
     }
 
@@ -364,7 +364,7 @@ export function ProductDetailModal({
                                     >
                                         <View className="flex items-center justify-between mb-1">
                                             <Text className={`text-base font-medium}`}>
-                                                {option.label} {option.volume}
+                                                {option.label}
                                             </Text>
                                             <Text className={`text-sm ${selectedVolumeId === option.id
                                                 ? 'text-black font-medium'

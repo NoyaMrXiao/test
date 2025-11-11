@@ -209,6 +209,7 @@ export interface OrderCreateResponse {
 export interface SkuInfo {
     skuId: number
     skuName: string
+    description: string
     price: number
     giftBox: string
 }

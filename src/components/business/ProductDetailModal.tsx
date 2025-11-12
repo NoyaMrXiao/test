@@ -275,7 +275,7 @@ export function ProductDetailModal({
                     >
                         <View className="flex items-center gap-2">
                             <Image src={map} className="w-4 h-4" mode="aspectFill" />
-                            <Text className="text-text-primary truncate text-sm font-medium">
+                            <Text className="text-text-primary truncate text-xl font-medium">
                                 {selectedAddress.province} {selectedAddress.city} {selectedAddress.district}
                             </Text>
                         </View>

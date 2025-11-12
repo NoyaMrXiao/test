@@ -54,7 +54,7 @@ export function Input({
   // 容器样式（根据 variant）
   const containerVariantClasses = {
     minimal: 'bg-transparent border-none',
-    underline: `bg-transparent pb-2 border-b-2 border-solid ${error ? 'border-red-500' : isFocused ? 'border-blue-600' : 'border-gray-300'}`,
+    underline: `bg-transparent pb-2 border-b-2 border-solid ${error ? 'border-red-500' : isFocused ? 'border-black' : 'border-gray-300'}`,
     filled: `bg-gray-50 rounded-lg border-solid ${error ? 'border-2 border-red-500' : isFocused ? 'border-2 border-blue-600 bg-white' : 'border border-gray-200'}`,
     outlined: `bg-white border-2 border-solid rounded-lg ${error ? 'border-red-500' : isFocused ? 'border-blue-600' : 'border-gray-300'}`,
     rounded: `bg-gray-50 rounded-full border-solid ${error ? 'border-2 border-red-500' : isFocused ? 'border-2 border-blue-600 bg-white' : 'border border-gray-200'}`
@@ -118,7 +118,7 @@ export function Input({
           <Text className={cn(
             'text-sm font-medium',
             'transition-colors duration-200 ease-in-out',
-            error ? 'text-red-500' : isFocused ? 'text-blue-600' : 'text-gray-700'
+            error ? 'text-red-500' : isFocused ? 'text-black' : 'text-gray-700'
           )}>
             {label}
           </Text>

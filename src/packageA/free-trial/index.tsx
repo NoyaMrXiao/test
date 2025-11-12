@@ -3,7 +3,7 @@ import { View, Text, Swiper, SwiperItem, Image, Button as TaroButton } from '@ta
 import { Button } from '@/components'
 import Taro, { useShareAppMessage, useRouter } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
-import { share, chevronUp, chevronDown } from '@/assets'
+import { share } from '@/assets'
 import { TabContain } from '@/components/layout/TabContain'
 import { useScanQrcode } from '@/usehooks'
 import { ProductDetailModal } from '@/components/business/ProductDetailModal'
@@ -180,136 +180,34 @@ interface ProductItemProps {
   index: number
   selectedAddress: AddressInfo | null
   onSelectAddress: () => void
+  showConfetti: boolean
+  onConfettiComplete: () => void
 }
 
 // 单个产品展示组件
-const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: ProductItemProps) => {
-  const [showConfetti, setShowConfetti] = useState(false)
-  const [showPurchaseModal, setShowPurchaseModal] = useState(false)
-  const { qrcodeId, scanQrcode } = useScanQrcode()
-
-  const handleTryIt = async () => {
-    Taro.vibrateShort()
-
-    // 检查是否已扫码绑定设备
-    if (!qrcodeId) {
-      Taro.showToast({
-        title: '请先扫码绑定设备',
-        icon: 'none'
-      })
-
-      // 唤起扫码
-      scanQrcode(
-        {
-          pagePath: '/packageA/free-trial/index',
-          elementId: 'click_free_trial',
-          eventProperties: {
-            product_name: product.name,
-            product_index: index
-          }
-        },
-        undefined,
-        // 扫码成功回调 - 扫码成功后自动执行试香
-        async () => {
-          // 执行试香逻辑
-          await executeTryIt()
-        }
-      )
-      return
-    }
-
-    // 如果有二维码ID，直接执行试香
-    await executeTryIt()
-  }
-
-  // 执行试香的逻辑
-  const executeTryIt = async () => {
-    // 获取对应的喷口ID
-    const nozzleId = PRODUCT_NOZZLE_MAP[index]
-
-    if (!nozzleId) {
-      Taro.showToast({
-        title: '该产品暂不支持试香',
-        icon: 'none'
-      })
-      return
-    }
-
-    try {
-      await freeSpray(product.id)
-      // 触发礼花效果
-      setShowConfetti(true)
-      setTimeout(() => {
-        setShowConfetti(false)
+const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress, showConfetti, onConfettiComplete }: ProductItemProps) => {
+  // 监听 showConfetti 变化，自动触发完成回调
+  useEffect(() => {
+    if (showConfetti) {
+      const timer = setTimeout(() => {
+        onConfettiComplete()
       }, 3000)
-
-      // 追踪成功事件
-      trackEvent('免费试香成功', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          product_name: product.name,
-          product_index: index,
-          nozzle_id: nozzleId,
-          machine_id: qrcodeId,
-        }
-      })
-
-      // 显示成功提示
-      Taro.showToast({
-        title: `试香成功`,
-        icon: 'success',
-        duration: 2000
-      })
-
-    } catch (error) {
-      console.error('免费试香失败:', error)
-
-      // 追踪失败事件
-      trackEvent('免费试香失败', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          product_name: product.name,
-          product_index: index,
-          nozzle_id: nozzleId,
-          machine_id: qrcodeId,
-          error: error instanceof Error ? error.message : '未知错误'
-        }
-      })
-
-      Taro.showToast({
-        title: error instanceof Error ? error.message : '试香失败',
-        icon: 'none',
-        duration: 2000
-      })
+      return () => clearTimeout(timer)
     }
-  }
-
-  const handleBuyNow = () => {
-    Taro.vibrateShort()
-    trackEvent('点击购买', {
-      pagePath: '/packageA/free-trial/index',
-      eventProperties: {
-        product_name: product.name,
-        product_index: index
-      }
-    })
-
-    // 直接打开购买弹窗，不需要检查扫码
-    setShowPurchaseModal(true)
-  }
+  }, [showConfetti, onConfettiComplete])
 
 
   return (
     <View
       className="w-full h-screen bg-white overflow-hidden relative"
     >
-      {/* 礼花效果 */}
+      {/* 礼花效果 - 只在当前产品显示 */}
       <Confetti show={showConfetti} />
 
       {/* 内容区域 */}
       <View
-        className="w-full overflow-hidden pb-20"
-        style={{ height: 'calc(100vh - 80px)', paddingTop: '80px' }}
+        className="w-full overflow-hidden"
+        style={{ height: 'calc(100vh - 80px)', paddingTop: '80px', paddingBottom: '80px' }}
       >
         {/* 产品名称 */}
         <View className="text-center pt-2 px-8">
@@ -317,7 +215,7 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
         </View>
         {/* 商品副标题 */}
         <View className="text-center pt-4">
-          <Text className="text-sm text-text-secondary block">{product.subtitle}</Text>
+          <Text className="text-sm mx-8 text-text-secondary block">{product.subtitle}</Text>
         </View>
         {/* 商品图片 */}
         <View className="w-full px-8 py-6">
@@ -393,56 +291,6 @@ const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress }: 
           </View>
         </View>
       </View>
-
-      {/* 底部固定操作栏 */}
-      <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-solid border-gray-200 px-4 py-3" style={{ height: '80px' }}>
-        <TabContain>
-          <View className="flex flex-row gap-3 items-center">
-            {/* 分享按钮 */}
-            <TaroButton
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-white border border-solid border-gray-300 active:bg-gray-50"
-              openType="share"
-            >
-              <Image src={share} className="w-5 h-5" mode="aspectFit" />
-            </TaroButton>
-
-            {/* 操作按钮 */}
-            <View className="flex-1 flex flex-row gap-2">
-              <Button
-                onClick={handleTryIt}
-                variant="outline"
-                size="lg"
-              >
-                免费试香
-              </Button>
-
-              <Button
-                variant="primary"
-                className="flex-1 h-12 bg-black shadow-md rounded-full active:scale-95 transition-transform"
-                onClick={handleBuyNow}
-              >
-                <Text className="text-white text-base font-bold">立即购买</Text>
-              </Button>
-            </View>
-          </View>
-        </TabContain>
-      </View>
-
-      {/* 购买弹窗 */}
-      <ProductDetailModal
-        productId={product.id}
-        visible={showPurchaseModal}
-        onClose={() => setShowPurchaseModal(false)}
-        product={{
-          id: product.id,
-          name: product.name,
-          price: parseFloat(product.price.replace('¥', '')) || 68,
-          imageUrl: product.image,
-          description: product.description
-        }}
-        selectedAddress={selectedAddress}
-        onSelectAddress={onSelectAddress}
-      />
     </View>
   )
 })
@@ -455,7 +303,9 @@ const FreeTrialPage = () => {
   const [isLoading, setIsLoading] = useState(true)
   const [addressList, setAddressList] = useState<AddressInfo[]>([])
   const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
-  const { loadQrcodeFromCache } = useScanQrcode()
+  const [showConfetti, setShowConfetti] = useState(false)
+  const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+  const { loadQrcodeFromCache, qrcodeId, scanQrcode } = useScanQrcode()
 
   // 获取地址列表的函数
   const fetchAddressList = async () => {
@@ -656,6 +506,129 @@ const FreeTrialPage = () => {
     }
   }
 
+  // 处理试香
+  const handleTryIt = async () => {
+    const currentProduct = products[currentIndex]
+    if (!currentProduct) return
+
+    Taro.vibrateShort()
+
+    // 检查是否已扫码绑定设备
+    if (!qrcodeId) {
+      Taro.showToast({
+        title: '请先扫码绑定设备',
+        icon: 'none'
+      })
+
+      // 唤起扫码
+      scanQrcode(
+        {
+          pagePath: '/packageA/free-trial/index',
+          elementId: 'click_free_trial',
+          eventProperties: {
+            product_name: currentProduct.name,
+            product_index: currentIndex
+          }
+        },
+        undefined,
+        // 扫码成功回调 - 扫码成功后自动执行试香
+        async () => {
+          // 执行试香逻辑
+          await executeTryIt()
+        }
+      )
+      return
+    }
+
+    // 如果有二维码ID，直接执行试香
+    await executeTryIt()
+  }
+
+  // 执行试香的逻辑
+  const executeTryIt = async () => {
+    const currentProduct = products[currentIndex]
+    if (!currentProduct) return
+
+    // 获取对应的喷口ID
+    const nozzleId = PRODUCT_NOZZLE_MAP[currentIndex]
+
+    if (!nozzleId) {
+      Taro.showToast({
+        title: '该产品暂不支持试香',
+        icon: 'none'
+      })
+      return
+    }
+
+    try {
+      await freeSpray(currentProduct.id)
+      // 触发礼花效果
+      setShowConfetti(true)
+
+      // 追踪成功事件
+      trackEvent('免费试香成功', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: currentProduct.name,
+          product_index: currentIndex,
+          nozzle_id: nozzleId,
+          machine_id: qrcodeId,
+        }
+      })
+
+      // 显示成功提示
+      Taro.showToast({
+        title: `试香成功`,
+        icon: 'success',
+        duration: 2000
+      })
+
+    } catch (error) {
+      console.error('免费试香失败:', error)
+
+      // 追踪失败事件
+      trackEvent('免费试香失败', {
+        pagePath: '/packageA/free-trial/index',
+        eventProperties: {
+          product_name: currentProduct.name,
+          product_index: currentIndex,
+          nozzle_id: nozzleId,
+          machine_id: qrcodeId,
+          error: error instanceof Error ? error.message : '未知错误'
+        }
+      })
+
+      Taro.showToast({
+        title: error instanceof Error ? error.message : '试香失败',
+        icon: 'none',
+        duration: 2000
+      })
+    }
+  }
+
+  // 处理购买
+  const handleBuyNow = () => {
+    const currentProduct = products[currentIndex]
+    if (!currentProduct) return
+
+    Taro.vibrateShort()
+    trackEvent('点击购买', {
+      pagePath: '/packageA/free-trial/index',
+      eventProperties: {
+        product_name: currentProduct.name,
+        product_index: currentIndex
+      }
+    })
+
+    // 直接打开购买弹窗，不需要检查扫码
+    setShowPurchaseModal(true)
+  }
+
+  // 礼花效果完成回调
+  const handleConfettiComplete = () => {
+    setShowConfetti(false)
+  }
+
   // 如果正在加载或没有产品数据，显示加载状态
   if (isLoading || products.length === 0) {
     return (
@@ -665,8 +638,10 @@ const FreeTrialPage = () => {
     )
   }
 
+  const currentProduct = products[currentIndex]
+
   return (
-    <View className="w-full h-screen" >
+    <View className="w-full h-screen relative" >
       {/* 加载状态 */}
       {!isReady && (
         <View className="absolute inset-0 z-50 bg-white flex items-center justify-center">
@@ -674,40 +649,12 @@ const FreeTrialPage = () => {
         </View>
       )}
 
-      {/* 产品指示器 */}
-      <View className="absolute top-12 left-6 z-30 bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">
-        <Text className="text-white text-xs">
-          {currentIndex + 1} / {products.length}
-        </Text>
-      </View>
-
-      {/* 向上按钮（上一个） */}
-      {currentIndex > 0 && (
-        <View
-          className="absolute left-4 top-1/2 z-30 w-12 h-12 bg-gray-300/70 backdrop-blur-lg rounded-full flex items-center justify-center active:scale-95 transition-all border border-solid border-gray-200"
-          style={{ transform: 'translateY(-50%)' }}
-          onClick={handlePrevious}
-        >
-          <Image src={chevronUp} className="w-6 h-6" mode="aspectFit" />
-        </View>
-      )}
-
-      {/* 向下按钮（下一个） */}
-      {currentIndex < products.length - 1 && (
-        <View
-          className="absolute right-4 top-1/2 z-30 w-12 h-12 bg-gray-300/70 backdrop-blur-lg rounded-full flex items-center justify-center active:scale-95 transition-all border border-solid border-gray-200"
-          style={{ transform: 'translateY(-50%)' }}
-          onClick={handleNext}
-        >
-          <Image src={chevronDown} className="w-6 h-6" mode="aspectFit" />
-        </View>
-      )}
-
       {/* 垂直滑动的 Swiper */}
       <Swiper
-        className="w-full h-screen"
+        className="w-full"
+        style={{ height: 'calc(100vh - 80px)' }}
         vertical
-        circular={false}
+        circular={true}
         current={currentIndex}
         onChange={handleSwiperChange}
         skipHiddenItemLayout
@@ -719,10 +666,64 @@ const FreeTrialPage = () => {
               index={index}
               selectedAddress={selectedAddress}
               onSelectAddress={handleSelectAddress}
+              showConfetti={showConfetti && index === currentIndex}
+              onConfettiComplete={handleConfettiComplete}
             />
           </SwiperItem>
         ))}
       </Swiper>
+
+      {/* 底部固定操作栏 - 固定在页面底部 */}
+      <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-solid border-gray-200 px-4 py-3 z-50" style={{ height: '80px' }}>
+        <TabContain>
+          <View className="flex flex-row gap-3 items-center">
+            {/* 分享按钮 */}
+            <TaroButton
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-white border border-solid border-gray-300 active:bg-gray-50"
+              openType="share"
+            >
+              <Image src={share} className="w-5 h-5" mode="aspectFit" />
+            </TaroButton>
+
+            {/* 操作按钮 */}
+            <View className="flex-1 flex flex-row gap-2">
+              <Button
+                onClick={handleTryIt}
+                variant="outline"
+                size="lg"
+              >
+                免费试香
+              </Button>
+
+              <Button
+                variant="primary"
+                className="flex-1 h-12 bg-black shadow-md rounded-full active:scale-95 transition-transform"
+                onClick={handleBuyNow}
+              >
+                <Text className="text-white text-base font-bold">立即购买</Text>
+              </Button>
+            </View>
+          </View>
+        </TabContain>
+      </View>
+
+      {/* 购买弹窗 */}
+      {currentProduct && (
+        <ProductDetailModal
+          productId={currentProduct.id}
+          visible={showPurchaseModal}
+          onClose={() => setShowPurchaseModal(false)}
+          product={{
+            id: currentProduct.id,
+            name: currentProduct.name,
+            price: parseFloat(currentProduct.price.replace('¥', '')) || 68,
+            imageUrl: currentProduct.image,
+            description: currentProduct.description
+          }}
+          selectedAddress={selectedAddress}
+          onSelectAddress={handleSelectAddress}
+        />
+      )}
     </View>
   )
 }

@@ -447,6 +447,7 @@ export default function AddAddress() {
                 title: '添加成功',
                 icon: 'success',
             })
+            Taro.eventCenter.trigger('addressAdded')
             Taro.navigateBack()
         } catch (error) {
             console.error('添加地址失败:', error)

@@ -8,6 +8,7 @@ import { CustomerServiceButton } from './CustomerServiceButton'
 import { TabContain } from '../layout/TabContain'
 import { SkuInfo, AddressInfo } from '@/types/index_ll'
 import { getSkuList, orderCreate, getWechatPayParams } from '@/actions/api_ll'
+import { CONTACT_INFO } from '@/data/config'
 
 // 容量规格选项
 export interface VolumeOption {
@@ -438,7 +439,7 @@ export function ProductDetailModal({
                                     {'\n\n'}
                                     您的气味档案及定制配方属于个人隐私信息，我们承诺严格保密，不会向第三方泄露，配方数据仅用于为您调配香水及优化服务体验。
                                     {'\n\n'}
-                                    如对商品有任何问题，可通过在线客服（工作日9:00-18:00）、客服邮箱odedesign_01@163.com或客服电话137-6161-7171联系我们，我们承诺在收到您的咨询后24小时内回复。
+                                    如对商品有任何问题，可通过在线客服（工作日9:00-18:00）、客服邮箱{CONTACT_INFO.EMAIL}或客服电话{CONTACT_INFO.PHONE}联系我们，我们承诺在收到您的咨询后24小时内回复。
                                     {'\n\n'}
                                     下单即视为您已阅读并同意本购买须知的全部内容。本须知最终解释权归"ode偶的"品牌所有。
                                 </Text>

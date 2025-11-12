@@ -1,6 +1,5 @@
 export const DEFAULT_COUNTDOWN = 10
 export const CLICK_SPRAY_DELAY = 2000
-export const CUSTOMER_SERVICE_PHONE = '18515020990'
 
 export const QIYE_WX = {
     WX_URL: 'https://work.weixin.qq.com/kfid/kfc167474ad3fa6b1c3',
@@ -22,3 +21,12 @@ export const MAP_CONFIG = {
         GEOCODE_URL: 'https://restapi.amap.com/v3/geocode/geo'
     }
 } 
+ 
+// 电话和邮箱
+export const CONTACT_INFO = {
+    PHONE: '18515020990',
+    EMAIL: '441326917@qq.com'
+}
+
+// 向后兼容：客服电话（从 CONTACT_INFO 导出）
+export const CUSTOMER_SERVICE_PHONE = CONTACT_INFO.PHONE

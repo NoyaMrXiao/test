@@ -5,6 +5,7 @@ import { fullIcon, onboardIcon, checkRight } from '@/assets'
 import { edit } from '@/assets'
 import { useUserInfo } from '@/usehooks/useUser'
 import { CustomTabBar } from '@/components/layout'
+import { CONTACT_INFO } from '@/data/config'
 
 
 export default function My() {
@@ -113,7 +114,7 @@ export default function My() {
                   试闻时请按照机器屏幕提示操作，可将试香纸放置于出香口处，点击喷香按钮进行体验，建议您在付款前确认已做好试闻准备，合理规划试闻次数和时间以获得最佳体验效果。
                 </Text>
                 <Text className='block'>
-                  如遇机器故障导致无法正常出香或其他技术问题影响您的正常使用，请立即联系现场工作人员或拨打客服电话<Text className='font-semibold'>137-6161-7171</Text>处理，我们将在核实情况后为您重新提供服务或退款。
+                  如遇机器故障导致无法正常出香或其他技术问题影响您的正常使用，请立即联系现场工作人员或拨打客服电话<Text className='font-semibold'>{CONTACT_INFO.PHONE}</Text>处理，我们将在核实情况后为您重新提供服务或退款。
                 </Text>
               </View>
 
@@ -146,7 +147,7 @@ export default function My() {
               {/* 联系方式 */}
               <View className='mb-4'>
                 <Text className='block mb-2'>
-                  如对商品有任何问题，可通过在线客服（工作日9:00-18:00）、客服邮箱<Text className='font-semibold'>odedesign_01@163.com</Text>或客服电话<Text className='font-semibold'>137-6161-7171</Text>联系我们，我们承诺在收到您的咨询后24小时内回复。
+                  如对商品有任何问题，可通过在线客服（工作日9:00-18:00）、客服邮箱<Text className='font-semibold'>{CONTACT_INFO.EMAIL}</Text>或客服电话<Text className='font-semibold'>{CONTACT_INFO.PHONE}</Text>联系我们，我们承诺在收到您的咨询后24小时内回复。
                 </Text>
                 <Text className='block mb-2'>
                   下单即视为您已阅读并同意本购买须知的全部内容。

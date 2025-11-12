@@ -293,6 +293,7 @@ export interface ProductInfo {
     salesRanking: string
     price: number
     marketPrice: number
+    description?: string
 }
 
 /**

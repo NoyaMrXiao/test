@@ -5,8 +5,9 @@ import './app.css'
 import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
-import { weChatLogin, releaseQuestionnaire } from './actions/api_ll'
+import { weChatLogin,refreshMachineCode, releaseQuestionnaire } from './actions/api_ll'
 import { initLogManager, flushLogs } from './actions/logManager_ll'
+import { setCache } from './actions/qrcode'
 
 function App({ children }: PropsWithChildren<any>) {
 
@@ -51,49 +52,19 @@ function App({ children }: PropsWithChildren<any>) {
 			// 对于允许的进入方式，执行正常的扫码检测和二维码ID保存
 			const scanResult = checkIsScan(options as WechatLaunchOptions)
 
-			/**
-			 * 根据二维码ID获取设备jumpPage信息
-			 * GET /qrcode/:qrCodeId/jumppage
-			 * 
-			 * 路径参数:
-			 * - qrCodeId: 二维码ID (必需)
-			 * 
-			 * 响应:
-			 * {
-			 *   "success": true,
-			 *   "data": {
-			 *     "qrCode": "QR_1",
-			 *     "machineId": 1,
-			 *     "jumpPage": "pages/index/index",
-			 *     "deviceName": "香水定制机001",
-			 *     "location": "上海陆家嘴",
-			 *     "isActive": true
-			 *   },
-			 *   "message": "获取设备jumpPage信息成功",
-			 *   "timestamp": "2024-01-15T14:30:00.000Z"
-			 * }
-			 * 
-			 * 错误响应:
-			 * {
-			 *   "success": false,
-			 *   "error": {
-			 *     "code": "QR_CODE_NOT_FOUND",
-			 *     "message": "未找到对应的二维码映射"
-			 *   },
-			 *   "timestamp": "2024-01-15T14:30:00.000Z"
-			 * }
-			 */
 			console.log('扫码检测结果:', scanResult)
 			if (scanResult.qrCodeId) {
 				// 根据二维码ID获取设备jumpPage信息
-				const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
-				console.log('jumpPage', jumpPage)
-				if (jumpPage?.jumpPage) {
-					Taro.reLaunch({
-						url: jumpPage.jumpPage
-					})
-					console.log('jumpPage', jumpPage)
-				}
+				await refreshMachineCode(scanResult.qrCodeId || '')
+				setCache('qrCodeId', scanResult.qrCodeId || '')
+				// const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
+				// console.log('jumpPage', jumpPage)
+				// if (jumpPage?.jumpPage) {
+				// 	Taro.reLaunch({
+				// 		url: jumpPage.jumpPage
+				// 	})
+				// 	console.log('jumpPage', jumpPage)
+				// }
 			}
 
 		}

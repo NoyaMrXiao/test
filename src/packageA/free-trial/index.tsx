@@ -140,7 +140,7 @@ interface AdaptedProduct {
   subtitle: string
   image: string
   price: string
-  description: string
+  description?: string
   tags: string[]
   notes: Array<{
     name: string
@@ -156,7 +156,7 @@ function adaptProductInfo(product: ProductInfo): AdaptedProduct {
     subtitle: product.subtitle || '',
     image: product.mainImage?.[0] || product.images?.[0] || '',
     price: `¥${product.price || 0}`,
-    description: product.subtitle || '',
+    description: product.description || '',
     tags: product.scentTags || [],
     notes: [
       {
@@ -185,7 +185,7 @@ interface ProductItemProps {
 }
 
 // 单个产品展示组件
-const ProductItem = memo(({ product, index, selectedAddress, onSelectAddress, showConfetti, onConfettiComplete }: ProductItemProps) => {
+const ProductItem = memo(({ product, showConfetti, onConfettiComplete }: ProductItemProps) => {
   // 监听 showConfetti 变化，自动触发完成回调
   useEffect(() => {
     if (showConfetti) {
@@ -474,36 +474,6 @@ const FreeTrialPage = () => {
         product_name: products[newIndex]?.name
       }
     })
-  }
-
-  // 上一个产品
-  const handlePrevious = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1)
-      Taro.vibrateShort()
-      trackEvent('点击上一个产品', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          current_index: currentIndex,
-          target_index: currentIndex - 1
-        }
-      })
-    }
-  }
-
-  // 下一个产品
-  const handleNext = () => {
-    if (currentIndex < products.length - 1) {
-      setCurrentIndex(currentIndex + 1)
-      Taro.vibrateShort()
-      trackEvent('点击下一个产品', {
-        pagePath: '/packageA/free-trial/index',
-        eventProperties: {
-          current_index: currentIndex,
-          target_index: currentIndex + 1
-        }
-      })
-    }
   }
 
   // 处理试香

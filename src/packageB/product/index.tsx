@@ -571,7 +571,7 @@ export default function ProductDetail() {
                 <ProductDetailModal
                     visible={showPurchaseModal}
                     onClose={() => setShowPurchaseModal(false)}
-                    productId={product.id}
+                    productId={product.productId}
                     product={{
                         id: product.id,
                         name: product.name,

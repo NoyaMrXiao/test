@@ -218,7 +218,7 @@ export function ProductDetailModal({
             // volumeId 就是 SKU ID，productId 使用当前产品的 ID
             const res = await orderCreate({
                 addressId: selectedAddress.id.toString(),
-                productId: product.id,
+                productId: productId,
                 skuId: selectedVolumeId,
                 quantity: quantity.toString(),
                 remark: orderNote || '',

@@ -744,7 +744,7 @@ export async function getProductList(
 ): Promise<ProductInfo[]> {
     try {
         const result = await basicRequest<ProductInfo[]>({
-            url: routes.ll.getProductList.path,
+            url: routes.ll.getProductList.path+'?productType=2&pageNum=1&pageSize=1000',
             isAuthRequired: true,
             showLoading
         })

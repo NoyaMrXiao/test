@@ -509,8 +509,9 @@ export default function ProductDetail() {
             </View>
             <Features features={product.features} />
             <Review review={product.review} />
+            <View className="h-32"></View>
             {/* 底部操作栏 */}
-            <View className=" bg-white">
+            <View className="fixed bottom-0 left-0 right-0 bg-white">
                 <TabContain>
                     <View className="flex items-center gap-3 px-4 py-3">
                         {/* 分享按钮 */}
@@ -550,9 +551,10 @@ export default function ProductDetail() {
                                 </Button>
                                 {/* 整瓶购买按钮 */}
                                 <Button
+                                className=' h-12'
                                     onClick={handlePurchase}
                                 >
-                                    <Text className="text-white font-medium">整瓶购买</Text>
+                                    <Text className="text-white text-base font-medium">整瓶购买</Text>
                                 </Button>
                             </>
                         ) : (

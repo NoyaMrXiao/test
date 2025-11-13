@@ -18,6 +18,7 @@ export interface VolumeOption {
     price: number
     description?: string
     stock?: number
+    image: string
 }
 
 export interface ProductDetailModalProps {
@@ -79,7 +80,8 @@ export function ProductDetailModal({
             label: sku.skuName,
             volume: sku.skuName,
             price: sku.price,
-            description: sku.description
+            description: sku.description,
+            image: sku.image
         }))
     }
 
@@ -274,11 +276,13 @@ export function ProductDetailModal({
                         className="flex items-center justify-between px-4 py-3 mb-3 border-b border-border-secondary border-solid"
                         onClick={handleSelectAddress}
                     >
-                        <View className="flex items-center gap-2">
-                            <Image src={map} className="w-4 h-4" mode="aspectFill" />
-                            <Text className="text-text-secondary block truncate text-xl font-medium">
-                                {selectedAddress.detailAddress}({selectedAddress.district}{selectedAddress.province} {selectedAddress.city})
-                            </Text>
+						<View className="flex items-center gap-2">
+							<Image src={map} className="w-4 h-4" mode="aspectFill" />
+							<View className="flex-1 min-w-0">
+								<Text className="text-text-secondary truncate-1-lines text-xl font-medium">
+									{selectedAddress.detailAddress}（{selectedAddress.district}{selectedAddress.province}{selectedAddress.city}）
+								</Text>
+							</View>
                         </View>
                         <Text className="text-text-secondary text-3xl">›</Text>
                     </View>
@@ -307,7 +311,7 @@ export function ProductDetailModal({
                     <View className="flex  gap-4 mb-6">
                         <View className="w-36 h-36 overflow-hidden flex-shrink-0">
                             <Image
-                                src={product.imageUrl}
+                                src={selectedVolume?.image || ''}
                                 className="w-full h-full"
                                 mode="aspectFill"
                             />
@@ -345,7 +349,7 @@ export function ProductDetailModal({
                     </View>
                     {/* 容量规格 */}
                     <View className=" mb-6">
-                        <View className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3">
+                        <View className="text-black text-base  pb-2 border-b border-border-secondary border-solid font-bold mb-4">
                             容量规格
                         </View>
                         {isLoadingSku ? (

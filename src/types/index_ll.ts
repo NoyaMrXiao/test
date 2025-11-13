@@ -212,6 +212,7 @@ export interface SkuInfo {
     description: string
     price: number
     giftBox: string
+    image:string
 }
 
 /**
@@ -259,9 +260,9 @@ export interface OrderDetail {
  * 香调笔记
  */
 export interface ScentNotes {
-    topNotes: string | string[]
-    baseNotes: string | string[]
-    middleNotes: string | string[]
+    topNotes: string | string[] | null
+    baseNotes: string | string[] | null
+    middleNotes: string | string[] | null
     scentFamily: string
 }
 
@@ -276,7 +277,7 @@ export interface ProductInfo {
     brandId: number
     subtitle: string
     scentName: string
-    scentNotes: ScentNotes
+    scentNotes?: ScentNotes
     scentFamily: string
     scentTags: string[]
     scentIntensity: number

@@ -145,7 +145,8 @@ export const routes = {
         getQuestionnaireResultDetail: { path: '/questionnaireResult/detail/:id', method: 'GET' },
         orderCreate: { path: '/order/orderCreate', method: 'POST' },
         getAddressList: { path: '/address/list', method: 'GET' },
-        // 删除地址
+        getAddressDetail: { path: '/address/detail/:id', method: 'GET' },
+        // 删除地址/wxApi/address/detail/
         deleteAddress: { path: '/address/remove/:id', method: 'DELETE' },
         // 获取sku列表
         getSkuList: { path: '/product/skus/:productId', method: 'GET' },
@@ -180,6 +181,7 @@ export const routes = {
         heartbeat: { path: '/order/questionnaire/keepAlive', method: 'GET' },
         // 用户离开/wxApi/order/questionnaire/immediateRelease
         userLeave: { path: '/order/questionnaire/immediateRelease', method: 'POST' },
+
     }
 }
 

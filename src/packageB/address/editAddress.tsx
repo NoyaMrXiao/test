@@ -5,28 +5,22 @@ import { request } from "@/actions/api"
 import { routes } from "@/data/route"
 import Taro, { useRouter } from "@tarojs/taro"
 import { Button, Input, Textarea } from "@/components"
-import { RequestMethod, UserAddressInfo } from "@/types"
+import { AddressInfo } from "@/types/index_ll"
 import { areaData } from "@/data/areaData"
-import { updateAddress } from "@/actions/api_ll"
+import { basicRequest, updateAddress } from "@/actions/api_ll"
 import { UpdateAddressRequest } from "@/types/index_ll"
+import { RequestMethod } from "@/types"
 
 export default function EditAddress() {
     const router = useRouter()
-    const [formData, setFormData] = useState<UserAddressInfo>({
-        id: '',
-        userId: '',
-        receiverName: '',
-        receiverPhone: '',
+    const [formData, setFormData] = useState<AddressInfo>({
+        recipient: '',
+        phone: '',
         province: '',
         city: '',
         district: '',
         detailAddress: '',
-        postalCode: '',
-        addressTag: '',
-        isDefault: false,
-        isActive: true,
-        createdAt: '',
-        updatedAt: '',
+        isDefault: '0',
     })
     const [selectedAreaIndex, setSelectedAreaIndex] = useState([0, 0, 0])
     const [loading, setLoading] = useState(false)
@@ -83,11 +77,11 @@ export default function EditAddress() {
         try {
             Taro.showLoading({ title: '加载中...' })
 
-            const res = await request<UserAddressInfo>({
-                url: routes.launched.getAddressDetail.path.replace(':id', id),
+            const res = await basicRequest<AddressInfo>({
+                url: routes.ll.getAddressDetail.path.replace(':id', id),
                 isAuthRequired: true,
                 options: {
-                    method: routes.launched.getAddressDetail.method as RequestMethod,
+                    method: routes.ll.getAddressDetail.method as any,
                 }
             })
 
@@ -95,22 +89,11 @@ export default function EditAddress() {
                 const address = res
                 console.log('获取到的地址信息:', address)
 
-                setFormData({
-                    id: address.id,
-                    userId: address.userId,
-                    receiverName: address.receiverName,
-                    receiverPhone: address.receiverPhone,
-                    province: address.province,
-                    city: address.city,
-                    district: address.district || '',
-                    detailAddress: address.detailAddress,
-                    postalCode: address.postalCode || '',
-                    addressTag: address.addressTag || '',
-                    isDefault: address.isDefault,
-                    isActive: address.isActive,
-                    createdAt: address.createdAt,
-                    updatedAt: address.updatedAt,
-                })
+                setFormData(prev => ({
+                    ...prev,
+                    ...address,
+                    isDefault: `${address.isDefault ?? '0'}` as '0' | '1',
+                }))
 
                 // 设置选择器的索引
                 if (address.province && address.city && address.district) {
@@ -137,7 +120,7 @@ export default function EditAddress() {
 
     // 表单验证
     const validateForm = () => {
-        if (!formData.receiverName.trim()) {
+        if (!formData.recipient.trim()) {
             Taro.showToast({
                 title: '请输入收货人姓名',
                 icon: 'none',
@@ -145,7 +128,7 @@ export default function EditAddress() {
             return false
         }
 
-        if (!formData.receiverPhone.trim()) {
+        if (!formData.phone.trim()) {
             Taro.showToast({
                 title: '请输入手机号码',
                 icon: 'none',
@@ -155,7 +138,7 @@ export default function EditAddress() {
 
         // 简单的手机号验证
         const phoneRegex = /^1[3-9]\d{9}$/
-        if (!phoneRegex.test(formData.receiverPhone)) {
+        if (!phoneRegex.test(formData.phone)) {
             Taro.showToast({
                 title: '请输入正确的手机号码',
                 icon: 'none',
@@ -208,8 +191,8 @@ export default function EditAddress() {
 
             // 构建更新数据，只包含需要更新的字段
             const updateData = {
-                receiverName: formData.receiverName,
-                receiverPhone: formData.receiverPhone,
+                recipient: formData.recipient,
+                phone: formData.phone,
                 province: formData.province,
                 city: formData.city,
                 district: formData.district,
@@ -223,13 +206,13 @@ export default function EditAddress() {
 
             await updateAddress(
                 {
-                    recipient: formData.receiverName,
-                    phone: formData.receiverPhone,
+                    recipient: formData.recipient,
+                    phone: formData.phone,
                     province: formData.province,
                     city: formData.city,
                     district: formData.district,
                     detailAddress: formData.detailAddress,
-                    isDefault: formData.isDefault ? '1' as '0' | '1' : '0' as '0' | '1'
+                    isDefault: formData.isDefault
                 } as UpdateAddressRequest,
                 false
             )
@@ -269,10 +252,10 @@ export default function EditAddress() {
             Taro.showLoading({ title: '删除中...' })
 
             const res = await request<boolean>({
-                url: routes.launched.deleteAddress.path.replace(':id', formData.id),
+                url: routes.ll.deleteAddress.path.replace(':id', formData.id?.toString() || ''),
                 isAuthRequired: true,
                 options: {
-                    method: routes.launched.deleteAddress.method as RequestMethod,
+                    method: routes.ll.deleteAddress.method as RequestMethod,
                 }
             })
 
@@ -304,7 +287,7 @@ export default function EditAddress() {
     }
 
     // 更新表单数据
-    const updateFormData = (key: keyof UserAddressInfo, value: any) => {
+    const updateFormData = <K extends keyof AddressInfo>(key: K, value: AddressInfo[K]) => {
         setFormData(prev => ({
             ...prev,
             [key]: value
@@ -352,7 +335,7 @@ export default function EditAddress() {
         return '请选择省市区'
     }
 
-    if (loading && !formData.id) {
+    if (loading && !formData.id?.toString()) {
         return (
             <AppContainer
                 showNavigation={true}
@@ -392,9 +375,9 @@ export default function EditAddress() {
                                 <Input
                                     variant="underline"
                                     label="收货人"
-                                    value={formData.receiverName}
+                                    value={formData.recipient}
                                     placeholder="请输入收货人姓名"
-                                    onInput={(e) => updateFormData('receiverName', e.detail.value)}
+                                    onInput={(e) => updateFormData('recipient', e.detail.value)}
                                     maxlength={20}
                                 />
                             </View>
@@ -403,11 +386,11 @@ export default function EditAddress() {
                                 <Input
                                     variant="underline"
                                     label="手机号码"
-                                    value={formData.receiverPhone}
+                                    value={formData.phone}
                                     placeholder="请输入手机号码"
                                     type="number"
                                     maxlength={11}
-                                    onInput={(e) => updateFormData('receiverPhone', e.detail.value)}
+                                    onInput={(e) => updateFormData('phone', e.detail.value)}
                                 />
                             </View>
                         </View>
@@ -460,8 +443,8 @@ export default function EditAddress() {
                                 <Text className="text-xs text-gray-500 mt-1">每次下单时自动使用此地址</Text>
                             </View>
                             <Switch
-                                checked={formData.isDefault}
-                                onChange={(e) => updateFormData('isDefault', e.detail.value)}
+                                checked={formData.isDefault === '1'}
+                                onChange={(e) => updateFormData('isDefault', e.detail.value ? '1' : '0')}
                                 color="#1f2937"
                             />
                         </View>

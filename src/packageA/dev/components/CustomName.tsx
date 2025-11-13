@@ -1,9 +1,8 @@
-import { View, Text, Image } from '@tarojs/components'
+import { View, Text, Image, Input } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components'
 import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
-import { Input } from '@/components/ui'
 
 interface CustomNameProps {
 	onComplete: (data: { name: string; testData?: any }) => void
@@ -68,7 +67,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 						<View
 							className="absolute inset-0 rounded-3xl"
 							style={{
-								background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 50%, rgba(99, 102, 241, 0.1) 100%)',
+								background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 20%, rgba(99, 102, 241, 0.1) 80%)',
 								border: '2px solid',
 								borderColor: 'rgba(139, 92, 246, 0.3)',
 								boxShadow: '0 8px 32px rgba(139, 92, 246, 0.15)'
@@ -76,14 +75,14 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 						/>
 
 						<Input
-							variant="rounded"
-							size="lg"
-							placeholder="输入你的名字..."
+							placeholder="请输入你的名字..."
 							value={name}
+							style={{
+								padding: '8px 16px',
+								height: '48px',
+							}}
 							onInput={onNameChange}
-							maxlength={20}
-							containerClassName=" bg-gradient-to-r placeholder:text-white/60 from-purple-500/30 via-pink-500/30 to-purple-500/30 backdrop-blur-sm"
-							className="text-black"
+							className="text-black text-base rounded-full bg-gradient-to-r placeholder:text-white/20 from-purple-500/10 via-pink-500/10 to-purple-500/10 backdrop-blur-sm"
 						/>
 					</View>
 				</View>

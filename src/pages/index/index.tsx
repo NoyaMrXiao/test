@@ -38,12 +38,12 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
     <View className='flex gap-4 flex-col items-center'>
       <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
         <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
-        <View 
-        style={{
-          lineHeight: '22px',
-        }}
-        className='text-2xl text-white whitespace-pre-line font-bold text-center'>
-         {`三分钟，AI调香师
+        <View
+          style={{
+            lineHeight: '22px',
+          }}
+          className='text-2xl text-white whitespace-pre-line font-bold text-center'>
+          {`三分钟，AI调香师
           生成你的专属香气`}
         </View>
         <Button
@@ -56,11 +56,11 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
       </View>
       <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
         <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
-        <View 
-        style={{
-          lineHeight: '22px',
-        }}
-        className='text-2xl  text-white whitespace-pre-line font-bold text-center'>
+        <View
+          style={{
+            lineHeight: '22px',
+          }}
+          className='text-2xl  text-white whitespace-pre-line font-bold text-center'>
           {`一秒钟
           试试我们为你准备的香`}
         </View>
@@ -110,6 +110,7 @@ const Index = () => {
       showTabBar={true}
       className='h-screen flex flex-col'
     >
+    
       {!isReady ? (
         <View className='flex-1 h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50'>
           <Text className='text-base text-gray-500'>加载中...</Text>
@@ -126,22 +127,22 @@ const Index = () => {
             lazyLoad={true}
             showMenuByLongpress={false}
           />
-  
+
           {/* 加载占位符 */}
           {!imageLoaded && !imageError && (
             <View className='w-full h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 absolute top-0 left-0 z-0'>
             </View>
           )}
-  
+
           {/* 错误状态占位符 */}
           {imageError && (
             <View className='w-full h-full absolute top-0 left-0 z-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50' />
           )}
-  
+
           {/* 背景遮罩 */}
           {/* <View className='absolute top-0 left-0 w-full h-full bg-black/10 z-0' /> */}
-  
-  
+
+
           {/* 主要内容区域 */}
           <View
             className='h-full flex flex-col px-8 relative z-20'
@@ -151,17 +152,17 @@ const Index = () => {
             }}
           >
             <BrandLogo />
-  
+
             <BottomSection onStartTest={() => {
               trackEvent('点击开始定制', {
                 pagePath: '/pages/index/index',
                 eventProperties: {
                   entry_method: 'direct'
-                  }
-                })
-                Taro.navigateTo({
-                  url: '/packageA/dev/index'
-                })
+                }
+              })
+              Taro.navigateTo({
+                url: '/packageA/dev/index'
+              })
             }} />
           </View>
         </>

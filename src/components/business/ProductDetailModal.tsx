@@ -83,7 +83,7 @@ export function ProductDetailModal({
         }))
     }
 
-    
+
     // 获取SKU列表
     const fetchSkuList = async (showLoading = false) => {
         if (!productId) {
@@ -137,8 +137,8 @@ export function ProductDetailModal({
         setQuantity(prev => prev + 1)
     }
 
-       
-       
+
+
 
     // 数量减少
     const handleDecrement = () => {
@@ -276,11 +276,11 @@ export function ProductDetailModal({
                     >
                         <View className="flex items-center gap-2">
                             <Image src={map} className="w-4 h-4" mode="aspectFill" />
-                            <Text className="text-text-primary truncate text-xl font-medium">
-                                {selectedAddress.province} {selectedAddress.city} {selectedAddress.district}
+                            <Text className="text-text-secondary block truncate text-xl font-medium">
+                                {selectedAddress.detailAddress}({selectedAddress.district}{selectedAddress.province} {selectedAddress.city})
                             </Text>
                         </View>
-                        <Text className="text-text-secondary">›</Text>
+                        <Text className="text-text-secondary text-3xl">›</Text>
                     </View>
                 ) : (
                     <View
@@ -415,12 +415,12 @@ export function ProductDetailModal({
 
                     {/* 用户须知 */}
                     <View className=" mb-6">
-                        <View 
+                        <View
                             className="text-black text-base pb-2 border-b border-border-secondary border-solid font-bold mb-3 flex items-center justify-between"
                             onClick={() => setIsNoticeExpanded(!isNoticeExpanded)}
                         >
                             <Text>用户须知</Text>
-                            <Text className="text-lg transition-transform" style={{ 
+                            <Text className="text-lg transition-transform" style={{
                                 transform: isNoticeExpanded ? 'rotate(90deg)' : 'rotate(0deg)',
                                 display: 'inline-block',
                                 transition: 'transform 0.2s ease'
@@ -450,9 +450,9 @@ export function ProductDetailModal({
                 </ScrollView>
 
                 {/* 底部确认按钮 */}
-                <View 
-                    className="fixed pt-4 px-4 bottom-0 w-screen flex-shrink-0 left-0 right-0" 
-                    style={{ 
+                <View
+                    className="fixed pt-4 px-4 bottom-0 w-screen flex-shrink-0 left-0 right-0"
+                    style={{
                         background: 'linear-gradient(to bottom, rgba(233, 233, 232, 0) 0%, rgba(233, 233, 232, 0.5) 8%, rgba(233, 233, 232, 1) 16%)'
                     }}
                 >
@@ -470,7 +470,7 @@ export function ProductDetailModal({
                                 onClick={handleConfirm}
                                 size="lg"
                             >
-                               ¥{totalPrice} 确认购买
+                                ¥{totalPrice} 确认购买
                             </Button>
                         </View>
                     </TabContain>

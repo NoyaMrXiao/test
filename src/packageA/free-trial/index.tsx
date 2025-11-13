@@ -237,7 +237,7 @@ const ProductItem = memo(({ product, showConfetti, onConfettiComplete }: Product
               <Text className="text-xs text-gray-500 mb-3 block">Top</Text>
               <View className="flex flex-col items-center gap-1 px-2">
                 {product.notes[0].notes.map((note, noteIdx) => (
-                  <Text key={noteIdx} className="text-sm text-black font-bold block">
+                  <Text key={noteIdx} className="text-sm text-black font-medium block">
                     {note}
                   </Text>
                 ))}

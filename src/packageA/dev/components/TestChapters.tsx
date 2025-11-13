@@ -3,8 +3,10 @@ import { useState, useEffect, useRef } from 'react'
 import { Chapter1, Chapter2, Chapter3, Chapter4 /* , Chapter5 */ } from './chapters'
 import { trackEvent } from '@/actions/api'
 import { changeLightEffect } from '@/actions/api_ll'
+import { ExperienceType } from '../index'
 
 interface TestChaptersProps {
+	experienceType?: ExperienceType | null
 	testData?: any
 	onComplete: (data: any) => void
 	onAnswerRecord?: (questionId: string, question: string, answer: string, selectedOption: string) => void
@@ -18,7 +20,7 @@ export interface ChapterData {
 	// chapte3r5?: any
 }
 
-export default function TestChapters({ testData, onComplete, onAnswerRecord }: TestChaptersProps) {
+export default function TestChapters({ experienceType, testData, onComplete, onAnswerRecord }: TestChaptersProps) {
 	const [currentChapter, setCurrentChapter] = useState(1)
 	const [chapterData, setChapterData] = useState<ChapterData>(testData || {})
 	// 黑幕过渡相关状态 
@@ -30,7 +32,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 	const [showKeywords, setShowKeywords] = useState(false)
 	const [maskOpacity, setMaskOpacity] = useState(0)
 	const [bottleScale, setBottleScale] = useState(0)
-	
+
 	// 使用useRef记录已经发送过日志的章节，避免重复发送
 	const loggedChapters = useRef<Set<number>>(new Set())
 
@@ -87,7 +89,7 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 
 		// 标记这个章节已经记录过日志
 		loggedChapters.current.add(currentChapter)
-		
+
 		console.log(`已记录第${currentChapter}题日志，已记录章节:`, Array.from(loggedChapters.current))
 	}, [currentChapter]) // 只依赖currentChapter，移除其他依赖项
 
@@ -172,7 +174,9 @@ export default function TestChapters({ testData, onComplete, onAnswerRecord }: T
 	}
 
 	const renderChapterByIndex = (index: number) => {
-		changeLightEffect(index)
+		if (experienceType === 'onsite') {
+			changeLightEffect(index)
+		}
 		const commonProps = {
 			onComplete: (data: any) => handleChapterComplete(index, data),
 			onBack: index > 1 ? handleChapterBack : undefined,

@@ -259,9 +259,9 @@ export interface OrderDetail {
  * 香调笔记
  */
 export interface ScentNotes {
-    top: string
-    base: string
-    middle: string
+    topNotes: string | string[]
+    baseNotes: string | string[]
+    middleNotes: string | string[]
     scentFamily: string
 }
 

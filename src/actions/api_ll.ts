@@ -325,7 +325,8 @@ export async function weChatLogin(
 
 /**
  * 添加地址接口
- * @param addressData 地址信息
+ * @param addressData 地
+ * 址信息
  * @param showLoading 是否显示加载提示，默认 true
  * @returns Promise<AddAddressResponse>
  */
@@ -937,7 +938,7 @@ export async function freeSpray(
 // 更改灯光效果
 export async function changeLightEffect(
     index: number,
-    showLoading: boolean = true
+    showLoading: boolean = false
 ): Promise<boolean> {
     try {
         await basicRequest<any>({

@@ -1,5 +1,5 @@
 import { View, Text, ScrollView, Image, Button as TaroButton } from '@tarojs/components'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Taro, { useRouter, useShareAppMessage } from '@tarojs/taro'
 import { TabContain } from '@/components/layout/TabContain'
 import { chevronLeft, navHome, share } from '@/assets'
@@ -8,6 +8,8 @@ import { ProductDetailModal } from '@/components/business/ProductDetailModal'
 import { useNavBarInfo, useScanQrcode } from '@/usehooks'
 import { getQuestionnaireResultDetail, getAddressList, orderCreate, getWechatPayParams } from '@/actions/api_ll'
 import { QuestionnaireResultDetail, AddressInfo } from '@/types/index_ll'
+import { getCache } from '@/actions/qrcode'
+import { ExperienceType } from '@/packageA/dev'
 
 // 商品数据接口
 interface ProductData {
@@ -62,6 +64,8 @@ export default function ProductDetail() {
     const [showBack, setShowBack] = useState(false)
     // 导航栏背景透明度
     const [navBarOpacity, setNavBarOpacity] = useState(0)
+    const experienceType = useMemo(() => getCache<ExperienceType>('experience_type'), [])
+
 
     // 配置分享
     useShareAppMessage(() => {
@@ -75,7 +79,7 @@ export default function ProductDetail() {
     // 页面首次加载时获取地址列表和SKU列表
     useEffect(() => {
         if (id) {
-            loadQrcodeFromCache()
+            loadQrcodeFromCache()           
             fetchAddressList(false) // 不显示加载提示，因为页面已经在加载产品数据
             fetchProductData()
         }
@@ -517,8 +521,17 @@ export default function ProductDetail() {
                             <Image src={share} className="w-5 h-5" mode="aspectFit" />
                         </TaroButton>
 
-                        {/* 现场试闻按钮 */}
-                        {qrcodeId ? (
+                        {/* 根据体验类型和二维码ID显示不同的按钮 */}
+                        {experienceType === 'online' ? (
+                            // 线上体验：直接显示整瓶购买按钮
+                            <Button
+                                className="flex-1 h-12 flex items-center justify-center"
+                                onClick={handlePurchase}
+                            >
+                                <Text className="text-white font-medium">整瓶购买</Text>
+                            </Button>
+                        ) : qrcodeId ? (
+                            // 现场体验且已绑定设备：显示现场试闻和整瓶购买
                             <>
                                 <Button
                                     className="flex-1 h-12 flex items-center justify-center"
@@ -542,8 +555,8 @@ export default function ProductDetail() {
                                     <Text className="text-white font-medium">整瓶购买</Text>
                                 </Button>
                             </>
-
                         ) : (
+                            // 现场体验但未绑定设备：显示扫码按钮
                             <Button
                                 className="flex-1 h-12 flex items-center justify-center"
                                 onClick={() => {

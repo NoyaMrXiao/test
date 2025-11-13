@@ -1,10 +1,11 @@
 import { View } from '@tarojs/components'
 import { useState, useEffect, useRef } from 'react'
-import { ScanLoading, TestEntry, TestChapters, ResultLoading, CustomName } from './components'
+import { ScanLoading, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { keepQuestionnaireAlive } from '@/actions/api_ll'
-
+import { ExperienceChoice } from './components'
+import { getCache } from '@/actions/qrcode'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
 
@@ -17,6 +18,9 @@ export interface AnswerResult {
 	timestamp: number
 }
 
+// 体验类型
+export type ExperienceType = 'onsite' | 'online'
+
 // 测试数据接口
 export interface TestResult {
 	answers: AnswerResult[]
@@ -25,6 +29,7 @@ export interface TestResult {
 	totalQuestions: number
 	completedQuestions: number
 	userName?: string
+	experienceType?: ExperienceType
 }
 
 export interface IFormula {
@@ -55,15 +60,28 @@ export interface IResultData {
 	usageCount?: number
 }
 
+const EXPERIENCE_TYPE_CACHE_KEY = 'experience_type'
+const EXPERIENCE_TYPE_EXPIRE_TIME = 15 * 60 * 1000 // 15分钟（毫秒）
+
 export default function Dev() {
 
 	// 状态管理
 	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
 	const [testData, setTestData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
+	const [experienceType, setExperienceType] = useState<ExperienceType | null>(null)
 	const [stepStartTime, setStepStartTime] = useState<number>(Date.now())
 	const [cachedVideoPath, setCachedVideoPath] = useState<string | null>(null)
 	const keepAliveSentRef = useRef(false)
+
+	// 从缓存中加载体验类型
+	useEffect(() => {
+		const cachedType = getCache<ExperienceType>(EXPERIENCE_TYPE_CACHE_KEY)
+		if (cachedType) {
+			setExperienceType(cachedType)
+			console.log('📦 从缓存加载体验类型:', cachedType)
+		}
+	}, [])
 
 	// 答题结果记录
 	const [testResult, setTestResult] = useState<TestResult>({
@@ -137,7 +155,8 @@ export default function Dev() {
 			startTime,
 			totalQuestions,
 			completedQuestions: 0,
-			answers: []
+			answers: [],
+			experienceType: experienceType || undefined
 		}))
 		// 记录开始测试日志
 		trackEvent('点击开始测试', {
@@ -145,7 +164,8 @@ export default function Dev() {
 			eventProperties: {
 				total_questions: totalQuestions,
 				test_start_time: new Date(startTime).toISOString(),
-				entry_method: 'direct'
+				entry_method: 'direct',
+				experience_type: experienceType || 'unknown'
 			}
 		})
 
@@ -173,7 +193,8 @@ export default function Dev() {
 				completion_rate: ((testResult.completedQuestions / testResult.totalQuestions) * 100).toFixed(1) + '%',
 				test_start_time: new Date(testResult.startTime).toISOString(),
 				test_end_time: new Date(endTime).toISOString(),
-				average_time_per_question: Math.round(totalDuration / testResult.completedQuestions)
+				average_time_per_question: Math.round(totalDuration / testResult.completedQuestions),
+				experience_type: experienceType || 'unknown'
 			}
 		})
 
@@ -205,6 +226,32 @@ export default function Dev() {
 		// 记录步骤切换日志
 		const previousStep = currentStep
 		const stepDuration = Date.now() - stepStartTime
+
+		// 处理体验类型选择
+		if (data && (data === 'onsite' || data === 'online')) {
+			setExperienceType(data)
+			// 保存到 localStorage（使用自定义过期时间）
+			try {
+				const record = {
+					value: data,
+					expire: Date.now() + EXPERIENCE_TYPE_EXPIRE_TIME
+				}
+				Taro.setStorageSync(EXPERIENCE_TYPE_CACHE_KEY, record)
+				console.log('💾 保存体验类型到缓存:', data)
+			} catch (error) {
+				console.error('保存体验类型到缓存失败:', error)
+			}
+			// 记录体验类型选择日志
+			trackEvent('选择体验类型', {
+				pagePath: '/pages/dev/index',
+				eventProperties: {
+					experience_type: data,
+					experience_type_name: data === 'onsite' ? '现场体验' : '线上体验',
+					selection_time: new Date().toISOString()
+				}
+			})
+			console.log('✅ 记录体验类型:', data)
+		}
 
 		if (previousStep !== 'scan-loading') {
 			// 根据步骤类型生成具体的事件名称
@@ -254,7 +301,8 @@ export default function Dev() {
 
 					// 用户信息
 					user_name: testResult.userName || 'anonymous',
-					entry_method: 'direct'
+					entry_method: 'direct',
+					experience_type: experienceType || 'unknown'
 				}
 			})
 		}
@@ -265,11 +313,18 @@ export default function Dev() {
 
 		if (data) {
 			if (step === 'test-chapters') {
-				setTestData(data)
-				console.log('📊 设置测试数据:', data)
-				// 如果data包含题目信息，初始化测试
-				if (data.totalQuestions) {
-					startTest(data.totalQuestions)
+				// 只有当 data 是对象时才设置 testData（体验类型是字符串，不应该设置 testData）
+				if (typeof data === 'object' && data !== null) {
+					setTestData(data)
+					console.log('📊 设置测试数据:', data)
+					// 如果data包含题目信息，初始化测试
+					if (data.totalQuestions) {
+						startTest(data.totalQuestions)
+					}
+				} else {
+					// 如果是体验类型字符串，只初始化空的 testData 对象
+					setTestData({})
+					console.log('📊 初始化测试数据，体验类型:', data)
 				}
 			} else if (step === 'custom-name') {
 				setCustomName(data)
@@ -345,12 +400,11 @@ export default function Dev() {
 	const renderCurrentStep = () => {
 		switch (currentStep) {
 			case 'scan-loading':
-				return <ScanLoading onComplete={() => handleStepChange('test-entry')} />
-			case 'test-entry':
-				return <TestEntry onStart={() => handleStepChange('test-chapters')} />
+				return <ExperienceChoice onSelect={(type) => handleStepChange('test-chapters', type)} />
 			case 'test-chapters':
 				return (
 					<TestChapters
+						experienceType={experienceType}
 						testData={testData}
 						onComplete={(data) => handleStepChange('custom-name', data)}
 						onAnswerRecord={recordAnswer}

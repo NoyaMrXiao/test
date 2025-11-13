@@ -4,6 +4,7 @@ export { default as TestChapters } from './TestChapters'
 export { default as ResultLoading } from './ResultLoading'
 export { default as CustomName } from './CustomName'
 export { default as ResultDisplay } from './ResultDisplay'
+export { default as ExperienceChoice } from './ExperienceChoice'
 
 // 章节组件
 export { default as Chapter1 } from './chapters/Chapter1'

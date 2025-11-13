@@ -194,6 +194,7 @@ export function useScanQrcode() {
         const cachedId = getCache<string>(cacheKey)
         if (cachedId) {
             setQrcodeId(cachedId)
+            setCache('experience_type', 'onsite')
         }
         return cachedId
     }

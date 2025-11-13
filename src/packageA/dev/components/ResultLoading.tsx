@@ -50,7 +50,7 @@ export default function ResultLoading({ testData, userName, videoPath }: ResultL
 
 			setTimeout(() => {
 			// 保存API结果
-				Taro.navigateTo({
+				Taro.redirectTo({
 					url: '/packageB/product/index?id=' + result?.id.toString()
 				})
 			}, 6000)

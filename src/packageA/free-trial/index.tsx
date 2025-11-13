@@ -161,15 +161,15 @@ function adaptProductInfo(product: ProductInfo): AdaptedProduct {
     notes: [
       {
         name: 'Top',
-        notes: product.scentNotes?.top ? [product.scentNotes.top] : []
+        notes: Array.isArray(product.scentNotes?.topNotes) ? product.scentNotes.topNotes : [product.scentNotes.topNotes]
       },
       {
         name: 'Middle',
-        notes: product.scentNotes?.middle ? [product.scentNotes.middle] : []
+        notes: Array.isArray(product.scentNotes?.middleNotes) ? product.scentNotes.middleNotes : [product.scentNotes.middleNotes]
       },
       {
         name: 'Base',
-        notes: product.scentNotes?.base ? [product.scentNotes.base] : []
+        notes: Array.isArray(product.scentNotes?.baseNotes) ? product.scentNotes.baseNotes : [product.scentNotes.baseNotes]
       }
     ]
   }

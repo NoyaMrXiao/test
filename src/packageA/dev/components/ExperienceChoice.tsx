@@ -1,31 +1,13 @@
 import { View, Text } from '@tarojs/components'
 import { Button } from '@/components'
-import { startQuestionnaire } from '@/actions/api_ll'
-import Taro from '@tarojs/taro'
 
 interface ExperienceChoiceProps {
 	onSelect: (type: 'onsite' | 'online') => void
 }
 
 export function ExperienceChoice({ onSelect }: ExperienceChoiceProps) {
-	const handleStart = async () => {
-		try {
-			const res = await startQuestionnaire()
-			if (res) {
-                () => onSelect('onsite')
-			}else{
-				Taro.showToast({
-					title: '检测到有人正在使用该设备，请稍后再试',
-					icon: 'none'
-				})
-			}
-
-		} catch (error) {
-			console.error('开始问卷失败:', error)
-		}
-
-	}
-    return (
+	
+	return (
 		<View className="h-screen bg-[#f7f7f5] flex flex-col items-center px-6">
 			{/* 标题 */}
 			<View className="flex-1 flex items-center justify-center">
@@ -40,7 +22,7 @@ export function ExperienceChoice({ onSelect }: ExperienceChoiceProps) {
 				<Button
 					variant="primary"
 					size="lg"
-					onClick={handleStart}
+					onClick={() => onSelect('onsite')}
 				>
 					现场体验
 				</Button>

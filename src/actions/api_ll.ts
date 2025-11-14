@@ -394,6 +394,7 @@ export async function updateAddress(
             options: {
                 method: 'PUT',
                 data: {
+                    id: addressData.id,
                     recipient: addressData.recipient,
                     phone: addressData.phone,
                     province: addressData.province,
@@ -963,7 +964,7 @@ export async function changeLightEffect(
 
 // 问卷流程：开始占用机器
 export async function startQuestionnaire(
-    showLoading: boolean = true
+    showLoading: boolean = false
 ): Promise<boolean> {
     try {
         await basicRequest<any>({
@@ -978,7 +979,7 @@ export async function startQuestionnaire(
         return true
     } catch (error: any) {
         console.error('开始问卷失败:', error)
-        return Promise.reject(error)
+        return false
     }
 }
 

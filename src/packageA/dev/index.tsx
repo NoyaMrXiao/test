@@ -3,9 +3,10 @@ import { useState, useEffect, useRef } from 'react'
 import { ScanLoading, TestChapters, ResultLoading, CustomName } from './components'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
-import { keepQuestionnaireAlive } from '@/actions/api_ll'
+import { keepQuestionnaireAlive, startQuestionnaire } from '@/actions/api_ll'
 import { ExperienceChoice } from './components'
 import { getCache } from '@/actions/qrcode'
+import { useScanQrcode } from '@/usehooks'
 
 export type StepType = 'scan-loading' | 'test-entry' | 'test-chapters' | 'result-loading' | 'custom-name' | 'result-display'
 
@@ -73,6 +74,7 @@ export default function Dev() {
 	const [stepStartTime, setStepStartTime] = useState<number>(Date.now())
 	const [cachedVideoPath, setCachedVideoPath] = useState<string | null>(null)
 	const keepAliveSentRef = useRef(false)
+	const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode()
 
 	// 从缓存中加载体验类型
 	useEffect(() => {
@@ -127,6 +129,33 @@ export default function Dev() {
 			}
 		})
 	}, [])
+
+	const handleExperienceChoice = (type: 'onsite' | 'online') => {
+		if (type === 'onsite') {
+			startQuestionnaire()
+			.then(res => {
+				if (res) {
+					handleStepChange('test-chapters', type)
+				} else {
+					scanQrcode({
+						pagePath: '/packageA/dev/components/ExperienceChoice',
+						elementId: 'experience_choice_scan_qrcode',
+						eventProperties: {
+							type: 'onsite'
+						}
+					}, {
+						urlParamName: 'id',
+						autoSaveToCache: true,
+						cacheKey: 'qrCodeId'
+					}, () => {
+						handleStepChange('test-chapters', type)
+					})
+				}
+			})
+		} else {
+			handleStepChange('test-chapters', type)
+		}
+	}
 
 	// 记录单个答案
 	const recordAnswer = (questionId: string, question: string, answer: string, selectedOption: string) => {
@@ -400,7 +429,7 @@ export default function Dev() {
 	const renderCurrentStep = () => {
 		switch (currentStep) {
 			case 'scan-loading':
-				return <ExperienceChoice onSelect={(type) => handleStepChange('test-chapters', type)} />
+				return <ExperienceChoice onSelect={handleExperienceChoice} />
 			case 'test-chapters':
 				return (
 					<TestChapters

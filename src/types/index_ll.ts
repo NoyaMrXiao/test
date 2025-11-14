@@ -104,13 +104,14 @@ export interface AddAddressResponse extends AddressInfo {
  * 更新地址请求参数（和添加地址参数相同）
  */
 export interface UpdateAddressRequest {
-    recipient: string      // 收件人
-    phone: string          // 电话
-    province: string       // 省份
-    city: string           // 城市
-    district: string       // 区
-    detailAddress: string  // 详细地址
-    isDefault: "0" | "1"   // 是否默认（"0"表示否，"1"表示是）
+    id: number              // 地址ID
+    recipient?: string      // 收件人
+    phone?: string          // 电话
+    province?: string       // 省份
+    city?: string           // 城市
+    district?: string       // 区
+    detailAddress?: string  // 详细地址
+    isDefault?: "0" | "1"   // 是否默认（"0"表示否，"1"表示是）
 }
 
 /**

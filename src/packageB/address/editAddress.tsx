@@ -191,6 +191,7 @@ export default function EditAddress() {
 
             // 构建更新数据，只包含需要更新的字段
             const updateData = {
+                id: formData.id,
                 recipient: formData.recipient,
                 phone: formData.phone,
                 province: formData.province,
@@ -206,6 +207,7 @@ export default function EditAddress() {
 
             await updateAddress(
                 {
+                    id: formData.id,
                     recipient: formData.recipient,
                     phone: formData.phone,
                     province: formData.province,

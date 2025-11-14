@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import Taro from "@tarojs/taro"
 import { Button } from "@/components"
 import { UserAddressInfo, RequestMethod } from "@/types"
-import { getAddressList, deleteAddress } from "@/actions/api_ll"
-import { AddressInfo } from "@/types/index_ll"
+import { getAddressList, deleteAddress, basicRequest, updateAddress } from "@/actions/api_ll"
+import { AddressInfo, UpdateAddressRequest } from "@/types/index_ll"
 import { request } from "@/actions/api"
 import { routes } from "@/data/route"
 
@@ -121,24 +121,16 @@ export default function AddressList() {
     // 设置默认地址
     const setDefaultAddress = async (addressId: string) => {
         try {
-            const res = await request<UserAddressInfo>({
-                url: routes.launched.setDefaultAddress.path.replace(':id', addressId),
-                isAuthRequired: true,
-                options: {
-                    method: routes.launched.setDefaultAddress.method as RequestMethod,
-                }
-            })
+            // updateAddress(
+            //     {
+            //         id: addressId,
+            //         isDefault: '1'
+            //     } as UpdateAddressRequest,
+            //     false
+            // )
+            // 重新获取地址列表
+            fetchAddressList()
 
-            if (res) {
-                Taro.showToast({
-                    title: '设置成功',
-                    icon: 'success',
-                })
-                // 重新获取地址列表
-                fetchAddressList()
-            } else {
-                throw new Error('设置失败')
-            }
         } catch (error) {
             console.error('设置默认地址失败:', error)
             Taro.showToast({
@@ -245,7 +237,7 @@ export default function AddressList() {
                                                 </View>
 
                                                 {/* 设置默认按钮 - 仅非默认地址显示 */}
-                                                {!address.isDefault && (
+                                                {/* {!address.isDefault && (
                                                     <View
                                                         className="flex items-center gap-1.5 cursor-pointer"
                                                         onClick={(e) => {
@@ -255,7 +247,7 @@ export default function AddressList() {
                                                     >
                                                         <Text className="text-green-600 text-sm font-medium">设为默认</Text>
                                                     </View>
-                                                )}
+                                                )} */}
 
                                                 {/* 删除按钮 */}
                                                 <View

@@ -48,9 +48,8 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
       }
     })
 
-    const recipeId = order.recipeId || order.recipe?.id || '1'
     Taro.navigateTo({
-      url: `/packageA/order-confirm/index?orderId=${order.id}&recipeId=${recipeId}`
+      url: `/packageB/order-detail/index?id=${order.id}&type=purchase`
     })
   }
 

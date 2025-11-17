@@ -21,7 +21,7 @@ export interface ChapterData {
 }
 
 export default function TestChapters({ experienceType, testData, onComplete, onAnswerRecord }: TestChaptersProps) {
-	const [currentChapter, setCurrentChapter] = useState(2)
+	const [currentChapter, setCurrentChapter] = useState(1)
 	const [chapterData, setChapterData] = useState<ChapterData>(testData || {})
 	// 黑幕过渡相关状态 
 	const [isTransitioning, setIsTransitioning] = useState(false)

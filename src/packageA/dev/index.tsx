@@ -67,7 +67,7 @@ const EXPERIENCE_TYPE_EXPIRE_TIME = 15 * 60 * 1000 // 15分钟（毫秒）
 export default function Dev() {
 
 	// 状态管理
-	const [currentStep, setCurrentStep] = useState<StepType>('test-chapters')
+	const [currentStep, setCurrentStep] = useState<StepType>('scan-loading')
 	const [testData, setTestData] = useState<any>(null)
 	const [customName, setCustomName] = useState<string>('')
 	const [experienceType, setExperienceType] = useState<ExperienceType | null>(null)

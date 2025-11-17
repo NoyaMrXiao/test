@@ -61,6 +61,38 @@ input::after {
   opacity: 0;
 }
 
+/* 缓出动画 - 淡出 */
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-out {
+  animation: fade-out 0.6s ease-out forwards;
+}
+
+/* 缓出动画 - 从上方淡出 */
+@keyframes fade-out-down {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.animate-fade-out-down {
+  animation: fade-out-down 0.6s ease-out forwards;
+}
+
 /* 缓入动画 - 从上方淡入 */
 @keyframes fade-in-up {
   0% {
@@ -601,4 +633,39 @@ scroll-view::-webkit-scrollbar {
   display: none; /* Chrome Safari */
   width: 0;
   height: 0;
+}
+
+/* 微信小程序 Slider 组件样式 */
+wx-slider .wx-slider-handle-wrapper {
+  height: 48rpx;
+  border-radius: 24rpx; /* 高度的一半，实现完全圆角 */
+}
+
+/* 滑块 active 部分（已激活的滑轨）圆角 */
+wx-slider .wx-slider-track {
+  border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
+  background: transparent !important; /* 背景透明 */
+  background-color: transparent !important; /* 背景透明 */
+  border: 1rpx solid #000 !important; /* 黑色边框 */
+  border-style: solid !important;
+  border-width: 1rpx !important;
+  border-color: #000 !important;
+}
+
+/* 整个滑轨的圆角 */
+wx-slider .wx-slider-rail {
+  border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
+  background: transparent !important; /* 背景透明 */
+  background-color: transparent !important; /* 背景透明 */
+  border: 1rpx solid #000 !important; /* 黑色边框 */
+  border-style: solid !important;
+  border-width: 1rpx !important;
+  border-color: #000 !important;
+  box-shadow: inset 0 0 0 1rpx #000 !important; /* 使用 box-shadow 作为边框的替代方案 */
+}
+
+/* 通用滑轨边框设置 */
+wx-slider {
+  border: 1rpx solid #000 !important;
+  border-radius: 24rpx !important;
 }

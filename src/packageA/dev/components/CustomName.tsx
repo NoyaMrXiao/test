@@ -9,6 +9,16 @@ interface CustomNameProps {
 	testData?: any
 }
 
+// 默认名称列表
+const DEFAULT_NAMES = [
+	'天真的和感伤的小说家',
+	'关于莉莉周的一切',
+	'燃烧女子的肖像',
+	'戴珍珠耳环的少女',
+	'局外人',
+	'查拉图斯特拉如是说',
+]
+
 export default function CustomName({ onComplete, testData }: CustomNameProps) {
 	const [name, setName] = useState<string>('')
 	const [isVisible, setIsVisible] = useState(false)
@@ -22,6 +32,11 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 
 	const onNameChange = (e: any) => {
 		setName(e.detail.value)
+	}
+
+	// 快速选择默认名称
+	const handleSelectName = (selectedName: string) => {
+		setName(selectedName)
 	}
 
 	const handleSubmit = () => {
@@ -59,7 +74,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 
 
 				{/* 输入框 */}
-				<View className={`w-full max-w-xs mb-8 transition-all duration-1000 ease-out delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+				<View className={`w-full max-w-xs mb-12 transition-all duration-1000 ease-out delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
 					}`}>
 					<View className="relative">
 						{/* 液态玻璃背景 */}
@@ -79,6 +94,30 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 						/>
 					</View>
 				</View>
+
+				{/* 默认名称快速选择 */}
+				<View className={`w-full max-w-xs mb-8 transition-all duration-1000 ease-out delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+					}`}>
+					<View className="flex flex-wrap gap-2.5 justify-center">
+						{DEFAULT_NAMES.map((defaultName, index) => (
+							<View
+								key={index}
+								onClick={() => handleSelectName(defaultName)}
+								className={`px-3 py-2 rounded-2xl bg-white/60 backdrop-blur-sm border border-solid border-white/30 transition-all duration-300 active:scale-95 ${
+									name === defaultName
+										? 'bg-gradient-to-r from-purple-400/40 to-pink-400/40 border-purple-300/50 shadow-md'
+										: 'hover:bg-white/80'
+								}`}
+								style={{
+									animationDelay: `${0.6 + index * 0.05}s`
+								}}
+							>
+								<Text className="text-xs text-gray-800 whitespace-nowrap">{defaultName}</Text>
+							</View>
+						))}
+					</View>
+				</View>
+
 
 				{/* 右箭头按钮 */}
 				<View className={`w-full max-w-sm mb-8 flex justify-center transition-all duration-1000 ease-out delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'

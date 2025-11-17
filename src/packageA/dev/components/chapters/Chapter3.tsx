@@ -78,13 +78,6 @@ export default function Chapter3({ onComplete, data, onAnswerRecord }: Chapter3P
 							{/* 遮罩层 */}
 							<View className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 							
-							{/* 选中标记 */}
-							{selectedAnswer === index && (
-								<View className="absolute top-4 right-4 bg-purple-500 rounded-full w-10 h-10 flex items-center justify-center">
-									<Text className="text-white text-xl">✓</Text>
-								</View>
-							)}
-							
 							{/* 描述文字覆盖在图片上 */}
 							<View className="absolute bottom-0 left-0 right-0 p-4">
 								<Text className={`text-sm font-medium text-white text-center leading-relaxed ${

@@ -313,24 +313,19 @@ export default function Chapter2({
 
       {/* 滑块组件 */}
       <View
-        className="flex-1 flex flex-col justify-center items-center px-8 relative"
+        className="flex-1 flex flex-col justify-center items-center relative"
         style={{ zIndex: 1 }}
       >
         <View className="w-full flex justify-center items-center">
-          {/* 使用Taro Slider组件 
-					    - blockSize: 滑柄大小（滑块按钮的尺寸，单位rpx）
-					    - 注意：微信小程序Slider组件的滑轨厚度是固定的(2px)，无法通过属性或样式修改
-					    - 如需自定义滑轨厚度，需要自己实现一个自定义Slider组件
-					*/}
           <Slider
             value={sliderValue}
             min={0}
             max={100}
             step={1}
             showValue={false}
-            activeColor={colors.activeColor}
+            // activeColor={colors.activeColor}
             backgroundColor="transparent"
-            blockSize={28}
+            blockSize={22}
             onChanging={handleSliderChanging}
             onChange={handleSliderChange}
             className="w-full h-2"

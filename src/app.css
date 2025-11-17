@@ -646,14 +646,10 @@ wx-slider .wx-slider-track {
   border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
   background: transparent !important; /* 背景透明 */
   background-color: transparent !important; /* 背景透明 */
-  border: 1rpx solid #000 !important; /* 黑色边框 */
-  border-style: solid !important;
-  border-width: 1rpx !important;
-  border-color: #000 !important;
 }
 
 /* 整个滑轨的圆角 */
-wx-slider .wx-slider-rail {
+wx-slider .wx-slider-handle-wrapper {
   border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
   background: transparent !important; /* 背景透明 */
   background-color: transparent !important; /* 背景透明 */
@@ -661,11 +657,4 @@ wx-slider .wx-slider-rail {
   border-style: solid !important;
   border-width: 1rpx !important;
   border-color: #000 !important;
-  box-shadow: inset 0 0 0 1rpx #000 !important; /* 使用 box-shadow 作为边框的替代方案 */
-}
-
-/* 通用滑轨边框设置 */
-wx-slider {
-  border: 1rpx solid #000 !important;
-  border-radius: 24rpx !important;
 }

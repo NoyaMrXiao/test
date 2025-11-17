@@ -23,6 +23,13 @@ function App({ children }: PropsWithChildren<any>) {
 			success: () => console.log(`Loaded weight HYQiHeiY4`),
 			fail: (err) => console.error(`Failed to load weight HYQiHeiY4`, err),
 		})
+		Taro.loadFontFace({
+			global: true,
+			family: 'Silver Garden',
+			source: `url("https://odefonts.oss-cn-shanghai.aliyuncs.com/fonts/Silver-Garden-Font/Silver%20Garden.otf")`,
+			success: () => console.log(`Loaded weight Silver Garden`),
+			fail: (err) => console.error(`Failed to load weight Silver Garden`, err),
+		})
 
 		// 检查本地是否已有用户信息
 		const token = Taro.getStorageSync('token')

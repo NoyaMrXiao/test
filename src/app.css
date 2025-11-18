@@ -653,8 +653,8 @@ wx-slider .wx-slider-handle-wrapper {
   border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
   background: transparent !important; /* 背景透明 */
   background-color: transparent !important; /* 背景透明 */
-  border: 1rpx solid #000 !important; /* 黑色边框 */
+  border: 2rpx solid #767474 !important; /* 边框 */
   border-style: solid !important;
-  border-width: 1rpx !important;
-  border-color: #000 !important;
+  border-width: 2rpx !important;
+  border-color: #767474 !important;
 }

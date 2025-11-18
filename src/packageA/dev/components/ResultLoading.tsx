@@ -95,7 +95,7 @@ export default function ResultLoading({
       >
         {/* 标题区域 */}
         <View
-          className={`text-4xl text-center max-w-60 mb-8 transition-all duration-600 ${
+          className={`text-4xl font-bold text-center max-w-60 mb-8 transition-all duration-600 ${
             isVisible && !isFadingOut
               ? "animate-fade-in-up"
               : isFadingOut

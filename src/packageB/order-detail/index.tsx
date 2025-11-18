@@ -23,6 +23,7 @@ export default function PageOrderDetail() {
   const orderId = router.params?.orderId || router.params?.id || ''
   const [order, setOrder] = useState<ExtendedPurchaseOrderInfo | null>(null)
   const [loading, setLoading] = useState(true)
+  const [countdownText, setCountdownText] = useState('剩余15:00订单自动关闭')
 
   // 将订单状态数字映射为 PurchaseOrderStatus
   const mapOrderStatus = (status: number): PurchaseOrderStatus => {
@@ -118,11 +119,58 @@ export default function PageOrderDetail() {
     fetchOrderDetail()
   }, [orderId])
 
+  function getPendingCountdownSeconds(createTime?: string) {
+    if (!createTime) return 0
+    const expireDuration = 15 * 60 * 1000
+    const createdAt = new Date(createTime).getTime()
+    if (Number.isNaN(createdAt)) return 0
+    const now = Date.now()
+    const diff = createdAt + expireDuration - now
+    return diff > 0 ? Math.floor(diff / 1000) : 0
+  }
+
+  function formatCountdown(seconds: number) {
+    const mm = String(Math.floor(seconds / 60)).padStart(2, '0')
+    const ss = String(seconds % 60).padStart(2, '0')
+    return `剩余${mm}:${ss}订单自动关闭`
+  }
+
+  useEffect(() => {
+    if (!order || order.status !== 'pending') {
+      setCountdownText('')
+      return
+    }
+
+    const createTime = order.createTime
+
+    function updateCountdown() {
+      const remainingSeconds = getPendingCountdownSeconds(createTime)
+      if (remainingSeconds <= 0) {
+        setCountdownText('订单已超时，系统将自动关闭')
+        return false
+      }
+      setCountdownText(formatCountdown(remainingSeconds))
+      return true
+    }
+
+    const shouldContinue = updateCountdown()
+    if (!shouldContinue) return
+
+    const timer = setInterval(() => {
+      const shouldKeep = updateCountdown()
+      if (!shouldKeep) {
+        clearInterval(timer)
+      }
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [order])
+
   // 根据订单状态获取配送信息
   const getDeliveryInfo = (status: PurchaseOrderStatus): { text: string; color: string } => {
     switch (status) {
       case 'pending':
-        return { text: '剩余15:00订单自动关闭', color: 'text-orange-500' }
+        return { text: countdownText, color: 'text-orange-500' }
       case 'paid':
         return { text: '已支付，香水正在加紧生产中', color: 'text-blue-500' }
       case 'confirmed':

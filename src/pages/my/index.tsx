@@ -80,9 +80,9 @@ export default function My() {
             </View>
           </View>
         </View>
-        <Badge>
+        {/* <Badge>
           香氛达人
-        </Badge>
+        </Badge> */}
       </View>
       {/* Tabs 区域 */}
       <View className="-mt-6">

@@ -68,6 +68,7 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
           variant='primary'
           className='w-32 bg-white text-black hover:bg-white/80'
           onClick={() => {
+            trackEvent('点击免费喷香')
             Taro.navigateTo({
               url: '/packageA/free-trial/index'
             })

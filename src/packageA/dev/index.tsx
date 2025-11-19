@@ -145,6 +145,7 @@ export default function Dev() {
 
   const handleExperienceChoice = (type: "onsite" | "online") => {
     if (type === "onsite") {
+      trackEvent('点击线下')
       startQuestionnaire().then((res) => {
         if (res) {
           handleStepChange("test-chapters", type);
@@ -171,6 +172,7 @@ export default function Dev() {
         }
       });
     } else {
+      trackEvent('点击在线')
       handleStepChange("test-chapters", type);
     }
   };

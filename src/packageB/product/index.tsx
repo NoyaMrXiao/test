@@ -25,6 +25,7 @@ import {
   IPrice,
 } from "@/types/index_ll";
 import { getCache } from "@/actions/qrcode";
+import { trackEvent } from "@/actions/api";
 import { ExperienceType } from "@/packageA/dev";
 // 商品数据接口
 interface ProductData {
@@ -91,13 +92,25 @@ export default function ProductDetail() {
   
   // 配置分享
   useShareAppMessage(() => {
-    return {
+    const sharePayload = {
       title: product?.name
         ? `${product.name} - ${product.subtitle}`
         : "香水详情",
       path: `/packageB/product/index?id=${id}`,
       imageUrl: product?.image || "",
     };
+
+    trackEvent("分享产品详情", {
+      pagePath: "/packageB/product/index",
+      eventProperties: {
+        productId: product?.productId || id,
+        productName: product?.name || "",
+        experienceType: experienceType || "unknown",
+        qrcodeId: qrcodeId || "",
+      },
+    });
+
+    return sharePayload;
   });
 
   // 页面首次加载时获取地址列表和SKU列表
@@ -163,6 +176,22 @@ export default function ProductDetail() {
       Taro.eventCenter.off("addressDeleted", handleAddressDeleted);
     };
   }, [selectedAddress]);
+
+  useEffect(() => {
+    if (!product) {
+      return;
+    }
+
+    trackEvent("进入到产品详情页", {
+      pagePath: "/packageB/product/index",
+      eventProperties: {
+        productId: product.productId,
+        productName: product.name,
+        experienceType: experienceType || "unknown",
+        qrcodeId: qrcodeId || "",
+      },
+    });
+  }, [product, experienceType, qrcodeId]);
 
   useEffect(() => {
     if (!qrcodeId) {
@@ -333,11 +362,23 @@ export default function ProductDetail() {
   };
   // 现场试闻
   const handleTrial = async () => {
+    if (!product) return;
+
+    trackEvent("点击现场试闻", {
+      pagePath: "/packageB/product/index",
+      eventProperties: {
+        productId: product.productId,
+        productName: product.name,
+        qrcodeId: qrcodeId || "",
+        machinePrice: machinePrice?.price ?? "",
+      },
+    });
+
     try {
       const res = await orderCreate({
         productId: id,
         orderType: "0",
-        machinePrice:machinePrice
+        machinePrice: machinePrice,
       });
       if (res) {
         handlePayment(res.id, "0");
@@ -351,11 +392,31 @@ export default function ProductDetail() {
   // 整瓶购买
   const handlePurchase = () => {
     if (!product) return;
+
+    trackEvent("点击整瓶购买", {
+      pagePath: "/packageB/product/index",
+      eventProperties: {
+        productId: product.productId,
+        productName: product.name,
+        qrcodeId: qrcodeId || "",
+        experienceType: experienceType || "unknown",
+      },
+    });
+
     setShowPurchaseModal(true);
   };
 
   // 选择地址
   const handleSelectAddress = () => {
+    trackEvent("点击选择收货地址", {
+      pagePath: "/packageB/product/index",
+      eventProperties: {
+        hasAddress: addressList.length > 0 ? "1" : "0",
+        selectedAddressId: selectedAddress?.id || "",
+        productId: product?.productId || id,
+      },
+    });
+
     if (addressList.length === 0) {
       // 如果没有地址，跳转到添加地址页面
       Taro.navigateTo({

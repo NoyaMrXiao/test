@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components'
 import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
+import { getRandomName } from '@/actions/api_ll'
 
 interface CustomNameProps {
 	onComplete: (data: { name: string; testData?: any }) => void
@@ -22,12 +23,14 @@ const DEFAULT_NAMES = [
 export default function CustomName({ onComplete, testData }: CustomNameProps) {
 	const [name, setName] = useState<string>('')
 	const [isVisible, setIsVisible] = useState(false)
+	const [randomNames, setRandomNames] = useState<string[]>([])
 
 	// 组件挂载后触发动画
 	useEffect(() => {
 		setTimeout(() => {
 			setIsVisible(true)
 		}, 100)
+		getRandomName().then(setRandomNames)
 	}, [])
 
 	const onNameChange = (e: any) => {
@@ -99,7 +102,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 				<View className={`w-full max-w-xs mb-8 transition-all duration-1000 ease-out delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
 					}`}>
 					<View className="flex flex-wrap gap-2.5 justify-center">
-						{DEFAULT_NAMES.map((defaultName, index) => (
+						{randomNames.map((defaultName, index) => (
 							<View
 								key={index}
 								onClick={() => handleSelectName(defaultName)}

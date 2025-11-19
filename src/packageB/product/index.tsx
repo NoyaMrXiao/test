@@ -17,11 +17,15 @@ import {
   getAddressList,
   orderCreate,
   getWechatPayParams,
+  getMachinePrice,
 } from "@/actions/api_ll";
-import { QuestionnaireResultDetail, AddressInfo } from "@/types/index_ll";
+import {
+  QuestionnaireResultDetail,
+  AddressInfo,
+  IPrice,
+} from "@/types/index_ll";
 import { getCache } from "@/actions/qrcode";
 import { ExperienceType } from "@/packageA/dev";
-
 // 商品数据接口
 interface ProductData {
   id: string;
@@ -71,6 +75,7 @@ export default function ProductDetail() {
   const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(
     null
   );
+  const [machinePrice, setMachinePrice] = useState<IPrice | null>(null);
   const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight } =
     useNavBarInfo();
@@ -83,6 +88,7 @@ export default function ProductDetail() {
     []
   );
 
+  
   // 配置分享
   useShareAppMessage(() => {
     return {
@@ -157,6 +163,13 @@ export default function ProductDetail() {
       Taro.eventCenter.off("addressDeleted", handleAddressDeleted);
     };
   }, [selectedAddress]);
+
+  useEffect(() => {
+    if (!qrcodeId) {
+      return;
+    }
+    fetchMachinePrice(false);
+  }, [qrcodeId]);
 
   async function fetchProductData() {
     if (!id) {
@@ -246,6 +259,24 @@ export default function ProductDetail() {
     }
   };
 
+  async function fetchMachinePrice(
+    showLoading: boolean = false
+  ): Promise<IPrice | null> {
+    if (!qrcodeId) {
+      console.warn("设备未绑定，跳过价格获取");
+      return null;
+    }
+
+    try {
+      const price = await getMachinePrice(qrcodeId, showLoading);
+      setMachinePrice(price);
+      return price;
+    } catch (error) {
+      console.error("获取设备价格失败:", error);
+      return null;
+    }
+  }
+
   // 处理支付
   const handlePayment = async (orderId: string, orderType: "0" | "1" | "2") => {
     if (!orderId) return;
@@ -306,6 +337,7 @@ export default function ProductDetail() {
       const res = await orderCreate({
         productId: id,
         orderType: "0",
+        machinePrice:machinePrice
       });
       if (res) {
         handlePayment(res.id, "0");
@@ -336,6 +368,7 @@ export default function ProductDetail() {
       });
     }
   };
+
 
   if (loading || !product) {
     return (
@@ -598,11 +631,11 @@ export default function ProductDetail() {
                     <Text className="text-base text-black font-bold whitespace-nowrap">
                       现场试闻
                     </Text>
-                    <Text className="text-xs text-gray-400 line-through whitespace-nowrap">
+                    {/* <Text className="text-xs text-gray-400 line-through whitespace-nowrap">
                       ¥{product.originalPrice}
-                    </Text>
+                    </Text> */}
                     <Text className="text-base font-bold text-[#9B0000] whitespace-nowrap">
-                      ¥{product.trialPrice}
+                      ¥{machinePrice?.price}
                     </Text>
                   </View>
                 </Button>

@@ -325,7 +325,7 @@ export default function Chapter2({
             showValue={false}
             // activeColor={colors.activeColor}
             backgroundColor="transparent"
-            blockSize={22}
+            blockSize={44}
             onChanging={handleSliderChanging}
             onChange={handleSliderChange}
             className="w-full h-2"
@@ -352,7 +352,6 @@ export default function Chapter2({
       {/* 导航提示 */}
       <View
         className="flex flex-col items-center pb-8 relative"
-        style={{ zIndex: 1 }}
       >
         <Text className="text-base text-black">向上滑动继续</Text>
         <View className="flex flex-col items-center space-y-1 animate-bounce">

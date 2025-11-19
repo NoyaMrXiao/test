@@ -18,7 +18,8 @@ import {
     OrderDetail,
     ProductInfo,
     WechatPayParamsResponse,
-    OrderInfo
+    OrderInfo,
+    IPrice
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -1027,6 +1028,64 @@ export async function releaseQuestionnaire(
         return true
     } catch (error: any) {
         console.error('释放问卷资源失败:', error)
+        return Promise.reject(error)
+    }
+}
+
+
+// 随机获取姓名
+export async function getRandomName(
+    showLoading: boolean = false
+): Promise<string[]> {
+    try {
+        const result = await basicRequest<{tagName: string}[]>({
+            url: routes.ll.getRandomName.path,
+            isAuthRequired: true,
+            showLoading
+        })
+        return result?.map(item => item.tagName) || []
+    } catch (error: any) {
+        console.error('随机获取姓名失败:', error)
+        return Promise.reject(error)
+    }
+}
+
+
+
+
+/**
+ * 获取设备绑定价格
+ * @param qrCodeId 设备ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderDetail> 返回订单详情
+ */
+export async function getMachinePrice(
+    qrCodeId: string,
+    showLoading: boolean = true
+): Promise<IPrice> {
+    try {
+        const result = await basicRequest<IPrice>({
+            url: routes.ll.getMachinePrice.path.replace(':id', qrCodeId),
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('获取价格有问题，未返回数据')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('获取价格数据失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取订单详情失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
         return Promise.reject(error)
     }
 }

@@ -637,24 +637,24 @@ scroll-view::-webkit-scrollbar {
 
 /* 微信小程序 Slider 组件样式 */
 wx-slider .wx-slider-handle-wrapper {
-  height: 48rpx;
-  border-radius: 24rpx; /* 高度的一半，实现完全圆角 */
+  height: 64px;
+  border-radius: 32px; /* 高度的一半，实现完全圆角 */
 }
 
 /* 滑块 active 部分（已激活的滑轨）圆角 */
 wx-slider .wx-slider-track {
-  border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
+  border-radius: 32px !important; /* 与滑轨高度一致，实现完全圆角 */
   background: transparent !important; /* 背景透明 */
   background-color: transparent !important; /* 背景透明 */
 }
 
 /* 整个滑轨的圆角 */
 wx-slider .wx-slider-handle-wrapper {
-  border-radius: 24rpx !important; /* 与滑轨高度一致，实现完全圆角 */
+  border-radius: 32px !important; /* 与滑轨高度一致，实现完全圆角 */
   background: transparent !important; /* 背景透明 */
   background-color: transparent !important; /* 背景透明 */
-  border: 2rpx solid #767474 !important; /* 边框 */
+  border: 2px solid #767474 !important; /* 边框 */
   border-style: solid !important;
-  border-width: 2rpx !important;
+  border-width: 2px !important;
   border-color: #767474 !important;
 }

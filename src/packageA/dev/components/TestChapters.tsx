@@ -124,18 +124,18 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 		setTimeout(() => {
 			setMaskOpacity(1)
 			setBottleScale(1)
-		}, 300)
+		}, 150)
 
 		// 第三阶段：显示关键词
 		setTimeout(() => {
 			setShowKeywords(true)
-		}, 800)
+		}, 400)
 
 		// 第四阶段：开始淡出蒙版
 		setTimeout(() => {
 			setMaskOpacity(0)
 			setBottleScale(0)
-		}, 1600)
+		}, 900)
 
 		// 第五阶段：切换章节并开始淡入
 		setTimeout(() => {
@@ -150,8 +150,8 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 				setFadeIn(false)
 				setNextChapter(null)
 				setTransitionKeyword('')
-			}, 600)
-		}, 2200)
+			}, 400)
+		}, 1200)
 	}
 
 	const handleChapterComplete = (chapterNumber: number, data: any) => {
@@ -175,7 +175,7 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 
 	const renderChapterByIndex = (index: number) => {
 		if (experienceType === 'onsite') {
-			changeLightEffect(index)
+			// changeLightEffect(index)
 		}
 		const commonProps = {
 			onComplete: (data: any) => handleChapterComplete(index, data),

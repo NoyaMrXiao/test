@@ -104,7 +104,7 @@ export default function ResultLoading({
           }`}
           style={{ animationDelay: "0.1s" }}
         >
-          天生的和感伤的小说家
+          {userName || ''}
         </View>
         <View
           className={`text-xl transition-all duration-600 ${

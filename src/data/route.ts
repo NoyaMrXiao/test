@@ -182,6 +182,11 @@ export const routes = {
         // 用户离开/wxApi/order/questionnaire/immediateRelease
         userLeave: { path: '/order/questionnaire/immediateRelease', method: 'POST' },
 
+        // 随机获取姓名
+        getRandomName: { path: '/tags/random', method: 'GET' },
+
+        // 获取机器设备的价格
+        getMachinePrice: { path: '/machine/getMachinePrice/:id', method: 'GET' }
     }
 }
 

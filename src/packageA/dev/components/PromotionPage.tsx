@@ -69,7 +69,7 @@ export enum MachineStatus {
 	MAINTENANCE = 'maintenance'
 }
 
-export default function PromotionPage({ resultData, customName, onBack }: PromotionPageProps) {
+export default function PromotionPage({ resultData, onBack }: PromotionPageProps) {
 	const [isVisible, setIsVisible] = useState(false)
 	const [showContent, setShowContent] = useState(false)
 	const [showFormula, setShowFormula] = useState(false)

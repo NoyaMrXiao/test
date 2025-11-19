@@ -333,3 +333,20 @@ export interface OrderInfo {
 export interface IPrice{
     price: number
 }
+
+
+/**
+ * 创建订单请求参数
+ */
+// /wxApi/order/experienceOrderCreate
+export interface ExperienceCreateRequest {
+    productId:string
+    // 订单类型：0：喷香体验订单 1：AI定制香水购买订单 2：商城购买订单
+}
+
+/**
+ * 创建订单响应数据
+ */
+export interface ExperienceCreateResponse {
+    id: string
+}

@@ -18,6 +18,7 @@ import {
   orderCreate,
   getWechatPayParams,
   getMachinePrice,
+  experienceOrderCreate,
 } from "@/actions/api_ll";
 import {
   QuestionnaireResultDetail,
@@ -375,10 +376,8 @@ export default function ProductDetail() {
     });
 
     try {
-      const res = await orderCreate({
-        productId: id,
-        orderType: "0",
-        machinePrice: machinePrice,
+      const res = await experienceOrderCreate({
+        productId: product.productId,
       });
       if (res) {
         handlePayment(res.id, "0");

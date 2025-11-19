@@ -144,6 +144,7 @@ export default function OnsiteTrial() {
     // 处理购买整瓶
     const handleBuyBottle = () => {
         Taro.vibrateShort()
+        // createTrialOrder()
         trackEvent('点击购买整瓶', {
             pagePath: '/packageA/onsite-trial/index',
             eventProperties: {
@@ -152,10 +153,6 @@ export default function OnsiteTrial() {
             }
         })
 
-        // 跳转到购买页面
-        Taro.navigateTo({
-            url: `/packageB/product/index?id=${recipeId}&name=${encodeURIComponent(perfumeName)}`
-        })
     }
 
     // 处理现场试闻（调试模式：直接触发礼花效果）

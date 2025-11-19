@@ -19,7 +19,9 @@ import {
     ProductInfo,
     WechatPayParamsResponse,
     OrderInfo,
-    IPrice
+    IPrice,
+    ExperienceCreateRequest,
+    ExperienceCreateResponse
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -1081,6 +1083,51 @@ export async function getMachinePrice(
 
         // 显示错误提示
         const errorMsg = error?.message || '获取订单详情失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}
+
+
+
+/**
+ * 创建现场体验订单
+ * @param orderData 订单数据
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderCreateResponse>
+ */
+export async function experienceOrderCreate(
+    orderData: ExperienceCreateRequest,
+    showLoading: boolean = true
+): Promise<ExperienceCreateResponse> {
+    try {
+        const result = await basicRequest<ExperienceCreateResponse>({
+            url: routes.ll.createExperienceOrder.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    productId: orderData.productId,
+                },
+            }
+        })
+
+        // 如果没有返回数据，抛出错误
+        if (!result) {
+            throw new Error('创建订单失败，未返回数据')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('创建订单失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '创建订单失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none',

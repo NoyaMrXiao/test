@@ -186,7 +186,10 @@ export const routes = {
         getRandomName: { path: '/tags/random', method: 'GET' },
 
         // 获取机器设备的价格
-        getMachinePrice: { path: '/machine/getMachinePrice/:id', method: 'GET' }
+        getMachinePrice: { path: '/machine/getMachinePrice/:id', method: 'GET' },
+
+        // 创建现场体验订单/wxApi/order/experienceOrderCreate
+        createExperienceOrder:{path:'/order/experienceOrderCreate',method:'POST'}
     }
 }
 

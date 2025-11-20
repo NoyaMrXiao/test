@@ -15,7 +15,6 @@ import { useNavBarInfo, useScanQrcode } from "@/usehooks";
 import {
   getQuestionnaireResultDetail,
   getAddressList,
-  orderCreate,
   getWechatPayParams,
   getMachinePrice,
   experienceOrderCreate,
@@ -90,7 +89,6 @@ export default function ProductDetail() {
     []
   );
 
-  
   // 配置分享
   useShareAppMessage(() => {
     const sharePayload = {
@@ -331,12 +329,22 @@ export default function ProductDetail() {
       if (res.errMsg === "requestPayment:ok") {
         Taro.showToast({ title: "支付成功", icon: "success" });
         setTimeout(() => {
-          Taro.navigateTo({
-            url:
-              orderType === "1"
-                ? `/packageB/order-detail/index?orderId=${orderId}`
-                : `/packageA/onsite-trial/index?orderId=${orderId}`,
-          });
+          if (orderType === "1") {
+            Taro.navigateTo({
+              url: `/packageB/order-detail/index?orderId=${orderId}`,
+            });
+          } else {
+            // 现场试闻：传递产品信息
+            const perfumeName = encodeURIComponent(product?.name || "");
+            const description = encodeURIComponent(
+              product?.subtitle || product?.description || ""
+            );
+            const imageUrl = encodeURIComponent(product?.image || "");
+            const productId = product?.productId || "";
+            Taro.navigateTo({
+              url: `/packageA/onsite-trial/index?orderId=${orderId}&perfumeName=${perfumeName}&description=${description}&imageUrl=${imageUrl}&productId=${productId}`,
+            });
+          }
         }, 1000);
       }
     } catch (error: any) {
@@ -428,7 +436,6 @@ export default function ProductDetail() {
       });
     }
   };
-
 
   if (loading || !product) {
     return (

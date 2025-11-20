@@ -7,7 +7,9 @@ import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
 import { nose, trIcon } from '@/assets'
-import { paidSpray } from '@/actions/api_ll'
+import { paidSpray, getAddressList } from '@/actions/api_ll'
+import { ProductDetailModal } from "@/components/business/ProductDetailModal";
+import { AddressInfo } from '@/types/index_ll'
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({ 
@@ -120,16 +122,37 @@ const Confetti = memo(({ show }: { show: boolean }) => {
 export default function OnsiteTrial() {
     const [isProcessing, setIsProcessing] = useState(false)
     const [showConfetti, setShowConfetti] = useState(false)
+    const [showPurchaseModal, setShowPurchaseModal] = useState(false)
+    const [addressList, setAddressList] = useState<AddressInfo[]>([])
+    const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
     const router = useRouter()
     // const { createOrder } = useCreateOrder()
 
-    // 从路由参数获取配方信息
+    // 安全解码 URL 参数的辅助函数
+    const decodeParam = (param: string | undefined, defaultValue: string = ''): string => {
+        if (!param) return defaultValue
+        try {
+            return decodeURIComponent(param)
+        } catch (error) {
+            console.warn('URL 参数解码失败:', error)
+            return param // 如果解码失败，返回原始值
+        }
+    }
+
+    // 从路由参数获取配方信息（解码）
     const recipeId = router.params.orderId || ''
-    const perfumeName = router.params.perfumeName || router.params.name || '专属香氛'
-    const description = router.params.description || '浆果在腐烂前最甜的那一秒,玫瑰裹着广藿香的土腥气,欲望比优雅更诚实。'
-    const imageUrl = router.params.imageUrl || router.params.image || ''
+    const perfumeName = decodeParam(router.params.perfumeName || router.params.name, '专属香氛')
+    const description = decodeParam(
+        router.params.description,
+        '浆果在腐烂前最甜的那一秒,玫瑰裹着广藿香的土腥气,欲望比优雅更诚实。'
+    )
+    const imageUrl = decodeParam(router.params.imageUrl || router.params.image)
+    const productId = decodeParam(router.params.productId)
     const trialPrice = router.params.trialPrice ? parseFloat(router.params.trialPrice) : null
-    const remainingCount = router.params.remainingCount ? parseInt(router.params.remainingCount, 10) : 5 // 剩余次数，默认5次
+    
+    // 剩余次数状态，从路由参数初始化，默认为3次
+    const initialRemainingCount = router.params.remainingCount ? parseInt(router.params.remainingCount, 10) : 3
+    const [remainingCount, setRemainingCount] = useState(initialRemainingCount)
 
     useEffect(() => {
         trackEvent('进入到现场试闻页', {
@@ -141,27 +164,141 @@ export default function OnsiteTrial() {
         })
     }, [recipeId, perfumeName])
 
+    // 页面首次加载时获取地址列表
+    useEffect(() => {
+        if (productId) {
+            fetchAddressList(false)
+        }
+    }, [productId])
+
+    // 获取地址列表的函数
+    const fetchAddressList = async (showLoading = false) => {
+        try {
+            const addresses = await getAddressList(showLoading)
+            setAddressList(addresses || [])
+
+            // 优先选择默认地址
+            const defaultAddress = addresses?.find((addr) => addr.isDefault === "1")
+            if (defaultAddress) {
+                setSelectedAddress(defaultAddress)
+            } else if (addresses && addresses.length > 0) {
+                // 如果没有默认地址，选择第一个地址
+                setSelectedAddress(addresses[0])
+            } else {
+                // 如果没有地址，清空选中状态
+                setSelectedAddress(null)
+            }
+        } catch (error) {
+            console.error("获取地址列表失败:", error)
+            // 不显示错误提示，因为 getAddressList 内部已经处理了
+        }
+    }
+
+    // 监听地址相关事件
+    useEffect(() => {
+        // 监听地址选择事件
+        const handleAddressSelected = (address: AddressInfo) => {
+            console.log("现场试闻页：收到地址选择事件，地址:", address)
+            setSelectedAddress(address)
+        }
+
+        // 监听地址添加事件
+        const handleAddressAdded = () => {
+            console.log("现场试闻页：监听到地址添加事件")
+            fetchAddressList(false)
+        }
+
+        // 监听地址编辑事件
+        const handleAddressEdited = (updatedAddress: AddressInfo) => {
+            console.log("现场试闻页：监听到地址编辑事件")
+            fetchAddressList(false)
+            // 如果当前选中的地址被编辑了，更新选中状态
+            if (selectedAddress && selectedAddress.id === updatedAddress.id) {
+                setSelectedAddress(updatedAddress)
+            }
+        }
+
+        // 监听地址删除事件
+        const handleAddressDeleted = (deletedAddressId: string) => {
+            console.log(
+                "现场试闻页：监听到地址删除事件，删除地址ID:",
+                deletedAddressId
+            )
+            fetchAddressList(false)
+            // 如果当前选中的地址被删除了，清空选择
+            if (
+                selectedAddress &&
+                selectedAddress.id?.toString() === deletedAddressId
+            ) {
+                setSelectedAddress(null)
+            }
+        }
+
+        // 添加事件监听
+        Taro.eventCenter.on("addressSelected", handleAddressSelected)
+        Taro.eventCenter.on("addressAdded", handleAddressAdded)
+        Taro.eventCenter.on("addressEdited", handleAddressEdited)
+        Taro.eventCenter.on("addressDeleted", handleAddressDeleted)
+
+        return () => {
+            // 清理事件监听
+            Taro.eventCenter.off("addressSelected", handleAddressSelected)
+            Taro.eventCenter.off("addressAdded", handleAddressAdded)
+            Taro.eventCenter.off("addressEdited", handleAddressEdited)
+            Taro.eventCenter.off("addressDeleted", handleAddressDeleted)
+        }
+    }, [selectedAddress])
+
     // 处理购买整瓶
     const handleBuyBottle = () => {
         Taro.vibrateShort()
-        // createTrialOrder()
         trackEvent('点击购买整瓶', {
             pagePath: '/packageA/onsite-trial/index',
             eventProperties: {
                 recipeId,
-                perfumeName
+                perfumeName,
+                productId
             }
         })
+        setShowPurchaseModal(true)
+    }
 
+    // 选择地址
+    const handleSelectAddress = () => {
+        if (addressList.length === 0) {
+            // 如果没有地址，跳转到添加地址页面
+            Taro.navigateTo({
+                url: "/packageB/address/addAddress?from=onsiteTrial",
+            })
+        } else {
+            // 如果有地址，跳转到地址列表页面选择
+            Taro.navigateTo({
+                url: "/packageB/address/addressList?from=onsiteTrial",
+            })
+        }
     }
 
     // 处理现场试闻（调试模式：直接触发礼花效果）
     const handleStartTrial = async () => {
         if (isProcessing) return
+        
+        // 检查剩余次数
+        if (remainingCount <= 0) {
+            Taro.showToast({
+                title: '剩余次数已用完',
+                icon: 'none',
+                duration: 2000
+            })
+            return
+        }
 
         setIsProcessing(true)
         Taro.vibrateShort()
         await paidSpray(recipeId)
+        
+        // 减少剩余次数
+        setRemainingCount((prev) => Math.max(0, prev - 1))
+        
         // 调试模式：直接触发礼花效果，不创建订单
         setShowConfetti(true)
         
@@ -178,83 +315,6 @@ export default function OnsiteTrial() {
             setIsProcessing(false)
         }, 3000)
     }
-
-    // 创建试闻订单（调试模式下已禁用）
-    // const createTrialOrder = async (qrCodeId: string) => {
-    //     if (!recipeId) {
-    //         Taro.showToast({
-    //             title: '缺少配方信息',
-    //             icon: 'none'
-    //         })
-    //         setIsProcessing(false)
-    //         return
-    //     }
-
-    //     trackEvent('点击开始现场试闻', {
-    //         pagePath: '/packageA/onsite-trial/index',
-    //         eventProperties: {
-    //             recipeId,
-    //             perfumeName,
-    //             qrCodeId
-    //         }
-    //     })
-
-    //     try {
-    //         const orderResult = await createOrder(
-    //             {
-    //                 recipeId,
-    //                 perfumeName,
-    //                 price: trialPrice ? trialPrice * 100 : null,
-    //                 qrCodeId: qrCodeId,
-    //                 imageUrl
-    //             },
-    //             {
-    //                 pagePath: '/packageA/onsite-trial/index',
-    //                 elementId: 'start_onsite_trial',
-    //                 eventProperties: {
-    //                     recipeId,
-    //                     perfumeName
-    //                 }
-    //             },
-    //             () => {
-    //                 // 订单创建成功后触发礼花效果
-    //                 setShowConfetti(true)
-                    
-    //                 // 显示成功提示
-    //                 Taro.showToast({
-    //                     title: '试闻成功',
-    //                     icon: 'success',
-    //                     duration: 2000
-    //                 })
-
-    //                 // 礼花效果后跳转到喷香页面
-    //                 setTimeout(() => {
-    //                     setShowConfetti(false)
-    //                     setTimeout(() => {
-    //                         Taro.navigateTo({
-    //                             url: `/packageA/spray/index?recipeId=${recipeId}`
-    //                         })
-    //                     }, 500)
-    //                 }, 3000)
-    //             },
-    //             (errorMsg) => {
-    //                 console.error('订单创建失败:', errorMsg)
-    //                 setIsProcessing(false)
-    //             }
-    //         )
-
-    //         if (!orderResult) {
-    //             setIsProcessing(false)
-    //         }
-    //     } catch (error) {
-    //         console.error('开始试闻失败:', error)
-    //         Taro.showToast({
-    //             title: error instanceof Error ? error.message : '试闻失败，请稍后再试',
-    //             icon: 'none'
-    //         })
-    //         setIsProcessing(false)
-    //     }
-    // }
 
     const navigationConfig = {
         title: '现场试闻',
@@ -291,15 +351,15 @@ export default function OnsiteTrial() {
                             {imageUrl ? (
                                 <Image
                                     src={imageUrl}
-                                    className="w-48 h-48 object-contain"
-                                    mode="aspectFit"
+                                    className="w-48 rounded-md h-48"
+                                    mode="aspectFill"
                                     lazyLoad
                                 />
                             ) : (
                                 <Image
                                     src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/images/product1.png"
-                                    className="w-48 h-48 object-contain"
-                                    mode="aspectFit"
+                                    className="w-48 rounded-md h-48"
+                                    mode="aspectFill"
                                     lazyLoad
                                 />
                             )}
@@ -340,8 +400,8 @@ export default function OnsiteTrial() {
                         {/* 主图标 - 鼻子 */}
                         <View
                             onClick={handleStartTrial}
-                            className="w-20 h-20 flex items-center justify-center active:scale-95 transition-all">
-                            <Image src={nose} className="w-20 h-20" />
+                            className="w-40 h-40 flex items-center justify-center active:scale-95 transition-all">
+                            <Image src={nose} className="w-32 h-32" />
                         </View>
 
                         {/* 试闻文字 */}
@@ -363,6 +423,24 @@ export default function OnsiteTrial() {
                     </View>
                 </View>
             </View>
+
+            {/* 购买弹窗 */}
+            {productId && (
+                <ProductDetailModal
+                    visible={showPurchaseModal}
+                    onClose={() => setShowPurchaseModal(false)}
+                    productId={productId}
+                    product={{
+                        id: recipeId,
+                        name: perfumeName,
+                        price: 598, // 默认价格，实际应该从API获取
+                        imageUrl: imageUrl,
+                        description: description,
+                    }}
+                    selectedAddress={selectedAddress}
+                    onSelectAddress={handleSelectAddress}
+                />
+            )}
         </AppContainer>
     )
 }

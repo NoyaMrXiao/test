@@ -194,7 +194,7 @@ export interface OrderCreateRequest {
     remark?: string
     odeSkuConfigDtoList?: OdeSkuConfigDto[]
     orderType: '0' | '1' | '2'
-    machinePrice:IPrice|null
+    machinePrice?:IPrice|null
     // 订单类型：0：喷香体验订单 1：AI定制香水购买订单 2：商城购买订单
 }
 

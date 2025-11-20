@@ -17,7 +17,7 @@ const question = {
 		'寒星', '纱帘', '盛夏', '风铃',
 		'丝绒', '月光', '橄榄', '松间',
 		'荧幕', '群鸟', '雪原', '晨雾',
-		'草原', '海洋', '云端',
+		'雨林', '竹林', '云端',
 		'壁炉', '羽毛', '雾岛', '茶室'
 	]
 }
@@ -34,7 +34,7 @@ const wordColors = [
 	// 第四行：3个 - 深沉色调
 	'#D4B3FF', '#B3D4FF', '#FFB3B3'
 ]
-
+ 
 export default function Chapter4({ onComplete, data, onAnswerRecord }: Chapter4Props) {
 	const [selectedWords, setSelectedWords] = useState<string[]>(data || [])
 

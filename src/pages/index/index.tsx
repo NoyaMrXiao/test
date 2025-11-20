@@ -37,7 +37,9 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   return (
     <View className='flex gap-4 flex-col items-center'>
       <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
-        <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        <Image 
+        lazyLoad
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
         <View
           style={{
             lineHeight: '22px',
@@ -55,7 +57,9 @@ const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
         </Button>
       </View>
       <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
-        <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        <Image
+        lazyLoad
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
         <View
           style={{
             lineHeight: '22px',
@@ -102,7 +106,7 @@ const Index = () => {
   }, [])
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsReady(true), 1000)
+    const timer = setTimeout(() => setIsReady(true), 100)
     return () => clearTimeout(timer)
   }, [])
 

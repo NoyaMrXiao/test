@@ -658,3 +658,8 @@ wx-slider .wx-slider-handle-wrapper {
   border-width: 2px !important;
   border-color: #767474 !important;
 }
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

@@ -675,6 +675,10 @@ const FreeTrialPage = () => {
     setShowConfetti(false);
   };
 
+  function dismissSwipeHint() {
+    setShowSwipeHint(false);
+  }
+
   // 如果正在加载或没有产品数据，显示加载状态
   if (isLoading || products.length === 0) {
     return (
@@ -774,7 +778,10 @@ const FreeTrialPage = () => {
       {showSwipeHint && (
         <View
           className="absolute inset-0 z-50 bg-black/40 flex items-center justify-center"
-          onClick={() => setShowSwipeHint(false)}
+          onClick={dismissSwipeHint}
+          onTouchStart={dismissSwipeHint}
+          onTouchMove={dismissSwipeHint}
+          onTouchEnd={dismissSwipeHint}
         >
           <View className="px-6 py-4 rounded-2xl flex flex-col items-center gap-2">
             <Image 

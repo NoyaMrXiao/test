@@ -81,12 +81,12 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 					}`}>
 					<View className="relative">
 						{/* 液态玻璃背景 */}
-						<View className="absolute inset-0 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-2xl" />
+						{/* <View className="absolute inset-0 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-2xl" /> */}
 						{/* 发光边框 */}
 						<View className="absolute inset-0 bg-gradient-to-r from-purple-400/30 via-pink-400/30 to-purple-400/30 rounded-3xl blur-sm" />
 
 						<Input
-							className="relative w-full h-12 px-4 py-2 text-sm bg-transparent border-0 rounded-3xl text-gray-800 placeholder-gray-500 focus:outline-none z-10"
+							className="relative w-full h-12 px-4 py-2 text-sm bg-white border-0 rounded-3xl text-gray-800 placeholder-gray-500 focus:outline-none z-10"
 							placeholder="输入你的名字..."
 							value={name}
 							onInput={onNameChange}
@@ -106,11 +106,10 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 							<View
 								key={index}
 								onClick={() => handleSelectName(defaultName)}
-								className={`px-3 py-2 rounded-2xl bg-white/60 backdrop-blur-sm border border-solid border-white/30 transition-all duration-300 active:scale-95 ${
-									name === defaultName
-										? 'bg-gradient-to-r from-purple-400/40 to-pink-400/40 border-purple-300/50 shadow-md'
-										: 'hover:bg-white/80'
-								}`}
+								className={`px-3 py-2 rounded-2xl bg-white/60 backdrop-blur-sm border border-solid border-white/30 transition-all duration-300 active:scale-95 ${name === defaultName
+									? 'bg-gray-600 border-purple-300/50 shadow-md'
+									: 'hover:bg-white/80'
+									}`}
 								style={{
 									animationDelay: `${0.6 + index * 0.05}s`
 								}}
@@ -127,8 +126,8 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 					}`}>
 					<Button
 						className={`w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 ${isNameValid
-								? 'bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hover:shadow-xl transform hover:scale-105'
-								: 'bg-gray-300 cursor-not-allowed'
+							? 'bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hover:shadow-xl transform hover:scale-105'
+							: 'bg-gray-300 cursor-not-allowed'
 							}`}
 						onClick={handleSubmit}
 						disabled={!isNameValid}

@@ -26,6 +26,7 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 	// 黑幕过渡相关状态 
 	const [isTransitioning, setIsTransitioning] = useState(false)
 	const [nextChapter, setNextChapter] = useState<number | null>(null)
+	const [showNextChapterPanel, setShowNextChapterPanel] = useState(false)
 	const [fadeOut, setFadeOut] = useState(false)
 	const [fadeIn, setFadeIn] = useState(false)
 	const [transitionKeyword, setTransitionKeyword] = useState<string>('')
@@ -126,6 +127,11 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 			setBottleScale(1)
 		}, 150)
 
+		// 在蒙版基本盖住画面后再挂载下一题面板，避免首次渲染导致的卡顿肉眼可见
+		setTimeout(() => {
+			setShowNextChapterPanel(true)
+		}, 250)
+
 		// 第三阶段：显示关键词
 		setTimeout(() => {
 			setShowKeywords(true)
@@ -149,6 +155,7 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 				setIsTransitioning(false)
 				setFadeIn(false)
 				setNextChapter(null)
+				setShowNextChapterPanel(false)
 				setTransitionKeyword('')
 			}, 400)
 		}, 1200)
@@ -274,7 +281,7 @@ export default function TestChapters({ experienceType, testData, onComplete, onA
 			)}
 
 			{/* 即将进入的面板 */}
-			{isTransitioning && nextChapter !== null && (
+			{isTransitioning && nextChapter !== null && showNextChapterPanel && (
 				<View
 					className={`absolute inset-0 h-screen w-full transition-opacity duration-300 ${fadeIn ? 'opacity-100' : 'opacity-0'}`}
 				>

@@ -263,7 +263,7 @@ export default function Chapter2({
       {/* 背景圆形 */}
       <View
         className="absolute inset-0 pointer-events-none"
-        style={{ zIndex: 0 }}
+        style={{ zIndex: 0, background: colors.background }}
       >
         <View
           className=" left-1/2 -translate-x-1/2 rounded-full blur-3xl"
@@ -351,7 +351,7 @@ export default function Chapter2({
 
       {/* 导航提示 */}
       <View
-        className="flex flex-col items-center pb-8 relative"
+        className="flex z-20 flex-col items-center pb-8 relative"
       >
         <Text className="text-base text-black">向上滑动继续</Text>
         <View className="flex flex-col items-center space-y-1 animate-bounce">

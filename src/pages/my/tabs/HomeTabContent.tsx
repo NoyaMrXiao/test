@@ -1,13 +1,7 @@
 import { View, Text, Image, ScrollView } from "@tarojs/components";
 import { fullIcon, onboardIcon, checkRight } from "@/assets";
 import { CONTACT_INFO } from "@/data/config";
-
-interface HistoryItem {
-  id: string;
-  label: string;
-  detail: string;
-  timestamp: string;
-}
+import { doneIcon, pendingPaymentIcon, recieveIcon, sendIcon } from "@/assets";
 
 export interface HomeTabContentProps {
   onOrderTypeClick: (
@@ -16,24 +10,41 @@ export interface HomeTabContentProps {
   ) => void;
 }
 
+const labels = [
+  {
+    label: '待付款',
+    icon: pendingPaymentIcon
+  }, {
+    label: '待发货',
+    icon: sendIcon
+  }, {
+    label: '待收货',
+    icon: recieveIcon
+  }, {
+    label: '已完成',
+    icon: doneIcon
+  }
+]
+
+
+const datas = [
+  {
+    title: '海洋',
+    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
+  }, {
+    title: '海洋',
+    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
+  },
+  {
+    title: '海洋',
+    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
+  }
+]
 export function HomeTabContent(props: HomeTabContentProps) {
-  const historyItems: HistoryItem[] = [
-    {
-      id: "history-1",
-      label: "定制香水 · 订单 OD23051801",
-      detail: "2025-05-18 · 上海徐汇体验店 · 已完成",
-      timestamp: "2025/05/18 18:36",
-    },
-    {
-      id: "history-2",
-      label: "现场体验 · 预约成功",
-      detail: "2025-05-06 · 啜息花园主机 · 已完成",
-      timestamp: "2025/05/06 14:02",
-    },
-  ];
+
   return (
     <>
-      <View
+      {/* <View
         className="flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
         onClick={() => props.onOrderTypeClick("purchase", "整瓶购买订单")}
       >
@@ -52,35 +63,107 @@ export function HomeTabContent(props: HomeTabContentProps) {
           <Text className="text-text-secondary text-sm">现场体验订单</Text>
         </View>
         <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
-      </View>
-
-      <View className="px-4 py-6">
-        <View className="flex items-center justify-between mb-4">
-          <Text className="text-lg font-bold text-black">我的历史</Text>
-          <Text className="text-xs text-text-tertiary">最近 30 天</Text>
+      </View> */}
+      <View
+        className="flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
+      >
+        <View className="flex items-center gap-2">
+          <Text className="text-text-primary font-bold text-lg">我的历史</Text>
         </View>
-        <View className="space-y-3">
-          {historyItems.map((item) => (
-            <View
-              key={item.id}
-              className="rounded-2xl border border-solid border-border-secondary bg-white/80 backdrop-blur pt-4 pb-3 px-4"
-            >
-              <Text className="block text-base font-semibold text-black mb-2">
-                {item.label}
-              </Text>
-              <Text className="block text-sm text-text-secondary mb-3">
-                {item.detail}
-              </Text>
-              <Text className="text-xs text-text-tertiary">{item.timestamp}</Text>
-            </View>
-          ))}
+        <View className="flex items-center">
+          <Text className="text-sm text-text-secondary">全部</Text>
+          <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
         </View>
       </View>
 
-      <View className="px-4 pb-8">
-        <View className="text-lg font-bold mb-3 border-b border-border-secondary border-solid pb-2">
-          用户须知
+      <ScrollView
+        scrollX
+        className="w-full"
+        style={{ whiteSpace: 'nowrap' }} // 关键：让子元素横向排列
+      >
+
+        {datas.map((res, index) => (
+          <View
+            key={index}
+            className="inline-block  items-center"
+          >
+            <Image
+              src={res.ImageUrl}
+              className="h-40 w-40 mb-1"
+              mode="aspectFit"
+            />
+
+            <View className="text-xs text-center">{res.title || '海洋'}</View>
+          </View>
+        ))}
+
+      </ScrollView>
+
+      {/* 整瓶购买订单 */}
+      <View
+        className="p-3 mb-3 mt-3 bg-white border border-solid border-border-primary rounded-md w-full py-2 active:opacity-80 transition-opacity"
+      >
+        <View className="flex mb-3 items-center justify-between">
+          <View className="flex  items-center gap-2">
+            <Text className="text-text-primary text-lg">整瓶购买订单</Text>
+          </View>
+          <View className="flex items-center">
+            <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
+          </View>
         </View>
+
+        <View className="grid grid-cols-4">
+          {
+            labels.map(
+              item => (
+                <View key={item.label} className="flex  items-center flex-col gap-1">
+                  <Image src={item.icon} className="h-7 mb-1 w-7" />
+                  <View className="text-sm">{item.label}</View>
+                </View>
+              )
+            )
+          }
+        </View>
+      </View>
+
+      {/* 现场体验订单 */}
+      <View
+        className="p-3 bg-white border border-solid border-border-primary rounded-md flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
+      >
+        <View className="flex  items-center gap-2">
+          <Text className="text-text-primary text-lg">现场体验订单</Text>
+        </View>
+        <View className="flex items-center">
+          <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
+        </View>
+      </View>
+
+      {/* 设置 */}
+      <View
+        className="p-3 mt-3 bg-white border border-solid border-border-primary rounded-md flex flex-row items-center justify-between w-full py-2 active:opacity-80 transition-opacity"
+      >
+        <View className="flex  items-center gap-2">
+          <Text className="text-text-primary text-lg">设置</Text>
+        </View>
+        <View className="flex items-center">
+          <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
+        </View>
+      </View>
+
+
+      {/* 用户须知 */}
+      <View
+        className="p-3 mt-3 bg-white border border-solid border-border-primary rounded-md w-full py-2 active:opacity-80 transition-opacity"
+      >
+        <View className="flex mb-2 items-center justify-between">
+          <View className="flex  items-center gap-2">
+            <Text className="text-text-primary text-lg">用户须知</Text>
+          </View>
+          <View className="flex items-center">
+            <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
+          </View>
+        </View>
+
         <ScrollView scrollY className="h-96">
           <View className="text-sm text-text-secondary leading-relaxed space-y-4">
             {/* 购买须知标题 */}

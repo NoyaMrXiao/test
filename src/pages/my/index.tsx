@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View, Text, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
-import { edit } from "@/assets";
+import { edit,doneIcon,pendingPaymentIcon,recieveIcon ,sendIcon} from "@/assets";
 import { useUserInfo } from "@/usehooks/useUser";
 import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
@@ -84,7 +84,7 @@ export default function My() {
       </View>
       {/* Tabs 区域 */}
       <View className="-mt-6">
-        <View className="relative px-4 z-50 bg-gray-50 rounded-t-4xl py-4">
+        <View className="relative px-4 z-50 bg-bg-secondary rounded-t-4xl py-4">
           <View className="flex flex-col items-start">
             {activeTab === "主页" && (
               <HomeTabContent onOrderTypeClick={handleOrderTypeClick} />

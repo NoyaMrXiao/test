@@ -47,3 +47,10 @@ export { default as fullIcon } from './icons/full.svg'
 export { default as onboardIcon } from './icons/onboard.svg'
 
 export { default as promptIcon} from './prompt.svg'
+
+
+// 整瓶购买
+export { default as doneIcon} from './icon/done.svg'
+export { default as pendingPaymentIcon} from './icon/pending_payment.svg'
+export { default as recieveIcon} from './icon/recieve.svg'
+export { default as sendIcon} from './icon/send.svg'

@@ -2,6 +2,13 @@ import { View, Text, Image, ScrollView } from "@tarojs/components";
 import { fullIcon, onboardIcon, checkRight } from "@/assets";
 import { CONTACT_INFO } from "@/data/config";
 
+interface HistoryItem {
+  id: string;
+  label: string;
+  detail: string;
+  timestamp: string;
+}
+
 export interface HomeTabContentProps {
   onOrderTypeClick: (
     type: "purchase" | "experience",
@@ -10,6 +17,20 @@ export interface HomeTabContentProps {
 }
 
 export function HomeTabContent(props: HomeTabContentProps) {
+  const historyItems: HistoryItem[] = [
+    {
+      id: "history-1",
+      label: "定制香水 · 订单 OD23051801",
+      detail: "2025-05-18 · 上海徐汇体验店 · 已完成",
+      timestamp: "2025/05/18 18:36",
+    },
+    {
+      id: "history-2",
+      label: "现场体验 · 预约成功",
+      detail: "2025-05-06 · 啜息花园主机 · 已完成",
+      timestamp: "2025/05/06 14:02",
+    },
+  ];
   return (
     <>
       <View
@@ -33,11 +54,34 @@ export function HomeTabContent(props: HomeTabContentProps) {
         <Image src={checkRight} className="w-6 h-6" mode="scaleToFill" />
       </View>
 
+      <View className="px-4 py-6">
+        <View className="flex items-center justify-between mb-4">
+          <Text className="text-lg font-bold text-black">我的历史</Text>
+          <Text className="text-xs text-text-tertiary">最近 30 天</Text>
+        </View>
+        <View className="space-y-3">
+          {historyItems.map((item) => (
+            <View
+              key={item.id}
+              className="rounded-2xl border border-solid border-border-secondary bg-white/80 backdrop-blur pt-4 pb-3 px-4"
+            >
+              <Text className="block text-base font-semibold text-black mb-2">
+                {item.label}
+              </Text>
+              <Text className="block text-sm text-text-secondary mb-3">
+                {item.detail}
+              </Text>
+              <Text className="text-xs text-text-tertiary">{item.timestamp}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
       <View className="px-4 pb-8">
         <View className="text-lg font-bold mb-3 border-b border-border-secondary border-solid pb-2">
           用户须知
         </View>
-        <ScrollView scrollY className="max-h-96">
+        <ScrollView scrollY className="h-96">
           <View className="text-sm text-text-secondary leading-relaxed space-y-4">
             {/* 购买须知标题 */}
             <Text className="block font-bold text-base mb-2">【购买须知】</Text>

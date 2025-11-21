@@ -6,8 +6,6 @@ import { edit } from "@/assets";
 import { useUserInfo } from "@/usehooks/useUser";
 import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
-import { OrderTabContent } from "./tabs/OrderTabContent";
-import { HistoryTabContent } from "./tabs/HistoryTabContent";
 import { Badge } from "@/components/ui";
 
 export default function My() {
@@ -57,7 +55,7 @@ export default function My() {
         style={{
           background: "linear-gradient(180deg, #FFEEF5 0%, #FFF 91.75%)",
         }}
-        className="relative flex flex-col justify-end z-10 h-56 bg-bg-primary px-6 pt-16 pb-8"
+        className="relative flex  justify-between items-center z-10 h-56 bg-bg-primary px-6 pt-16 pb-8"
       >
         {/* 用户头像和信息 */}
         <View className="flex pb-4 flex-row items-center">
@@ -80,30 +78,14 @@ export default function My() {
             </View>
           </View>
         </View>
-        {/* <Badge>
-          香氛达人
-        </Badge> */}
+        <Badge variant='primary'>
+          编辑
+        </Badge>
       </View>
       {/* Tabs 区域 */}
       <View className="-mt-6">
-        <View className="relative px-4 z-50 bg-white rounded-t-2xl py-4">
+        <View className="relative px-4 z-50 bg-gray-50 rounded-t-4xl py-4">
           <View className="flex flex-col items-start">
-            <View className="flex mb-4 flex-row items-center gap-8 w-full">
-              {tabs.map((tab) => (
-                <Text
-                  key={tab.label}
-                  className={`text-base pb-1 block ${
-                    activeTab === tab.label
-                      ? "font-semibold text-text-primary border-b-2 border-solid border-text-primary"
-                      : "text-text-secondary"
-                  }`}
-                  onClick={() => setActiveTab(tab.label)}
-                >
-                  {tab.label}
-                </Text>
-              ))}
-            </View>
-
             {activeTab === "主页" && (
               <HomeTabContent onOrderTypeClick={handleOrderTypeClick} />
             )}

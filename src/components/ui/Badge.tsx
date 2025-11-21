@@ -17,7 +17,7 @@ export function Badge({
   const baseClasses = 'inline-flex items-center justify-center font-bold rounded-full'
   
   const variantClasses = {
-    primary: 'bg-[#2A61FC] text-white',           // 品牌蓝色
+    primary: 'bg-black text-white',           // 品牌蓝色
     secondary: 'bg-[#374658] text-white',         // 深灰色  
     success: 'bg-[#02DF8B] text-white',           // 成功绿色
     warning: 'bg-[#FF9F43] text-white',           // 警告橙色

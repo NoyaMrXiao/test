@@ -294,26 +294,36 @@ export default function OnsiteTrial() {
 
         setIsProcessing(true)
         Taro.vibrateShort()
-        await paidSpray(recipeId)
-        
-        // 减少剩余次数
-        setRemainingCount((prev) => Math.max(0, prev - 1))
-        
-        // 调试模式：直接触发礼花效果，不创建订单
-        setShowConfetti(true)
-        
-        // 显示成功提示
-        Taro.showToast({
-            title: '试闻成功',
-            icon: 'success',
-            duration: 2000
-        })
 
-        // 3秒后关闭礼花效果并重置状态
-        setTimeout(() => {
-            setShowConfetti(false)
+        try {
+            await paidSpray(recipeId)
+            
+            // 减少剩余次数
+            setRemainingCount((prev) => Math.max(0, prev - 1))
+            
+            // 调试模式：直接触发礼花效果，不创建订单
+            setShowConfetti(true)
+            
+            // 显示成功提示
+            Taro.showToast({
+                title: '试闻成功',
+                icon: 'success',
+                duration: 2000
+            })
+
+            // 3秒后关闭礼花效果并重置状态
+            setTimeout(() => {
+                setShowConfetti(false)
+                setIsProcessing(false)
+            }, 3000)
+        } catch (error) {
             setIsProcessing(false)
-        }, 3000)
+            Taro.showToast({
+                title: error instanceof Error ? error.message : '试闻失败，请稍后重试',
+                icon: 'none',
+                duration: 2000
+            })
+        }
     }
 
     const navigationConfig = {

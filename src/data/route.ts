@@ -192,7 +192,10 @@ export const routes = {
         createExperienceOrder:{path:'/order/experienceOrderCreate',method:'POST'},
 
         // 扫码记录添加
-        createRecord:{ path:'/scanRecord/add', method:'POST'}  
+        createRecord:{ path:'/scanRecord/add', method:'POST'} ,
+
+        // 获取免费试香次数
+        getFreePerfumeCount: { path: '/weChatUser/freePerfumeCount', method: 'GET' },
     }
 }
 

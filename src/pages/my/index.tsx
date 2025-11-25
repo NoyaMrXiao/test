@@ -83,7 +83,9 @@ export default function My() {
               </View>
             </View>
           </View>
-          <Badge size="sm" variant="primary">
+          <Badge
+          onClick={handleEditProfile}
+          size="sm" variant="primary">
             编辑
           </Badge>
         </View>

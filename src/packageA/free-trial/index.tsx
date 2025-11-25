@@ -14,9 +14,15 @@ import { share } from "@/assets";
 import { TabContain } from "@/components/layout/TabContain";
 import { useScanQrcode } from "@/usehooks";
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
-import { getAddressList, getProductList, freeSpray } from "@/actions/api_ll";
-import { AddressInfo, ProductInfo } from "@/types/index_ll";
+import {
+  getAddressList,
+  getProductList,
+  freeSpray,
+  getFreePerfumeCount,
+} from "@/actions/api_ll";
+import { AddressInfo, ProductInfo, FreePerfumeCountSummary } from "@/types/index_ll";
 import { promptIcon } from "@/assets";
+import { OnsiteTrialButton } from "@/packageB/product/components/onsite-trial-button";
 
 // 单个礼花片组件
 const ConfettiPiece = memo(
@@ -182,24 +188,24 @@ function adaptProductInfo(product: ProductInfo): AdaptedProduct {
         notes: Array.isArray(product.scentNotes?.topNotes)
           ? product.scentNotes.topNotes
           : product.scentNotes?.topNotes
-          ? [product.scentNotes.topNotes]
-          : [],
+            ? [product.scentNotes.topNotes]
+            : [],
       },
       {
         name: "Middle",
         notes: Array.isArray(product.scentNotes?.middleNotes)
           ? product.scentNotes.middleNotes
           : product.scentNotes?.middleNotes
-          ? [product.scentNotes.middleNotes]
-          : [],
+            ? [product.scentNotes.middleNotes]
+            : [],
       },
       {
         name: "Base",
         notes: Array.isArray(product.scentNotes?.baseNotes)
           ? product.scentNotes.baseNotes
           : product.scentNotes?.baseNotes
-          ? [product.scentNotes.baseNotes]
-          : [],
+            ? [product.scentNotes.baseNotes]
+            : [],
       },
     ],
   };
@@ -355,6 +361,14 @@ const FreeTrialPage = () => {
   const [showPurchaseModal, setShowPurchaseModal] = useState(false);
   const { loadQrcodeFromCache, qrcodeId, scanQrcode } = useScanQrcode();
   const [showSwipeHint, setShowSwipeHint] = useState(false);
+  const [freePerfumeInfo, setFreePerfumeInfo] =
+    useState<FreePerfumeCountSummary | null>(null);
+
+  const remainingFreeCount = freePerfumeInfo?.remainingCount ?? 0;
+  const canUseFreeTrial =
+    freePerfumeInfo == null
+      ? true
+      : freePerfumeInfo.canUse && freePerfumeInfo.remainingCount > 0;
 
   // 获取地址列表的函数
   const fetchAddressList = async () => {
@@ -374,11 +388,23 @@ const FreeTrialPage = () => {
     }
   };
 
+  // 获取免费试香次数
+  const fetchFreePerfumeCount = async () => {
+    try {
+      const summary = await getFreePerfumeCount(false);
+      console.log("freePerfumeCount", summary);
+      setFreePerfumeInfo(summary);
+    } catch (error) {
+      console.error("获取免费试香次数失败:", error);
+    }
+  };
+
   // 组件加载时从缓存加载二维码ID并获取地址列表
   useEffect(() => {
     loadQrcodeFromCache();
     fetchAddressList();
     fetchProducts();
+    fetchFreePerfumeCount();
   }, []);
 
   // 首次进入页面时显示“上滑查看更多香水”提示（本地记录）
@@ -562,6 +588,15 @@ const FreeTrialPage = () => {
     const currentProduct = products[currentIndex];
     if (!currentProduct) return;
 
+    if (!canUseFreeTrial) {
+      Taro.showToast({
+        title: "今日免费次数已用完，请购买体验",
+        icon: "none",
+      });
+      handleBuyNow();
+      return;
+    }
+
     Taro.vibrateShort();
 
     // 检查是否已扫码绑定设备
@@ -632,6 +667,19 @@ const FreeTrialPage = () => {
         title: `试香成功`,
         icon: "success",
         duration: 2000,
+      });
+
+      setFreePerfumeInfo((prev) => {
+        if (!prev) {
+          return prev;
+        }
+        const nextRemaining = Math.max(prev.remainingCount - 1, 0);
+        return {
+          ...prev,
+          usedCount: prev.usedCount + 1,
+          remainingCount: nextRemaining,
+          canUse: nextRemaining > 0 && prev.canUse,
+        };
       });
     } catch (error) {
       console.error("免费试香失败:", error);
@@ -744,16 +792,38 @@ const FreeTrialPage = () => {
 
             {/* 操作按钮 */}
             <View className="flex-1 flex flex-row gap-2">
-              <Button onClick={handleTryIt} variant="outline" size="lg">
-                免费试香
-              </Button>
+              <View className="flex-1 flex flex-col gap-1">
+                {
+                  remainingFreeCount > 0 ? (
+                    <Button
+                      onClick={handleTryIt}
+                      variant="outline"
+                      size="md"
+                      className={`w-full whitespace-nowrap h-12 rounded-full ${!canUseFreeTrial ? "opacity-60" : ""
+                        }`}
+                      disabled={!canUseFreeTrial}
+                    >
+                      免费试香 · <Text className="text-xs text-gray-500">剩{remainingFreeCount}次</Text>
+                    </Button>
+                  ) : (
+                    <OnsiteTrialButton
+                      productId={currentProduct.id}
+                      productName={currentProduct.name}
+                      productSubtitleOrDescription={
+                        currentProduct.subtitle || currentProduct.description || ""
+                      }
+                      productImage={currentProduct.image}
+                    />
+                  )
+                }
+              </View>
 
               <Button
                 variant="primary"
                 className="flex-1 h-12 bg-black shadow-md rounded-full active:scale-95 transition-transform"
                 onClick={handleBuyNow}
               >
-                <Text className="text-white text-base font-bold">立即购买</Text>
+                立即购买
               </Button>
             </View>
           </View>
@@ -788,11 +858,11 @@ const FreeTrialPage = () => {
           onTouchEnd={dismissSwipeHint}
         >
           <View className="px-6 py-4 rounded-2xl flex flex-col items-center gap-2">
-            <Image 
-             style={{
-              animation: "floatUpDown 1.5s ease-in-out infinite"
-            }}
-            src={promptIcon} className="w-20 animate-ping h-20 mb-1" mode="aspectFit" />
+            <Image
+              style={{
+                animation: "floatUpDown 1.5s ease-in-out infinite"
+              }}
+              src={promptIcon} className="w-20 animate-ping h-20 mb-1" mode="aspectFit" />
             <Text className="text-sm text-white block">上滑查看更多香水</Text>
             <Text className="text-xs text-gray-200 block">轻触任意位置关闭</Text>
           </View>

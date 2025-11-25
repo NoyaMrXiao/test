@@ -21,7 +21,8 @@ import {
     OrderInfo,
     IPrice,
     ExperienceCreateRequest,
-    ExperienceCreateResponse
+    ExperienceCreateResponse,
+    FreePerfumeCountSummary
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -1171,6 +1172,33 @@ export async function createScanRecord(
             icon: 'none',
         })
 
+        return Promise.reject(error)
+    }
+}
+
+
+export async function getFreePerfumeCount(
+    showLoading: boolean = true
+): Promise<FreePerfumeCountSummary> {
+    try {
+        const result = await basicRequest<FreePerfumeCountSummary>({
+            url: routes.ll.getFreePerfumeCount.path,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        if (!result) {
+            throw new Error('未获取到免费试香次数信息')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('获取免费试香次数失败:', error)
+        const errorMsg = error?.message || '获取免费试香次数失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
         return Promise.reject(error)
     }
 }

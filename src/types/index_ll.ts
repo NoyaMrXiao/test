@@ -351,3 +351,13 @@ export interface ExperienceCreateRequest {
 export interface ExperienceCreateResponse {
     id: string
 }
+
+/**
+ * 免费试香次数统计
+ */
+export interface FreePerfumeCountSummary {
+    dailyLimit: number
+    usedCount: number
+    remainingCount: number
+    canUse: boolean
+}

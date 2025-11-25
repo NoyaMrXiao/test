@@ -12,59 +12,13 @@ import { chevronLeft, navHome, share } from "@/assets";
 import { Button } from "@/components";
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
 import { useNavBarInfo, useScanQrcode } from "@/usehooks";
-import {
-  getQuestionnaireResultDetail,
-  getAddressList,
-  getWechatPayParams,
-  getMachinePrice,
-  experienceOrderCreate,
-} from "@/actions/api_ll";
-import {
-  QuestionnaireResultDetail,
-  AddressInfo,
-  IPrice,
-} from "@/types/index_ll";
+import { getQuestionnaireResultDetail, getAddressList } from "@/actions/api_ll";
+import { QuestionnaireResultDetail, AddressInfo } from "@/types/index_ll";
 import { getCache } from "@/actions/qrcode";
 import { trackEvent } from "@/actions/api";
 import { ExperienceType } from "@/packageA/dev";
-// 商品数据接口
-interface ProductData {
-  id: string;
-  name: string;
-  englishName: string;
-  subtitle: string;
-  productId: string;
-  price: number;
-  originalPrice: number;
-  trialPrice: number;
-  image: string;
-  description: string;
-  notes: {
-    top: string[];
-    middle: string[];
-    base: string[];
-  };
-  // 详细描述
-  detailDescription: string;
-  // 气味人格
-  personality: {
-    title: string;
-    enTitle: string;
-    description: string;
-  };
-  // 气味特质等信息
-  features: {
-    title: string;
-    tags: string[];
-  }[];
-  // 香评
-  review: {
-    author: string;
-    date: string;
-    title: string;
-    content: string;
-  };
-}
+import { OnsiteTrialButton } from "./components/onsite-trial-button";
+import { ProductData } from "./types";
 
 export default function ProductDetail() {
   const router = useRouter();
@@ -76,12 +30,11 @@ export default function ProductDetail() {
   const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(
     null
   );
-  const [machinePrice, setMachinePrice] = useState<IPrice | null>(null);
   const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight } =
     useNavBarInfo();
-  const [showHome, setShowHome] = useState(true);
-  const [showBack, setShowBack] = useState(false);
+  const [showHome] = useState(true);
+  const [showBack] = useState(false);
   // 导航栏背景透明度
   const [navBarOpacity, setNavBarOpacity] = useState(0);
   const experienceType = useMemo(
@@ -192,12 +145,6 @@ export default function ProductDetail() {
     });
   }, [product, experienceType, qrcodeId]);
 
-  useEffect(() => {
-    if (!qrcodeId) {
-      return;
-    }
-    fetchMachinePrice(false);
-  }, [qrcodeId]);
 
   async function fetchProductData() {
     if (!id) {
@@ -284,115 +231,6 @@ export default function ProductDetail() {
     } catch (error) {
       console.error("获取地址列表失败:", error);
       // 不显示错误提示，因为 getAddressList 内部已经处理了
-    }
-  };
-
-  async function fetchMachinePrice(
-    showLoading: boolean = false
-  ): Promise<IPrice | null> {
-    if (!qrcodeId) {
-      console.warn("设备未绑定，跳过价格获取");
-      return null;
-    }
-
-    try {
-      const price = await getMachinePrice(qrcodeId, showLoading);
-      setMachinePrice(price);
-      return price;
-    } catch (error) {
-      console.error("获取设备价格失败:", error);
-      return null;
-    }
-  }
-
-  // 处理支付
-  const handlePayment = async (orderId: string, orderType: "0" | "1" | "2") => {
-    if (!orderId) return;
-
-    try {
-      // 获取微信支付参数
-      const wxPayParams = await getWechatPayParams(orderId, true);
-
-      if (!wxPayParams) {
-        throw new Error("获取支付参数失败");
-      }
-
-      // 调起微信支付
-      const res = await Taro.requestPayment({
-        timeStamp: wxPayParams.timeStamp,
-        nonceStr: wxPayParams.nonceStr,
-        package: wxPayParams.package,
-        paySign: wxPayParams.paySign,
-        signType: wxPayParams.signType as "RSA" | "MD5",
-      });
-
-      if (res.errMsg === "requestPayment:ok") {
-        Taro.showToast({ title: "支付成功", icon: "success" });
-        setTimeout(() => {
-          if (orderType === "1") {
-            Taro.navigateTo({
-              url: `/packageB/order-detail/index?orderId=${orderId}`,
-            });
-          } else {
-            // 现场试闻：传递产品信息
-            const perfumeName = encodeURIComponent(product?.name || "");
-            const description = encodeURIComponent(
-              product?.subtitle || product?.description || ""
-            );
-            const imageUrl = encodeURIComponent(product?.image || "");
-            const productId = product?.productId || "";
-            Taro.navigateTo({
-              url: `/packageA/onsite-trial/index?orderId=${orderId}&perfumeName=${perfumeName}&description=${description}&imageUrl=${imageUrl}&productId=${productId}`,
-            });
-          }
-        }, 1000);
-      }
-    } catch (error: any) {
-      console.error("支付失败:", error);
-
-      // 处理用户取消支付
-      if (
-        error.errMsg?.includes("cancel") ||
-        error.errMsg?.includes("requestPayment:fail cancel")
-      ) {
-        Taro.showToast({ title: "已取消支付", icon: "none" });
-        setTimeout(() => {
-          if (orderType === "1") {
-            Taro.navigateTo({
-              url: `/packageB/order-detail/index?orderId=${orderId}`,
-            });
-          }
-        }, 100);
-      } else {
-        // 其他错误已在 getWechatPayParams 中处理，这里不再重复提示
-        // Taro.showToast({ title: '支付失败', icon: 'none' })
-      }
-    }
-  };
-  // 现场试闻
-  const handleTrial = async () => {
-    if (!product) return;
-
-    trackEvent("点击现场试闻", {
-      pagePath: "/packageB/product/index",
-      eventProperties: {
-        productId: product.productId,
-        productName: product.name,
-        qrcodeId: qrcodeId || "",
-        machinePrice: machinePrice?.price ?? "",
-      },
-    });
-
-    try {
-      const res = await experienceOrderCreate({
-        productId: product.productId,
-      });
-      if (res) {
-        handlePayment(res.id, "0");
-      }
-    } catch (error) {
-      console.error("创建订单失败:", error);
-      // 错误提示已在 orderCreate 函数内部处理
     }
   };
 
@@ -689,23 +527,14 @@ export default function ProductDetail() {
             ) : qrcodeId ? (
               // 现场体验且已绑定设备：显示现场试闻和整瓶购买
               <>
-                <Button
-                  className="flex-1 h-12 flex items-center justify-center"
-                  onClick={handleTrial}
-                  variant="outline"
-                >
-                  <View className="flex flex-nowrap items-baseline gap-1 whitespace-nowrap">
-                    <Text className="text-base text-black font-bold whitespace-nowrap">
-                      现场试闻
-                    </Text>
-                    {/* <Text className="text-xs text-gray-400 line-through whitespace-nowrap">
-                      ¥{product.originalPrice}
-                    </Text> */}
-                    <Text className="text-base font-bold text-[#9B0000] whitespace-nowrap">
-                      ¥{machinePrice?.price}
-                    </Text>
-                  </View>
-                </Button>
+                <OnsiteTrialButton
+                  productId={product.productId}
+                  productName={product.name}
+                  productSubtitleOrDescription={
+                    product.subtitle || product.description
+                  }
+                  productImage={product.image}
+                />
                 {/* 整瓶购买按钮 */}
                 <Button className=" h-12" onClick={handlePurchase}>
                   <Text className="text-white text-base font-medium">

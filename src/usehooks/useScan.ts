@@ -4,6 +4,7 @@ import { useState } from "react"
 import { bindMachine } from "@/actions/api"
 import { detectScanEntry } from '@/utils/scanDetection'
 import { WechatLaunchOptions } from '@/types'
+import { createScanRecord } from '@/actions/api_ll'
 
 export const useScan = () => {
 	const [isScan, setIsScan] = useState(false)
@@ -35,6 +36,12 @@ export const useScan = () => {
 					// 缓存二维码ID
 					setCache('qrCodeId', id)
 					
+					// 后台调用创建扫码记录API
+					createScanRecord(id, false).catch(err => {
+						console.error('创建扫码记录失败（后台运行）:', err)
+						// 后台运行，不显示错误提示，只记录日志
+					})
+					
 					// 设置扫码状态
 					setIsScan(true)
 					
@@ -48,6 +55,13 @@ export const useScan = () => {
 				
 				bindMachine(scanResult.qrCodeId)
 				setCache('qrCodeId', scanResult.qrCodeId)
+				
+				// 后台调用创建扫码记录API
+				createScanRecord(scanResult.qrCodeId, false).catch(err => {
+					console.error('创建扫码记录失败（后台运行）:', err)
+					// 后台运行，不显示错误提示，只记录日志
+				})
+				
 				setIsScan(true)
 			}
 		} else {

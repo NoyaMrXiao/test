@@ -21,6 +21,7 @@ module.exports = {
 
         'border-primary': '#D5D5D5',
         'border-secondary': '#C4C4C4',
+        'border-tertiary': '#F1F1F1',
         
         // 功能色
         'success': '#77DEE0',       // 成功色使用青色

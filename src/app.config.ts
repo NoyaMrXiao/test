@@ -3,6 +3,8 @@ export default defineAppConfig({
     'pages/index/index',
     'pages/my/edit',
     'pages/my/index',
+    'pages/my/history',
+    'pages/my/settings',
   ],
   subPackages: [
     {

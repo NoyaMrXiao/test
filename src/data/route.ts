@@ -189,7 +189,10 @@ export const routes = {
         getMachinePrice: { path: '/machine/getMachinePrice/:id', method: 'GET' },
 
         // 创建现场体验订单/wxApi/order/experienceOrderCreate
-        createExperienceOrder:{path:'/order/experienceOrderCreate',method:'POST'}
+        createExperienceOrder:{path:'/order/experienceOrderCreate',method:'POST'},
+
+        // 扫码记录添加
+        createRecord:{ path:'/scanRecord/add', method:'POST'}  
     }
 }
 

@@ -1136,3 +1136,41 @@ export async function experienceOrderCreate(
         return Promise.reject(error)
     }
 }
+
+/**
+ * 创建扫码记录
+ * @param machineId 机器ID
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<boolean> 创建成功返回 true
+ */
+export async function createScanRecord(
+    machineId: string,
+    showLoading: boolean = true
+): Promise<boolean> {
+    try {
+        await basicRequest<any>({
+            url: routes.ll.createRecord.path,
+            isAuthRequired: true,
+            showLoading,
+            options: {
+                method: 'POST',
+                data: {
+                    machineId: machineId
+                }
+            }
+        })
+
+        return true
+    } catch (error: any) {
+        console.error('创建扫码记录失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '创建扫码记录失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none',
+        })
+
+        return Promise.reject(error)
+    }
+}

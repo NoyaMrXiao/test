@@ -9,7 +9,7 @@ import { trackEvent } from '@/actions/api'
 // 使用memo优化组件渲染
 const BrandLogo = memo(() => {
   return (
-    <View className="flex flex-col items-center justify-center mb-10">
+    <View className="flex flex-col items-center justify-center mb-8">
       <View className='text-4xl mb-1 font-bold text-text-primary'>
         偶的
       </View>
@@ -23,7 +23,7 @@ const BrandLogo = memo(() => {
         AI调香体验机
       </Text>
       <View
-        className='text-2xl font-bold whitespace-pre-line'
+        className='text-2xl font-bold whitespace-pre-line text-center'
       >
         {`选择你想要
         体验的模式`}
@@ -35,42 +35,42 @@ const BrandLogo = memo(() => {
 
 const BottomSection = memo(({ onStartTest }: { onStartTest: () => void }) => {
   return (
-    <View className='flex gap-4 flex-col items-center'>
-      <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
+    <View className='flex gap-5 flex-col items-center w-full'>
+      <View className='rounded-3xl gap-7 flex flex-col items-center justify-center relative min-h-[180px] w-full py-8 px-5'>
         <Image 
         lazyLoad
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-1.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full object-cover' />
         <View
           style={{
             lineHeight: '22px',
           }}
-          className='text-2xl text-white whitespace-pre-line font-bold text-center'>
+          className='text-xl text-white whitespace-pre-line font-bold text-center relative z-10'>
           {`三分钟，AI调香师
           生成你的专属香气`}
         </View>
         <Button
           variant='primary'
-          className='w-32 bg-white text-black hover:bg-white/80'
+          className='w-32 bg-white text-black hover:bg-white/80 text-base relative z-10'
           onClick={onStartTest}
         >
           立刻定制
         </Button>
       </View>
-      <View className='rounded-3xl gap-8 flex flex-col items-center justify-center relative h-48 w-full'>
+      <View className='rounded-3xl gap-7 flex flex-col items-center justify-center relative min-h-[180px] w-full py-8 px-5'>
         <Image
         lazyLoad
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full' />
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-bg-2.png' className='absolute rounded-3xl -z-10 top-0 left-0 w-full h-full object-cover' />
         <View
           style={{
             lineHeight: '22px',
           }}
-          className='text-2xl  text-white whitespace-pre-line font-bold text-center'>
+          className='text-xl text-white whitespace-pre-line font-bold text-center relative z-10'>
           {`一秒钟
           试试我们为你准备的香`}
         </View>
         <Button
           variant='primary'
-          className='w-32 bg-white text-black hover:bg-white/80'
+          className='w-32 bg-white text-black hover:bg-white/80 text-base relative z-10'
           onClick={() => {
             trackEvent('点击免费喷香')
             Taro.navigateTo({
@@ -150,10 +150,10 @@ const Index = () => {
 
           {/* 主要内容区域 */}
           <View
-            className='h-full flex flex-col px-8 relative z-20'
+            className='h-full flex flex-col px-6 relative z-20'
             style={{
               paddingTop: `${safeTopDistance}px`,
-              paddingBottom: '32px'
+              paddingBottom: '24px'
             }}
           >
             <BrandLogo />

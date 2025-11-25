@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { setCache, getCache } from '@/actions/qrcode'
-import { refreshMachineCode } from '@/actions/api_ll'
+import { refreshMachineCode, createScanRecord } from '@/actions/api_ll'
 /**
  * 扫码成功回调参数
  */
@@ -150,6 +150,12 @@ export function useScanQrcode() {
                 if (autoSaveToCache) {
                     setCache(cacheKey, id)
                 }
+
+                // 后台调用创建扫码记录API
+                createScanRecord(id, false).catch(err => {
+                    console.error('创建扫码记录失败（后台运行）:', err)
+                    // 后台运行，不显示错误提示，只记录日志
+                })
 
                 // 更新状态
                 setQrcodeId(id)

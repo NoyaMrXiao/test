@@ -546,9 +546,13 @@ const FreeTrialPage = () => {
     trackEvent("滑动产品", {
       pagePath: "/packageA/free-trial/index",
       eventProperties: {
-        from_index: currentIndex,
         to_index: newIndex,
+        from_index: currentIndex,
         product_name: products[newIndex]?.name,
+        product_id: products[newIndex]?.id,
+        // 以下字段会自动由 trackEvent 添加：
+        // device_id, qrcode_id, app_session_id, activity_session_id, 
+        // has_scanned_qrcode, device_info_complete
       },
     });
   };

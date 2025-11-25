@@ -5,7 +5,7 @@ import './app.css'
 import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
-import { weChatLogin,refreshMachineCode, releaseQuestionnaire } from './actions/api_ll'
+import { weChatLogin,refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
 import { initLogManager, flushLogs } from './actions/logManager_ll'
 import { setCache } from './actions/qrcode'
 
@@ -64,6 +64,13 @@ function App({ children }: PropsWithChildren<any>) {
 				// 根据二维码ID获取设备jumpPage信息
 				await refreshMachineCode(scanResult.qrCodeId || '')
 				setCache('qrCodeId', scanResult.qrCodeId || '')
+				
+				// 后台调用创建扫码记录API
+				createScanRecord(scanResult.qrCodeId, false).catch(err => {
+					console.error('创建扫码记录失败（后台运行）:', err)
+					// 后台运行，不显示错误提示，只记录日志
+				})
+				
 				// const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
 				// console.log('jumpPage', jumpPage)
 				// if (jumpPage?.jumpPage) {

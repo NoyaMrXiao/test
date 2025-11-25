@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import { View, Text, Image, } from '@tarojs/components'
-import Taro, { showToast, navigateBack } from '@tarojs/taro'
-import { Button, Input } from '../../components'
-import { AppContainer } from '../../components/layout'
-import { routes, BASE_URL_PROD } from '../../data/route'
-import { basicRequest } from '@/actions/api_ll'
-import { UpdateUserInfoRequest, UpdateUserInfoResponse } from '@/types/index_ll'
+import { useMemo, useState } from "react";
+import { View, Text, Image, Input as TaroInput, Picker } from "@tarojs/components";
+import Taro, { showToast, navigateBack } from "@tarojs/taro";
+import { Button } from "../../components";
+import { AppContainer } from "../../components/layout";
+import { routes, BASE_URL_PROD } from "../../data/route";
+import { basicRequest } from "@/actions/api_ll";
+import { UpdateUserInfoRequest, UpdateUserInfoResponse } from "@/types/index_ll";
 
 interface UserEditInfo {
     nickName: string
@@ -14,24 +14,76 @@ interface UserEditInfo {
     personalSignature?: string
 }
 
+interface FormRowConfig {
+    label: string
+    placeholder: string
+    field?: keyof UserEditInfo
+    inputType?: "text" | "number"
+    maxLength?: number
+    readOnly?: boolean
+    value?: string
+    isPicker?: boolean
+    options?: string[]
+}
+
+const genderOptions = ["男", "女"]
+
 export default function Edit() {
     const user = Taro.getStorageSync('userInfo')
-    
-    const [userInfo, setUserInfo] = useState<UserEditInfo>({
-        nickName: user?.nickName || '',
-        avatarUrl: user?.avatar || user?.avatarUrl || '',
-        phone: user?.phone || '',
-        personalSignature: user?.signature || '',
-    }) 
 
+    const [userInfo, setUserInfo] = useState<UserEditInfo>({
+        nickName: user?.nickName || "",
+        avatarUrl: user?.avatar || user?.avatarUrl || "",
+        phone: user?.phone || "",
+        personalSignature: user?.signature || "",
+    })
 
     const [isEditing, setIsEditing] = useState(false)
+    const originalGender = user?.genderLabel || user?.gender || ""
+    const sanitizedGender = originalGender === "保密" ? "" : originalGender
+    const [gender, setGender] = useState(sanitizedGender)
+
+    const formRows: FormRowConfig[] = useMemo(() => ([
+        {
+            label: "用户名",
+            field: "nickName" as const,
+            placeholder: "请输入用户名",
+            inputType: "text",
+            maxLength: 20,
+        },
+        {
+            label: "性别",
+            placeholder: "请选择",
+            isPicker: true,
+            value: gender,
+            options: genderOptions,
+        },
+        {
+            label: "手机号",
+            field: "phone" as const,
+            placeholder: "请输入手机号",
+            inputType: "number",
+            maxLength: 11,
+        },
+        {
+            label: "个性签名",
+            field: "personalSignature" as const,
+            placeholder: "还未设置个性签名",
+            inputType: "text",
+            maxLength: 50,
+        },
+    ]), [gender])
 
     const handleInputChange = (field: keyof UserEditInfo, value: string) => {
         setUserInfo(prev => ({
             ...prev,
             [field]: value
         }))
+        setIsEditing(true)
+    }
+
+    const handleGenderChange = (value: string) => {
+        setGender(value)
         setIsEditing(true)
     }
 
@@ -42,10 +94,10 @@ export default function Edit() {
             sourceType: ['album', 'camera'],
             success: async (res) => {
                 const tempFilePath = res.tempFilePaths[0]
-                
+
                 try {
                     Taro.showLoading({ title: '上传中...' })
-                    
+
                     // 使用新的上传图片接口
                     const uploadRes = await Taro.uploadFile({
                         url: BASE_URL_PROD + routes.ll.uploadImage.path,
@@ -57,16 +109,16 @@ export default function Edit() {
                     })
 
                     console.log('uploadRes', uploadRes)
-                //   \{"msg":"æä½æå","code":200,"data":{"fileName":"NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded.png","avatarUrl":"http://www.ode.asia/ode_mini_new/profile/upload/2025/10/31/NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded_20251031161736A005.png","fileSize":110686,"attachmentId":142,"uploadTime":"2025-10-31T16:17:36.282+08:00"}}
+                    //   \{"msg":"æä½æå","code":200,"data":{"fileName":"NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded.png","avatarUrl":"http://www.ode.asia/ode_mini_new/profile/upload/2025/10/31/NUalIyEQGLWM052ac8ec24f6f9d1c42e5d046f583ded_20251031161736A005.png","fileSize":110686,"attachmentId":142,"uploadTime":"2025-10-31T16:17:36.282+08:00"}}
                     const uploadData = JSON.parse(uploadRes.data)
-                    
+
                     if (uploadData.code === 200 && uploadData.data?.avatarUrl) {
                         setUserInfo(prev => ({
                             ...prev,
                             avatarUrl: uploadData.data.avatarUrl
                         }))
                         setIsEditing(true)
-                        
+
                         Taro.showToast({
                             title: '头像上传成功',
                             icon: 'success'
@@ -93,7 +145,7 @@ export default function Edit() {
 
             // 构建更新请求参数
             const updateData: UpdateUserInfoRequest = {}
-            
+
             // 只包含有变化的字段
             if (userInfo.nickName !== user?.nickName) {
                 updateData.name = userInfo.nickName
@@ -115,6 +167,9 @@ export default function Edit() {
             }
             if (userInfo.personalSignature !== user?.signature) {
                 updateData.personalSignature = userInfo.personalSignature
+            }
+        if (gender && gender !== sanitizedGender) {
+            updateData.gender = gender
             }
 
             // 如果没有变化，直接返回
@@ -147,7 +202,9 @@ export default function Edit() {
                     ...updateData,
                     // 确保字段名称一致
                     avatar: updateData.avatar || user?.avatar,
-                    personalSignature: updateData.personalSignature || user?.signature
+                    personalSignature: updateData.personalSignature || user?.signature,
+                    gender: updateData.gender || user?.gender,
+                    genderLabel: updateData.gender || user?.genderLabel,
                 }
                 console.log('更新前的用户信息:', user)
                 console.log('更新数据:', updateData)
@@ -172,7 +229,7 @@ export default function Edit() {
 
         } catch (error) {
             console.error('保存用户信息失败:', error)
-            
+
             // 处理手机号重复错误
             if (error instanceof Error && error.message.includes('phone')) {
                 showToast({
@@ -205,111 +262,104 @@ export default function Edit() {
         <AppContainer
             showNavigation={true}
             navigationConfig={{
-                title: '编辑资料',
+                title: "编辑资料",
                 showBack: true,
-                textColor: '#000000',
-                onBack: handleCancel
+                textColor: "#000000",
+                onBack: handleCancel,
             }}
-            className="h-screen bg-gray-50"
+            className="min-h-screen bg-bg-primary px-0"
         >
-            {/* 头像区域 */}
-            <View className="flex flex-col items-center pt-8 pb-6 bg-white">
-                <View
-                    className="relative w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center shadow-sm"
-                    onClick={handleAvatarClick}
-                >
-                    {userInfo.avatarUrl && userInfo.avatarUrl.trim() ? (
-                        <Image
-                            src={userInfo.avatarUrl}
-                            className="w-full h-full rounded-full"
-                            mode="aspectFill"
-                            style={{
-                                objectFit: 'cover',
-                                width: '100%',
-                                height: '100%'
-                            }}
-                        />
-                    ) : (
-                        <Text className="text-gray-400 text-2xl font-medium">
-                            {userInfo.nickName.charAt(0)}
-                        </Text>
-                    )}
-                    
-                    {/* 编辑图标 */}
-                    <View className="absolute right-0 bottom-0 w-7 h-7 rounded-full bg-gray-800 flex items-center justify-center border-2 border-solid border-white">
-                        <Text className="text-white text-xs">✎</Text>
-                    </View>
-                </View>
-                <Text className="text-gray-500 text-xs mt-3">点击更换头像</Text>
-            </View>
+            <View className="pb-32">
+                {/* 头像区域 */}
+                <View className="flex flex-col items-center pt-12 pb-10 ">
+                    <View
+                        className="relative w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center shadow-md overflow-hidden"
+                        onClick={handleAvatarClick}
+                    >
+                        {userInfo.avatarUrl && userInfo.avatarUrl.trim() ? (
+                            <Image
+                                src={userInfo.avatarUrl}
+                                className="w-full h-full rounded-full"
+                                mode="aspectFill"
+                            />
+                        ) : (
+                            <Text className="text-gray-400 text-3xl font-medium">
+                                {userInfo.nickName.charAt(0) || "U"}
+                            </Text>
+                        )}
 
-            {/* 表单区域 */}
-            <View className="px-4 mt-4">
-                {/* 基本信息卡片 */}
-                <View className="bg-white rounded-2xl overflow-hidden mb-4">
-                    <View className="px-4 py-3 border-b border-solid border-gray-100">
-                        <Text className="text-gray-900 text-base font-semibold">基本信息</Text>
+                        <View className="absolute right-2 bottom-2 w-8 h-8 rounded-full bg-black flex items-center justify-center border-2 border-solid border-white">
+                            <Text className="text-white text-sm">✎</Text>
+                        </View>
                     </View>
-                    
-                    <View className="px-4 py-2">
-                        {/* 姓名 */}
-                        <Input
-                            variant="underline"
-                            label="姓名"
-                            value={userInfo.nickName}
-                            onInput={(e) => handleInputChange('nickName', e.detail.value)}
-                            placeholder="请输入姓名"
-                            maxlength={20}
-                        />
-                    </View>
-                    
-                    <View className="px-4 py-2">
-                        {/* 手机号 */}
-                        <Input
-                            variant="underline"
-                            label="手机号"
-                            value={userInfo.phone}
-                            onInput={(e) => handleInputChange('phone', e.detail.value)}
-                            placeholder="请输入手机号"
-                            type="number"
-                            maxlength={11}
-                        />
-                    </View>
+                    <Text className="text-text-tertiary text-sm mt-4">点击更换头像</Text>
                 </View>
 
-                {/* 个人介绍卡片 */}
-                <View className="bg-white rounded-2xl overflow-hidden">
-                    <View className="px-4 py-3 border-b border-solid border-gray-100">
-                        <Text className="text-gray-900 text-base font-semibold">个人介绍</Text>
-                    </View>
-                    
-                    <View className="px-4 py-2">
-                        {/* 个性签名 */}
-                        <Input
-                            variant="underline"
-                            label="个性签名"
-                            value={userInfo.personalSignature}
-                            onInput={(e) => handleInputChange('personalSignature', e.detail.value)}
-                            placeholder="写点什么介绍一下自己..."
-                            maxlength={50}
-                        />
-                    </View>
+                {/* 信息表单 */}
+                <View className="mt-6 mx-8">
+                    {formRows.map((row, index) => (
+                        <View
+                            key={row.label}
+                            className={`py-4 mb-4 flex items-center ${index !== formRows.length - 1
+                                    ? "border-b border-solid border-border-primary"
+                                    : ""
+                                }`}
+                        >
+                            <Text className="w-24 text-base text-text-primary">{row.label}</Text>
+                            {row.isPicker ? (
+                                <Picker
+                                    mode="selector"
+                                    range={row.options || []}
+                                    onChange={(e) => {
+                                        const idx = Number(e.detail.value)
+                                        const next = row.options?.[idx]
+                                        if (next) {
+                                            handleGenderChange(next)
+                                        }
+                                    }}
+                                >
+                                    <View className="flex-1 flex items-center">
+                                        <Text className="text-base text-text-primary text-left">
+                                            {row.value || row.placeholder}
+                                        </Text>
+                                    </View>
+                                </Picker>
+                            ) : row.readOnly ? (
+                                <Text className="flex-1 text-base text-text-secondary text-left">
+                                    {row.value || row.placeholder}
+                                </Text>
+                            ) : (
+                                <View className="flex-1">
+                                    <TaroInput
+                                        className="w-full text-base text-text-primary text-left"
+                                        type={row.inputType ?? "text"}
+                                        maxlength={row.maxLength}
+                                        value={row.field ? userInfo[row.field] || "" : ""}
+                                        placeholder={row.placeholder}
+                                        placeholderClass="text-text-tertiary text-base"
+                                        onInput={(e) =>
+                                            row.field && handleInputChange(row.field, e.detail.value)
+                                        }
+                                    />
+                                </View>
+                            )}
+                        </View>
+                    ))}
                 </View>
             </View>
 
             {/* 底部操作按钮 */}
-            <View className="fixed bottom-0 left-0 right-0 bg-white border-t border-solid border-gray-100 px-4 py-4 shadow-lg">
+            <View className="fixed bottom-0 left-0 right-0 px-6 py-5 ">
                 <Button
                     fullWidth
+                    size="lg"
                     onClick={handleSave}
                     disabled={!isEditing}
+                    className="h-14 text-lg tracking-wider"
                 >
-                    保存修改
+                    保存
                 </Button>
             </View>
-
-            {/* 底部占位空间 */}
-            <View className="h-24"></View>
         </AppContainer>
     )
 }

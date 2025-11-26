@@ -24,7 +24,7 @@ function HistoryCard(props: { item: HistoryItem; onClick: () => void }) {
     >
       <Image
         src={item.cover}
-        mode="aspectFill"
+        mode="heightFix"
         lazyLoad
         className="w-full h-40"
       />

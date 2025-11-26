@@ -520,31 +520,34 @@ const FreeTrialPage = () => {
     };
   }, [selectedAddress]);
 
-  // 页面加载时获取 URL 参数中的 index
+  // 页面加载时根据 URL 参数中的 productId 定位产品
   useEffect(() => {
     if (!isReady && products.length > 0) {
-      // 从 URL 参数中获取 index
-      const { index } = router.params;
+      // 从 URL 参数中获取 productId
+      const { productId } = router.params;
 
       // 延迟一小段时间确保 Swiper 初始化完成
       const timer = setTimeout(() => {
-        if (index) {
-          const targetIndex = parseInt(index, 10);
-          // 确保 index 在有效范围内
-          if (
-            !isNaN(targetIndex) &&
-            targetIndex >= 0 &&
-            targetIndex < products.length
-          ) {
+        if (productId) {
+          // 根据 productId 查找对应的产品索引
+          const targetIndex = products.findIndex(
+            (product) => product.id === productId || product.id?.toString() === productId
+          );
+          
+          // 如果找到了对应的产品
+          if (targetIndex !== -1) {
             setCurrentIndex(targetIndex);
 
             trackEvent("通过分享链接进入", {
               pagePath: "/packageA/free-trial/index",
               eventProperties: {
+                product_id: productId,
                 target_index: targetIndex,
                 product_name: products[targetIndex]?.name,
               },
             });
+          } else {
+            console.warn("未找到对应的产品，productId:", productId);
           }
         }
         setIsReady(true);
@@ -558,7 +561,7 @@ const FreeTrialPage = () => {
     const currentProduct = products[currentIndex];
     return {
       title: `${currentProduct?.name} - ODE免费试香`,
-      path: "/packageA/free-trial/index?index=" + currentIndex,
+      path: "/packageA/free-trial/index?productId=" + currentProduct?.id,
       imageUrl:
         currentProduct?.image ||
         "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E5%88%86%E4%BA%AB%E5%B0%81%E9%9D%A2/%E6%88%AA%E5%B1%8F2025-08-19%2011.51.06.png",

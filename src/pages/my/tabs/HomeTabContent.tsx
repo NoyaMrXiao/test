@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View, Text, Image, ScrollView } from "@tarojs/components";
 import { checkRight } from "@/assets";
 import { CONTACT_INFO } from "@/data/config";
 import { doneIcon, pendingPaymentIcon, recieveIcon, sendIcon } from "@/assets";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
+import { PerfumeHistoryRecord, PerfumeHistoryResponse } from "@/types/index_ll";
+import { getPerfumeHistory } from "@/actions/api_ll";
 
 export interface HomeTabContentProps {
   onOrderTypeClick: (
@@ -48,6 +50,16 @@ const datas = [
   }
 ]
 export function HomeTabContent(props: HomeTabContentProps) {
+
+  const [isNoticeExpanded, setIsNoticeExpanded] = useState(false);
+  const [perfumeHistory, setPerfumeHistory] = useState<PerfumeHistoryRecord[]>([]);
+  
+  useEffect(() => {
+    getPerfumeHistory(1, 5, false).then((res) => {
+      setPerfumeHistory(res.records || []);
+    });
+  }, []);
+
   // 处理我的历史 - 全部按钮点击
   const handleHistoryAllClick = () => {
     Taro.vibrateShort();
@@ -112,7 +124,6 @@ export function HomeTabContent(props: HomeTabContentProps) {
 
   // 处理用户须知点击（展开/收起）
   // 默认折叠状态
-  const [isNoticeExpanded, setIsNoticeExpanded] = useState(false);
   
   const handleNoticeClick = () => {
     Taro.vibrateShort();
@@ -124,6 +135,15 @@ export function HomeTabContent(props: HomeTabContentProps) {
       eventProperties: {
         expanded: newExpandedState
       }
+    });
+  };
+
+  const handleHistoryClick = (productId: number) => {
+    Taro.vibrateShort();
+    // path: "/packageA/free-trial/index?index=" + currentIndex,
+
+    Taro.navigateTo({
+      url: `/packageA/free-trial/index?productId=${productId}`,
     });
   };
 
@@ -148,20 +168,22 @@ export function HomeTabContent(props: HomeTabContentProps) {
         style={{ whiteSpace: 'nowrap' }} // 关键：让子元素横向排列
       >
 
-        {datas.map((res, index) => (
+        {perfumeHistory.length > 0 ? perfumeHistory.map((res, index) => (
           <View
             key={index}
+            onClick={() => handleHistoryClick(res.productId)}
             className="inline-block  items-center"
           >
             <Image
-              src={res.ImageUrl}
+              src={res.productImage}
               className="h-40 w-40 mb-1"
               mode="aspectFit"
             />
-
-            <View className="text-xs text-center">{res.title || '海洋'}</View>
+            <View className="text-xs text-center">{res.productName || '海洋'}</View>
           </View>
-        ))}
+        )) : <View className="flex justify-center items-center h-16">
+            <Text className="text-text-secondary text-sm">暂无历史记录</Text>
+          </View>}
 
       </ScrollView>
 

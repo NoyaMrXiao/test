@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View, Text, Image, ScrollView } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
@@ -8,6 +8,7 @@ import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
 import { Badge } from "@/components/ui";
 import { useNavBarInfo } from "@/hooks/useSystemInfo";
+import { getPerfumeHistory } from "@/actions/api_ll";
 
 export default function My() {
   const { user } = useUserInfo();
@@ -46,6 +47,7 @@ export default function My() {
   ] as const;
 
   const [activeTab] = useState<(typeof tabs)[number]["label"]>("主页");
+
 
   return (
     <>

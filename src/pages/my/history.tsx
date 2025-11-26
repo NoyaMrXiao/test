@@ -2,6 +2,9 @@ import { View, Text, Image, ScrollView } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
+import { getPerfumeHistory } from "@/actions/api_ll";
+import { useEffect, useState } from "react";
+import { PerfumeHistoryRecord } from "@/types/index_ll";
 
 interface HistoryItem {
   id: string;
@@ -9,35 +12,10 @@ interface HistoryItem {
   cover: string;
 }
 
-const HISTORY_ITEMS: HistoryItem[] = [
-  {
-    id: "HT20241124001",
-    title: "秋日雨后",
-    cover:
-      "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png",
-  },
-  {
-    id: "HT20241112009",
-    title: "无垠海岸",
-    cover:
-      "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2024/10/10/4afef824-44ba-4d6f-bfe1-90da69157442.png",
-  },
-  {
-    id: "HT20241028002",
-    title: "午夜花园",
-    cover:
-      "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2024/10/10/6c9cf506-f4b7-4c81-8e3f-4f3a4938c42b.png",
-  },
-  {
-    id: "HT20241005006",
-    title: "雪夜松林",
-    cover:
-      "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2024/10/10/a74a938a-aa9a-4b71-bfae-2ec8a3c6a3ad.png",
-  },
-];
 
 function HistoryCard(props: { item: HistoryItem; onClick: () => void }) {
   const { item, onClick } = props;
+
 
   return (
     <View
@@ -60,20 +38,18 @@ function HistoryCard(props: { item: HistoryItem; onClick: () => void }) {
 }
 
 export default function MyHistory() {
-  const handleCardClick = (item: HistoryItem) => {
-    Taro.vibrateShort();
-    trackEvent("点击历史香水卡片", {
-      pagePath: "/pages/my/history",
-      elementId: "history_card",
-      eventProperties: {
-        historyId: item.id,
-        title: item.title,
-      },
+  const [perfumeHistory, setPerfumeHistory] = useState<PerfumeHistoryRecord[]>([]);
+  
+  useEffect(() => {
+    getPerfumeHistory(1, 100, false).then((res) => {
+      setPerfumeHistory(res.records || []);
     });
-    Taro.showToast({
-      title: "敬请期待更多详情",
-      icon: "none",
-      duration: 1200,
+  }, []);
+
+  const handleCardClick = (productId: number) => {
+    Taro.vibrateShort();
+    Taro.navigateTo({
+      url: `/packageA/free-trial/index?productId=${productId}`,
     });
   };
 
@@ -88,13 +64,19 @@ export default function MyHistory() {
     >
       <ScrollView scrollY className="h-full pb-6" enableFlex>
         <View className="grid grid-cols-2 gap-4 mt-4 pb-10">
-          {HISTORY_ITEMS.map((item) => (
+          {perfumeHistory.length > 0 ? perfumeHistory.map((item) => (
             <HistoryCard
-              key={item.id}
-              item={item}
-              onClick={() => handleCardClick(item)}
+              key={item.productId}
+              item={{
+                id: item.productId.toString(),
+                title: item.productName,
+                cover: item.productImage,
+              }}
+              onClick={() => handleCardClick(item.productId)}
             />
-          ))}
+          )) : <View className="flex justify-center items-center h-full">
+            <Text className="text-text-secondary">暂无历史记录</Text>
+          </View>}
         </View>
       </ScrollView>
     </AppContainer>

@@ -361,3 +361,23 @@ export interface FreePerfumeCountSummary {
     remainingCount: number
     canUse: boolean
 }
+
+/**
+ * 香水历史记录项
+ */
+export interface PerfumeHistoryRecord {
+    productId: number
+    productName: string
+    productImage: string
+}
+
+/**
+ * 香水历史数据响应
+ */
+export interface PerfumeHistoryResponse {
+    hasMore: boolean
+    pageSize: number
+    total: number
+    pageNum: number
+    records: PerfumeHistoryRecord[]
+}

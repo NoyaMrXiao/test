@@ -196,6 +196,9 @@ export const routes = {
 
         // 获取免费试香次数
         getFreePerfumeCount: { path: '/weChatUser/freePerfumeCount', method: 'GET' },
+
+        // 获取历史数据/wxApi/weChatUser/perfumeHistory
+        getHistoryData: { path: '/weChatUser/perfumeHistory', method: 'GET' },
     }
 }
 

@@ -22,7 +22,8 @@ import {
     IPrice,
     ExperienceCreateRequest,
     ExperienceCreateResponse,
-    FreePerfumeCountSummary
+    FreePerfumeCountSummary,
+    PerfumeHistoryResponse
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -1199,6 +1200,58 @@ export async function getFreePerfumeCount(
             title: errorMsg,
             icon: 'none'
         })
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 获取香水历史数据
+ * @param pageNum 页码，默认 1
+ * @param pageSize 每页数量，默认 10
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<PerfumeHistoryResponse> 返回历史数据
+ */
+export async function getPerfumeHistory(
+    pageNum: number = 1,
+    pageSize: number = 10,
+    showLoading: boolean = true
+): Promise<PerfumeHistoryResponse> {
+    try {
+        // 构建查询参数
+        const queryParams = new URLSearchParams({
+            pageNum: pageNum.toString(),
+            pageSize: pageSize.toString(),
+        })
+        const url = `${routes.ll.getHistoryData.path}?${queryParams.toString()}`
+
+        const result = await basicRequest<PerfumeHistoryResponse>({
+            url,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        // 如果没有返回数据，返回默认结构
+        if (!result) {
+            return {
+                hasMore: false,
+                pageSize,
+                total: 0,
+                pageNum,
+                records: []
+            }
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('获取香水历史数据失败:', error)
+
+        // 显示错误提示
+        const errorMsg = error?.message || '获取历史数据失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
+
         return Promise.reject(error)
     }
 }

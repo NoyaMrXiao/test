@@ -482,9 +482,20 @@ export default function Dev() {
           />
         );
       case "result-loading":
+        // 构建完整的测试数据，确保包含 answers
+        const finalTestData = testData?.answers 
+          ? testData 
+          : {
+              answers: testResult.answers || [],
+              startTime: testResult.startTime || testData?.startTime || Date.now(),
+              endTime: testResult.endTime || Date.now(),
+              totalQuestions: testResult.totalQuestions || testData?.totalQuestions || 0,
+              completedQuestions: testResult.completedQuestions || testData?.completedQuestions || 0,
+              userName: customName || testResult.userName || testData?.userName || "",
+            };
         return (
           <ResultLoading
-            testData={testData}
+            testData={finalTestData}
             userName={customName}
             videoPath={cachedVideoPath}
           />
@@ -503,33 +514,21 @@ export default function Dev() {
                 returnedTestData
               );
 
-              // 如果返回了测试数据，更新状态
-              if (returnedTestData) {
-                setTestData(returnedTestData);
-                console.log("🔄 更新测试数据:", returnedTestData);
-              } else {
-                // 如果没有返回测试数据，检查是否有testResult数据
-                console.log(
-                  "⚠️  没有返回测试数据，检查testResult:",
-                  testResult
-                );
-                if (testResult.answers && testResult.answers.length > 0) {
-                  // 从testResult构建testData
-                  const constructedTestData = {
-                    answers: testResult.answers,
-                    startTime: testResult.startTime,
-                    endTime: Date.now(),
-                    totalQuestions: testResult.totalQuestions,
-                    completedQuestions: testResult.completedQuestions,
-                    userName: name,
-                  };
-                  console.log(
-                    "🔧 从testResult构建测试数据:",
-                    constructedTestData
-                  );
-                  setTestData(constructedTestData);
-                }
-              }
+              // 始终从testResult构建完整的测试数据，确保包含answers
+              const constructedTestData = {
+                answers: testResult.answers || [],
+                startTime: testResult.startTime || Date.now(),
+                endTime: Date.now(),
+                totalQuestions: testResult.totalQuestions || 0,
+                completedQuestions: testResult.completedQuestions || 0,
+                userName: name,
+              };
+              console.log(
+                "🔧 从testResult构建完整测试数据:",
+                constructedTestData
+              );
+              console.log("📊 testResult状态:", testResult);
+              setTestData(constructedTestData);
 
               // 跳转到结果加载页面，传递姓名数据
               handleStepChange("result-loading", name);

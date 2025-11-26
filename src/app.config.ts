@@ -5,6 +5,7 @@ export default defineAppConfig({
     'pages/my/index',
     'pages/my/history',
     'pages/my/settings',
+    'pages/my/notice',
   ],
   subPackages: [
     {

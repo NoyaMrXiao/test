@@ -1,10 +1,12 @@
 import { View, Text, Image } from "@tarojs/components";
+import { useState } from "react";
 import Taro from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { checkRight } from "@/assets";
 import { trackEvent } from "@/actions/api";
 import { CONTACT_INFO } from "@/data/config";
 import { Button } from "@/components/ui";
+import { OfficialAccount } from "@tarojs/components";
 
 interface SettingItem {
   id: string;
@@ -14,6 +16,7 @@ interface SettingItem {
 }
 
 export default function Settings() {
+  const [showOfficialAccount, setShowOfficialAccount] = useState(false);
   // 处理我的资料点击
   const handleProfileClick = () => {
     Taro.vibrateShort();
@@ -33,12 +36,8 @@ export default function Settings() {
       pagePath: "/pages/my/settings",
       elementId: "settings_about"
     });
-    Taro.showModal({
-      title: "关于",
-      content: "ODE - AI个性化香水定制\n\n版本：1.0.0\n\n关注公众号获取更多资讯",
-      showCancel: false,
-      confirmText: "我知道了"
-    });
+    // 显示公众号组件
+    setShowOfficialAccount(true);
   };
 
   // 处理用户须知点击
@@ -48,12 +47,10 @@ export default function Settings() {
       pagePath: "/pages/my/settings",
       elementId: "settings_notice"
     });
-    // 跳转到我的页面，并展开用户须知
-    Taro.navigateBack();
-    // 可以通过事件中心通知展开用户须知
-    setTimeout(() => {
-      Taro.eventCenter.trigger("expandUserNotice");
-    }, 300);
+    // 跳转到用户须知页面
+    Taro.navigateTo({
+      url: "/pages/my/notice"
+    });
   };
 
   // 处理隐私政策点击
@@ -237,6 +234,50 @@ export default function Settings() {
 
       {/* 底部占位空间 */}
       <View className="h-20" />
+
+      {/* 公众号组件 - 当点击关于时显示 */}
+      {showOfficialAccount && (
+        <View className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <View className="relative bg-white rounded-lg mx-4 p-6 max-w-sm w-full">
+            <View className="flex flex-col items-center mb-4">
+              <Text className="text-lg font-bold text-text-primary mb-2">关于</Text>
+              <Text className="text-sm text-text-secondary text-center mb-4">
+                ODE - AI个性化香水定制
+              </Text>
+              <Text className="text-xs text-text-secondary text-center mb-4">
+                版本：1.0.0
+              </Text>
+              <Text className="text-sm text-text-secondary text-center mb-4">
+                关注公众号获取更多资讯
+              </Text>
+            </View>
+            
+            {/* 公众号组件 */}
+            <View className="w-full mb-4">
+                <OfficialAccount>
+                  点击关注
+                </OfficialAccount>
+            </View>
+            {/* gh_cd84a693212e */}
+
+            {/* 关闭按钮 */}
+            <Button
+              variant="primary"
+              size="md"
+              className="w-full"
+              onClick={() => {
+                setShowOfficialAccount(false);
+                trackEvent("关闭关于弹窗", {
+                  pagePath: "/pages/my/settings",
+                  elementId: "close_about_modal"
+                });
+              }}
+            >
+              我知道了
+            </Button>
+          </View>
+        </View>
+      )}
     </AppContainer>
   );
 }

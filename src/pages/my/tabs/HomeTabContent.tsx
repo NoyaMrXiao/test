@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { View, Text, Image, ScrollView } from "@tarojs/components";
 import { checkRight } from "@/assets";
-import { CONTACT_INFO } from "@/data/config";
 import { doneIcon, pendingPaymentIcon, recieveIcon, sendIcon } from "@/assets";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
-import { PerfumeHistoryRecord, PerfumeHistoryResponse } from "@/types/index_ll";
-import { getPerfumeHistory } from "@/actions/api_ll";
+import { OrderStatusCountSummary, PerfumeHistoryRecord } from "@/types/index_ll";
+import { getPerfumeHistory, getOrderStatusCount } from "@/actions/api_ll";
 
 export interface HomeTabContentProps {
   onOrderTypeClick: (
@@ -15,7 +14,13 @@ export interface HomeTabContentProps {
   ) => void;
 }
 
-const labels = [
+type OrderStatusKey = 'pending_payment' | 'pending_shipment' | 'pending_receive' | 'completed'
+
+const labels: Array<{
+  label: string
+  icon: string
+  status: OrderStatusKey
+}> = [
   {
     label: '待付款',
     icon: pendingPaymentIcon,
@@ -36,25 +41,18 @@ const labels = [
 ]
 
 
-const datas = [
-  {
-    title: '海洋',
-    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
-  }, {
-    title: '海洋',
-    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
-  },
-  {
-    title: '海洋',
-    ImageUrl: "https://odebusiness.oss-cn-beijing.aliyuncs.com/ode_mini_new/2025/11/12/1d39dac2-a13a-4bfa-a8d7-9ac8b166ee3f.png"
-  }
-]
 export function HomeTabContent(props: HomeTabContentProps) {
-
-  const [isNoticeExpanded, setIsNoticeExpanded] = useState(false);
   const [perfumeHistory, setPerfumeHistory] = useState<PerfumeHistoryRecord[]>([]);
-  
+  const [orderStatusCount, setOrderStatusCount] = useState<OrderStatusCountSummary>({
+    pendingReceive: 0,
+    pendingPayment: 0,
+    pendingShipment: 0,
+    completed: 0
+  });
   useEffect(() => {
+    getOrderStatusCount(false).then((res) => {
+      setOrderStatusCount(res);
+    });
     getPerfumeHistory(1, 5, false).then((res) => {
       setPerfumeHistory(res.records || []);
     });
@@ -122,7 +120,7 @@ export function HomeTabContent(props: HomeTabContentProps) {
     });
   };
 
-  const handleHistoryClick = (productId: number) => {
+  const handleHistoryClick = (productId?: number) => {
     Taro.vibrateShort();
     // path: "/packageA/free-trial/index?index=" + currentIndex,
 
@@ -130,6 +128,13 @@ export function HomeTabContent(props: HomeTabContentProps) {
       url: `/packageA/free-trial/index?productId=${productId}`,
     });
   };
+
+  const statusCountMap: Record<OrderStatusKey, number> = {
+    pending_payment: orderStatusCount.pendingPayment,
+    pending_shipment: orderStatusCount.pendingShipment,
+    pending_receive: orderStatusCount.pendingReceive,
+    completed: orderStatusCount.completed
+  }
 
   return (
     <>
@@ -166,8 +171,8 @@ export function HomeTabContent(props: HomeTabContentProps) {
             <View className="text-xs text-center">{res.productName || '海洋'}</View>
           </View>
         )) : <View className="flex justify-center items-center h-16">
-            <Text className="text-text-secondary text-sm">暂无历史记录</Text>
-          </View>}
+          <Text className="text-text-secondary text-sm">暂无历史记录</Text>
+        </View>}
 
       </ScrollView>
 
@@ -175,7 +180,7 @@ export function HomeTabContent(props: HomeTabContentProps) {
       <View
         className="p-3 mb-3 mt-3 bg-white border border-solid border-border-tertiary rounded-lg w-full py-2 active:opacity-80 transition-opacity"
       >
-        <View 
+        <View
           className="flex mb-3 items-center justify-between"
           onClick={handlePurchaseOrderClick}
         >
@@ -191,11 +196,18 @@ export function HomeTabContent(props: HomeTabContentProps) {
           {
             labels.map(
               item => (
-                <View 
-                  key={item.label} 
-                  className="flex  items-center flex-col gap-1 active:opacity-80 transition-opacity"
+                <View
+                  key={item.label}
+                  className="relative flex items-center flex-col gap-1 active:opacity-80 transition-opacity"
                   onClick={() => handleOrderStatusClick(item.status, item.label)}
                 >
+                  {
+                    statusCountMap[item.status]!==0 && (
+                      <View className="absolute right-4 -top-2 flex items-center justify-center h-5 w-5 text-center rounded-full bg-red-500 text-white text-xs">
+                        {statusCountMap[item.status]}
+                      </View>
+                    )
+                  }
                   <Image src={item.icon} className="h-7 mb-1 w-7" />
                   <View className="text-sm">{item.label}</View>
                 </View>

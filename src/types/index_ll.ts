@@ -366,9 +366,11 @@ export interface FreePerfumeCountSummary {
  * 香水历史记录项
  */
 export interface PerfumeHistoryRecord {
-    productId: number
+    productId?: number
+    type?:string  //type为2，type为3，
     productName: string
     productImage: string
+    resultId?: string
 }
 
 /**
@@ -380,4 +382,14 @@ export interface PerfumeHistoryResponse {
     total: number
     pageNum: number
     records: PerfumeHistoryRecord[]
+}
+
+/**
+ * 订单状态统计
+ */
+export interface OrderStatusCountSummary {
+    pendingReceive: number
+    pendingPayment: number
+    pendingShipment: number
+    completed: number
 }

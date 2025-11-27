@@ -23,7 +23,8 @@ import {
     ExperienceCreateRequest,
     ExperienceCreateResponse,
     FreePerfumeCountSummary,
-    PerfumeHistoryResponse
+    PerfumeHistoryResponse,
+    OrderStatusCountSummary
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 
@@ -1252,6 +1253,41 @@ export async function getPerfumeHistory(
             icon: 'none'
         })
 
+        return Promise.reject(error)
+    }
+}
+
+
+/**
+ * 获取订单状态统计（体验/购买等）
+ * @param showLoading 是否显示加载提示，默认 true
+ * @returns Promise<OrderStatusCountSummary> 返回各状态数量
+ */
+export async function getOrderStatusCount(
+    showLoading: boolean = true
+): Promise<OrderStatusCountSummary> {
+    const defaultResult: OrderStatusCountSummary = {
+        pendingReceive: 0,
+        pendingPayment: 0,
+        pendingShipment: 0,
+        completed: 0
+    }
+
+    try {
+        const result = await basicRequest<OrderStatusCountSummary>({
+            url: routes.ll.getCoutOrders.path,
+            isAuthRequired: true,
+            showLoading
+        })
+
+        return result || defaultResult
+    } catch (error: any) {
+        console.error('获取订单状态统计失败:', error)
+        const errorMsg = error?.message || '获取订单状态统计失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
         return Promise.reject(error)
     }
 }

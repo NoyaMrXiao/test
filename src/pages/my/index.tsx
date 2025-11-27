@@ -10,7 +10,6 @@ import { useNavBarInfo } from "@/hooks/useSystemInfo";
 
 export default function My() {
   const { user, refreshUser } = useUserInfo();
-
   // 页面显示时刷新用户信息（从编辑页面返回时会触发）
   useDidShow(() => {
     refreshUser();

@@ -96,7 +96,7 @@ export default function MyOrders() {
     if (orderTypeFilter === 'experience' || orderTypeFilter === 'purchase') {
       workingOrders = orders.filter(order => matchOrderType(order, orderTypeFilter))
     }
-
+    
     switch (activeTab) {
       case 'all':
         return workingOrders

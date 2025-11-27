@@ -199,6 +199,9 @@ export const routes = {
 
         // 获取历史数据/wxApi/weChatUser/perfumeHistory
         getHistoryData: { path: '/weChatUser/perfumeHistory', method: 'GET' },
+        
+        // 统计购买订单数据 /wxApi/order/countOrderByStatus
+        getCoutOrders: { path: '/order/countOrderByStatus', method: 'GET' },
     }
 }
 

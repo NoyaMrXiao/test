@@ -577,6 +577,7 @@ const FreeTrialPage = () => {
       eventProperties: {
         to_index: newIndex,
         from_index: currentIndex,
+        from_product_name: products[currentIndex]?.name,
         product_name: products[newIndex]?.name,
         product_id: products[newIndex]?.id,
         // 以下字段会自动由 trackEvent 添加：

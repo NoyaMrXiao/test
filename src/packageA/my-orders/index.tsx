@@ -18,20 +18,17 @@ const tabOptions = [
 type TabKey = typeof tabOptions[number]['key']
 
 export default function MyOrders() {
-  const [{ initTab, visibleTabs }] = useState(() => {
+  const [{ initTab, orderTypeFilter }] = useState(() => {
     const pages = Taro.getCurrentPages()
     const currentPage = pages[pages.length - 1]
     const options = currentPage?.options || {}
     const tab = options.tab as TabKey | undefined
     const resolvedTab: TabKey = (tab && tabOptions.some(t => t.key === tab)) ? tab : 'all'
-    const shouldLimitTabs = tab === 'experience' || tab === 'purchase'
-    const allowedTabs = shouldLimitTabs
-      ? tabOptions.filter(t => t.key === resolvedTab)
-      : tabOptions
+    const typeFilter = tab === 'experience' || tab === 'purchase' ? tab : null
 
     return {
       initTab: resolvedTab,
-      visibleTabs: allowedTabs
+      orderTypeFilter: typeFilter
     }
   })
   
@@ -40,6 +37,15 @@ export default function MyOrders() {
   const [isLoading, setIsLoading] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const visibleTabs = useMemo(() => {
+    if (!orderTypeFilter) {
+      return tabOptions
+    }
+    if (orderTypeFilter === 'experience') {
+      return tabOptions.filter(tab => tab.key !== 'purchase')
+    }
+    return tabOptions.filter(tab => tab.key !== 'experience')
+  }, [orderTypeFilter])
 
   // 加载订单列表
   const loadOrders = useCallback(async (showLoading = true) => {
@@ -78,32 +84,44 @@ export default function MyOrders() {
   // 根据选中的 tab 筛选订单（客户端筛选）
   const filteredOrders = useMemo(() => {
     if (!orders || orders.length === 0) return []
-    
+
+    const matchOrderType = (order: OrderInfo, type: 'experience' | 'purchase') => {
+      if (type === 'experience') {
+        return order.orderType === 0
+      }
+      return order.orderType === 1 || order.orderType === 2
+    }
+
+    let workingOrders = orders
+    if (orderTypeFilter === 'experience' || orderTypeFilter === 'purchase') {
+      workingOrders = orders.filter(order => matchOrderType(order, orderTypeFilter))
+    }
+
     switch (activeTab) {
       case 'all':
-        return orders
+        return workingOrders
       case 'experience':
         // orderType: 0 = 喷香体验订单
-        return orders.filter(order => order.orderType === 0)
+        return workingOrders.filter(order => matchOrderType(order, 'experience'))
       case 'purchase':
         // orderType: 1 = AI定制香水购买订单, 2 = 商城购买订单
-        return orders.filter(order => order.orderType === 1 || order.orderType === 2)
+        return workingOrders.filter(order => matchOrderType(order, 'purchase'))
       case 'completed':
         // status: 根据实际状态码判断，可能需要根据后端定义调整
         // 假设已完成状态码为特定值（需要根据实际API返回调整）
-        return orders.filter(order => {
+        return workingOrders.filter(order => {
           // 这里需要根据实际的状态码定义来判断
           // 暂时使用 orderStatus 文本判断
           return order.orderStatus === '已完成' || order.orderStatus === '已发货'
         })
       case 'cancelled':
-        return orders.filter(order => {
+        return workingOrders.filter(order => {
           return order.orderStatus === '已取消' || order.orderStatus === '已退款'
         })
       default:
-        return orders
+        return workingOrders
     }
-  }, [orders, activeTab])
+  }, [orders, activeTab, orderTypeFilter])
 
   const handleTabChange = useCallback((tab: TabKey) => {
     if (!visibleTabs.some(item => item.key === tab)) {
@@ -129,8 +147,7 @@ export default function MyOrders() {
       }}
     >
       {/* Tab切换栏 */}
-      {visibleTabs.length > 1 && (
-        <View className="flex items-center gap-1 h-10 bg-white border-solid rounded-full border border-gray-100 mx-4 my-4">
+      <View className="flex items-center gap-1 h-10 bg-white border-solid rounded-full border border-gray-100 mx-4 my-4">
         {visibleTabs.map((tab) => {
           const isActive = activeTab === tab.key
           
@@ -156,7 +173,6 @@ export default function MyOrders() {
           )
         })}
       </View>
-      )}
 
       {/* 订单列表 - 滚动组件 */}
       <ScrollView

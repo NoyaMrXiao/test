@@ -18,14 +18,22 @@ const tabOptions = [
 type TabKey = typeof tabOptions[number]['key']
 
 export default function MyOrders() {
-  // 从 URL 参数获取初始 tab，如果没有则默认为 'all'
-  const initTab = (() => {
+  const [{ initTab, visibleTabs }] = useState(() => {
     const pages = Taro.getCurrentPages()
     const currentPage = pages[pages.length - 1]
     const options = currentPage?.options || {}
     const tab = options.tab as TabKey | undefined
-    return (tab && tabOptions.some(t => t.key === tab)) ? tab : 'all'
-  })()
+    const resolvedTab: TabKey = (tab && tabOptions.some(t => t.key === tab)) ? tab : 'all'
+    const shouldLimitTabs = tab === 'experience' || tab === 'purchase'
+    const allowedTabs = shouldLimitTabs
+      ? tabOptions.filter(t => t.key === resolvedTab)
+      : tabOptions
+
+    return {
+      initTab: resolvedTab,
+      visibleTabs: allowedTabs
+    }
+  })
   
   const [activeTab, setActiveTab] = useState<TabKey>(initTab)
   const [orders, setOrders] = useState<OrderInfo[]>([])
@@ -98,9 +106,12 @@ export default function MyOrders() {
   }, [orders, activeTab])
 
   const handleTabChange = useCallback((tab: TabKey) => {
+    if (!visibleTabs.some(item => item.key === tab)) {
+      return
+    }
     setActiveTab(tab)
     // 切换tab时不需要重新加载数据，因为已经在前端筛选
-  }, [])
+  }, [visibleTabs])
 
   // 处理下拉刷新
   const handleRefresh = useCallback(() => {
@@ -118,8 +129,9 @@ export default function MyOrders() {
       }}
     >
       {/* Tab切换栏 */}
-      <View className="flex items-center gap-1 h-10 bg-white border-solid rounded-full border border-gray-100 mx-4 my-4">
-        {tabOptions.map((tab) => {
+      {visibleTabs.length > 1 && (
+        <View className="flex items-center gap-1 h-10 bg-white border-solid rounded-full border border-gray-100 mx-4 my-4">
+        {visibleTabs.map((tab) => {
           const isActive = activeTab === tab.key
           
           return (
@@ -144,6 +156,7 @@ export default function MyOrders() {
           )
         })}
       </View>
+      )}
 
       {/* 订单列表 - 滚动组件 */}
       <ScrollView
@@ -176,7 +189,7 @@ export default function MyOrders() {
           ) : (
             <OrderEmptyState 
               activeTab={activeTab}
-              setActiveTab={(tab: string) => setActiveTab(tab as TabKey)}
+              setActiveTab={(tab: string) => handleTabChange(tab as TabKey)}
             />
           )}
           

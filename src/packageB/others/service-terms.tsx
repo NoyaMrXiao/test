@@ -1,6 +1,6 @@
 import { View, Text, ScrollView } from "@tarojs/components";
 import AppContainer from "@/components/layout/AppContainer";
-import { CUSTOMER_SERVICE_PHONE } from "@/data/config";
+import { CONTACT_INFO, CUSTOMER_SERVICE_PHONE } from "@/data/config";
 
 export default function ServiceTerms() {
     return <AppContainer
@@ -174,7 +174,7 @@ export default function ServiceTerms() {
                             如有任何问题或建议，请通过以下方式联系我们：
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 客服邮箱：support@diode.com
+                            • 客服邮箱：{CONTACT_INFO.EMAIL}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
                             • 客服电话：{CUSTOMER_SERVICE_PHONE}

@@ -164,7 +164,8 @@ AIQuestion(
 如有问题或建议，请通过以下方式联系：
 
 - 项目Issues: GitHub Issues
-- 邮箱: your-email@example.com
+- 电话: 18515020990
+- 邮箱: 441326917@qq.com
 
 ---
 

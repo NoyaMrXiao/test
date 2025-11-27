@@ -9,6 +9,7 @@ import {
 import { Typography } from '@/components/ui/Typography'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
+import { CONTACT_INFO } from '@/data/config'
 
 export function AccordionShowcase() {
   const [controlledKeys, setControlledKeys] = useState<string[]>(['item1'])
@@ -295,7 +296,7 @@ export function AccordionShowcase() {
           {
             key: 'faq3',
             question: '如何联系客服？',
-            answer: '您可以通过以下方式联系我们：\n1. 在线客服：工作日 9:00-18:00\n2. 客服电话：400-123-4567\n3. 邮箱：support@example.com'
+            answer: `您可以通过以下方式联系我们：\n1. 在线客服：工作日 9:00-18:00\n2. 客服电话：${CONTACT_INFO.PHONE}\n3. 邮箱：${CONTACT_INFO.EMAIL}`
           },
           {
             key: 'faq4',

@@ -1,5 +1,6 @@
 import { View, Text, ScrollView } from "@tarojs/components";
 import AppContainer from "@/components/layout/AppContainer";
+import { CONTACT_INFO } from "@/data/config";
 
 export default function PrivacyPolicy() {
     return <AppContainer
@@ -204,13 +205,13 @@ export default function PrivacyPolicy() {
                             如果您对本隐私政策有任何疑问或需要行使您的权利，请通过以下方式联系我们：
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 隐私保护邮箱：privacy@ode.com
+                            • 隐私保护邮箱：{CONTACT_INFO.EMAIL}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 客服邮箱：support@ode.com
+                            • 客服邮箱：{CONTACT_INFO.EMAIL}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
-                            • 客服电话：400-888-0000
+                            • 客服电话：{CONTACT_INFO.PHONE}
                         </Text>
                         <Text className="text-sm text-gray-700 leading-relaxed block">
                             • 工作时间：周一至周五 9:00-18:00

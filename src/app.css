@@ -25,7 +25,7 @@ input {
   background: none;
   outline: none;
   font-size: inherit;
-  font-family: inherit;
+  font-family: 'Songti', sans-serif;
   line-height: inherit;
   box-sizing: border-box;
 }
@@ -33,6 +33,51 @@ input {
 input::before,
 input::after {
   border: none;
+}
+
+
+/* 确保 Input 的 placeholder 文本使用 Songti SC 字体 */
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+input[type="password"]::placeholder,
+input[type="email"]::placeholder,
+input[type="tel"]::placeholder,
+input[type="search"]::placeholder {
+  font-family: Songti, sans-serif !important;
+}
+
+/* Taro Input 组件字体设置 */
+taro-input-core,
+taro-input {
+  font-family: Songti, sans-serif !important;
+}
+
+/* Taro Input 内部文本和 placeholder 字体设置 */
+taro-input-core *,
+taro-input * {
+  font-family: Songti, sans-serif !important;
+}
+
+/* Textarea 组件字体设置 */
+textarea {
+  font-family: Songti, sans-serif !important;
+}
+
+/* 确保 Textarea 的 value 和 placeholder 文本使用 Songti SC 字体 */
+textarea::value,
+textarea::placeholder {
+  font-family: Songti, sans-serif !important;
+}
+
+taro-textarea-core,
+taro-textarea {
+  font-family: Songti, sans-serif !important;
+}
+
+/* Taro Textarea 内部文本和 placeholder 字体设置 */
+taro-textarea-core *,
+taro-textarea * {
+  font-family: Songti, sans-serif !important;
 }
 
 /* 隐藏滚动条 */
@@ -611,7 +656,7 @@ input::after {
 }
 
 page {
-  font-family: HYQiHei;
+  font-family: 'Songti';
   font-size: 14px;
   background-color: #fff;
 }

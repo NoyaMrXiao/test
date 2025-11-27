@@ -50,7 +50,7 @@ export interface UpdateUserInfoRequest {
     email?: string;       // 邮箱（可选）
     phone?: string;       // 手机号（可选）
     personalSignature?: string;   // 个性签名（可选）
-    gender?: string;      // 性别（可选）
+    gender?: number;      // 性别（可选）：1=男，2=女，0=保密
   }
 
 // 更新用户信息响应接口

@@ -397,10 +397,10 @@ export function ProductDetailModal({
                         </View>
                         <View className="border border-border-primary rounded-2xl p-3 bg-gray-50">
                             <Textarea
-                                className="w-full text-sm text-gray-900"
+                                className="w-full text-sm text-gray-900 font-sans"
                                 style={{ height: '32px' }}
                                 placeholder="选填，请输入您的备注信息（如特殊要求等）"
-                                placeholderClass="text-gray-400"
+                                placeholderClass="text-gray-400 font-sans"
                                 value={orderNote}
                                 onInput={(e) => setOrderNote(e.detail.value)}
                                 maxlength={200}

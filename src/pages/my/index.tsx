@@ -1,20 +1,25 @@
-import { useEffect, useState } from "react";
-import { View, Text, Image, ScrollView } from "@tarojs/components";
-import Taro from "@tarojs/taro";
+import { useState } from "react";
+import { View, Text, Image, ScrollView, Input } from "@tarojs/components";
+import Taro, { useDidShow } from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
-import { edit } from "@/assets";
 import { useUserInfo } from "@/usehooks/useUser";
 import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
 import { Badge } from "@/components/ui";
 import { useNavBarInfo } from "@/hooks/useSystemInfo";
-import { getPerfumeHistory } from "@/actions/api_ll";
 
 export default function My() {
-  const { user } = useUserInfo();
+  const { user, refreshUser } = useUserInfo();
+
+  // 页面显示时刷新用户信息（从编辑页面返回时会触发）
+  useDidShow(() => {
+    refreshUser();
+  });
+
   // 获取用户信息，如果不存在则使用默认值
   const displayName = user?.nickName || "未设置昵称";
-  const displaySignature = user?.personalSignature || "未设置签名";
+  // 兼容 personalSignature 和 signature 字段
+  const displaySignature = user?.personalSignature || user?.signature || "未设置签名";
   const displayAvatar = user?.avatar || "";
   const { statusBarHeight, navBarHeight } = useNavBarInfo();
 
@@ -47,7 +52,7 @@ export default function My() {
   ] as const;
 
   const [activeTab] = useState<(typeof tabs)[number]["label"]>("主页");
-
+  const [inputValue, setInputValue] = useState('');
 
   return (
     <>
@@ -79,15 +84,12 @@ export default function My() {
                 <Text className="text-text-primary text-base">
                   {displaySignature}
                 </Text>
-                <View onClick={handleEditProfile}>
-                  <Image src={edit} className="w-4 h-4" mode="scaleToFill" />
-                </View>
               </View>
             </View>
           </View>
           <Badge
-          onClick={handleEditProfile}
-          size="sm" variant="primary">
+            onClick={handleEditProfile}
+            size="sm" variant="primary">
             编辑
           </Badge>
         </View>

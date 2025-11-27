@@ -31,8 +31,8 @@ export function ChatInput({
                     value={value}
                     onInput={onInput}
                     placeholder={placeholder}
-                    className="w-full m-4 mb-6 p-3 border bg-white border-gray-light/50 rounded-full text-sm text-black focus:border-primary transition-colors"
-                    placeholderClass="text-black"
+                    className="w-full m-4 mb-6 p-3 border bg-white border-gray-light/50 rounded-full text-sm text-black focus:border-primary transition-colors font-sans"
+                    placeholderClass="text-black font-sans"
                     adjustPosition={true}
                 />
                 <View

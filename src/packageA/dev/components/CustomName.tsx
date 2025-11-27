@@ -86,7 +86,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 						<View className="absolute inset-0 bg-gradient-to-r from-purple-400/30 via-pink-400/30 to-purple-400/30 rounded-3xl blur-sm" />
 
 						<Input
-							className="relative w-full h-12 px-4 py-2 text-sm bg-white border-0 rounded-3xl text-gray-800 placeholder-gray-500 focus:outline-none z-10"
+							className="relative w-full h-12 px-4 py-2 text-sm bg-white border-0 rounded-3xl text-gray-800 placeholder-gray-500 focus:outline-none z-10 font-sans"
 							placeholder="输入你的名字..."
 							value={name}
 							onInput={onNameChange}

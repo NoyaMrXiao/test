@@ -1,5 +1,7 @@
 import { View, Text, Image } from '@tarojs/components'
-import { empty } from '@/assets'
+import { empty, empty1 } from '@/assets'
+import { Button } from '../ui/Button'
+
 
 export interface OrderEmptyStateProps {
     activeTab: string
@@ -60,29 +62,26 @@ export function OrderEmptyState({ activeTab, setActiveTab, className = '' }: Ord
             {/* IP形象区域 */}
             <View className="relative mb-6">
                 <Image
-                    src={empty}
+                    src={empty1}
                     className="w-1/2 object-contain"
                     mode="widthFix"
                 />
             </View>
-
-            {/* 标题和描述 */}
-            <Text className="text-black block text-lg font-bold mb-2">{config.title}</Text>
-
-            {/* 操作按钮 */}
-            <View
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-bold rounded-lg cursor-pointer hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 text-center active:scale-95 shadow-md mx-4"
-            // 查看所有订单
-                onClick={() => {setActiveTab('all')}}
-            >
-                <Text className="text-white text-sm font-bold">{config.actionText}</Text>
+            <View className='text-center mb-16'>
+                {/* 标题和描述 */}
+                <Text className="text-text-primary block text-sm font-base mb-1">这里空空的～</Text>
+                <Text className="text-text-primary block text-sm font-base">你的第一瓶香水在等你带回家</Text>
             </View>
 
-            {/* 底部装饰 */}
-            <View className="mt-6 flex justify-center gap-2">
-                <View className="w-2 h-2 bg-blue-400 rounded-full opacity-60"></View>
-                <View className="w-2 h-2 bg-purple-400 rounded-full opacity-60"></View>
-                <View className="w-2 h-2 bg-indigo-400 rounded-full opacity-60"></View>
+            {/* 操作按钮 */}
+            <View className='flex justify-center'>
+                <Button
+                    variant='outline'
+                    size='md'
+                    className='border-black mx-auto text-base px-8 text-black'
+                >
+                    去选购香水
+                </Button>
             </View>
         </View>
     )

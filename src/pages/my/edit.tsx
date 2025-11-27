@@ -7,6 +7,8 @@ import { routes, BASE_URL_PROD } from "../../data/route";
 import { basicRequest } from "@/actions/api_ll";
 import { UpdateUserInfoRequest, UpdateUserInfoResponse } from "@/types/index_ll";
 
+import { Input } from "@/components/ui";
+
 interface UserEditInfo {
     nickName: string
     avatarUrl?: string
@@ -28,6 +30,35 @@ interface FormRowConfig {
 
 const genderOptions = ["男", "女"]
 
+// 性别字符串转数字：1=男，2=女，0=保密/未设置
+function genderStringToNumber(genderStr: string | number | undefined): number | undefined {
+    if (typeof genderStr === 'number') {
+        return genderStr
+    }
+    if (typeof genderStr === 'string') {
+        if (genderStr === "男") return 1
+        if (genderStr === "女") return 2
+        if (genderStr === "保密" || genderStr === "") return 0
+    }
+    return undefined
+}
+
+// 性别数字转字符串：1=男，2=女，0或其他=空字符串
+function genderNumberToString(genderNum: number | string | undefined): string {
+    if (typeof genderNum === 'number') {
+        if (genderNum === 1) return "男"
+        if (genderNum === 2) return "女"
+        return ""
+    }
+    if (typeof genderNum === 'string') {
+        if (genderNum === "1") return "男"
+        if (genderNum === "2") return "女"
+        if (genderNum === "男" || genderNum === "女") return genderNum
+        return ""
+    }
+    return ""
+}
+
 export default function Edit() {
     const user = Taro.getStorageSync('userInfo')
 
@@ -35,12 +66,14 @@ export default function Edit() {
         nickName: user?.nickName || "",
         avatarUrl: user?.avatar || user?.avatarUrl || "",
         phone: user?.phone || "",
-        personalSignature: user?.signature || "",
+        // 优先使用 personalSignature，兼容 signature 字段
+        personalSignature: user?.personalSignature || user?.signature || "",
     })
 
     const [isEditing, setIsEditing] = useState(false)
-    const originalGender = user?.genderLabel || user?.gender || ""
-    const sanitizedGender = originalGender === "保密" ? "" : originalGender
+    // 从用户信息中获取性别，优先使用 genderLabel，如果没有则使用 gender 数字转换
+    const originalGenderValue = user?.genderLabel || genderNumberToString(user?.gender) || ""
+    const sanitizedGender = originalGenderValue === "保密" ? "" : originalGenderValue
     const [gender, setGender] = useState(sanitizedGender)
 
     const formRows: FormRowConfig[] = useMemo(() => ([
@@ -165,11 +198,17 @@ export default function Edit() {
                 }
                 updateData.phone = userInfo.phone
             }
-            if (userInfo.personalSignature !== user?.signature) {
+            // 比较个性签名，兼容 personalSignature 和 signature 字段
+            const originalSignature = user?.personalSignature || user?.signature || ""
+            if (userInfo.personalSignature !== originalSignature) {
                 updateData.personalSignature = userInfo.personalSignature
             }
-        if (gender && gender !== sanitizedGender) {
-            updateData.gender = gender
+            // 性别需要转换为数字：1=男，2=女
+            if (gender && gender !== sanitizedGender) {
+                const genderNum = genderStringToNumber(gender)
+                if (genderNum !== undefined) {
+                    updateData.gender = genderNum
+                }
             }
 
             // 如果没有变化，直接返回
@@ -197,14 +236,19 @@ export default function Edit() {
 
             if (response) {
                 // 更新本地存储的用户信息
+                const updatedGenderNum = updateData.gender !== undefined ? updateData.gender : user?.gender
+                const updatedGenderLabel = updatedGenderNum !== undefined ? genderNumberToString(updatedGenderNum) : user?.genderLabel
+                
                 const updatedUserInfo = {
                     ...user,
                     ...updateData,
                     // 确保字段名称一致
                     avatar: updateData.avatar || user?.avatar,
-                    personalSignature: updateData.personalSignature || user?.signature,
-                    gender: updateData.gender || user?.gender,
-                    genderLabel: updateData.gender || user?.genderLabel,
+                    // 保存个性签名，同时兼容两个字段名
+                    personalSignature: updateData.personalSignature || user?.personalSignature || user?.signature,
+                    signature: updateData.personalSignature || user?.personalSignature || user?.signature,
+                    gender: updatedGenderNum,
+                    genderLabel: updatedGenderLabel,
                 }
                 console.log('更新前的用户信息:', user)
                 console.log('更新数据:', updateData)
@@ -331,12 +375,12 @@ export default function Edit() {
                             ) : (
                                 <View className="flex-1">
                                     <TaroInput
-                                        className="w-full text-base text-text-primary text-left"
+                                        className="w-full text-base text-text-primary text-left font-sans"
                                         type={row.inputType ?? "text"}
                                         maxlength={row.maxLength}
                                         value={row.field ? userInfo[row.field] || "" : ""}
                                         placeholder={row.placeholder}
-                                        placeholderClass="text-text-tertiary text-base"
+                                        placeholderClass="text-text-tertiary text-base font-sans"
                                         onInput={(e) =>
                                             row.field && handleInputChange(row.field, e.detail.value)
                                         }

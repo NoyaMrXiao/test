@@ -186,7 +186,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        'sans': ['HYQiHei'],
+        'sans': ['Songti'],
       },
       spacing: {
         '18': '4.5rem',

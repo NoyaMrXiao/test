@@ -96,6 +96,7 @@ export function Textarea({
     'm-0 p-0 box-border w-full bg-transparent outline-none border-none',
     'text-gray-900 placeholder:text-gray-400',
     'resize-none', // 禁止调整大小
+    'font-sans', // 使用 Tailwind 的 font-sans，已配置为 Songti SC
     sizeClasses[size].text,
     disabled && 'text-gray-400',
     className
@@ -157,7 +158,7 @@ export function Textarea({
             height: autoHeight ? 'auto' : `${actualMinHeight}px`
           }}
           placeholder={placeholder}
-          placeholderClass="text-text-tertiary"
+          placeholderClass="text-text-tertiary font-sans"
           disabled={disabled}
           adjustPosition={adjustPosition}
           holdKeyboard={holdKeyboard}

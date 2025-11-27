@@ -26,7 +26,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
   value = '',
   onInput,
   placeholder = '搜索...',
-  placeholderClass = 'text-gray-400',
+  placeholderClass = 'text-gray-400 font-sans',
   icon = search,
   className = '',
   inputClassName = '',
@@ -44,7 +44,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
           onInput={onInput}
           placeholder={placeholder}
           placeholderClass={placeholderClass}
-          className={`flex-1 bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400 ${inputClassName}`}
+          className={`flex-1 bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400 font-sans ${inputClassName}`}
           {...props}
         />
         {value && (

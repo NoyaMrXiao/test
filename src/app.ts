@@ -18,10 +18,10 @@ function App({ children }: PropsWithChildren<any>) {
 		// 加载字体
 		Taro.loadFontFace({
 			global: true,
-			family: 'HYQiHei',
+			family: 'Songti',
 			source: `url("https://odefonts.oss-cn-shanghai.aliyuncs.com/siyuansong/SourceHanSerifCN-Light.otf")`,
-			success: () => console.log(`Loaded weight HYQiHeiY4`),
-			fail: (err) => console.error(`Failed to load weight HYQiHeiY4`, err),
+			success: () => console.log(`Loaded weight Songti SC`),
+			fail: (err) => console.error(`Failed to load weight Songti SC`, err),
 		})
 		Taro.loadFontFace({
 			global: true,

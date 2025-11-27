@@ -172,7 +172,7 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
         }}
       >
         <View className="flex items-start gap-3">
-          <View className="w-20 h-20 bg-white bg-center bg-no-repeat bg-cover  flex-shrink-0 shadow-sm">
+          <View className="w-20 h-20 bg-center bg-no-repeat bg-cover  flex-shrink-0 shadow-sm">
             <Image
               src={order.productImage || order.imageUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E7%8E%AB%E7%91%B0%E7%BB%BF%E8%8C%B6.png'}
               className="w-full h-full object-cover"

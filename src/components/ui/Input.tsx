@@ -144,6 +144,7 @@ export function Input({
           className={inputClasses}
           placeholder={placeholder}
           placeholderClass="text-text-tertiary"
+          style={{ fontFamily: 'Songti' }}
           disabled={disabled}
           adjustPosition={adjustPosition}
           holdKeyboard={holdKeyboard}

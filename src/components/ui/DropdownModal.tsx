@@ -208,7 +208,7 @@ export function DropdownModal({
                         <Text className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">请填写留言</Text>
                     </View>
                     <Input
-                        className="w-full text-sm px-4 py-3 border border-gray-200 rounded-lg bg-white focus:border-green-500 transition-colors"
+                        className="w-full text-sm px-4 py-3 border border-gray-200 rounded-lg bg-white focus:border-green-500 transition-colors font-sans"
                         placeholder="请输入祝福语（可选）"
                         value={blessing}
                         onInput={(e) => setBlessing(e.detail.value)}

@@ -44,8 +44,7 @@ export interface WeChatLoginResponse {
 
 // 更新用户信息请求接口
 export interface UpdateUserInfoRequest {
-    username?: string;    // 用户名（可选）
-    name?: string;        // 姓名（可选）
+    nickName?: string;    // 用户名（可选）
     avatar?: string;      // 头像URL（可选）
     email?: string;       // 邮箱（可选）
     phone?: string;       // 手机号（可选）

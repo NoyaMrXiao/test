@@ -8,7 +8,7 @@ import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDe
 import { weChatLogin,refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
 import { initLogManager, flushLogs } from './actions/logManager_ll'
 import { setCache } from './actions/qrcode'
-
+import { trackEvent } from './actions/api'
 function App({ children }: PropsWithChildren<any>) {
 
 	useLaunch(async () => {
@@ -85,7 +85,11 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 📱 每次从后台切回前台时追踪
 		try {
-			// await trackEvent('应用显示')
+			await trackEvent('应用显示', {
+				pagePath: '/pages/index/index',
+				eventProperties: {
+				}
+			})
 		} catch (error) {
 			console.error('应用显示追踪失败:', error)
 		}
@@ -94,7 +98,7 @@ function App({ children }: PropsWithChildren<any>) {
 	useDidHide(async () => {
 		// 📱 每次切换到后台时追踪
 		try {
-			// await trackEvent('应用隐藏')
+			await trackEvent('应用隐藏')
 			// 切换到后台时，尝试上传未上传的日志
 			await releaseQuestionnaire()
 			await flushLogs()

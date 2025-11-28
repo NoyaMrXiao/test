@@ -349,6 +349,8 @@ const ProductItem = memo(
 
 const FreeTrialPage = () => {
   const router = useRouter();
+  const productIdParam = router.params?.productId;
+  const isProductLocked = Boolean(productIdParam);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isReady, setIsReady] = useState(false);
   const [products, setProducts] = useState<AdaptedProduct[]>([]);
@@ -409,6 +411,10 @@ const FreeTrialPage = () => {
 
   // 首次进入页面时显示“上滑查看更多香水”提示（本地记录）
   useEffect(() => {
+    if (isProductLocked) {
+      setShowSwipeHint(false);
+      return;
+    }
     const STORAGE_KEY = "free_trial_swipe_hint_shown";
     try {
       const hasShown = Taro.getStorageSync(STORAGE_KEY);
@@ -421,7 +427,7 @@ const FreeTrialPage = () => {
       // 本地存储失败时，不影响正常使用，仅不记录展示状态
       setShowSwipeHint(true);
     }
-  }, []);
+  }, [isProductLocked]);
 
   // 选择地址
   const handleSelectAddress = () => {
@@ -524,7 +530,7 @@ const FreeTrialPage = () => {
   useEffect(() => {
     if (!isReady && products.length > 0) {
       // 从 URL 参数中获取 productId
-      const { productId } = router.params;
+      const productId = productIdParam;
 
       // 延迟一小段时间确保 Swiper 初始化完成
       const timer = setTimeout(() => {
@@ -533,7 +539,7 @@ const FreeTrialPage = () => {
           const targetIndex = products.findIndex(
             (product) => product.id === productId || product.id?.toString() === productId
           );
-          
+
           // 如果找到了对应的产品
           if (targetIndex !== -1) {
             setCurrentIndex(targetIndex);
@@ -555,7 +561,7 @@ const FreeTrialPage = () => {
 
       return () => clearTimeout(timer);
     }
-  }, [router.params, products, isReady]);
+  }, [productIdParam, products, isReady]);
 
   useShareAppMessage(() => {
     const currentProduct = products[currentIndex];
@@ -569,6 +575,10 @@ const FreeTrialPage = () => {
   });
 
   const handleSwiperChange = (e) => {
+    if (isProductLocked) {
+      return;
+    }
+    console.log("正在滑动的",e.detail.current)
     const newIndex = e.detail.current;
     setCurrentIndex(newIndex);
 
@@ -757,13 +767,15 @@ const FreeTrialPage = () => {
 
       {/* 垂直滑动的 Swiper */}
       <Swiper
+        disableTouchmove={isProductLocked ? 'true' : 'false'}
         className="w-full"
         style={{ height: "calc(100vh - 80px)" }}
         vertical
-        circular={true}
+        circular={!isProductLocked}
         current={currentIndex}
         onChange={handleSwiperChange}
         skipHiddenItemLayout
+        disableTouch={isProductLocked}
       >
         {products.map((product, index) => (
           <SwiperItem key={product.id || index}>
@@ -853,7 +865,7 @@ const FreeTrialPage = () => {
       )}
 
       {/* 首次进入提示：上滑查看更多香水 */}
-      {showSwipeHint && (
+      {showSwipeHint && !isProductLocked && (
         <View
           className="absolute inset-0 z-50 bg-black/40 flex items-center justify-center"
           onClick={dismissSwipeHint}

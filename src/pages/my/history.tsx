@@ -15,17 +15,16 @@ interface HistoryItem {
 function HistoryCard(props: { item: HistoryItem; onClick: () => void }) {
   const { item, onClick } = props;
 
-
   return (
     <View
-      className="flex flex-col rounded-2xl  overflow-hidden active:opacity-90 transition-opacity"
+      className="flex flex-col items-center justify-center rounded-2xl  overflow-hidden active:opacity-90 transition-opacity"
       onClick={onClick}
     >
       <Image
         src={item.cover}
         mode="heightFix"
         lazyLoad
-        className="w-full h-40"
+        className="h-40"
       />
       <View className="p-3 text-center">
         <Text className="block text-base font-semibold text-text-primary">
@@ -45,11 +44,17 @@ export default function MyHistory() {
     });
   }, []);
 
-  const handleCardClick = (productId: number) => {
+  const handleCardClick = (productInfo: PerfumeHistoryRecord) => {
     Taro.vibrateShort();
-    Taro.navigateTo({
-      url: `/packageA/free-trial/index?productId=${productId}`,
-    });
+    if (productInfo.type === '1') {
+      Taro.navigateTo({
+        url: `/packageB/product/index?id=${productInfo.resultId}`,
+      });
+    } else {
+      Taro.navigateTo({
+        url: `/packageA/free-trial/index?productId=${productInfo.productId}`,
+      });
+    }
   };
 
   return (
@@ -67,11 +72,11 @@ export default function MyHistory() {
             <HistoryCard
               key={item.productId}
               item={{
-                id: item.productId.toString(),
+                id: item.productId?.toString() || '',
                 title: item.productName,
                 cover: item.productImage,
               }}
-              onClick={() => handleCardClick(item.productId)}
+              onClick={() => handleCardClick(item)}
             />
           )) : <View className="flex justify-center items-center h-full">
             <Text className="text-text-secondary">暂无历史记录</Text>

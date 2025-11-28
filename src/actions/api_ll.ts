@@ -27,6 +27,7 @@ import {
     OrderStatusCountSummary
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
+import { trackEvent } from "./api"
 
 /**
  * 清理认证信息（预留函数，用于将来实现 token 刷新失败时的清理逻辑）
@@ -290,6 +291,13 @@ export async function weChatLogin(
             showLoading
         })
 
+        trackEvent('微信登录', {
+            pagePath: '/pages/index/index',
+            eventProperties: {
+                code: loginRes.code
+            }
+        })
+
         // 登录接口必须有返回数据
         if (!result) {
             throw new Error('登录失败，未返回数据')
@@ -310,10 +318,10 @@ export async function weChatLogin(
             createTime: result.createTime,
             lastLoginTime: result.lastLoginTime
         }
+
         Taro.setStorageSync('userInfo', userInfo)
 
         console.log('登录成功，已保存 token 和用户信息')
-
         return result
     } catch (error: any) {
         console.error('微信登录失败:', error)

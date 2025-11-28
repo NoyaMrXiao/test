@@ -7,8 +7,6 @@ import { routes, BASE_URL_PROD } from "../../data/route";
 import { basicRequest } from "@/actions/api_ll";
 import { UpdateUserInfoRequest, UpdateUserInfoResponse } from "@/types/index_ll";
 
-import { Input } from "@/components/ui";
-
 interface UserEditInfo {
     nickName: string
     avatarUrl?: string
@@ -181,7 +179,7 @@ export default function Edit() {
 
             // 只包含有变化的字段
             if (userInfo.nickName !== user?.nickName) {
-                updateData.name = userInfo.nickName
+                updateData.nickName = userInfo.nickName
             }
             if (userInfo.avatarUrl !== user?.avatar) {
                 updateData.avatar = userInfo.avatarUrl

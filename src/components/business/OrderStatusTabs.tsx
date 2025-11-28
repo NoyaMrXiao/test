@@ -17,10 +17,10 @@ export interface OrderStatusTabsProps {
 
 // 默认订单状态标签配置
 const DEFAULT_STATUS_TABS: OrderStatusTab[] = [
-  { key: 'pending', label: '待付款' },
-  { key: 'paid', label: '待发货' },
-  { key: 'shipped', label: '待收货' },
-  { key: 'completed', label: '已完成' }
+  { key: 'pending', label: '待支付' },
+  { key: 'paid', label: '已支付' },
+  { key: 'completed', label: '已使用' },
+  { key: 'cancelled', label: '已取消' }
 ]
 
 /**
@@ -36,15 +36,15 @@ export function OrderStatusTabs({
   // 获取当前状态索引
   const getCurrentStatusIndex = (status: PurchaseOrderStatus | string): number => {
     const statusMap: { [key: string]: number } = {
-      'pending': 0,
-      'paid': 1,
-      'confirmed': 1,
-      'processing': 1,
-      'shipped': 2,
-      'delivered': 3,
-      'completed': 3,
-      'cancelled': -1,
-      'refunded': -1
+      pending: 0,
+      paid: 1,
+      confirmed: 1,
+      processing: 1,
+      shipped: 1,
+      delivered: 2,
+      completed: 2,
+      cancelled: 3,
+      refunded: 3
     }
     return statusMap[status] ?? 0
   }

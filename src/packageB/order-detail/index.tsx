@@ -27,18 +27,12 @@ export default function PageOrderDetail() {
 
   // 将订单状态数字映射为 PurchaseOrderStatus
   const mapOrderStatus = (status: number): PurchaseOrderStatus => {
-    // 根据业务需求映射状态
-    // 1: 待支付, 2: 已支付, 3: 已确认, 4: 处理中, 5: 已发货, 6: 已送达, 7: 已完成, 8: 已取消, 9: 已退款
+    // 1: 待支付 2: 已支付 3: 已使用/已完成 4: 已取消
     const statusMap: Record<number, PurchaseOrderStatus> = {
       1: 'pending',
       2: 'paid',
-      3: 'confirmed',
-      4: 'processing',
-      5: 'shipped',
-      6: 'delivered',
-      7: 'completed',
-      8: 'cancelled',
-      9: 'refunded'
+      3: 'completed',
+      4: 'cancelled'
     }
     return statusMap[status] || 'pending'
   }
@@ -72,7 +66,13 @@ export default function PageOrderDetail() {
       createTime: detail.createTime,
       updatedAt: detail.createTime, // 使用创建时间
       remark: '', // API 未返回备注
-      paymentStatus: detail.status === 1 ? '待支付' : detail.status === 2 ? '已支付' : '已完成',
+      paymentStatus: detail.status === 1
+        ? '待支付'
+        : detail.status === 2
+        ? '已支付'
+        : detail.status === 3
+        ? '已使用'
+        : '已取消',
       paymentTime: detail.status >= 2 ? detail.createTime : '',
       totalAmount: detail.totalAmount / 100, // 转换为元
       actualAmount: detail.payAmount / 100, // 转换为元
@@ -173,10 +173,8 @@ export default function PageOrderDetail() {
         return { text: countdownText, color: 'text-orange-500' }
       case 'paid':
         return { text: '已支付，香水正在加紧生产中', color: 'text-blue-500' }
-      case 'confirmed':
-        return { text: '香水已生产完成，准备打包发货', color: 'text-blue-500' }
       case 'completed':
-        return { text: '订单已送达，请确认收货', color: 'text-gray-500' }
+        return { text: '订单已使用，期待再次为你定制', color: 'text-gray-500' }
       case 'cancelled':
         return { text: '订单已取消', color: 'text-gray-500' }
       default:
@@ -402,9 +400,13 @@ export default function PageOrderDetail() {
                 disabled
                 size="lg"
               >
-                {order.status === 'paid' ? '已支付' : 
-                 order.status === 'completed' ? '已完成' :
-                 order.status === 'cancelled' ? '已取消' : '订单已完成'}
+                {order.status === 'paid'
+                  ? '已支付'
+                  : order.status === 'completed'
+                  ? '已使用'
+                  : order.status === 'cancelled'
+                  ? '已取消'
+                  : '订单已完成'}
               </Button>
             )}
           </View>

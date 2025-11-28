@@ -25,13 +25,13 @@ export const getNavBarInfo = () => {
   };
 };
 
-// 订单状态,1:待支付 2:待使用 3:已使用 4:已取消
+// 订单状态,1:待支付 2:已支付 3:已使用/已完成 4:已取消
 export const getOrderStatus = (status: number) => {
   switch (status) {
     case 1:
       return '待支付'
     case 2:
-      return '待使用'
+      return '已支付'
     case 3:
       return '已使用'
     case 4:

@@ -1,5 +1,5 @@
 import { View, Text, Image } from '@tarojs/components'
-import { empty, empty1 } from '@/assets'
+import { empty1 } from '@/assets'
 import { Button } from '../ui/Button'
 
 
@@ -31,9 +31,17 @@ export function OrderEmptyState({ activeTab, setActiveTab, className = '' }: Ord
             case 'completed':
                 return {
                     icon: '✅',
-                    title: '暂无已完成订单',
-                    description: '还没有已完成的订单记录',
+                    title: '暂无已使用订单',
+                    description: '还没有已使用的订单记录',
                     actionText: '查看全部订单',
+                    actionUrl: '/packageA/my-orders/index'
+                }
+            case 'paid':
+                return {
+                    icon: '💳',
+                    title: '暂无已支付订单',
+                    description: '当前没有已支付的订单，快去下单吧',
+                    actionText: '查看订单',
                     actionUrl: '/packageA/my-orders/index'
                 }
             case 'cancelled':
@@ -55,7 +63,7 @@ export function OrderEmptyState({ activeTab, setActiveTab, className = '' }: Ord
         }
     }
 
-    const config = getEmptyStateConfig()
+    const { icon, title, description, actionText } = getEmptyStateConfig()
 
     return (
         <View className={`text-center py-12 ${className}`}>
@@ -69,8 +77,9 @@ export function OrderEmptyState({ activeTab, setActiveTab, className = '' }: Ord
             </View>
             <View className='text-center mb-16'>
                 {/* 标题和描述 */}
-                <Text className="text-text-primary block text-sm font-base mb-1">这里空空的～</Text>
-                <Text className="text-text-primary block text-sm font-base">你的第一瓶香水在等你带回家</Text>
+                <Text className="text-3xl mb-3">{icon}</Text>
+                <Text className="text-text-primary block text-base font-semibold mb-1">{title}</Text>
+                <Text className="text-text-primary block text-sm font-base">{description}</Text>
             </View>
 
             {/* 操作按钮 */}
@@ -79,8 +88,9 @@ export function OrderEmptyState({ activeTab, setActiveTab, className = '' }: Ord
                     variant='outline'
                     size='md'
                     className='border-black mx-auto text-base px-8 text-black'
+                    onClick={() => setActiveTab('all')}
                 >
-                    去选购香水
+                    {actionText}
                 </Button>
             </View>
         </View>

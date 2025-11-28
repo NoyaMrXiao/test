@@ -37,7 +37,7 @@ export function OrderSummaryCard({
     {
       status: 'pending',
       count: orderStats.totalExperienceOrders,
-      label: '待使用',
+      label: '已支付',
       color: 'text-orange-500'
     },
     {

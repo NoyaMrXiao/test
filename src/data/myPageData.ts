@@ -10,7 +10,7 @@ export interface UserInfo {
 
 // 订单统计类型定义
 export interface OrderStats {
-  pending: number      // 待使用
+  pending: number      // 已支付
   experience: number   // 喷香体验  
   purchase: number     // 香水购买
   completed: number    // 已完成
@@ -36,7 +36,7 @@ export const defaultUserInfo: UserInfo = {
 
 // 默认订单统计数据
 export const defaultOrderStats: OrderStats = {
-  pending: 2,      // 待使用
+  pending: 2,      // 已支付
   experience: 1,   // 喷香体验  
   purchase: 15,    // 香水购买
   completed: 3     // 已完成

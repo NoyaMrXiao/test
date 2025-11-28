@@ -27,8 +27,8 @@ export function OrderItem({ order, onRefresh }: OrderItemProps) {
       0: '待支付',
       1: '待支付',
       2: '已支付',
-      3: '已发货',
-      4: '已完成',
+      3: '已使用',
+      4: '已取消',
       5: '已取消',
       6: '已退款',
       7: '退款中'

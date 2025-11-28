@@ -51,7 +51,6 @@ export default function My() {
   ] as const;
 
   const [activeTab] = useState<(typeof tabs)[number]["label"]>("主页");
-  const [inputValue, setInputValue] = useState('');
 
   return (
     <>

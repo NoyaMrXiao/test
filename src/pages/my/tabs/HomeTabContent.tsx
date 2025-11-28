@@ -21,24 +21,24 @@ const labels: Array<{
   icon: string
   status: OrderStatusKey
 }> = [
-  {
-    label: '待付款',
-    icon: pendingPaymentIcon,
-    status: 'pending_payment'
-  }, {
-    label: '待发货',
-    icon: sendIcon,
-    status: 'pending_shipment'
-  }, {
-    label: '待收货',
-    icon: recieveIcon,
-    status: 'pending_receive'
-  }, {
-    label: '已完成',
-    icon: doneIcon,
-    status: 'completed'
-  }
-]
+    {
+      label: '待付款',
+      icon: pendingPaymentIcon,
+      status: 'pending_payment'
+    }, {
+      label: '待发货',
+      icon: sendIcon,
+      status: 'pending_shipment'
+    }, {
+      label: '待收货',
+      icon: recieveIcon,
+      status: 'pending_receive'
+    }, {
+      label: '已完成',
+      icon: doneIcon,
+      status: 'completed'
+    }
+  ]
 
 
 export function HomeTabContent(props: HomeTabContentProps) {
@@ -120,13 +120,19 @@ export function HomeTabContent(props: HomeTabContentProps) {
     });
   };
 
-  const handleHistoryClick = (productId?: number) => {
+  const handleHistoryClick = (productInfo?: PerfumeHistoryRecord) => {
     Taro.vibrateShort();
     // path: "/packageA/free-trial/index?index=" + currentIndex,
 
-    Taro.navigateTo({
-      url: `/packageA/free-trial/index?productId=${productId}`,
-    });
+    if (productInfo?.type === '1') {
+      Taro.navigateTo({
+        url: `/packageB/product/index?id=${productInfo?.resultId}`,
+      });
+    } else {
+      Taro.navigateTo({
+        url: `/packageA/free-trial/index?productId=${productInfo?.productId}`,
+      });
+    }
   };
 
   const statusCountMap: Record<OrderStatusKey, number> = {
@@ -160,7 +166,7 @@ export function HomeTabContent(props: HomeTabContentProps) {
         {perfumeHistory.length > 0 ? perfumeHistory.map((res, index) => (
           <View
             key={index}
-            onClick={() => handleHistoryClick(res.productId)}
+            onClick={() => handleHistoryClick(res)}
             className="inline-block  items-center"
           >
             <Image
@@ -202,7 +208,7 @@ export function HomeTabContent(props: HomeTabContentProps) {
                   onClick={() => handleOrderStatusClick(item.status, item.label)}
                 >
                   {
-                    statusCountMap[item.status]!==0 && (
+                    statusCountMap[item.status] !== 0 && (
                       <View className="absolute right-4 -top-2 flex items-center justify-center h-5 w-5 text-center rounded-full bg-red-500 text-white text-xs">
                         {statusCountMap[item.status]}
                       </View>

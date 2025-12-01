@@ -1,5 +1,5 @@
 import { Input as TaroInput, InputProps, View, Text } from '@tarojs/components'
-import { ReactNode, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/actions/util'
 
 interface UIInputProps extends Omit<InputProps, 'size'> {
@@ -14,6 +14,7 @@ interface UIInputProps extends Omit<InputProps, 'size'> {
   adjustPosition?: boolean // 键盘弹起时自动调整位置
   holdKeyboard?: boolean // 点击键盘上的按钮时是否保持键盘不收起
   cursorSpacing?: number // 光标与键盘的距离，单位 px，确保输入框不被键盘遮挡
+  maintainCursor?: boolean // 是否在受控输入时保留原有光标位置
 }
 
 export function Input({
@@ -31,11 +32,21 @@ export function Input({
   adjustPosition = true,
   holdKeyboard = false,
   cursorSpacing = 30,
+  maintainCursor = true,
   onFocus,
   onBlur,
+  onInput,
+  cursor,
   ...props
 }: UIInputProps) {
   const [isFocused, setIsFocused] = useState(false)
+  const [cursorPosition, setCursorPosition] = useState<number | undefined>(cursor)
+
+  useEffect(() => {
+    if (maintainCursor) {
+      setCursorPosition(cursor)
+    }
+  }, [cursor, maintainCursor])
   
   // 计算实际的 cursorSpacing，考虑 label 和 error 的高度
   const actualCursorSpacing = (() => {
@@ -110,6 +121,13 @@ export function Input({
     onBlur?.(e)
   }
 
+  const handleInput = (e) => {
+    if (maintainCursor) {
+      setCursorPosition(e.detail.cursor)
+    }
+    onInput?.(e)
+  }
+
   return (
     <View className={cn(fullWidth && 'w-full', 'mb-1')}>
       {/* 标签 */}
@@ -147,10 +165,13 @@ export function Input({
           style={{ fontFamily: 'Songti' }}
           disabled={disabled}
           adjustPosition={adjustPosition}
+          alwaysEmbed
           holdKeyboard={holdKeyboard}
           cursorSpacing={actualCursorSpacing}
+          cursor={maintainCursor ? cursorPosition : cursor}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          onInput={handleInput}
           {...props}
         />
         

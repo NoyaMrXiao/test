@@ -5,6 +5,7 @@ import {
   createUserBehaviorEvent
 } from './api'
 import { basicRequest } from './api_ll'
+import { getTimezoneName } from '@/utils/timezone'
 
 /**
  * 日志管理器 - 负责收集、缓存和批量上传用户行为日志
@@ -96,7 +97,7 @@ export async function addLogToQueue(eventData: {
       userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
       platform: behaviorEvent.deviceInfo?.platform || 'unknown',
       language: 'zh-CN',
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      timezone: getTimezoneName(),
       system: behaviorEvent.deviceInfo?.system || 'unknown',
       model: behaviorEvent.deviceInfo?.model || 'unknown',
       brand: behaviorEvent.deviceInfo?.brand || 'unknown',

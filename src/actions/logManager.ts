@@ -3,6 +3,7 @@ import { request } from '@/actions/api'
 import { RequestMethod } from '@/types'
 import { routes } from '@/data/route'
 import { getCache } from './qrcode'
+import { getTimezoneName } from '@/utils/timezone'
 import { 
   createUserBehaviorEvent
 } from './api'
@@ -98,7 +99,7 @@ export async function addLogToQueue(eventData: {
       userAgent: `Taro/${behaviorEvent.deviceInfo?.platform || 'unknown'}`,
       platform: behaviorEvent.deviceInfo?.platform || 'unknown',
       language: 'zh-CN',
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      timezone: getTimezoneName(),
       system: behaviorEvent.deviceInfo?.system || 'unknown',
       model: behaviorEvent.deviceInfo?.model || 'unknown',
       brand: behaviorEvent.deviceInfo?.brand || 'unknown',

@@ -1,6 +1,7 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
+    'pages/draw-card/index',
     'pages/my/edit',
     'pages/my/index',
     'pages/my/history',

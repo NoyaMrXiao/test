@@ -1,10 +1,10 @@
 export default definePageConfig({
   navigationBarTitleText: '香氛',
-  navigationBarBackgroundColor: '#ffffff',
-  navigationBarTextStyle: 'black',
+  navigationBarBackgroundColor: '#0F4C3A',
+  navigationBarTextStyle: 'white',
   navigationStyle: 'custom',
-  backgroundColor: '#ffffff',
-  disableScroll: true,
+  backgroundColor: '#0F4C3A',
+  disableScroll: false,
   enableShareTimeline: true,
   enableShareAppMessage: true,
 })

@@ -51,6 +51,7 @@ export { default as onboardIcon } from './icons/onboard.svg'
 
 export { default as promptIcon} from './prompt.svg'
 export { default as tarotCardBack} from './tarot-card-back.svg'
+export { default as tarotBg} from './tarot-bg.svg'
 
 
 // 整瓶购买

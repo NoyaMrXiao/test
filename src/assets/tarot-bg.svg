@@ -1,0 +1,239 @@
+<svg width="750" height="1624" viewBox="0 0 750 1624" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 深色渐变背景 -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a2e1f;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#0F4C3A;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#1a5f4a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a2e1f;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 金色光晕 -->
+    <radialGradient id="goldGlow" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:0.3" />
+      <stop offset="50%" style="stop-color:#B8941F;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#9A7A0F;stop-opacity:0" />
+    </radialGradient>
+    
+    <!-- 星星图案 -->
+    <pattern id="starPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <circle cx="50" cy="50" r="1" fill="#D4AF37" opacity="0.2"/>
+      <circle cx="20" cy="20" r="0.5" fill="#D4AF37" opacity="0.15"/>
+      <circle cx="80" cy="30" r="0.5" fill="#D4AF37" opacity="0.15"/>
+      <circle cx="30" cy="80" r="0.5" fill="#D4AF37" opacity="0.15"/>
+    </pattern>
+    
+    <!-- 纹理图案 -->
+    <pattern id="texturePattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="none"/>
+      <path d="M 0,100 Q 50,50 100,100 T 200,100" stroke="#0F4C3A" stroke-width="0.5" opacity="0.1" fill="none"/>
+      <path d="M 100,0 Q 150,50 200,100" stroke="#0F4C3A" stroke-width="0.5" opacity="0.1" fill="none"/>
+    </pattern>
+  </defs>
+  
+  <!-- 背景渐变 -->
+  <rect width="750" height="1624" fill="url(#bgGradient)"/>
+  
+  <!-- 纹理层 -->
+  <rect width="750" height="1624" fill="url(#texturePattern)" opacity="0.3"/>
+  
+  <!-- 顶部金色光晕 -->
+  <ellipse cx="375" cy="200" rx="400" ry="300" fill="url(#goldGlow)" opacity="0.4"/>
+  
+  <!-- 底部金色光晕 -->
+  <ellipse cx="375" cy="1400" rx="350" ry="250" fill="url(#goldGlow)" opacity="0.3"/>
+  
+  <!-- 星星背景 -->
+  <rect width="750" height="1624" fill="url(#starPattern)" opacity="0.4"/>
+  
+  <!-- 装饰性圆形 - 左上 -->
+  <circle cx="100" cy="150" r="80" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.1"/>
+  <circle cx="100" cy="150" r="50" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.08"/>
+  
+  <!-- 装饰性圆形 - 右上 -->
+  <circle cx="650" cy="180" r="70" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.1"/>
+  <circle cx="650" cy="180" r="40" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.08"/>
+  
+  <!-- 装饰性圆形 - 左下 -->
+  <circle cx="120" cy="1450" r="90" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.1"/>
+  <circle cx="120" cy="1450" r="55" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.08"/>
+  
+  <!-- 装饰性圆形 - 右下 -->
+  <circle cx="630" cy="1480" r="85" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.1"/>
+  <circle cx="630" cy="1480" r="45" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.08"/>
+  
+  <!-- 中心装饰圆环 -->
+  <circle cx="375" cy="812" r="200" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.08"/>
+  <circle cx="375" cy="812" r="150" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.06"/>
+  <circle cx="375" cy="812" r="100" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.05"/>
+  
+  <!-- 六芒星装饰 - 顶部 -->
+  <g transform="translate(375, 300)" opacity="0.15">
+    <path d="M 0,-40 L 11.55,-20 L 34.64,-20 L 17.32,0 L 34.64,20 L 11.55,20 L 0,40 L -11.55,20 L -34.64,20 L -17.32,0 L -34.64,-20 L -11.55,-20 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+  </g>
+  
+  <!-- 六芒星装饰 - 底部 -->
+  <g transform="translate(375, 1320)" opacity="0.12">
+    <path d="M 0,-35 L 10.1,-17.5 L 30.31,-17.5 L 15.16,0 L 30.31,17.5 L 10.1,17.5 L 0,35 L -10.1,17.5 L -30.31,17.5 L -15.16,0 L -30.31,-17.5 L -10.1,-17.5 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+  </g>
+  
+  <!-- 左侧装饰线条 -->
+  <path d="M 50,200 Q 80,400 50,600 Q 80,800 50,1000 Q 80,1200 50,1400" 
+        fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.08"/>
+  
+  <!-- 右侧装饰线条 -->
+  <path d="M 700,250 Q 670,450 700,650 Q 670,850 700,1050 Q 670,1250 700,1450" 
+        fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.08"/>
+  
+  <!-- 中心装饰点 -->
+  <circle cx="375" cy="812" r="3" fill="#D4AF37" opacity="0.2"/>
+  <circle cx="200" cy="400" r="2" fill="#D4AF37" opacity="0.15"/>
+  <circle cx="550" cy="500" r="2" fill="#D4AF37" opacity="0.15"/>
+  <circle cx="180" cy="1200" r="2" fill="#D4AF37" opacity="0.15"/>
+  <circle cx="570" cy="1100" r="2" fill="#D4AF37" opacity="0.15"/>
+  
+  <!-- 更多装饰点 - 散布在背景中 -->
+  <circle cx="150" cy="300" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="600" cy="350" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="250" cy="600" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="500" cy="700" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="300" cy="950" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="450" cy="1050" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="100" cy="800" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="650" cy="900" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="350" cy="500" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  <circle cx="400" cy="1150" r="1.5" fill="#D4AF37" opacity="0.12"/>
+  
+  <!-- 小星星装饰 - 顶部区域 -->
+  <g transform="translate(250, 250)" opacity="0.2">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  <g transform="translate(500, 280)" opacity="0.18">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  
+  <!-- 小星星装饰 - 中间区域 -->
+  <g transform="translate(150, 600)" opacity="0.15">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  <g transform="translate(600, 650)" opacity="0.15">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  <g transform="translate(300, 850)" opacity="0.15">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  <g transform="translate(450, 950)" opacity="0.15">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  
+  <!-- 小星星装饰 - 底部区域 -->
+  <g transform="translate(200, 1250)" opacity="0.12">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  <g transform="translate(550, 1300)" opacity="0.12">
+    <path d="M 0,-8 L 2.3,-4 L 6.9,-4 L 3.5,0 L 6.9,4 L 2.3,4 L 0,8 L -2.3,4 L -6.9,4 L -3.5,0 L -6.9,-4 L -2.3,-4 Z" 
+          fill="#D4AF37"/>
+  </g>
+  
+  <!-- 菱形装饰 -->
+  <g transform="translate(120, 500)" opacity="0.1">
+    <path d="M 0,-12 L 8,0 L 0,12 L -8,0 Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(630, 550)" opacity="0.1">
+    <path d="M 0,-12 L 8,0 L 0,12 L -8,0 Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(180, 1000)" opacity="0.1">
+    <path d="M 0,-12 L 8,0 L 0,12 L -8,0 Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(570, 1050)" opacity="0.1">
+    <path d="M 0,-12 L 8,0 L 0,12 L -8,0 Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  
+  <!-- 三角形装饰 -->
+  <g transform="translate(100, 700)" opacity="0.08">
+    <path d="M 0,-10 L 8.66,5 L -8.66,5 Z" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(650, 750)" opacity="0.08">
+    <path d="M 0,-10 L 8.66,5 L -8.66,5 Z" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(80, 1100)" opacity="0.08">
+    <path d="M 0,-10 L 8.66,5 L -8.66,5 Z" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+  </g>
+  <g transform="translate(670, 1150)" opacity="0.08">
+    <path d="M 0,-10 L 8.66,5 L -8.66,5 Z" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+  </g>
+  
+  <!-- 额外的装饰圆环 - 中间区域 -->
+  <circle cx="250" cy="500" r="60" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.06"/>
+  <circle cx="500" cy="600" r="55" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.06"/>
+  <circle cx="200" cy="900" r="50" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.06"/>
+  <circle cx="550" cy="1000" r="45" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.06"/>
+  
+  <!-- 额外的装饰圆环 - 小尺寸 -->
+  <circle cx="300" cy="350" r="25" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+  <circle cx="450" cy="400" r="25" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+  <circle cx="280" cy="1100" r="25" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+  <circle cx="470" cy="1200" r="25" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.05"/>
+  
+  <!-- 额外的装饰线条 - 水平 -->
+  <line x1="100" y1="450" x2="200" y2="450" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="550" y1="500" x2="650" y2="500" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="150" y1="750" x2="250" y2="750" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="500" y1="800" x2="600" y2="800" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="120" y1="1100" x2="220" y2="1100" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="530" y1="1150" x2="630" y2="1150" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  
+  <!-- 额外的装饰线条 - 垂直 -->
+  <line x1="150" y1="300" x2="150" y2="400" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="600" y1="350" x2="600" y2="450" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="200" y1="700" x2="200" y2="800" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="550" y1="750" x2="550" y2="850" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="180" y1="1000" x2="180" y2="1100" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  <line x1="570" y1="1050" x2="570" y2="1150" stroke="#D4AF37" stroke-width="0.5" opacity="0.06"/>
+  
+  <!-- 曲线装饰 - 更多波浪线 -->
+  <path d="M 100,350 Q 120,380 100,410 Q 120,440 100,470" 
+        fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.07"/>
+  <path d="M 650,400 Q 630,430 650,460 Q 630,490 650,520" 
+        fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.07"/>
+  <path d="M 120,1000 Q 140,1030 120,1060 Q 140,1090 120,1120" 
+        fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.07"/>
+  <path d="M 630,1050 Q 610,1080 630,1110 Q 610,1140 630,1170" 
+        fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.07"/>
+  
+  <!-- 更多六芒星 - 小尺寸 -->
+  <g transform="translate(150, 450)" opacity="0.1">
+    <path d="M 0,-20 L 5.77,-10 L 17.32,-10 L 8.66,0 L 17.32,10 L 5.77,10 L 0,20 L -5.77,10 L -17.32,10 L -8.66,0 L -17.32,-10 L -5.77,-10 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(600, 500)" opacity="0.1">
+    <path d="M 0,-20 L 5.77,-10 L 17.32,-10 L 8.66,0 L 17.32,10 L 5.77,10 L 0,20 L -5.77,10 L -17.32,10 L -8.66,0 L -17.32,-10 L -5.77,-10 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(200, 1000)" opacity="0.08">
+    <path d="M 0,-20 L 5.77,-10 L 17.32,-10 L 8.66,0 L 17.32,10 L 5.77,10 L 0,20 L -5.77,10 L -17.32,10 L -8.66,0 L -17.32,-10 L -5.77,-10 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  <g transform="translate(550, 1100)" opacity="0.08">
+    <path d="M 0,-20 L 5.77,-10 L 17.32,-10 L 8.66,0 L 17.32,10 L 5.77,10 L 0,20 L -5.77,10 L -17.32,10 L -8.66,0 L -17.32,-10 L -5.77,-10 Z" 
+          fill="none" stroke="#D4AF37" stroke-width="1"/>
+  </g>
+  
+  <!-- 光点装饰 - 增强层次感 -->
+  <circle cx="375" cy="200" r="1" fill="#D4AF37" opacity="0.25"/>
+  <circle cx="375" cy="1400" r="1" fill="#D4AF37" opacity="0.25"/>
+  <circle cx="250" cy="600" r="1.5" fill="#D4AF37" opacity="0.2"/>
+  <circle cx="500" cy="700" r="1.5" fill="#D4AF37" opacity="0.2"/>
+  <circle cx="300" cy="950" r="1.5" fill="#D4AF37" opacity="0.2"/>
+  <circle cx="450" cy="1050" r="1.5" fill="#D4AF37" opacity="0.2"/>
+</svg>
+

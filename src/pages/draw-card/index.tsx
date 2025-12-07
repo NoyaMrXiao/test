@@ -1,7 +1,8 @@
 import { View, Text, Swiper, SwiperItem, Image } from "@tarojs/components";
 import { useState, useEffect, useRef } from "react";
 import Taro from "@tarojs/taro";
-import { tarotCardBack } from "@/assets";
+import { Button } from "@/components/ui/Button";
+import { tarotCardBack, tarotBg } from "@/assets";
 
 interface FragranceCard {
   id: string;
@@ -111,11 +112,15 @@ export default function DrawCard() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
   const [isInitializing, setIsInitializing] = useState(true);
+  const [hasDrawn, setHasDrawn] = useState(false); // 是否已经抽取过
+  const [showMask, setShowMask] = useState(false); // 是否显示蒙版
+  const [pageVisible, setPageVisible] = useState(false); // 页面内容可见性
+  const [buttonVisible, setButtonVisible] = useState(false); // 按钮可见性
   const scrollIntervalRef = useRef<any>(null);
 
   // 滑动切换卡片
   function handleSwiperChange(e: any) {
-    if (!isInitializing) {
+    if (!isInitializing && !hasDrawn) {
       // 添加震动效果
       Taro.vibrateShort({
         type: 'light',
@@ -126,19 +131,36 @@ export default function DrawCard() {
 
   // 翻转卡片
   function handleFlipCard(cardId: string) {
-    setFlippedCards(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(cardId)) {
-        newSet.delete(cardId);
-      } else {
-        newSet.add(cardId);
-      }
-      return newSet;
-    });
+    // 如果已经抽取过，不允许再次翻转
+    if (hasDrawn) {
+      return;
+    }
+
+    // 显示蒙版
+    setShowMask(true);
+    
+    // 延迟翻转，让蒙版先显示
+    setTimeout(() => {
+      setFlippedCards(new Set([cardId]));
+      setHasDrawn(true);
+      // 延迟隐藏蒙版，让翻转动画完成
+      setTimeout(() => {
+        setShowMask(false);
+        // 延迟显示按钮
+        setTimeout(() => {
+          setButtonVisible(true);
+        }, 300);
+      }, 600);
+    }, 200);
   }
 
   // 页面进入时的快速滚动效果
   useEffect(() => {
+    // 页面内容淡入
+    setTimeout(() => {
+      setPageVisible(true);
+    }, 100);
+
     let index = 0;
     let cycleCount = 0;
     const maxCycles = 2; // 滚动2轮
@@ -181,9 +203,15 @@ export default function DrawCard() {
       className="relative overflow-hidden"
       style={{
         height: '100vh',
-        background: 'linear-gradient(to bottom, #0F4C3A, #1a5f4a, #0F4C3A)',
       }}
     >
+      {/* SVG背景图片 */}
+      <Image
+        src={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-gpt3.webp'}
+        lazyLoad
+        className="fixed top-0 left-0 w-full h-full object-cover"
+      />
+
       {/* 雪花背景 - 减少数量以提高性能 */}
       <View className="absolute inset-0 pointer-events-none overflow-hidden">
         {Array.from({ length: 15 }).map((_, i) => (
@@ -196,37 +224,62 @@ export default function DrawCard() {
         ))}
       </View>
 
-      {/* 顶部装饰 - 松树剪影 */}
-      <View className="absolute top-0 left-0 right-0 h-32 opacity-20">
-        <View className="absolute left-4 top-8 text-6xl">🌲</View>
-        <View className="absolute right-8 top-12 text-5xl">🌲</View>
-        <View className="absolute left-1/2 top-6 text-7xl transform -translate-x-1/2">🌲</View>
-      </View>
-
       {/* 主内容区域 */}
       <View className="relative z-10 flex flex-col items-center justify-center h-full px-6 py-12 pt-20">
         {/* 标题区域 */}
-        <View className="text-center mb-6">
+        <View 
+          className="text-center mb-6"
+          style={{
+            opacity: pageVisible ? 1 : 0,
+            transform: pageVisible ? 'translateY(0)' : 'translateY(-30px)',
+            transition: 'opacity 0.8s ease-out, transform 0.8s ease-out',
+          }}
+        >
           <Text className="block text-5xl font-bold text-[#D4AF37] mb-2" style={{ fontFamily: 'Silver Garden, serif' }}>
             Christmas
           </Text>
-          <Text className="block text-xl mb-2" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>
-            抽取你的香味卡片
+          <Text 
+            className="block text-xl mb-2" 
+            style={{ 
+              color: 'rgba(255, 255, 255, 0.9)',
+              opacity: pageVisible ? 1 : 0,
+              transform: pageVisible ? 'translateY(0)' : 'translateY(-20px)',
+              transition: 'opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s',
+            }}
+          >
+            塔罗指引·香氛占卜
           </Text>
-          <Text className="block text-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-            滑动浏览，点击卡片背面翻转查看
+          <Text 
+            className="block text-sm" 
+            style={{ 
+              color: 'rgba(255, 255, 255, 0.7)',
+              opacity: pageVisible ? 1 : 0,
+              transform: pageVisible ? 'translateY(0)' : 'translateY(-15px)',
+              transition: 'opacity 0.8s ease-out 0.5s, transform 0.8s ease-out 0.5s',
+            }}
+          >
+            {hasDrawn ? '命运已为你揭晓专属香氛' : '滑动选择，轻触卡片开启命运之门'}
           </Text>
         </View>
 
         {/* 卡片展示区域 */}
-        <View className="w-full flex-1 flex-col flex items-center justify-center" style={{ maxWidth: '500px', perspective: '1000px' }}>
+        <View 
+          className="w-full flex-1 flex-col flex items-center justify-center relative" 
+          style={{ 
+            maxWidth: '500px', 
+            perspective: '1000px',
+            opacity: pageVisible ? 1 : 0,
+            transform: pageVisible ? 'scale(1)' : 'scale(0.9)',
+            transition: 'opacity 0.8s ease-out 0.7s, transform 0.8s ease-out 0.7s',
+          }}
+        >
           <Swiper
             className="w-full"
-            style={{ height: '100%', maxHeight: '680px', pointerEvents: isInitializing ? 'none' : 'auto' }}
+            style={{ height: '100%', maxHeight: '680px', pointerEvents: (isInitializing || hasDrawn) ? 'none' : 'auto' }}
             current={currentIndex}
             onChange={handleSwiperChange}
             displayMultipleItems={1}
-            circular={true}
+            circular={!hasDrawn}
             previousMargin="48px"
             nextMargin="48px"
           >
@@ -253,7 +306,7 @@ export default function DrawCard() {
                         willChange: isInitializing ? 'transform, filter' : 'auto',
                       }}
                       onClick={() => {
-                        if (!isInitializing) {
+                        if (!isInitializing && !hasDrawn && isCurrent && !isFlipped) {
                           handleFlipCard(card.id);
                         }
                       }}
@@ -312,7 +365,7 @@ export default function DrawCard() {
                                   className="block text-xs mt-4" 
                                   style={{ color: 'rgba(255, 255, 255, 0.6)' }}
                                 >
-                                  点击翻转
+                                  轻触开启命运
                                 </Text>
                               </View>
                             </View>
@@ -400,6 +453,46 @@ export default function DrawCard() {
             ))}
           </View>
         </View>
+
+        {/* 立即体验按钮 - 用户挑选卡片后显示 */}
+        {hasDrawn && (
+          <View 
+            className="w-full flex justify-center pb-8 pt-4" 
+            style={{ 
+              maxWidth: '500px',
+              opacity: buttonVisible ? 1 : 0,
+              transform: buttonVisible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.9)',
+              transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
+            }}
+          >
+            <Button
+              variant="premium"
+              size="lg"
+              fullWidth
+              onClick={() => {
+                Taro.showToast({
+                  title: "功能开发中",
+                  icon: "none",
+                });
+              }}
+              className="rounded-xl font-bold"
+              style={{
+                fontFamily: 'Silver Garden, serif',
+                background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.9) 0%, rgba(212, 175, 55, 0.85) 25%, rgba(184, 148, 31, 0.8) 50%, rgba(154, 122, 15, 0.75) 75%, rgba(122, 95, 10, 0.7) 100%)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                boxShadow: '0 8px 32px rgba(212, 175, 55, 0.5), 0 4px 16px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.15)',
+                border: '1px solid rgba(212, 175, 55, 0.35)',
+                color: '#D4AF37',
+                letterSpacing: '1px',
+                textShadow: '0 3px 10px rgba(212, 175, 55, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3)',
+                maxWidth: '380px',
+              }}
+            >
+              探索香氛奥秘 ✨
+            </Button>
+          </View>
+        )}
 
       </View>
     </View>

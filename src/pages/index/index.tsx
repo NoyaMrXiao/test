@@ -1,6 +1,7 @@
 import { View, Text, Image } from "@tarojs/components";
 import { Button } from "@/components/ui/Button";
 import Taro from "@tarojs/taro";
+import { useState, useEffect } from "react";
 
 // 雪花组件 - 简化版本，使用 CSS 类
 function Snowflake({ delay, duration, left }: { delay: number; duration: number; left: string }) {
@@ -20,8 +21,19 @@ function Snowflake({ delay, duration, left }: { delay: number; duration: number;
 }
 
 export default function Index() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  // 页面加载动画
+  useEffect(() => {
+    // 延迟一点时间后开始动画
+    setTimeout(() => {
+      setIsVisible(true);
+    }, 100);
+  }, []);
+
   // 跳转到抽卡页面
   function handleStart() {
+    Taro.vibrateShort();
     Taro.navigateTo({
       url: '/pages/draw-card/index',
     });
@@ -32,7 +44,7 @@ export default function Index() {
       className="relative overflow-hidden"
     >
       <Image
-        src={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-gpt.png'}
+        src={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-gpt.webp'}
         lazyLoad
         className="fixed top-0 left-0 w-full h-full object-cover"
       />
@@ -52,7 +64,14 @@ export default function Index() {
       {/* 主内容区域 */}
       <View className="relative z-10 flex flex-col  min-h-screen px-6 py-12">
         {/* 中央视觉 - 文字区域（在拱门下方） */}
-        <View className="text-center mb-20 mt-40">
+        <View 
+          className="text-center mb-20 mt-40"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(-30px)',
+            transition: 'opacity 0.8s ease-out, transform 0.8s ease-out',
+          }}
+        >
           <Text
             className="block font-bold mb-2"
             style={{
@@ -73,14 +92,24 @@ export default function Index() {
               fontSize: '24px',
               textShadow: '0 2px 6px rgba(212, 175, 55, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2)',
               letterSpacing: '0.5px',
+              transition: 'opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s',
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(-20px)',
             }}
           >
-            圣诞香水·占卜体验
+            香氛塔罗·命运指引
           </Text>
         </View>
 
         {/* 立即开始按钮 */}
-        <View className="absolute bottom-32  left-0 right-0 flex justify-center mt-12">
+        <View 
+          className="absolute bottom-32 left-0 right-0 flex justify-center mt-12"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.9)',
+            transition: 'opacity 0.8s ease-out 0.6s, transform 0.8s ease-out 0.6s',
+          }}
+        >
           <Button
             onClick={handleStart}
             variant="premium"
@@ -99,12 +128,19 @@ export default function Index() {
               textShadow: '0 3px 10px rgba(212, 175, 55, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3)',
             }}
           >
-            立即开始
+            开启占卜
           </Button>
         </View>
 
         {/* 底部注释 */}
-        <View className="absolute bottom-16 left-0 right-0 flex justify-center">
+        <View 
+          className="absolute bottom-16 left-0 right-0 flex justify-center"
+          style={{
+            opacity: isVisible ? 0.9 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+            transition: 'opacity 0.8s ease-out 0.9s, transform 0.8s ease-out 0.9s',
+          }}
+        >
           <Text
             className="block text-center"
             style={{
@@ -113,10 +149,9 @@ export default function Index() {
               fontSize: '18px',
               textShadow: '0 2px 6px rgba(212, 175, 55, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2)',
               letterSpacing: '0.5px',
-              opacity: 0.9,
             }}
           >
-            测一测你的香气运势
+            让香气揭示你的专属运势
           </Text>
         </View>
 

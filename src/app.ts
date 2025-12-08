@@ -4,11 +4,12 @@ import { generateAppSession } from './actions/api'
 import './app.css'
 import Taro from '@tarojs/taro'
 import {  WechatLaunchOptions } from './types'
-import { detectScanEntry, saveQrCodeId, getQrcodeJumppage } from './utils/scanDetection'
+import { detectScanEntry, saveQrCodeId } from './utils/scanDetection'
 import { weChatLogin,refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
 import { initLogManager, flushLogs } from './actions/logManager_ll'
 import { setCache } from './actions/qrcode'
 import { trackEvent } from './actions/api'
+
 function App({ children }: PropsWithChildren<any>) {
 
 	useLaunch(async () => {

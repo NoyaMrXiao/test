@@ -7,6 +7,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'brand-gold': '#D4AF37',
+        'brand-green': '#0a2e1f',
+        'brand-mint': '#8FE6D3',
+        'brand-ivory': '#F6E7C5',
+        'brand-ink': '#0C1E16',
         // 背景色
         'bg-primary': '#F7F7F5',   // - 主要背景
         'bg-secondary': '#F4F4F4', // - 第二背景
@@ -30,6 +35,7 @@ module.exports = {
         'info': '#4ECDC4',          // 信息色
       },
       backgroundImage: {
+        'gradient-brand-title': 'linear-gradient(120deg, #F6E7C5, #D4AF37, #8FE6D3)',
         // 主要渐变
         'gradient-primary': 'linear-gradient(45deg, #77DEE0, #F971B5)',
         'gradient-primary-accent': 'linear-gradient(135deg, #77DEE0, #F971B5)',

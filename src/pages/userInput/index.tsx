@@ -241,7 +241,7 @@ export default function UserInput() {
 
   return (
     <View
-      className="relative bg-[#0a2e1f]"
+      className="relative bg-brand-green"
     >
       <View className="relative h-screen px-5 py-8">
         <Image

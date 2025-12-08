@@ -64,7 +64,7 @@ export default function Index() {
       {/* 主内容区域 */}
       <View className="relative z-10 flex flex-col  min-h-screen px-6 py-12">
         {/* 中央视觉 - 文字区域（在拱门下方） */}
-        <View 
+        <View
           className="text-center mb-20 mt-40"
           style={{
             opacity: isVisible ? 1 : 0,
@@ -73,19 +73,18 @@ export default function Index() {
           }}
         >
           <Text
-            className="block font-bold mb-2"
+            className="block font-bold mb-2 text-transparent bg-gradient-brand-title bg-clip-text"
             style={{
               fontFamily: 'FZXIANGSU12, serif',
               fontSize: '48px',
-              backgroundImage: 'linear-gradient(120deg, #F6E7C5, #D4AF37, #8FE6D3)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
               textShadow: '0 3px 10px rgba(212, 175, 55, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25)',
               letterSpacing: '2px',
             }}
           >
-            定制你的圣诞气味
+            定制你的圣诞
+            <Text className="block">
+              气味
+            </Text>
           </Text>
           <Text
             className="block"
@@ -105,7 +104,7 @@ export default function Index() {
         </View>
 
         {/* 立即开始按钮 */}
-        <View 
+        <View
           className="absolute bottom-32 left-0 right-0 flex justify-center mt-12"
           style={{
             opacity: isVisible ? 1 : 0,
@@ -117,7 +116,7 @@ export default function Index() {
             onClick={handleStart}
             variant="premium"
             size="lg"
-            className="rounded-full bg-opacity-50 text-2xl px-12 py-4 flex items-center justify-center backdrop-blur-sm"
+            className="rounded-full bg-opacity-50 text-2xl w-24 h-24 flex items-center justify-center backdrop-blur-sm"
             style={{
               fontFamily: 'Silver Garden, serif',
               background: 'linear-gradient(135deg, rgba(255, 215, 0, 0.9) 0%, rgba(212, 175, 55, 0.85) 25%, rgba(184, 148, 31, 0.8) 50%, rgba(154, 122, 15, 0.75) 75%, rgba(122, 95, 10, 0.7) 100%)',
@@ -136,7 +135,7 @@ export default function Index() {
         </View>
 
         {/* 底部注释 */}
-        <View 
+        <View
           className="absolute bottom-16 left-0 right-0 flex justify-center"
           style={{
             opacity: isVisible ? 0.9 : 0,

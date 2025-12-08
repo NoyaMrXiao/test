@@ -27,6 +27,7 @@ export default defineAppConfig({
       root: 'packageB',
       pages: [
         'products/index',
+        'custom-name/index',
         'onboarding/index',
         'buyPerfume/buyPerfume',
         'buyPerfume/paySuccess',

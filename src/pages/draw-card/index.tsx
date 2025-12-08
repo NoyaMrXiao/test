@@ -56,38 +56,38 @@ const cardBackConfigs: Record<string, {
 const fragranceCards: FragranceCard[] = [
   {
     id: "1",
-    name: "轻盈卡",
-    subtitle: "克制",
-    description: "柑橘调/绿叶调，闻起来清爽、不油腻、甚至抑制食欲",
-    notes: ["柑橘", "绿叶", "清新"],
+    name: "可能性",
+    subtitle: "轻盈的未来",
+    description: "你正接近一个全新的起点，保持好奇心，会有意想不到的机会出现。",
+    notes: ["开放", "探索", "新局面"],
   },
   {
     id: "2",
-    name: "引力卡",
-    subtitle: "悸动",
-    description: "花香调/果香调，充满活力与吸引力",
-    notes: ["花香", "果香", "活力"],
+    name: "契机",
+    subtitle: "悸动的信号",
+    description: "细微的变化正在酝酿，留意小小的提示，它们会指向下一个选择。",
+    notes: ["直觉", "等待", "微光"],
   },
   {
     id: "3",
-    name: "温暖卡",
-    subtitle: "治愈",
-    description: "木质调/香料调，带来温暖舒适的感受",
-    notes: ["木质", "香料", "温暖"],
+    name: "相遇",
+    subtitle: "柔和的连接",
+    description: "你的故事会与他人交织，尝试放慢脚步，去听到真实的共鸣。",
+    notes: ["陪伴", "共情", "温度"],
   },
   {
     id: "4",
-    name: "优雅卡",
-    subtitle: "魅力",
-    description: "花香调/东方调，优雅迷人，展现独特魅力",
-    notes: ["花香", "东方", "优雅"],
+    name: "转折",
+    subtitle: "隐藏的答案",
+    description: "眼前的平静下藏着转机，尝试跳出惯性思考，答案在意料之外。",
+    notes: ["突破", "思变", "新解"],
   },
   {
     id: "5",
-    name: "宁静卡",
-    subtitle: "安神",
-    description: "木质调/草本调，如森林般宁静，舒缓身心",
-    notes: ["木质", "草本", "宁静"],
+    name: "成长",
+    subtitle: "沉稳的步伐",
+    description: "保持耐心，你的投入会慢慢显现成果，过程本身就是礼物。",
+    notes: ["稳进", "积累", "收获"],
   },
 ];
 
@@ -470,9 +470,9 @@ export default function DrawCard() {
               size="lg"
               fullWidth
               onClick={() => {
-                Taro.showToast({
-                  title: "功能开发中",
-                  icon: "none",
+                Taro.vibrateShort();
+                Taro.navigateTo({
+                  url: '/packageB/custom-name/index'
                 });
               }}
               className="rounded-xl font-bold"
@@ -498,4 +498,3 @@ export default function DrawCard() {
     </View>
   );
 }
-

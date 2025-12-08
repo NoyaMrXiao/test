@@ -31,6 +31,13 @@ function App({ children }: PropsWithChildren<any>) {
 			success: () => console.log(`Loaded weight Silver Garden`),
 			fail: (err) => console.error(`Failed to load weight Silver Garden`, err),
 		})
+		Taro.loadFontFace({
+			global: true,
+			family: 'FZXIANGSU12',
+			source: `url("https://odefonts.oss-cn-shanghai.aliyuncs.com/fonts/FZXIANGSU12.TTF")`,
+			success: () => console.log(`Loaded weight FZXIANGSU12`),
+			fail: (err) => console.error(`Failed to load weight FZXIANGSU12`, err),
+		})
 
 		// 检查本地是否已有用户信息
 		const token = Taro.getStorageSync('token')

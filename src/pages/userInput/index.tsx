@@ -234,7 +234,9 @@ export default function UserInput() {
       return;
     }
     Taro.vibrateShort();
-    Taro.showToast({ title: "已记录，进入下一步", icon: "success" });
+    Taro.navigateTo({
+      url: "/pages/draw-card/index"
+    });
   };
 
   return (

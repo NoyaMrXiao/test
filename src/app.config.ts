@@ -41,7 +41,8 @@ export default defineAppConfig({
         'others/user-agreement',
         'others/service-terms',
         'others/test',
-        'product/index'
+        'product/index',
+        'perfume-card/index'
       ]
     }
   ],

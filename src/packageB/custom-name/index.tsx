@@ -58,6 +58,8 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
 
     const handleSubmit = () => {
         if (name.trim()) {
+            // 存储自定义头像供香味卡使用
+            Taro.setStorageSync('customAvatar', avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp')
             setIsLoading(true)
             setTimeout(() => {
             // 传递姓名和测试数据

@@ -42,6 +42,7 @@ export default defineAppConfig({
         'others/service-terms',
         'others/test',
         'product/index',
+        'result/index',
         'perfume-card/index'
       ]
     }

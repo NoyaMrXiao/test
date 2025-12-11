@@ -37,7 +37,14 @@ const Index = () => {
         <Text className='block'>
           我们会为你点亮属于你自己的香。
         </Text>
-        <Button size='lg' className='my-2'>
+        <Button
+          onClick={() => {
+            trackEvent('点击首页开始定制按钮')
+            Taro.navigateTo({
+              url: '/pages/userInput/index',
+            })
+          }}
+        size='lg' className='my-2'>
           开始定制你的香氛
         </Button>
       </View>

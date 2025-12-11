@@ -43,11 +43,6 @@ export default function ResultPage() {
     Taro.setNavigationBarTitle({ title: "气味人格" });
   }, []);
 
-  const safeTop = useMemo(() => {
-    const info = Taro.getSystemInfoSync();
-    return (info.statusBarHeight || 20) + 12;
-  }, []);
-
   const handleShare = () => {
     Taro.vibrateShort();
     Taro.showShareMenu({

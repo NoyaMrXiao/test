@@ -41,7 +41,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
         if (!isLoading) return
         const timer = setTimeout(() => {
             Taro.navigateTo({
-                url: '/packageB/perfume-card/index'
+                url: '/packageB/result/index'
             })
         }, 2000)
         return () => clearTimeout(timer)

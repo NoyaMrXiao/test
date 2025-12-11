@@ -93,48 +93,6 @@ export default function My() {
             编辑
           </Badge>
         </View>
-        <Button variant="primary" size="md" onClick={async () => {
-          try {
-            // 获取微信用户信息
-            const res = await Taro.getUserProfile({
-              desc: '用于完善用户资料', // 声明获取用户个人信息后的用途
-            });
-            console.log('res', res);
-            if (res.userInfo) {
-              setUserInfo(JSON.stringify(res.userInfo));
-              const { nickName, avatarUrl } = res.userInfo;
-              console.log('微信用户信息:', { nickName, avatarUrl });
-
-              // 显示获取到的信息
-              Taro.showToast({
-                title: `获取成功: ${nickName}`,
-                icon: 'success',
-                duration: 2000,
-              });
-
-              // 这里可以调用API更新用户信息到后端
-              // 或者更新本地状态
-              // await updateUserInfo({ nickName, avatar: avatarUrl });
-            }
-          } catch (error: any) {
-            console.error('获取用户信息失败:', error);
-            if (error.errMsg && error.errMsg.includes('getUserProfile:fail')) {
-              Taro.showToast({
-                title: '用户取消授权',
-                icon: 'none',
-                duration: 2000,
-              });
-            } else {
-              Taro.showToast({
-                title: '获取用户信息失败',
-                icon: 'none',
-                duration: 2000,
-              });
-            }
-          }
-        }}>
-          获取用户信息
-        </Button>
         {/* Tabs 区域 */}
         <View className="relative translate-y-[-32px] px-4 z-50 bg-bg-secondary rounded-t-4xl py-4">
           <View className="flex flex-col items-start">

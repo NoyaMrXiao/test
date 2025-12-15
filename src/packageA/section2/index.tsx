@@ -3,6 +3,8 @@ import { View, Text, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { SectionContainer } from "@/components";
 import { Button } from "@/components";
+import { trackEvent } from "@/actions/api";
+import { tarotCardBack } from "@/assets";
 
 type FrontFace = {
     title: string
@@ -65,10 +67,11 @@ function CardBack({ src }: { src: string }) {
 }
 
 export default function Section2() {
-    const cardSources: Array<{ uri: string; id: number; front: FrontFace }> = [
+    const cardSources: Array<{ uri: string; id: number; front: FrontFace; back?: string }> = [
         {
             uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20439.png',
             id: 1,
+            back: tarotCardBack,
             front: {
                 title: '悸动会被柔光收好，心绪会落在更暖的地方。',
                 image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
@@ -80,6 +83,7 @@ export default function Section2() {
         {
             uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20442.png',
             id: 2,
+            back: tarotCardBack,
             front: {
                 title: '清新如风的选择，点亮日常的小确幸。',
                 image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
@@ -91,6 +95,7 @@ export default function Section2() {
         {
             uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20443.png',
             id: 3,
+            back: tarotCardBack,
             front: {
                 title: '沉静的层次感，会让情绪慢慢沉淀。',
                 image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
@@ -102,6 +107,7 @@ export default function Section2() {
         {
             uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20444.png',
             id: 4,
+            back: tarotCardBack,
             front: {
                 title: '热烈的能量，预告一场情绪的冒险。',
                 image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
@@ -125,6 +131,10 @@ export default function Section2() {
     }, [])
 
     useEffect(() => {
+        trackEvent("进入section2", { eventProperties: { prompt: Taro.getCurrentInstance()?.router?.params?.prompt } });
+    }, []);
+
+    useEffect(() => {
         if (selectedCard !== null) {
             const timer = setTimeout(() => setIsZoomed(true), 40)
             return () => clearTimeout(timer)
@@ -134,7 +144,8 @@ export default function Section2() {
 
     useEffect(() => {
         if (selectedCard !== null) {
-            const timer = setTimeout(() => setShowFront(true), 1000)
+            setShowFront(false)
+            const timer = setTimeout(() => setShowFront(true), 3000)
             return () => clearTimeout(timer)
         }
         setShowFront(false)
@@ -143,6 +154,7 @@ export default function Section2() {
     const handleSelect = (index: number) => {
         setSelectedCard(index)
         setFrontData(cardSources[index]?.front || null)
+        trackEvent("section2_选择卡片", { eventProperties: { id: cardSources[index]?.id } });
     }
 
     return (
@@ -227,9 +239,9 @@ export default function Section2() {
                             >
                                 <View
                                     className="absolute inset-0 overflow-hidden rounded-3xl"
-                                    style={{ backfaceVisibility: "hidden" }}
+                                    style={{ backfaceVisibility: "hidden", transform: "rotateY(0deg)" }}
                                 >
-                                    <CardBack src={cardSources[selectedCard].uri} />
+                                    <CardBack src={cardSources[selectedCard].back || tarotCardBack} />
                                 </View>
                                 <View
                                     className="absolute inset-0 overflow-hidden rounded-3xl"
@@ -257,7 +269,7 @@ export default function Section2() {
                             className="w-32 text-xl rounded-full bg-black text-white"
                             onClick={() => {
                                 Taro.navigateTo({
-                                    url: `/packageB/custom-name/index`,
+                                    url: `/packageA/section3/index`,
                                 });
                             }}
                         >

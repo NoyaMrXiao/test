@@ -69,7 +69,7 @@ export default function Section1() {
     },
   ];
   const transitioningView = (
-    <View className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#f9f6f1] via-white to-[#f3f2ee] px-10 text-center space-y-4">
+    <View className="min-h-screen flex flex-col pt-40 bg-gradient-to-b from-[#f9f6f1] via-white to-[#f3f2ee] px-10 text-center space-y-4">
       <Text className="text-base text-gray-900">
         好，我会把这种冷空气感放进你的节日气味。
       </Text>

@@ -1,4 +1,4 @@
-import { Button as TaroButton, ButtonProps } from '@tarojs/components'
+import { Button as TaroButton, ButtonProps, Text, View } from '@tarojs/components'
 import { ReactNode } from 'react'
 import { cn } from '@/actions/util'
 
@@ -54,26 +54,19 @@ export function Button({
     lg: 'px-8 py-3 text-base h-12 rounded-full'
   }
   
-  // 微信小程序 button 不支持嵌套组件（如 span、View、Text），只能使用纯文本
-  // 将 children 转换为字符串，移除所有非文本内容
-  let buttonText = ''
-  
-  if (typeof children === 'string' || typeof children === 'number') {
-    buttonText = String(children)
-  } else if (children) {
-    // 如果是 ReactNode，尝试提取文本内容
-    // 注意：这只能处理简单的文本节点，复杂组件会被忽略
-    try {
-      buttonText = String(children)
-    } catch {
-      buttonText = ''
+  const renderIcon = () => {
+    if (!icon) return null
+    if (typeof icon === 'string') {
+      return <Text className="mr-1">{icon}</Text>
     }
+    return <View className="mr-1 flex items-center justify-center">{icon}</View>
   }
-  
-  // 如果有 icon，添加到文本前面（仅支持 emoji 或文本图标）
-  // 注意：icon 如果是 ReactNode（如 SVG），将被忽略
-  if (icon && typeof icon === 'string') {
-    buttonText = `${icon} ${buttonText}`
+
+  const renderChildren = () => {
+    if (typeof children === 'string' || typeof children === 'number') {
+      return <Text>{children}</Text>
+    }
+    return children
   }
 
   return (
@@ -91,7 +84,10 @@ export function Button({
       loading={loading}
       {...props}
     >
-      {buttonText || (typeof children === 'string' ? children : '')}
+      <View className="flex items-center justify-center">
+        {renderIcon()}
+        {renderChildren()}
+      </View>
     </TaroButton>
   )
 } 

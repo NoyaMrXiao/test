@@ -3,6 +3,9 @@ import Taro from "@tarojs/taro";
 import { useEffect, useMemo } from "react";
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
 import { OnsiteTrialButton } from "../product/components/onsite-trial-button";
+import { useScanQrcode } from "@/usehooks";
+import { Button } from "@/components";
+import { TabContain } from "@/components/layout";
 
 const persona = {
   title: "你的气味人格是",
@@ -39,6 +42,7 @@ const fragranceCard = {
 
 export default function ResultPage() {
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
+  const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
 
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
@@ -115,7 +119,7 @@ export default function ResultPage() {
         {/* 香味卡页 */}
         <SwiperItem>
           <View className="h-full flex flex-col bg-white">
-            <ScrollView scrollY className="flex-1 h-screen">
+            <ScrollView scrollY className="flex-1 relative h-screen">
               <View style={{ height: `${totalHeight}px` }}></View>
               <View className="px-5 py-8 flex flex-col items-center gap-2">
                 <Text className="block text-2xl font-semibold">{persona.name},</Text>
@@ -178,18 +182,45 @@ export default function ResultPage() {
                   ))}
                 </View>
               </View>
-              <View className="px-5 pb-6 flex items-center justify-between gap-3 bg-white">
-                <View className="flex-1 px-3 py-3 rounded-full border border-gray-200 bg-white text-center active:scale-95" onClick={handleShare}>
-                  <Text className="text-sm text-gray-800">分享结果</Text>
-                </View>
-                <OnsiteTrialButton
-                  productId={'12'}
-                  productName={'cest la vie 香水'}
-                  productSubtitleOrDescription={
-                    '一瓶专为你调制的气味，陪伴你走过每一个重要时刻。'
-                  }
-                  productImage={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/product-cestlavie.png'}
-                />
+              <View className="h-32"/>
+              <View className="px-5 py-2 w-full fixed bottom-0 flex items-center justify-between gap-3 bg-white">
+                <TabContain >
+                  <View className="w-full flex justify-between">
+                    <Button
+                    size="lg"
+                    >
+                      分享结果
+                    </Button>
+                    {
+                      qrcodeId ?
+                        <OnsiteTrialButton
+                          productId={'12'}
+                          productName={'cest la vie 香水'}
+                          productSubtitleOrDescription={
+                            '一瓶专为你调制的气味，陪伴你走过每一个重要时刻。'
+                          }
+                          productImage={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/product-cestlavie.png'}
+                        />
+                        :
+                        <Button
+                        size="lg"
+                          className="flex-1 flex items-center justify-center"
+                          onClick={() => {
+                            scanQrcode({
+                              pagePath: "/packageB/product/index",
+                              elementId: "click_scan_qrcode",
+                              eventProperties: {
+                                // productName: product?.name || "",
+                              },
+                            });
+                          }}
+                          variant="outline"
+                        >
+                          扫码绑定设备
+                        </Button>
+                    }
+                  </View>
+                </TabContain>
               </View>
             </ScrollView>
           </View>

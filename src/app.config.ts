@@ -45,7 +45,8 @@ export default defineAppConfig({
         'others/test',
         'product/index',
         'result/index',
-        'perfume-card/index'
+        'perfume-card/index',
+        'share-page/index',
       ]
     }
   ],

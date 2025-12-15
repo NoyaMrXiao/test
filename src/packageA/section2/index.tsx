@@ -12,7 +12,7 @@ type FrontFace = {
     date: string
 }
 
-function getTodayParts() {
+export function getTodayParts() {
     const now = new Date()
     const year = String(now.getFullYear())
     const month = String(now.getMonth() + 1).padStart(2, "0")
@@ -193,7 +193,6 @@ export default function Section2() {
                                     src={item.uri}
                                     mode="aspectFill"
                                     className="h-full w-full"
-                                    showMenuByLongpress
                                 />
                             </View>
                         ))}

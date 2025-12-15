@@ -183,6 +183,11 @@ export default function ResultPage() {
                 <TabContain >
                   <View className="w-full flex justify-between">
                     <Button
+                      onClick={() => {
+                        Taro.navigateTo({
+                          url: '/packageB/share-page/index'
+                        })
+                      }}
                       size="lg"
                     >
                       分享结果

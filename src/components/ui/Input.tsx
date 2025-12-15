@@ -68,7 +68,7 @@ export function Input({
     underline: `bg-transparent pb-2 border-b-2 border-solid ${error ? 'border-red-500' : isFocused ? 'border-black' : 'border-gray-300'}`,
     filled: `bg-gray-50 rounded-lg border-solid ${error ? 'border-2 border-red-500' : isFocused ? 'border-2 border-blue-600 bg-white' : 'border border-gray-200'}`,
     outlined: `bg-white border-2 border-solid rounded-lg ${error ? 'border-red-500' : isFocused ? 'border-blue-600' : 'border-gray-300'}`,
-    rounded: `bg-gray-50 rounded-full border-solid ${error ? 'border-2 border-red-500' : isFocused ? 'border-2 border-blue-600 bg-white' : 'border border-gray-200'}`
+    rounded: `bg-gray-50 rounded-full border-solid ${error ? 'border-2 border-red-500' : isFocused ? 'border-2 border-black bg-white' : 'border border-border-primary'}`
   }
   
   // 尺寸样式 - underline 变体使用较少的 padding
@@ -146,7 +146,7 @@ export function Input({
       {/* 输入框容器 */}
       <View className={containerClasses}>
         {/* 左侧图标 */}
-        {leftIcon && (
+        {leftIcon && !isFocused && (
           <View className={cn(
             'flex-shrink-0 mr-2 flex items-center justify-center',
             'transition-colors duration-200 ease-in-out',

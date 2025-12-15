@@ -41,10 +41,10 @@ const Index = () => {
           onClick={() => {
             trackEvent('点击首页开始定制按钮')
             Taro.navigateTo({
-              url: '/pages/userInput/index',
+              url: '/packageA/section1/index',
             })
           }}
-        size='lg' className='my-2'>
+          size='lg' className='my-2'>
           开始定制你的香氛
         </Button>
       </View>

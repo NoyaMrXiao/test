@@ -3,6 +3,7 @@ import { cn } from '@/actions/util'
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
 
 const SectionContainer = ({
+    tag,
     children,
     backgroundColor = 'bg-bg-secondary',
     className = '',
@@ -34,7 +35,7 @@ const SectionContainer = ({
                             <View
                                 className=" text-left text-sm  rounded-full active:bg-white/10 transition-colors"
                             >
-                                <Text className='block'>Step2/4</Text>
+                                <Text className='block'>Step{tag}/4</Text>
                                 <Text>选择你的节日幸运签:</Text>
                             </View>
                         </View>

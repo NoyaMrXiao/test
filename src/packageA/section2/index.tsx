@@ -146,7 +146,7 @@ export default function Section2() {
     }
 
     return (
-        <SectionContainer className="">
+        <SectionContainer tag={2} className="">
             <View className="px-5 pb-10">
                 <View className="mt-10 px-2">
                     {selectedCard === null ? (
@@ -257,7 +257,9 @@ export default function Section2() {
                             size="lg"
                             className="w-32 text-xl rounded-full bg-black text-white"
                             onClick={() => {
-                                Taro.showToast({ title: "下一步", icon: "none" });
+                                Taro.navigateTo({
+                                    url: `/packageB/custom-name/index`,
+                                });
                             }}
                         >
                             下一步

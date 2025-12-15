@@ -20,7 +20,9 @@ export default defineAppConfig({
         'my-orders/index',
         'order-confirm/index',
         'free-trial/index',
-        'onsite-trial/index'
+        'onsite-trial/index',
+        'section2/index',
+        'section1/index',
       ]
     },
     {

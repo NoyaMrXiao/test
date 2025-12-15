@@ -24,12 +24,11 @@ export default function BottomTabBar() {
       <View 
         style={{
           background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.75) 20%, rgba(255, 255, 255, 0.95) 100%)',
-          boxShadow: '0 -4px 24px rgba(0, 0, 0, 0.08)',
         }}
-        className="px-3 border-t border-solid border-white/30"
+        className="px-3"
       >
         {/* Tab 内容 */}
-        <View className="grid grid-cols-2 bg-white/40 rounded-t-2xl">
+        <View className="grid grid-cols-2  rounded-t-2xl">
           {tabs.map((tab) => (
             <Navigator
               key={tab.id}
@@ -55,3 +54,4 @@ export default function BottomTabBar() {
     </View>
   )
 }
+

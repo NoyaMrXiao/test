@@ -25,6 +25,7 @@ export { EmptyState } from './ui/EmptyState'
 export { default as OnboardingOverlay } from './ui/OnboardingOverlay'
 export { default as PerfumeLoadingOverlay } from './ui/PerfumeLoadingOverlay'
 export { default as CustomCheckbox } from './CustomCheckbox'
+export { default as SectionContainer } from './layout/SectionContainer'
 
 // 导出TabBar相关类型
 export type { TabItem } from './ui/TabBar'

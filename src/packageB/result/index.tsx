@@ -2,6 +2,7 @@ import { View, Text, Image, Swiper, SwiperItem, ScrollView } from "@tarojs/compo
 import Taro from "@tarojs/taro";
 import { useEffect, useMemo } from "react";
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
+import { OnsiteTrialButton } from "../product/components/onsite-trial-button";
 
 const persona = {
   title: "你的气味人格是",
@@ -177,14 +178,19 @@ export default function ResultPage() {
                   ))}
                 </View>
               </View>
-                <View className="px-5 pb-6 flex items-center justify-between gap-3 bg-white">
-              <View className="flex-1 px-3 py-3 rounded-full border border-gray-200 bg-white text-center active:scale-95" onClick={handleShare}>
-                <Text className="text-sm text-gray-800">分享结果</Text>
+              <View className="px-5 pb-6 flex items-center justify-between gap-3 bg-white">
+                <View className="flex-1 px-3 py-3 rounded-full border border-gray-200 bg-white text-center active:scale-95" onClick={handleShare}>
+                  <Text className="text-sm text-gray-800">分享结果</Text>
+                </View>
+                <OnsiteTrialButton
+                  productId={'12'}
+                  productName={'cest la vie 香水'}
+                  productSubtitleOrDescription={
+                    '一瓶专为你调制的气味，陪伴你走过每一个重要时刻。'
+                  }
+                  productImage={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/product-cestlavie.png'}
+                />
               </View>
-              <View className="flex-1 px-3 py-3 rounded-full bg-black text-white text-center active:scale-95" onClick={() => Taro.navigateTo({ url: "/packageB/perfume-card/index" })}>
-                <Text className="text-sm">立刻体验</Text>
-              </View>
-            </View>
             </ScrollView>
           </View>
         </SwiperItem>

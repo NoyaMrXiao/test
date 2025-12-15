@@ -23,6 +23,7 @@ export default defineAppConfig({
         'onsite-trial/index',
         'section2/index',
         'section1/index',
+        'section3/index'
       ]
     },
     {

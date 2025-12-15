@@ -4,22 +4,13 @@ import { Button } from '@/components'
 import { getRandomName } from '@/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
+import { trackEvent } from "@/actions/api";
 
 
 interface CustomNameProps {
     onComplete: (data: { name: string; avatarUrl?: string; testData?: any }) => void
     testData?: any
 }
-
-// 默认名称列表
-const DEFAULT_NAMES = [
-    '天真的和感伤的小说家',
-    '关于莉莉周的一切',
-    '燃烧女子的肖像',
-    '戴珍珠耳环的少女',
-    '局外人',
-    '查拉图斯特拉如是说',
-]
 
 export default function CustomName({ onComplete, testData }: CustomNameProps) {
     const [name, setName] = useState<string>('')
@@ -33,7 +24,11 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
         setTimeout(() => {
             setIsVisible(true)
         }, 100)
-        getRandomName().then(setRandomNames)
+        getRandomName().then((names) => {
+            setRandomNames(names)
+            trackEvent('custom_name_获取默认名称', { eventProperties: { count: names?.length || 0 } })
+        })
+        trackEvent('进入custom_name')
     }, [])
 
     // 加载中时 2s 后跳转到香味详情 id=7
@@ -48,16 +43,20 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
     }, [isLoading])
 
     const onNameChange = (e: any) => {
-        setName(e.detail.value)
+        const val = e.detail.value
+        setName(val)
+        trackEvent('custom_name_输入', { eventProperties: { value: val } })
     }
 
     // 快速选择默认名称
     const handleSelectName = (selectedName: string) => {
         setName(selectedName)
+        trackEvent('custom_name_选择默认名称', { eventProperties: { name: selectedName } })
     }
 
     const handleSubmit = () => {
         if (name.trim()) {
+            trackEvent('custom_name_提交', { eventProperties: { name: name.trim() } })
             // 存储自定义头像供香味卡使用
             Taro.setStorageSync('customAvatar', avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp')
             setIsLoading(true)
@@ -92,7 +91,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
     }
 
     return (
-        <SectionContainer className="relative flex flex-col items-center px-6 py-12 min-h-screen box-border bg-[#f7f5f1]" tag={4}>
+        <SectionContainer className="relative flex flex-col items-center px-6 py-12 min-h-screen " tag={4}>
 
             <View className="flex-1 flex flex-col items-center justify-center w-full gap-6">
                 {/* 内容区无卡片，保持轻量 */}

@@ -5,14 +5,14 @@ import { useNavBarInfo } from '@/hooks/useSystemInfo'
 const SectionContainer = ({
     tag,
     children,
-    backgroundColor = 'bg-bg-secondary',
+    backgroundColor = 'bg-white',
     className = '',
 }) => {
     const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
 
     return (
         <View
-            className={cn('min-h-screen bg-bg-primary', className)}
+            className={cn('min-h-screen bg-white', className)}
         >
             <>
                 <View

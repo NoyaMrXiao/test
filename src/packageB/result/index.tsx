@@ -8,6 +8,7 @@ import { OnsiteTrialButton } from "../product/components/onsite-trial-button";
 import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
+import { trackEvent } from "@/actions/api";
 
 const persona = {
   title: "你的气味人格是",
@@ -48,6 +49,7 @@ export default function ResultPage() {
 
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
+    trackEvent('进入result_page');
   }, []);
 
 
@@ -66,6 +68,7 @@ export default function ResultPage() {
             <View style={{ height: `${statusBarHeight}px` }}></View>
             <View className="w-full flex items-center justify-between">
               <TaroButton
+                onClick={() => trackEvent('result_点击分享')}
                 className="px-4 py-2 rounded-full bg-white shadow-sm border border-black/5 flex items-center gap-2 active:scale-95"
                 openType='share'
               >
@@ -181,7 +184,7 @@ export default function ResultPage() {
               <View className="h-32" />
               <View className="px-5 py-2 w-full fixed bottom-0 flex items-center justify-between gap-3 bg-white">
                 <TabContain >
-                  <View className="w-full flex justify-between">
+                  <View className="w-full gap-2 flex justify-between">
                     <Button
                       onClick={() => {
                         Taro.navigateTo({
@@ -207,6 +210,7 @@ export default function ResultPage() {
                           size="lg"
                           className="flex-1 flex items-center justify-center"
                           onClick={() => {
+                            trackEvent('result_点击扫码绑定');
                             scanQrcode({
                               pagePath: "/packageB/product/index",
                               elementId: "click_scan_qrcode",

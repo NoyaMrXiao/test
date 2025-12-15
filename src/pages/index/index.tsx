@@ -44,7 +44,7 @@ const Index = () => {
               url: '/packageA/section1/index',
             })
           }}
-          size='lg' className='my-2'>
+          size='lg' className='my-2 max-w-72 mx-auto'>
           开始定制你的香氛
         </Button>
       </View>

@@ -3,15 +3,19 @@ import { View, Text, Image, Swiper, SwiperItem } from "@tarojs/components";
 import { SectionContainer } from "@/components";
 import { Input } from "@/components";
 import Taro from "@tarojs/taro";
+import { trackEvent } from "@/actions/api";
 
 function CardItem({ img }: { img: string }) {
   return (
-    <View className="w-full flex-col items-center justify-center">
-      <View className="relative">
+    <View className="w-full h-full flex items-center justify-center">
+      <View
+        className="relative w-full max-w-96"
+        style={{ aspectRatio: "3 / 4" }}
+      >
         <Image
           src={img}
-          mode="widthFix"
-          className="w-full scale-110 rounded-3xl"
+          mode="aspectFill"
+          className="w-full h-full rounded-3xl"
         />
       </View>
     </View>
@@ -27,6 +31,7 @@ export default function Section1() {
   const transitionTimer = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    trackEvent("进入section1");
     return () => {
       if (transitionTimer.current) {
         clearTimeout(transitionTimer.current);
@@ -37,39 +42,39 @@ export default function Section1() {
   const goToSection2 = (prompt: string) => {
     if (isTransitioning) return;
     setPendingPrompt(prompt);
+    trackEvent("section1_进入过渡", { eventProperties: { prompt } });
     setIsTransitioning(true);
     transitionTimer.current = setTimeout(() => {
       Taro.navigateTo({
         url: '/packageA/section2/index?prompt=' + encodeURIComponent(prompt)
       });
-      setIsTransitioning(false);
     }, 3000);
   };
 
   const card_prompts = [
     {
       prompt: "我想给 TA 做一个闻到会开心的气味",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card/Group%20749.svg'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20749.png'
     },
     {
       prompt: "有好闻、适合冬天的气味吗？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card/Group%20750.svg'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20750.png'
     },
     {
       prompt: "我现在超开心！给我一个匹配的香",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card/Group%20751.svg'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20751.png'
     },
     {
       prompt: "有那种“闻到就像下雪”的味道吗？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card/Group%20752.svg'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20752.png'
     },
     {
       prompt: "我不知道我要什么，帮我调一个？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card/Group%20753.svg'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20753.png'
     },
   ];
   const transitioningView = (
-    <View className="min-h-screen flex flex-col pt-40 bg-gradient-to-b from-[#f9f6f1] via-white to-[#f3f2ee] px-10 text-center space-y-4">
+    <View className="min-h-screen flex flex-col pt-40 px-10 text-center space-y-4">
       <Text className="text-base text-gray-900">
         好，我会把这种冷空气感放进你的节日气味。
       </Text>
@@ -113,10 +118,6 @@ export default function Section1() {
                   goToSection2(cardPrompt.prompt)
                 }}
                 className="w-full h-full"
-                style={{
-                  transform: `scale(${currentIndex === index ? 1 : 0.94})`,
-                  transition: "transform 300ms ease",
-                }}
               >
                 <CardItem
                   img={cardPrompt.img}
@@ -137,7 +138,7 @@ export default function Section1() {
       </View>
       <View className="max-w-80 flex items-center gap-3 mx-auto mt-8 px-6">
         <Input
-          className="text-center w-full mx-auto bg-white shadow-sm"
+          className="text-center w-full mx-auto shadow-sm"
           placeholder="写一句你现在的感受…"
           value={inputValue}
           onInput={(e) => setInputValue(e.detail.value)}
@@ -158,7 +159,7 @@ export default function Section1() {
   )
 
   return (
-    <SectionContainer tag={1} className="bg-gradient-to-b from-[#f9f6f1] via-white to-[#f3f2ee]">
+    <SectionContainer tag={1} >
       {isTransitioning ? transitioningView : contentView}
     </SectionContainer>
   );

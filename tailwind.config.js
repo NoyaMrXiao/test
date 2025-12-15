@@ -14,7 +14,7 @@ module.exports = {
         'brand-ink': '#0C1E16',
         // 背景色
         'bg-primary': '#F7F7F5',   // - 主要背景
-        'bg-secondary': '#F4F4F4', // - 第二背景
+        'bg-secondary': '#FFFFFF', // - 第二背景
         'bg-tertiary': '#F8FAFF',  // 第三背景
         'bg-dark': '#000000',      // 深色背景
         

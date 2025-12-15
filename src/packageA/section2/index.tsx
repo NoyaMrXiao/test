@@ -204,6 +204,7 @@ export default function Section2() {
                                 <Image
                                     src={item.uri}
                                     mode="aspectFill"
+                                    lazyLoad
                                     className="h-full w-full"
                                 />
                             </View>

@@ -1,4 +1,6 @@
-import { View, Text, Image, Swiper, SwiperItem, ScrollView } from "@tarojs/components";
+import {
+  View, Text, Image, Swiper, SwiperItem, ScrollView, Button as TaroButton,
+} from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useMemo } from "react";
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
@@ -48,13 +50,7 @@ export default function ResultPage() {
     Taro.setNavigationBarTitle({ title: "气味人格" });
   }, []);
 
-  const handleShare = () => {
-    Taro.vibrateShort();
-    Taro.showShareMenu({
-      withShareTicket: true,
-      showShareItems: ["shareAppMessage", "shareTimeline"]
-    });
-  };
+
 
   return (
     <View className="min-h-screen bg-gradient-to-b from-[#f6f8fb] via-[#f8fbff] to-[#f0f4ff] text-black relative overflow-hidden pb-16">
@@ -69,13 +65,13 @@ export default function ResultPage() {
           <View className="relative h-screen px-5 flex flex-col items-center pb-20">
             <View style={{ height: `${statusBarHeight}px` }}></View>
             <View className="w-full flex items-center justify-between">
-              <View
+              <TaroButton
                 className="px-4 py-2 rounded-full bg-white shadow-sm border border-black/5 flex items-center gap-2 active:scale-95"
-                onClick={handleShare}
+                openType='share'
               >
                 <Text className="text-lg">↗</Text>
                 <Text className="text-sm text-gray-800">分享我的气味人格</Text>
-              </View>
+              </TaroButton>
             </View>
 
             <View className="text-center mt-7 space-y-2">
@@ -182,12 +178,12 @@ export default function ResultPage() {
                   ))}
                 </View>
               </View>
-              <View className="h-32"/>
+              <View className="h-32" />
               <View className="px-5 py-2 w-full fixed bottom-0 flex items-center justify-between gap-3 bg-white">
                 <TabContain >
                   <View className="w-full flex justify-between">
                     <Button
-                    size="lg"
+                      size="lg"
                     >
                       分享结果
                     </Button>
@@ -203,7 +199,7 @@ export default function ResultPage() {
                         />
                         :
                         <Button
-                        size="lg"
+                          size="lg"
                           className="flex-1 flex items-center justify-center"
                           onClick={() => {
                             scanQrcode({

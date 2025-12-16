@@ -79,8 +79,18 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
                 <View className="absolute inset-0" style={{ background: 'radial-gradient(circle at 20% 20%, #ffffff 0%, #f7f7f7 50%, #f1f1f1 100%)' }} />
                 <View className="relative flex flex-col items-center gap-6">
                     <View className="relative w-28 h-28">
-                        <View className="absolute inset-0 rounded-full bg-black/10 animate-ping" />
-                        <View className="absolute inset-2 rounded-full bg-black/8 animate-ping" style={{ animationDelay: '0.25s' }} />
+                        <View
+                            className="absolute inset-0 rounded-full bg-yellow-50/80"
+                            style={{ animation: 'ping 2.6s cubic-bezier(0,0,0.2,1) infinite' }}
+                        />
+                        <View
+                            className="absolute inset-2 rounded-full bg-yellow-100/70"
+                            style={{ animation: 'ping 2.2s cubic-bezier(0,0,0.2,1) infinite', animationDelay: '0.35s' }}
+                        />
+                        <View
+                            className="absolute inset-4 rounded-full bg-yellow-200/60"
+                            style={{ animation: 'ping 1.9s cubic-bezier(0,0,0.2,1) infinite', animationDelay: '0.7s' }}
+                        />
                         <Image src={avatarUrl} className="w-full h-full rounded-full object-cover border border-black/10" />
                     </View>
                     <Text className="text-2xl font-semibold text-gray-900">{name}</Text>

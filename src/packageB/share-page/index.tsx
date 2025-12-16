@@ -3,6 +3,7 @@ import { Image, View, Text, Canvas } from "@tarojs/components"
 import { useCallback, useState } from "react"
 import Taro from "@tarojs/taro"
 import { Button } from "@/components"
+import maisui from "@/assets/maisui.svg"
 
 function getTodayParts() {
     const now = new Date()
@@ -12,7 +13,26 @@ function getTodayParts() {
     return { year, date: `${month}/${day}` }
 }
 
-const imgUrl = "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20386.png"
+const shareTheme = {
+    colors: {
+        bg: '#69383A',
+        text: '#FFFFFF',
+        nav: '#000',
+    },
+    images: {
+        hero: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/1.png",
+        footer: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/2.png",
+        avatar: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.png",
+        qr: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/1.png",
+    }
+};
+
+const shareStyles = {
+    text: { color: shareTheme.colors.text },
+    fancy: { color: shareTheme.colors.text, fontFamily: 'Silver Garden' },
+    nav: { color: shareTheme.colors.nav },
+    sectionBg: { backgroundColor: shareTheme.colors.bg, color: shareTheme.colors.text },
+};
 
 export default function SharePage() {
     const data: { year: string; date: string } = getTodayParts()
@@ -32,7 +52,7 @@ export default function SharePage() {
     const drawShareImage = useCallback(async () => {
         setIsSaving(true)
         try {
-            const bgInfo = await Taro.getImageInfo({ src: imgUrl })
+            const bgInfo = await Taro.getImageInfo({ src: shareTheme.images.hero })
             const canvasId = "shareCanvas"
             const width = 750
             const height = 1334
@@ -41,10 +61,10 @@ export default function SharePage() {
             const bgHeight = (bgInfo.height / bgInfo.width) * width
             ctx.drawImage(bgInfo.path, 0, 0, width, bgHeight)
 
-            ctx.setFillStyle("#69383A")
+            ctx.setFillStyle(shareTheme.colors.bg)
             ctx.fillRect(0, bgHeight, width, height - bgHeight)
 
-            ctx.setFillStyle("#FFFFFF")
+            ctx.setFillStyle(shareTheme.colors.text)
             ctx.setFontSize(40)
             ctx.setTextAlign("center")
             ctx.fillText("“草色遥看近却无。”", width / 2, bgHeight + 80)
@@ -100,59 +120,76 @@ export default function SharePage() {
             navigationConfig={{
                 title: "分享结果",
                 showBack: true,
-                textColor: '#000'
+                textColor: shareStyles.nav.color
             }}
             backgroundColor="#ffffff"
         >
-            <View className="flex flex-col items-center pt-8">
-                <View className="w-full flex justify-between items-center text-white bg-[#69383A] p-10">
-                    <View className="text-right text-white bottom-2 right-2 text-sm">
-                        <Text className="block text-xs" style={{
-                            fontFamily: "SnellRoundhand"
-                        }}>{data.year}</Text>
-                        <Text className="text-3xl font-bold" style={{
-                            fontFamily: "SnellRoundhand"
-                        }}>{data.date}</Text>
-                    </View>
-                    <View className="flex gap-1 text-white items-end">
-                        <Text className="text-base">Syxma</Text>
-                        <Image
-                            src="https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.png"
-                            className="w-10 h-10 rounded-full"
-                            mode="aspectFill"
-                        />
-                    </View>
-                </View>
+            <View style={shareStyles.sectionBg} className="flex flex-col items-center pt-8">
                 <Image
                     mode="widthFix"
                     className="w-full"
-                    src={imgUrl}
+                    src={shareTheme.images.hero}
                 />
-                <View className="w-full flex gap-10 flex-col text-center justify-between items-center text-white bg-[#69383A] p-10">
-                    <Text className="text-2xl text-center  block">
-                        “草色遥看近却无。”
-                    </Text>
-                    <Text className="text-xs text-center leading-relaxed whitespace-pre-line">
-                        {desc}
-                    </Text>
-                    <Text
-                        style={{
-                            fontFamily: "Silver Garden"
-                        }}
-                        className="text-base pt-2 text-center  block">
-                        Die Rose ist ohne Warum;
-                        <Text className="block">
-                            sie blühet,weil sie blühet.
+                {/* <View className="w-full flex justify-between items-center text-white bg-[#69383A] p-10">
+                   
+                    <View className="flex gap-1 text-white items-end">
+                        <Text className="text-base">Syxma</Text>
+
+                    </View>
+                </View> */}
+                <View className="flex items-end">
+                    <Image
+                        mode='widthFix'
+                        src={maisui} className="w-10" />
+                    <View className="flex gap-2 flex-col items-center">
+                        <Image
+                            src={shareTheme.images.avatar}
+                            className=" w-10 mb-2 h-10 rounded-full"
+                        />
+                        <Text className="text-4xl font-bold leading-none" style={shareStyles.text}>
+                            雪夜加冕者
                         </Text>
-                    </Text>
-                    <Button
-                        className="mt-4 w-full rounded-full bg-white text-black"
-                        onClick={drawShareImage}
-                        loading={isSaving}
-                    >
-                        生成并保存分享图
-                    </Button>
+                        <Text className="text-sm" style={shareStyles.fancy}>
+                            yinhe.odefonts.com
+                        </Text>
+                    </View>
+                    {/* //翻转180度 */}
+                    <Image
+                        src={maisui}
+                        className="transform w-10"
+                        mode='widthFix'
+                        style={{ transform: "scaleX(-1)" }}
+                    />
                 </View>
+                <Text className="text-xs text-center leading-relaxed whitespace-pre-line" style={shareStyles.text}>
+                    {desc}
+                </Text>
+                <Image
+                    mode="widthFix"
+                    className="w-full"
+                    src={shareTheme.images.footer}
+                />
+                <View className="w-full flex gap-10 text-center justify-between items-center text-white p-10" style={shareStyles.sectionBg}>
+                    <View className="text-left text-white bottom-2 right-2 text-sm" style={shareStyles.text}>
+                        <Text className="block text-xs" style={{
+                            fontFamily: "SnellRoundhand",
+                            ...shareStyles.text
+                        }}>{data.year}</Text>
+                        <Text className="text-3xl font-bold" style={{
+                            fontFamily: "SnellRoundhand",
+                            ...shareStyles.text
+                        }}>{data.date}</Text>
+                    </View>
+                    {/* 二维码 */}
+                    <Image src={shareTheme.images.qr} className="w-16 h-16" />
+                </View>
+                <Button
+                    className="mt-4 w-full rounded-full bg-white text-black"
+                    onClick={drawShareImage}
+                    loading={isSaving}
+                >
+                    生成并保存分享图
+                </Button>
                 <Canvas
                     canvasId="shareCanvas"
                     type="2d"

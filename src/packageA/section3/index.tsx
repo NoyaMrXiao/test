@@ -9,6 +9,10 @@ import { TabContain } from "@/components/layout";
 export default function Section3() {
 
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const updateLocalSteps = (data: Record<string, any>) => {
+        const existing = Taro.getStorageSync('stepsRecord') || {};
+        Taro.setStorageSync('stepsRecord', { ...existing, ...data });
+    };
 
     useEffect(() => {
         trackEvent("进入section3");
@@ -92,7 +96,9 @@ export default function Section3() {
     const toggleChoice = (id: string) => {
         setSelectedIds((prev) => {
             if (prev.includes(id)) {
-                return prev.filter((itemId) => itemId !== id);
+                const next = prev.filter((itemId) => itemId !== id);
+                updateLocalSteps({ step3Choices: next });
+                return next;
             }
             if (prev.length >= 3) {
                 Taro.showToast({
@@ -102,7 +108,9 @@ export default function Section3() {
                 });
                 return prev;
             }
-            return [...prev, id];
+            const next = [...prev, id];
+            updateLocalSteps({ step3Choices: next });
+            return next;
         });
     };
 

@@ -33,7 +33,6 @@ export { default as order } from './icons/order.svg'
 export { default as share } from './icons/share.svg'
 export { default as edit } from './icons/edit.svg'
 export { default as search } from './icons/search.svg'
-export { default as empty } from './ip/empty.svg'
 export { default as empty1 } from './ip/empty1.svg'
 export { default as empty2 } from './ip/empty2.svg'
 

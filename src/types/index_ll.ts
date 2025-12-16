@@ -28,6 +28,30 @@ export interface LLApiResponse<T = any> {
 }
 
 /**
+ * 问卷第一步请求/响应
+ */
+export interface StepOneRequest {
+    input: string
+}
+
+export interface StepOneResponse {
+    responseOne: string
+    responseTwo: string
+}
+
+/**
+ * 幸运签数据
+ */
+export interface LuckySign {
+    createTime: string
+    id: number
+    title: string
+    imgUrl: string
+    description: string
+    bgCards: string[]
+}
+
+/**
  * 微信登录响应数据
  */
 export interface WeChatLoginResponse {

@@ -4,6 +4,7 @@ import { SectionContainer } from "@/components";
 import { Input } from "@/components";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
+import { getStepOne } from "@/actions/api_ll2";
 
 function CardItem({ img }: { img: string }) {
   return (
@@ -28,7 +29,14 @@ export default function Section1() {
   const [inputValue, setInputValue] = useState("");
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<string>("");
+  const [stepOneMessage, setStepOneMessage] = useState("正在生成你的香气…");
+  const [nextPrompt, setNextPrompt] = useState<string>("");
   const transitionTimer = useRef<NodeJS.Timeout | null>(null);
+
+  const updateLocalSteps = (data: Record<string, any>) => {
+    const existing = Taro.getStorageSync('stepsRecord') || {};
+    Taro.setStorageSync('stepsRecord', { ...existing, ...data });
+  };
 
   useEffect(() => {
     trackEvent("进入section1");
@@ -39,16 +47,39 @@ export default function Section1() {
     };
   }, []);
 
-  const goToSection2 = (prompt: string) => {
+  const goToSection2 = async (prompt: string) => {
     if (isTransitioning) return;
     setPendingPrompt(prompt);
+    setNextPrompt(prompt);
+    updateLocalSteps({ step1Input: prompt });
+    let targetPrompt = prompt;
     trackEvent("section1_进入过渡", { eventProperties: { prompt } });
     setIsTransitioning(true);
-    transitionTimer.current = setTimeout(() => {
-      Taro.navigateTo({
-        url: '/packageA/section2/index?prompt=' + encodeURIComponent(prompt)
+
+    try {
+      const res = await getStepOne({ input: prompt });
+      if (res?.responseOne) {
+        setStepOneMessage(res.responseOne);
+      }
+      if (res?.responseTwo) {
+        targetPrompt = res.responseTwo;
+        setNextPrompt(res.responseTwo);
+      }
+      updateLocalSteps({
+        step1Input: prompt,
+        step1ResponseOne: res?.responseOne,
+        step1ResponseTwo: res?.responseTwo,
       });
-    }, 3000);
+    } catch (error) {
+      console.error('getStepOne error:', error);
+      Taro.showToast({ title: '网络异常，请稍后再试', icon: 'none' });
+    } finally {
+      transitionTimer.current = setTimeout(() => {
+        Taro.navigateTo({
+          url: '/packageA/section2/index?prompt=' + encodeURIComponent(targetPrompt)
+        });
+      }, 3000);
+    }
   };
 
   const card_prompts = [
@@ -73,10 +104,11 @@ export default function Section1() {
       img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20753.png'
     },
   ];
+
   const transitioningView = (
     <View className="min-h-screen flex flex-col pt-40 px-10 text-center space-y-4">
       <Text className="text-base text-gray-900">
-        好，我会把这种冷空气感放进你的节日气味。
+        {stepOneMessage}
       </Text>
       <Text className="text-sm text-gray-600">
         小偶正在根据你的感觉调整香气…

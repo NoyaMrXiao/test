@@ -1,3 +1,5 @@
+import { get } from "http"
+
 export const routes = {
     launched: {
         // 用户授权
@@ -202,6 +204,12 @@ export const routes = {
         
         // 统计购买订单数据 /wxApi/order/countOrderByStatus
         getCoutOrders: { path: '/order/countOrderByStatus', method: 'GET' },
+
+        // 第一步请求接口/wxApi/tags/perfumistResponse
+        getStepOne: { path: '/tags/perfumistResponse', method: 'POST'},
+
+        // 获取卡片幸运签/wxApi/catalog/randomLuckySlips
+         getCardLuckySign: { path: '/catalog/randomLuckySlips', method: 'GET'}
     }
 }
 

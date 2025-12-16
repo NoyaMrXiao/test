@@ -67,6 +67,11 @@ function CardBack({ src }: { src: string }) {
 }
 
 export default function Section2() {
+    const [introText, setIntroText] = useState<string | null>(null)
+    const updateLocalSteps = (data: Record<string, any>) => {
+        const existing = Taro.getStorageSync('stepsRecord') || {};
+        Taro.setStorageSync('stepsRecord', { ...existing, ...data });
+    };
     const cardSources: Array<{ uri: string; id: number; front: FrontFace; back?: string }> = [
         {
             uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20439.png',
@@ -131,7 +136,11 @@ export default function Section2() {
     }, [])
 
     useEffect(() => {
-        trackEvent("进入section2", { eventProperties: { prompt: Taro.getCurrentInstance()?.router?.params?.prompt } });
+        const promptParam = Taro.getCurrentInstance()?.router?.params?.prompt || "";
+        const decodedPrompt = decodeURIComponent(promptParam);
+        setIntroText(decodedPrompt || null);
+        updateLocalSteps({ step2Prompt: decodedPrompt });
+        trackEvent("进入section2", { eventProperties: { prompt: decodedPrompt } });
     }, []);
 
     useEffect(() => {
@@ -154,6 +163,7 @@ export default function Section2() {
     const handleSelect = (index: number) => {
         setSelectedCard(index)
         setFrontData(cardSources[index]?.front || null)
+        updateLocalSteps({ step2SelectedCardId: cardSources[index]?.id })
         trackEvent("section2_选择卡片", { eventProperties: { id: cardSources[index]?.id } });
     }
 
@@ -163,12 +173,20 @@ export default function Section2() {
                 <View className="mt-10 px-2">
                     {selectedCard === null ? (
                         <>
-                            <Text className="block text-center text-2xl leading-8 text-gray-900">
-                                “为你挑了几张清冷 vibe
-                            </Text>
-                            <Text className="block text-center text-2xl leading-8 text-gray-900">
-                                的幸运签：”
-                            </Text>
+                            {introText ? (
+                                <Text className="block text-center max-w-64 mx-auto text-2xl leading-8 text-gray-900">
+                                    “{introText}”
+                                </Text>
+                            ) : (
+                                <>
+                                    <Text className="block text-center text-2xl leading-8 text-gray-900">
+                                        “为你挑了几张清冷 vibe
+                                    </Text>
+                                    <Text className="block text-center text-2xl leading-8 text-gray-900">
+                                        的幸运签：”
+                                    </Text>
+                                </>
+                            )}
                             <Text className="mt-3 block text-center text-sm text-gray-500">
                                 选择一张你喜欢的塔罗牌吧～
                             </Text>

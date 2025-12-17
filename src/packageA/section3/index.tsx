@@ -160,14 +160,19 @@ export default function Section3() {
                 <TabContain className="">
                     <Button
                         onClick={() => {
+                            if (selectedIds.length === 0) {
+                                Taro.showToast({ title: "请至少选择 1 个方向", icon: "none" });
+                                return;
+                            }
                             trackEvent("section3_点击下一步");
                             Taro.navigateTo({
                                 url: `/packageB/custom-name/index`,
                             });
                         }}
-                        className="mx-auto max-w-56"
+                        className={`mx-auto max-w-56 ${selectedIds.length === 0 ? "bg-gray-300 text-gray-500 border-gray-300" : ""}`}
+                        disabled={selectedIds.length === 0}
                     >
-                        {selectedIds.length >= 3 ? "下一步" : `选择三个方向（${selectedIds.length}/3）`}
+                        {selectedIds.length >= 3 ? "下一步" : `选择方向（${selectedIds.length}/3）`}
                     </Button>
                 </TabContain>
             </View>

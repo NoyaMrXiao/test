@@ -94,6 +94,7 @@ export interface GeneratePerfumeFormulaResponse {
     bgImageUrl: string
     fontsColor: string
     bgColor: string
+    productMainImage: string
 }
 
 /**

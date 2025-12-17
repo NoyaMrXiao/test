@@ -388,17 +388,6 @@ export default function OnsiteTrial() {
                                 {description}
                             </Text>
                         </View>
-
-                        {/* 购买整瓶按钮 */}
-                        <View className="px-6 pb-6 text-left">
-                            <Button
-                                size="md"
-                                onClick={handleBuyBottle}
-                                variant="primary"
-                            >
-                                <Text className="text-sm font-medium text-white">购买整瓶</Text>
-                            </Button>
-                        </View>
                     </View>
                 </View>
 

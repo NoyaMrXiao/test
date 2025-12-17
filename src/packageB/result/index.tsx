@@ -205,6 +205,9 @@ export default function ResultPage() {
                 <Text className="block text-2xl font-semibold">{persona.name},</Text>
                 <Text className="block text-base  font-bold">你的气味香卡是</Text>
                 <Text className="block pt-1 text-3xl font-semibold">「{displayFragranceCard.name}」</Text>
+                <Text style={{fontFamily:"SnellRoundhand"}} className="block text-sm text-gray-600">
+                   {displayFragranceCard.englishName}
+                </Text>
                 <View className="w-full flex justify-center">
                   <Image
                     src={displayFragranceCard.image}
@@ -279,12 +282,12 @@ export default function ResultPage() {
                     {
                       qrcodeId ?
                         <OnsiteTrialButton
-                          productId={'12'}
-                          productName={'cest la vie 香水'}
+                          productId={fragranceCard.productId}
+                          productName={fragranceCard.name}
                           productSubtitleOrDescription={
-                            '一瓶专为你调制的气味，陪伴你走过每一个重要时刻。'
+                            fragranceCard.subtitle
                           }
-                          productImage={'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/product-cestlavie.png'}
+                          productImage={fragranceCard.productMainImage}
                         />
                         :
                         <Button

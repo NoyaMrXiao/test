@@ -24,6 +24,10 @@ const shareTheme = {
         footer: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/2.png",
         avatar: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.png",
         qr: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/1.png",
+    },
+    texts: {
+        title: "雪夜加冕者",
+        subtitle: "yinhe.odefonts.com",
     }
 };
 
@@ -37,6 +41,12 @@ const shareStyles = {
 export default function SharePage() {
     const data: { year: string; date: string } = getTodayParts()
     const [isSaving, setIsSaving] = useState(false)
+    const { windowWidth, pixelRatio } = Taro.getSystemInfoSync()
+    const canvasDisplayWidth = windowWidth
+    const DRAW_WIDTH = 750
+    const DEFAULT_HEIGHT = DRAW_WIDTH * (1334 / 750)
+    const [canvasDisplayHeight, setCanvasDisplayHeight] = useState(DEFAULT_HEIGHT)
+    const [canvasDrawHeight, setCanvasDrawHeight] = useState(DEFAULT_HEIGHT)
     const desc = `
                         你的气质像一束被悄悄提亮的心意
                         带着将见未见时的
@@ -52,46 +62,87 @@ export default function SharePage() {
     const drawShareImage = useCallback(async () => {
         setIsSaving(true)
         try {
-            const bgInfo = await Taro.getImageInfo({ src: shareTheme.images.hero })
+            Taro.showLoading({ title: "生成中..." })
+
+            // 预加载所需图片，避免 draw 时资源缺失
+            const [bgInfo, footerInfo, avatarInfo, qrInfo] = await Promise.all([
+                Taro.getImageInfo({ src: shareTheme.images.hero }),
+                Taro.getImageInfo({ src: shareTheme.images.footer }),
+                Taro.getImageInfo({ src: shareTheme.images.avatar }),
+                Taro.getImageInfo({ src: shareTheme.images.qr }),
+            ])
+
             const canvasId = "shareCanvas"
-            const width = 750
-            const height = 1334
+            const width = DRAW_WIDTH
+            const heroHeight = (bgInfo.height / bgInfo.width) * width
+            const footerHeight = (footerInfo.height / footerInfo.width) * width
+            const headerHeight = 180
+            const descLines = desc.split('\n').map(line => line.trim()).filter(Boolean)
+            const descLineHeight = 34
+            const descHeight = descLines.length * descLineHeight + 40
+            const bottomHeight = 200
+            const gap = 24
+            const height = heroHeight + gap + headerHeight + gap + descHeight + gap + footerHeight + gap + bottomHeight
             const ctx = Taro.createCanvasContext(canvasId)
+            // 对齐实际渲染尺寸，减少裁切/变形
+            setCanvasDrawHeight(height)
+            setCanvasDisplayHeight((height / width) * canvasDisplayWidth)
 
-            const bgHeight = (bgInfo.height / bgInfo.width) * width
-            ctx.drawImage(bgInfo.path, 0, 0, width, bgHeight)
+            let cursorY = 0
 
-            ctx.setFillStyle(shareTheme.colors.bg)
-            ctx.fillRect(0, bgHeight, width, height - bgHeight)
+            // 顶部大图
+            ctx.drawImage(bgInfo.path, 0, cursorY, width, heroHeight)
+            cursorY += heroHeight + gap
+
+            // 头像与标题区域
+            const avatarSize = 120
+            const avatarX = (width - avatarSize) / 2
+            const avatarY = cursorY
+            ctx.save()
+            ctx.beginPath()
+            ctx.arc(avatarX + avatarSize / 2, avatarY + avatarSize / 2, avatarSize / 2, 0, Math.PI * 2)
+            ctx.clip()
+            ctx.drawImage(avatarInfo.path, avatarX, avatarY, avatarSize, avatarSize)
+            ctx.restore()
+            cursorY += avatarSize + 10
 
             ctx.setFillStyle(shareTheme.colors.text)
             ctx.setFontSize(40)
             ctx.setTextAlign("center")
-            ctx.fillText("“草色遥看近却无。”", width / 2, bgHeight + 80)
+            ctx.fillText(shareTheme.texts.title, width / 2, cursorY + 40)
+            cursorY += 70
 
             ctx.setFontSize(24)
-            ctx.setTextAlign("left")
-            const lines = [
-                "你的气质像一束被悄悄提亮的心意",
-                "带着将见未见时的",
-                "紧缩与跃动",
-                "却在被承接的那刻慢慢稳下来",
-                "",
-                "光的象征",
-                "让这份期待变得柔和",
-                "从清新的明亮",
-                "一路落入温暖而沉静的底调里",
-            ]
-            const startY = bgHeight + 140
-            lines.forEach((line, idx) => {
-                ctx.fillText(line, 48, startY + idx * 36)
-            })
+            ctx.fillText(shareTheme.texts.subtitle, width / 2, cursorY + 20)
+            cursorY += 44 + gap
 
+            // 诗文/描述
+            ctx.setFillStyle(shareTheme.colors.bg)
+            ctx.fillRect(0, cursorY - gap / 2, width, descHeight + gap)
+            ctx.setFillStyle(shareTheme.colors.text)
             ctx.setFontSize(28)
-            ctx.setTextAlign("right")
-            ctx.fillText(data.year, width - 40, 50)
+            ctx.setTextAlign("center")
+            descLines.forEach((line, idx) => {
+                ctx.fillText(line, width / 2, cursorY + idx * descLineHeight + 10)
+            })
+            cursorY += descHeight + gap
+
+            // 底部大图
+            ctx.drawImage(footerInfo.path, 0, cursorY, width, footerHeight)
+            cursorY += footerHeight + gap
+
+            // 底部信息条
+            ctx.setFillStyle(shareTheme.colors.bg)
+            ctx.fillRect(0, cursorY, width, bottomHeight)
+            ctx.setFillStyle(shareTheme.colors.text)
+            ctx.setFontSize(32)
+            ctx.setTextAlign("left")
+            ctx.fillText(data.year, 40, cursorY + 64)
             ctx.setFontSize(52)
-            ctx.fillText(data.date, width - 40, 110)
+            ctx.fillText(data.date, 40, cursorY + 120)
+
+            const qrSize = 160
+            ctx.drawImage(qrInfo.path, width - qrSize - 40, cursorY + (bottomHeight - qrSize) / 2, qrSize, qrSize)
 
             await new Promise<void>((resolve) => ctx.draw(false, resolve))
 
@@ -99,8 +150,8 @@ export default function SharePage() {
                 canvasId,
                 width,
                 height,
-                destWidth: width,
-                destHeight: height,
+                destWidth: width * pixelRatio,
+                destHeight: height * pixelRatio,
             })
 
             await Taro.saveImageToPhotosAlbum({ filePath: tempFilePath })
@@ -109,6 +160,7 @@ export default function SharePage() {
             Taro.showToast({ title: "生成失败，请重试", icon: "none" })
             console.error(error)
         } finally {
+            Taro.hideLoading()
             setIsSaving(false)
         }
     }, [data.date, data.year])
@@ -130,13 +182,6 @@ export default function SharePage() {
                     className="w-full"
                     src={shareTheme.images.hero}
                 />
-                {/* <View className="w-full flex justify-between items-center text-white bg-[#69383A] p-10">
-                   
-                    <View className="flex gap-1 text-white items-end">
-                        <Text className="text-base">Syxma</Text>
-
-                    </View>
-                </View> */}
                 <View className="flex items-end">
                     <Image
                         mode='widthFix'
@@ -147,10 +192,10 @@ export default function SharePage() {
                             className=" w-10 mb-2 h-10 rounded-full"
                         />
                         <Text className="text-4xl font-bold leading-none" style={shareStyles.text}>
-                            雪夜加冕者
+                            {shareTheme.texts.title}
                         </Text>
                         <Text className="text-sm" style={shareStyles.fancy}>
-                            yinhe.odefonts.com
+                            {shareTheme.texts.subtitle}
                         </Text>
                     </View>
                     {/* //翻转180度 */}
@@ -181,27 +226,28 @@ export default function SharePage() {
                         }}>{data.date}</Text>
                     </View>
                     {/* 二维码 */}
-                    <Image src={shareTheme.images.qr} className="w-16 h-16" />
+                    <Image src={shareTheme.images.qr} mode="aspectFill" className="w-16 h-16" />
                 </View>
-                <Button
-                    className="mt-4 w-full rounded-full bg-white text-black"
-                    onClick={drawShareImage}
-                    loading={isSaving}
-                >
-                    生成并保存分享图
-                </Button>
-                <Canvas
-                    canvasId="shareCanvas"
-                    type="2d"
-                    className="fixed opacity-0 pointer-events-none"
-                    style={{
-                        width: "750px",
-                        height: "1334px",
-                        left: "-9999px",
-                        top: 0,
-                    }}
-                />
             </View>
+            <Button
+                className="mt-4 w-full rounded-full bg-white text-black"
+                onClick={drawShareImage}
+                loading={isSaving}
+            >
+                生成并保存分享图
+            </Button>
+            <Canvas
+                canvasId="shareCanvas"
+                className="fixed opacity-0 pointer-events-none"
+                style={{
+                    width: `${canvasDisplayWidth}px`,
+                    height: `${canvasDisplayHeight}px`,
+                    left: "-9999px",
+                    top: 0,
+                }}
+                width={`${DRAW_WIDTH}px`}
+                height={`${canvasDrawHeight}px`}
+            />
         </AppContainer>
     )
 } 

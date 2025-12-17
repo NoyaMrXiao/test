@@ -209,7 +209,13 @@ export const routes = {
         getStepOne: { path: '/tags/perfumistResponse', method: 'POST'},
 
         // 获取卡片幸运签/wxApi/catalog/randomLuckySlips
-         getCardLuckySign: { path: '/catalog/randomLuckySlips', method: 'GET'}
+         getCardLuckySign: { path: '/tags/randomLuckySlips', method: 'GET'},
+
+        //  生成气味人格/wxApi/tags/aromaPersona
+        generateAromaPersona: { path: '/tags/aromaPersona', method: 'POST' },
+
+        // 生成香水配方/wxApi/tags/perfumeRecommend
+        generatePerfumeFormula: { path: '/tags/perfumeRecommend', method: 'POST' },
     }
 }
 

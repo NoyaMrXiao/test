@@ -115,7 +115,7 @@ export default function Section3() {
     };
 
     return (
-        <SectionContainer tag={3} className="">
+        <SectionContainer subtitle="调整你的气味特质:" tag={3} className="">
             <View className="px-5 my-12 text-center">
                 <Text className="text-2xl font-bold">
                     “微调你的气味。”

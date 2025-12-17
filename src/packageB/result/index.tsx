@@ -2,54 +2,136 @@ import {
   View, Text, Image, Swiper, SwiperItem, ScrollView, Button as TaroButton,
 } from "@tarojs/components";
 import Taro from "@tarojs/taro";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavBarInfo } from '@/hooks/useSystemInfo'
 import { OnsiteTrialButton } from "../product/components/onsite-trial-button";
 import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
+import { GenerateAromaPersonaResponse } from "@/actions/api_ll2";
+import { generatePerfumeFormula } from "@/actions/api_ll2";
+import { GeneratePerfumeFormulaResponse } from "@/types/index_ll";
 
-const persona = {
-  title: "你的气味人格是",
-  name: "Syxma",
-  tagline: "青草遥看近却无。",
-  tags: ["轻跳意", "暖脉", "微光边", "被光托住", "暗涌感", "缓步心", "亮点处", "柔落点"],
-  story: [
-    "你的气质，像一束被悄悄提亮的心意，带着将见未见时的紧缩与跃动，却在被承接的那刻慢慢稳下来。",
-    "光的象征，让这份期待变得柔和，从清新的明亮一路落入温暖而沉静的底调里。"
-  ],
-  image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-card.png"
+type AromaQuery = {
+  name: string;
+  avatarUrl: string;
+  aroma: GenerateAromaPersonaResponse;
 };
 
-const fragranceCard = {
-  name: "竹下忘言对紫茶",
-  subtitle: "全胜羽客醉流霞",
-  tagline: "竹下忘言对紫茶,\n全胜羽客醉流霞",
-  image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-card.png",
-  pyramid: {
-    top: ["蜜橘", "香柠檬"],
-    middle: ["粉红胡椒", "茉莉"],
-    base: ["亚麻", "琥珀"]
-  },
-  tags: ["澄澈", "留白", "雨后山径", "清晨茶室"],
-  story: [
-    "竹影疏疏，风从檐下穿过。案上一盏白瓷茶，氤氲的热气携着淡淡柑香，在阳光与尘埃之间慢慢升起。",
-    "没有惊艳的甜，也没有轰烈的花，只是一种介于清醒与梦境之间的气味，像尘世中轻轻漂浮的一息。",
-    "白茶的气息最先醒来，如清晨的露，带着微微的苦涩。那不是拒人千里的冷，而是一种“只可意会”的距离感，让人愿意靠近，又不敢打扰。",
-    "柚子的香气随后来入，轻盈而透亮，如竹影摇曳间的一道光，把清冷化成温柔的流动；银针白毫的柔香与茉莉的幽香相融，仿佛思绪在阳光下渐渐舒展，连呼吸都变得从容。",
-    "尾调的岩兰草（亚麻、琥珀）静静托住全局，如尘埃落定后的大地气息。它让人想到“心若止水”的境界：风仍在吹，世事仍纷扰，但你已不再被它裹挟。",
-    "这支香像是一场内在的冥想——不为惊人，只为让心静下来，暂时不做任何决定。"
-  ]
+type FragranceCard = GeneratePerfumeFormulaResponse & {
+  tagline?: string;
+  tags?: string[];
+  story?: string[];
+  pyramid?: {
+    top: string[];
+    middle: string[];
+    base: string[];
+  };
 };
 
 export default function ResultPage() {
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
   const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
+  const [persona, setPersona] = useState({
+    title: "你的气味人格是",
+    name: "",
+    tagline: "",
+    tags: [] as string[],
+    story: [] as string[],
+    image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-card.png"
+  });
+  const [avatarUrl, setAvatarUrl] = useState<string>("https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp");
+  const defaultFragranceCard: FragranceCard = {
+    id: "19",
+    name: "柔光纪",
+    englishName: "Tender Light",
+    productId: "8",
+    subtitle: "每一朵花都在以自己的方式等待春天",
+    image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/result-bg/result-2.png",
+    description: "",
+    notes: {
+      top: ["佛手柑 柠檬叶"],
+      middle: ["千叶玫瑰 白茶"],
+      base: ["香根草"]
+    },
+    personalityDesc: "",
+    features: [],
+    review: { author: "", date: "", title: "", content: "" },
+    bgImageUrl: "",
+    fontsColor: "",
+    bgColor: "",
+    tagline: "竹下忘言对紫茶,\n全胜羽客醉流霞",
+    tags: ["澄澈", "留白", "雨后山径", "清晨茶室"],
+    story: [
+      "竹影疏疏，风从檐下穿过。案上一盏白瓷茶，氤氲的热气携着淡淡柑香，在阳光与尘埃之间慢慢升起。",
+      "没有惊艳的甜，也没有轰烈的花，只是一种介于清醒与梦境之间的气味，像尘世中轻轻漂浮的一息。",
+      "白茶的气息最先醒来，如清晨的露，带着微微的苦涩。那不是拒人千里的冷，而是一种“只可意会”的距离感，让人愿意靠近，又不敢打扰。",
+      "柚子的香气随后来入，轻盈而透亮，如竹影摇曳间的一道光，把清冷化成温柔的流动；银针白毫的柔香与茉莉的幽香相融，仿佛思绪在阳光下渐渐舒展，连呼吸都变得从容。",
+      "尾调的岩兰草（亚麻、琥珀）静静托住全局，如尘埃落定后的大地气息。它让人想到“心若止水”的境界：风仍在吹，世事仍纷扰，但你已不再被它裹挟。",
+      "这支香像是一场内在的冥想——不为惊人，只为让心静下来，暂时不做任何决定。"
+    ]
+  };
+  const [fragranceCard, setFragranceCard] = useState<FragranceCard>(defaultFragranceCard);
+  const displayFragranceCard = useMemo(() => fragranceCard || defaultFragranceCard, [fragranceCard]);
 
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
     trackEvent('进入result_page');
+    try {
+      const params = Taro.getCurrentInstance()?.router?.params || {};
+      if (params.aroma) {
+        const decoded = decodeURIComponent(params.aroma);
+        const parsed: AromaQuery = JSON.parse(decoded);
+        setPersona((prev) => ({
+          ...prev,
+          name: parsed.name || prev.name,
+          tagline: parsed.aroma?.persona_line || prev.tagline,
+          tags: parsed.aroma?.tags || [],
+          story: parsed.aroma?.description ? parsed.aroma.description.split("\n").filter(Boolean) : [],
+        }));
+        if (parsed.avatarUrl) {
+          setAvatarUrl(parsed.avatarUrl);
+        } else {
+          const localAvatar = Taro.getStorageSync('customAvatar');
+          if (localAvatar) setAvatarUrl(localAvatar);
+        }
+      }
+    } catch (error) {
+      console.error('解析 aroma 参数失败:', error);
+    }
+  }, []);
+
+  // 调用香水配方生成
+  useEffect(() => {
+    const fetchPerfume = async () => {
+      try {
+        const steps = Taro.getStorageSync('stepsRecord') || {};
+        const payload = {
+          input1: steps.step1Input || '',
+          input2: steps.step2Prompt || '',
+          input3: JSON.stringify(steps.step2LuckySigns) || '',
+          input4: Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
+        }
+        console.log('Generating perfume formula with payload:', payload);
+        const res = await generatePerfumeFormula(payload);
+        console.log('Generated perfume formula response:', res);
+        if (res) {
+          const normalized: FragranceCard = {
+            ...defaultFragranceCard,
+            ...res,
+            pyramid: res.pyramid || res.notes || defaultFragranceCard.pyramid,
+            tags: (res as any)?.tags || defaultFragranceCard.tags,
+            story: res.description ? res.description.split("\n").filter(Boolean) : defaultFragranceCard.story,
+            tagline: (res as any)?.tagline || defaultFragranceCard.tagline,
+          };
+          setFragranceCard(normalized);
+        }
+      } catch (error) {
+        console.error('generatePerfumeFormula error:', error);
+      }
+    };
+    fetchPerfume();
   }, []);
 
 
@@ -79,7 +161,7 @@ export default function ResultPage() {
 
             <View className="text-center mt-7 space-y-2">
               <Text className="block text-2xl font-bold">{persona.title}</Text>
-              <Image src={persona.image} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
+              <Image src={avatarUrl || persona.image} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
               <Text className="block text-2xl font-semibold mt-2">{persona.name}</Text>
               <Text className="block text-lg mt-1" style={{ color: "#333" }}>
                 “{persona.tagline}”
@@ -123,22 +205,22 @@ export default function ResultPage() {
               <View className="px-5 py-8 flex flex-col items-center gap-2">
                 <Text className="block text-2xl font-semibold">{persona.name},</Text>
                 <Text className="block text-base  font-bold">你的气味香卡是</Text>
-                <Text className="block pt-1 text-3xl font-semibold">「{fragranceCard.name}」</Text>
+                <Text className="block pt-1 text-3xl font-semibold">「{displayFragranceCard.name}」</Text>
                 <View className="w-full flex justify-center">
                   <Image
-                    src={fragranceCard.image}
+                    src={displayFragranceCard.image}
                     mode="widthFix"
                     className="w-2/3 "
                   />
                 </View>
 
-                <Text className="block text-2xl text-black mt-1">{fragranceCard.tagline}</Text>
+                <Text className="block text-2xl text-black mt-1">{displayFragranceCard.tagline}</Text>
 
                 <View className="w-full max-w-lg my-4">
                   <View className="grid grid-cols-3 text-center gap-3">
                     <View className="space-y-2">
                       <Text className="text-xs text-gray-500">Top</Text>
-                      {fragranceCard.pyramid.top.map((item) => (
+                      {displayFragranceCard.pyramid?.top?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -146,7 +228,7 @@ export default function ResultPage() {
                     </View>
                     <View className="space-y-2 border-l border-r border-gray-200">
                       <Text className="text-xs text-gray-500">Middle</Text>
-                      {fragranceCard.pyramid.middle.map((item) => (
+                      {displayFragranceCard.pyramid?.middle?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -154,7 +236,7 @@ export default function ResultPage() {
                     </View>
                     <View className="space-y-2">
                       <Text className="text-xs text-gray-500">Base</Text>
-                      {fragranceCard.pyramid.base.map((item) => (
+                      {displayFragranceCard.pyramid?.base?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -164,7 +246,7 @@ export default function ResultPage() {
                 </View>
 
                 <View className="flex flex-wrap justify-center gap-2 mt-2">
-                  {fragranceCard.tags.map((tag) => (
+                  {displayFragranceCard.tags?.map((tag) => (
                     <View key={tag} className="px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
                       <Text className="text-xs text-gray-700">{tag}</Text>
                     </View>
@@ -174,7 +256,7 @@ export default function ResultPage() {
                 <View
                   style={{ lineHeight: '32px' }}
                   className="w-full  text-center space-y-2 leading-relaxed text-sm text-gray-800 mt-4">
-                  {fragranceCard.story.map((line, idx) => (
+                  {displayFragranceCard.story?.map((line, idx) => (
                     <Text key={idx} className="block">
                       {line}
                     </Text>

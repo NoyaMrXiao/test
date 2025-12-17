@@ -10,6 +10,8 @@ import {
     StepOneRequest,
     StepOneResponse,
     LuckySign,
+    GeneratePerfumeFormulaRequest,
+    GeneratePerfumeFormulaResponse,
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 import { trackEvent } from "./api"
@@ -390,6 +392,88 @@ export async function getFreePerfumeCount(
     } catch (error: any) {
         console.error('获取免费试香次数失败:', error)
         const errorMsg = error?.message || '获取免费试香次数失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
+        return Promise.reject(error)
+    }
+}
+
+
+// 生成气味人格 generateAromaPersona
+export interface GenerateAromaPersonaRequest {
+    input1: string;
+    input2: string;
+    input3: string;
+    input4: string;
+}
+
+export interface GenerateAromaPersonaResponse {
+    description: string;
+    persona_line: string;
+    tags: string[];
+}
+
+export async function generateAromaPersona(payload: GenerateAromaPersonaRequest): Promise<GenerateAromaPersonaResponse> {
+    try {
+        const result = await basicRequest<GenerateAromaPersonaResponse>({
+            url: routes.ll.generateAromaPersona.path,
+            isAuthRequired: true,
+            showLoading: false,
+            options: {
+                method: routes.ll.generateAromaPersona.method as RequestMethod,
+                data: {
+                    input1: payload.input1,
+                    input2: payload.input2,
+                    input3: payload.input3,
+                    input4: payload.input4,
+                }
+            }
+        })
+
+        if (!result) {
+            throw new Error('未获取到气味人格信息')
+        }
+
+        return result
+    } catch (error: any) {
+        console.error('生成气味人格失败:', error)
+        const errorMsg = error?.message || '生成气味人格失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
+        return Promise.reject(error)
+    }
+}
+
+/**
+ * 香水配方生成接口
+ */
+export async function generatePerfumeFormula(payload: GeneratePerfumeFormulaRequest): Promise<GeneratePerfumeFormulaResponse> {   
+    try {
+        const result = await basicRequest<GeneratePerfumeFormulaResponse>({
+            url: routes.ll.generatePerfumeFormula.path,
+            isAuthRequired: true,
+            showLoading: false,
+            options: {
+                method: routes.ll.generatePerfumeFormula.method as RequestMethod,
+                data: {
+                    input1: payload.input1,
+                    input2: payload.input2,
+                    input3: payload.input3,
+                    input4: payload.input4,
+                }
+            }
+        })          
+        if (!result) {
+            throw new Error('未获取到香水配方信息')
+        }       
+        return result
+    } catch (error: any) {
+        console.error('生成香水配方失败:', error)
+        const errorMsg = error?.message || '生成香水配方失败，请稍后重试'
         Taro.showToast({
             title: errorMsg,
             icon: 'none'

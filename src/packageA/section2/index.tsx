@@ -4,6 +4,7 @@ import Taro from "@tarojs/taro";
 import { SectionContainer } from "@/components";
 import { Button } from "@/components";
 import { trackEvent } from "@/actions/api";
+import { getCardLuckySign } from "@/actions/api_ll2";
 import { tarotCardBack } from "@/assets";
 
 type FrontFace = {
@@ -68,64 +69,50 @@ function CardBack({ src }: { src: string }) {
 
 export default function Section2() {
     const [introText, setIntroText] = useState<string | null>(null)
+    const [luckySigns, setLuckySigns] = useState<any[]>([])
+    const [isLoading, setIsLoading] = useState(false)
     const updateLocalSteps = (data: Record<string, any>) => {
         const existing = Taro.getStorageSync('stepsRecord') || {};
         Taro.setStorageSync('stepsRecord', { ...existing, ...data });
     };
-    const cardSources: Array<{ uri: string; id: number; front: FrontFace; back?: string }> = [
-        {
-            uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20439.png',
-            id: 1,
-            back: tarotCardBack,
-            front: {
-                title: '悸动会被柔光收好，心绪会落在更暖的地方。',
-                image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
-                desc: '你的气味会偏温暖、贴近皮肤，适合放松和独处。',
-                year: '2025',
-                date: '12/10'
-            }
-        },
-        {
-            uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20442.png',
-            id: 2,
-            back: tarotCardBack,
-            front: {
-                title: '清新如风的选择，点亮日常的小确幸。',
-                image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
-                desc: '你的气味会更干净、透亮，适合出行与社交。',
-                year: '2025',
-                date: '12/10'
-            }
-        },
-        {
-            uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20443.png',
-            id: 3,
-            back: tarotCardBack,
-            front: {
-                title: '沉静的层次感，会让情绪慢慢沉淀。',
-                image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
-                desc: '你的气味更内敛、线条感强，适合沉思与夜晚。',
-                year: '2025',
-                date: '12/10'
-            }
-        },
-        {
-            uri: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20444.png',
-            id: 4,
-            back: tarotCardBack,
-            front: {
-                title: '热烈的能量，预告一场情绪的冒险。',
-                image: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/image%20446.png',
-                desc: '你的气味更饱满、有存在感，适合聚会与庆祝。',
-                year: '2025',
-                date: '12/10'
-            }
-        }
-    ]
     const [selectedCard, setSelectedCard] = useState<number | null>(null)
     const [isZoomed, setIsZoomed] = useState(false)
     const [showFront, setShowFront] = useState(false)
     const [frontData, setFrontData] = useState<FrontFace | null>(null)
+    const frontFromApi = useMemo<FrontFace | null>(() => {
+        if (!luckySigns?.length) return null;
+        const first = luckySigns[0];
+        const today = getTodayParts();
+        return {
+            title: first?.title || "",
+            image: first?.imgUrl || "",
+            desc: first?.description || "",
+            year: today.year,
+            date: today.date
+        };
+    }, [luckySigns]);
+
+    const cardSources: Array<{ uri: string; id: number; front: FrontFace; back?: string }> = useMemo(() => {
+        const first = luckySigns?.[0];
+        const bgImages: string[] = Array.isArray(first?.bgImgUrl) ? first.bgImgUrl : [];
+
+        if (bgImages.length) {
+            const front = frontFromApi || {
+                title: "",
+                image: "",
+                desc: "",
+                year: "",
+                date: ""
+            };
+            return bgImages.filter(Boolean).map((uri, idx) => ({
+                uri,
+                id: idx + 1,
+                back: uri,
+                front
+            }));
+        }
+        return [];
+    }, [frontFromApi, luckySigns])
 
     useEffect(() => {
         Taro.loadFontFace?.({
@@ -141,6 +128,24 @@ export default function Section2() {
         setIntroText(decodedPrompt || null);
         updateLocalSteps({ step2Prompt: decodedPrompt });
         trackEvent("进入section2", { eventProperties: { prompt: decodedPrompt } });
+    }, []);
+
+    useEffect(() => {
+        const fetchLucky = async () => {
+            try {
+                setIsLoading(true);
+                const res = await getCardLuckySign();
+                if (res) {
+                    setLuckySigns(res);
+                    updateLocalSteps({ step2LuckySigns: res });
+                }
+            } catch (error) {
+                console.error('getCardLuckySign error:', error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchLucky();
     }, []);
 
     useEffect(() => {
@@ -162,13 +167,14 @@ export default function Section2() {
 
     const handleSelect = (index: number) => {
         setSelectedCard(index)
-        setFrontData(cardSources[index]?.front || null)
-        updateLocalSteps({ step2SelectedCardId: cardSources[index]?.id })
-        trackEvent("section2_选择卡片", { eventProperties: { id: cardSources[index]?.id } });
+        const chosen = cardSources[index]
+        setFrontData(frontFromApi || chosen?.front || null)
+        updateLocalSteps({ step2SelectedCardId: chosen?.id })
+        trackEvent("section2_选择卡片", { eventProperties: { id: chosen?.id } });
     }
 
     return (
-        <SectionContainer tag={2} className="">
+        <SectionContainer subtitle="" tag={2} className="">
             <View className="px-5 pb-10">
                 <View className="mt-10 px-2">
                     {selectedCard === null ? (

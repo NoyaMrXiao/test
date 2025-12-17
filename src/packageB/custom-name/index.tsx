@@ -5,19 +5,17 @@ import { getRandomName } from '@/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
 import { trackEvent } from "@/actions/api";
+import { generateAromaPersona, GenerateAromaPersonaResponse } from "@/actions/api_ll2";
+import { routes, BASE_URL_PROD } from "@/data/route";
 
 
-interface CustomNameProps {
-    onComplete: (data: { name: string; avatarUrl?: string; testData?: any }) => void
-    testData?: any
-}
-
-export default function CustomName({ onComplete, testData }: CustomNameProps) {
+export default function CustomName() {
     const [name, setName] = useState<string>('')
     const [isVisible, setIsVisible] = useState(false)
     const [randomNames, setRandomNames] = useState<string[]>([])
     const [avatarUrl, setAvatarUrl] = useState<string>('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp')
     const [isLoading, setIsLoading] = useState(false)
+    const [aromaPersona, setAromaPersona] = useState<GenerateAromaPersonaResponse | null>(null)
 
     // 组件挂载后触发动画
     useEffect(() => {
@@ -31,21 +29,9 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
         trackEvent('进入custom_name')
     }, [])
 
-    // 加载中时 2s 后跳转到香味详情 id=7
-    useEffect(() => {
-        if (!isLoading) return
-        const timer = setTimeout(() => {
-            Taro.navigateTo({
-                url: '/packageB/result/index'
-            })
-        }, 2000)
-        return () => clearTimeout(timer)
-    }, [isLoading])
-
     const onNameChange = (e: any) => {
         const val = e.detail.value
         setName(val)
-        trackEvent('custom_name_输入', { eventProperties: { value: val } })
     }
 
     // 快速选择默认名称
@@ -54,20 +40,37 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
         trackEvent('custom_name_选择默认名称', { eventProperties: { name: selectedName } })
     }
 
-    const handleSubmit = () => {
-        if (name.trim()) {
-            trackEvent('custom_name_提交', { eventProperties: { name: name.trim() } })
-            // 存储自定义头像供香味卡使用
-            Taro.setStorageSync('customAvatar', avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp')
-            setIsLoading(true)
-            setTimeout(() => {
-                // 传递姓名和测试数据
-                onComplete({
-                    name: name.trim(),
-                    avatarUrl: avatarUrl || undefined,
-                    testData: testData
-                })
-            }, 800)
+    const handleSubmit = async () => {
+        const trimmedName = name.trim()
+        if (!trimmedName) return
+        trackEvent('custom_name_提交', { eventProperties: { name: trimmedName } })
+        const finalAvatar = avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp'
+        Taro.setStorageSync('customAvatar', finalAvatar)
+        Taro.setStorageSync('customName', trimmedName)
+        setIsLoading(true)
+        try {
+            const steps = Taro.getStorageSync('stepsRecord') || {}
+            const payload = {
+                input1: steps.step1Input || '',
+                input2: steps.step2Prompt || '',
+                input3: JSON.stringify(steps.step2LuckySigns) || '',
+                input4:  Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
+            }
+            const res = await generateAromaPersona(payload)
+            setAromaPersona(res)
+            const query = encodeURIComponent(JSON.stringify({
+                name: trimmedName,
+                avatarUrl: finalAvatar,
+                aroma: res
+            }))
+            Taro.navigateTo({
+                url: `/packageB/result/index?aroma=${query}`
+            })
+        } catch (error) {
+            console.error('generateAromaPersona error:', error)
+            Taro.showToast({ title: '生成失败，请稍后再试', icon: 'none' })
+        } finally {
+            setIsLoading(false)
         }
     }
 
@@ -101,7 +104,7 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
     }
 
     return (
-        <SectionContainer className="relative flex flex-col items-center px-6 py-12 min-h-screen " tag={4}>
+        <SectionContainer subtitle='创建你的个人档案:' className="relative flex flex-col items-center px-6 py-12 min-h-screen " tag={4}>
 
             <View className="flex-1 flex flex-col items-center justify-center w-full gap-6">
                 {/* 内容区无卡片，保持轻量 */}
@@ -114,9 +117,31 @@ export default function CustomName({ onComplete, testData }: CustomNameProps) {
                                 count: 1,
                                 sizeType: ['compressed'],
                                 sourceType: ['album', 'camera'],
-                                success: (res) => {
+                                success: async (res) => {
                                     const filePath = res.tempFilePaths[0]
-                                    setAvatarUrl(filePath)
+                                    try {
+                                        Taro.showLoading({ title: '上传中...' })
+                                        const uploadRes = await Taro.uploadFile({
+                                            url: BASE_URL_PROD + routes.ll.uploadImage.path,
+                                            filePath,
+                                            name: 'file',
+                                            header: {
+                                                'Wx-Token': `${Taro.getStorageSync('token')}`
+                                            }
+                                        })
+                                        const uploadData = JSON.parse(uploadRes.data || "{}")
+                                        if (uploadData.code === 200 && uploadData.data?.avatarUrl) {
+                                            setAvatarUrl(uploadData.data.avatarUrl)
+                                            Taro.showToast({ title: '上传成功', icon: 'success' })
+                                        } else {
+                                            throw new Error(uploadData.msg || '上传失败')
+                                        }
+                                    } catch (err) {
+                                        console.error('头像上传失败:', err)
+                                        Taro.showToast({ title: '头像上传失败', icon: 'none' })
+                                    } finally {
+                                        Taro.hideLoading()
+                                    }
                                     Taro.vibrateShort()
                                 },
                                 fail: () => {

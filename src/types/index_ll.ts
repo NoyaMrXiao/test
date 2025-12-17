@@ -48,7 +48,52 @@ export interface LuckySign {
     title: string
     imgUrl: string
     description: string
-    bgCards: string[]
+    bgImgUrl: string[]
+}
+
+/**
+ * 香水配方生成
+ */
+export interface GeneratePerfumeFormulaRequest {
+    input1: string
+    input2: string
+    input3: string
+    input4: string
+}
+
+export interface PerfumeNotes {
+    top: string[]
+    middle: string[]
+    base: string[]
+}
+
+export interface PerfumeFeature {
+    title: string
+    tags: string[]
+}
+
+export interface PerfumeReview {
+    author: string
+    date: string
+    title: string
+    content: string
+}
+
+export interface GeneratePerfumeFormulaResponse {
+    id: string
+    name: string
+    englishName: string
+    productId: string
+    subtitle: string
+    image: string
+    description: string
+    notes: PerfumeNotes
+    personalityDesc: string
+    features: PerfumeFeature[]
+    review: PerfumeReview
+    bgImageUrl: string
+    fontsColor: string
+    bgColor: string
 }
 
 /**

@@ -45,7 +45,6 @@ export default function SharePage() {
     const canvasDisplayWidth = windowWidth
     const DRAW_WIDTH = 750
     const DEFAULT_HEIGHT = DRAW_WIDTH * (1334 / 750)
-    const [canvasDisplayHeight, setCanvasDisplayHeight] = useState(DEFAULT_HEIGHT)
     const [canvasDrawHeight, setCanvasDrawHeight] = useState(DEFAULT_HEIGHT)
     const desc = `
                         你的气质像一束被悄悄提亮的心意
@@ -65,84 +64,25 @@ export default function SharePage() {
             Taro.showLoading({ title: "生成中..." })
 
             // 预加载所需图片，避免 draw 时资源缺失
-            const [bgInfo, footerInfo, avatarInfo, qrInfo] = await Promise.all([
+            const [bgInfo, footerInfo] = await Promise.all([
                 Taro.getImageInfo({ src: shareTheme.images.hero }),
                 Taro.getImageInfo({ src: shareTheme.images.footer }),
-                Taro.getImageInfo({ src: shareTheme.images.avatar }),
-                Taro.getImageInfo({ src: shareTheme.images.qr }),
             ])
 
+            // 将两张图片拼接成一张长图
             const canvasId = "shareCanvas"
             const width = DRAW_WIDTH
             const heroHeight = (bgInfo.height / bgInfo.width) * width
             const footerHeight = (footerInfo.height / footerInfo.width) * width
-            const headerHeight = 180
-            const descLines = desc.split('\n').map(line => line.trim()).filter(Boolean)
-            const descLineHeight = 34
-            const descHeight = descLines.length * descLineHeight + 40
-            const bottomHeight = 200
-            const gap = 24
-            const height = heroHeight + gap + headerHeight + gap + descHeight + gap + footerHeight + gap + bottomHeight
-            const ctx = Taro.createCanvasContext(canvasId)
-            // 对齐实际渲染尺寸，减少裁切/变形
+            const height = heroHeight + footerHeight
+
             setCanvasDrawHeight(height)
-            setCanvasDisplayHeight((height / width) * canvasDisplayWidth)
+            await new Promise<void>((resolve) => Taro.nextTick(resolve))
 
-            let cursorY = 0
+            const ctx = Taro.createCanvasContext(canvasId)
 
-            // 顶部大图
-            ctx.drawImage(bgInfo.path, 0, cursorY, width, heroHeight)
-            cursorY += heroHeight + gap
-
-            // 头像与标题区域
-            const avatarSize = 120
-            const avatarX = (width - avatarSize) / 2
-            const avatarY = cursorY
-            ctx.save()
-            ctx.beginPath()
-            ctx.arc(avatarX + avatarSize / 2, avatarY + avatarSize / 2, avatarSize / 2, 0, Math.PI * 2)
-            ctx.clip()
-            ctx.drawImage(avatarInfo.path, avatarX, avatarY, avatarSize, avatarSize)
-            ctx.restore()
-            cursorY += avatarSize + 10
-
-            ctx.setFillStyle(shareTheme.colors.text)
-            ctx.setFontSize(40)
-            ctx.setTextAlign("center")
-            ctx.fillText(shareTheme.texts.title, width / 2, cursorY + 40)
-            cursorY += 70
-
-            ctx.setFontSize(24)
-            ctx.fillText(shareTheme.texts.subtitle, width / 2, cursorY + 20)
-            cursorY += 44 + gap
-
-            // 诗文/描述
-            ctx.setFillStyle(shareTheme.colors.bg)
-            ctx.fillRect(0, cursorY - gap / 2, width, descHeight + gap)
-            ctx.setFillStyle(shareTheme.colors.text)
-            ctx.setFontSize(28)
-            ctx.setTextAlign("center")
-            descLines.forEach((line, idx) => {
-                ctx.fillText(line, width / 2, cursorY + idx * descLineHeight + 10)
-            })
-            cursorY += descHeight + gap
-
-            // 底部大图
-            ctx.drawImage(footerInfo.path, 0, cursorY, width, footerHeight)
-            cursorY += footerHeight + gap
-
-            // 底部信息条
-            ctx.setFillStyle(shareTheme.colors.bg)
-            ctx.fillRect(0, cursorY, width, bottomHeight)
-            ctx.setFillStyle(shareTheme.colors.text)
-            ctx.setFontSize(32)
-            ctx.setTextAlign("left")
-            ctx.fillText(data.year, 40, cursorY + 64)
-            ctx.setFontSize(52)
-            ctx.fillText(data.date, 40, cursorY + 120)
-
-            const qrSize = 160
-            ctx.drawImage(qrInfo.path, width - qrSize - 40, cursorY + (bottomHeight - qrSize) / 2, qrSize, qrSize)
+            ctx.drawImage(bgInfo.path, 0, 0, width, heroHeight)
+            ctx.drawImage(footerInfo.path, 0, heroHeight, width, footerHeight)
 
             await new Promise<void>((resolve) => ctx.draw(false, resolve))
 
@@ -241,12 +181,12 @@ export default function SharePage() {
                 className="fixed opacity-0 pointer-events-none"
                 style={{
                     width: `${canvasDisplayWidth}px`,
-                    height: `${canvasDisplayHeight}px`,
+                    height: `${(canvasDrawHeight / DRAW_WIDTH) * canvasDisplayWidth}px`,
                     left: "-9999px",
                     top: 0,
                 }}
-                width={`${DRAW_WIDTH}px`}
-                height={`${canvasDrawHeight}px`}
+                width={`${DRAW_WIDTH}`}
+                height={`${canvasDrawHeight}`}
             />
         </AppContainer>
     )

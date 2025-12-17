@@ -191,7 +191,7 @@ export default function Section1() {
   )
 
   return (
-    <SectionContainer tag={1} >
+    <SectionContainer subtitle="选择你的气味动机:" tag={1} >
       {isTransitioning ? transitioningView : contentView}
     </SectionContainer>
   );

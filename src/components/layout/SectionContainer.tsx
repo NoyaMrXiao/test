@@ -7,6 +7,7 @@ const SectionContainer = ({
     children,
     backgroundColor = 'bg-white',
     className = '',
+    subtitle = '选择你的节日幸运签:',
 }) => {
     const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
 
@@ -36,7 +37,7 @@ const SectionContainer = ({
                                 className=" text-left text-sm  rounded-full active:bg-white/10 transition-colors"
                             >
                                 <Text className='block'>Step{tag}/4</Text>
-                                <Text>选择你的节日幸运签:</Text>
+                                <Text>{subtitle}</Text>
                             </View>
                         </View>
                     </View>

@@ -85,23 +85,23 @@ export default function Section1() {
   const card_prompts = [
     {
       prompt: "我想给 TA 做一个闻到会开心的气味",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20749.png'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20749.webp'
     },
     {
       prompt: "有好闻、适合冬天的气味吗？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20750.png'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20750.webp'
     },
     {
       prompt: "我现在超开心！给我一个匹配的香",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20751.png'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20751.webp'
     },
     {
       prompt: "有那种“闻到就像下雪”的味道吗？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20752.png'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20752.webp'
     },
     {
       prompt: "我不知道我要什么，帮我调一个？",
-      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20753.png'
+      img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/card-png/Group%20753.webp'
     },
   ];
 

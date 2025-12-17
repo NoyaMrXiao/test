@@ -26,7 +26,7 @@ const Index = () => {
     >
       <Image
         lazyLoad
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bgindex.png'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E9%A6%96%E9%A1%B5.webp'
         className='w-full absolute z-10 top-0 left-0'
         mode="widthFix"
       />

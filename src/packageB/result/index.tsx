@@ -135,7 +135,6 @@ export default function ResultPage() {
   }, []);
 
 
-
   return (
     <View className="min-h-screen bg-gradient-to-b from-[#f6f8fb] via-[#f8fbff] to-[#f0f4ff] text-black relative overflow-hidden pb-16">
       <Swiper className="h-screen" vertical indicatorDots={false} >

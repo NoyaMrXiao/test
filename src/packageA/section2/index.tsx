@@ -6,6 +6,7 @@ import { Button } from "@/components";
 import { trackEvent } from "@/actions/api";
 import { getCardLuckySign } from "@/actions/api_ll2";
 import { tarotCardBack } from "@/assets";
+import "./index.scss";
 
 type FrontFace = {
     title: string
@@ -159,13 +160,14 @@ export default function Section2() {
     useEffect(() => {
         if (selectedCard !== null) {
             setShowFront(false)
-            const timer = setTimeout(() => setShowFront(true), 3000)
+            const timer = setTimeout(() => setShowFront(true), 1500)
             return () => clearTimeout(timer)
         }
         setShowFront(false)
     }, [selectedCard])
 
     const handleSelect = (index: number) => {
+        if (selectedCard !== null) return;
         setSelectedCard(index)
         const chosen = cardSources[index]
         setFrontData(frontFromApi || chosen?.front || null)
@@ -174,7 +176,7 @@ export default function Section2() {
     }
 
     return (
-        <SectionContainer subtitle="" tag={2} className="">
+        <SectionContainer subtitle="选择你的节日幸运签:" tag={2} className="">
             <View className="px-5 pb-10">
                 <View className="mt-10 px-2">
                     {selectedCard === null ? (
@@ -236,45 +238,12 @@ export default function Section2() {
                     </View>
                 ) : (
                     <View className="relative my-16 flex min-h-[420px] items-center justify-center">
-                        <View
-                            className={`absolute inset-0`}
-                            onClick={() => setSelectedCard(null)}
-                        />
-                        <View
-                            className="relative overflow-hidden rounded-3xl bg-white"
-                            style={{
-                                aspectRatio: "2 / 3",
-                                width: "70%",
-                                maxWidth: "420px",
-                                boxShadow:
-                                    "0 14px 36px rgba(0,0,0,0.12), 0 -10px 30px rgba(0,0,0,0.06), 12px 0 28px rgba(0,0,0,0.08), -12px 0 28px rgba(0,0,0,0.08)",
-                                transform: `scale(${isZoomed ? 1.08 : 0.92})`,
-                                transition: "transform 550ms ease, box-shadow 550ms ease",
-                                perspective: "1200px",
-                            }}
-                            onClick={() => setSelectedCard(null)}
-                        >
-                            <View
-                                className="h-full w-full"
-                                style={{
-                                    transformStyle: "preserve-3d",
-                                    transition: "transform 650ms ease",
-                                    transform: showFront ? "rotateY(180deg)" : "rotateY(0deg)",
-                                }}
-                            >
-                                <View
-                                    className="absolute inset-0 overflow-hidden rounded-3xl"
-                                    style={{ backfaceVisibility: "hidden", transform: "rotateY(0deg)" }}
-                                >
+                        <View className={`card-wrapper ${isZoomed ? "zoomed" : ""}`}>
+                            <View className={`card-inner ${showFront ? "is-flipped" : ""}`}>
+                                <View className="card-face card-back">
                                     <CardBack src={cardSources[selectedCard].back || tarotCardBack} />
                                 </View>
-                                <View
-                                    className="absolute inset-0 overflow-hidden rounded-3xl"
-                                    style={{
-                                        transform: "rotateY(180deg)",
-                                        backfaceVisibility: "hidden",
-                                    }}
-                                >
+                                <View className="card-face card-front">
                                     <CardFront
                                         data={{
                                             ...(frontData || cardSources[selectedCard].front),

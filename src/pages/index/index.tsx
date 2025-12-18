@@ -30,7 +30,7 @@ const Index = () => {
         className='w-full absolute z-10 top-0 left-0'
         mode="widthFix"
       />
-      <View className='absolute px-8 text-base w-full flex flex-col bottom-32 text-center'>
+      <View className='absolute px-0 text-base w-full flex flex-col bottom-32 text-center'>
         <Text className='block'>
           回答几道小小的问题，
         </Text>

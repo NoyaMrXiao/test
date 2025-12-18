@@ -130,7 +130,7 @@ export default function Section1() {
       </View>
 
       {/* 卡片滑动区域 */}
-      <View className="mx-auto w-full px-6">
+      <View className="mx-auto w-full">
         <Swiper
           className="w-full"
           style={{ height: "360px" }}

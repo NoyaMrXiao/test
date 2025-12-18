@@ -9,9 +9,8 @@ import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
-import { GenerateAromaPersonaResponse } from "@/actions/api_ll2";
-import { generatePerfumeFormula } from "@/actions/api_ll2";
-import { GeneratePerfumeFormulaResponse } from "@/types/index_ll";
+import { GenerateAromaPersonaResponse, shareImage, generatePerfumeFormula } from "@/actions/api_ll2";
+import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
 
 type AromaQuery = {
   name: string;
@@ -41,6 +40,7 @@ export default function ResultPage() {
     story: [] as string[],
     image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-card.png"
   });
+
   const [avatarUrl, setAvatarUrl] = useState<string>("https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp");
   const defaultFragranceCard: FragranceCard = {
     id: "19",
@@ -48,7 +48,7 @@ export default function ResultPage() {
     englishName: "Tender Light",
     productId: "8",
     subtitle: "每一朵花都在以自己的方式等待春天",
-    image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/result-bg/result-2.png",
+    image: "",
     description: "",
     notes: {
       top: ["佛手柑 柠檬叶"],
@@ -74,6 +74,8 @@ export default function ResultPage() {
   };
   const [fragranceCard, setFragranceCard] = useState<FragranceCard>(defaultFragranceCard);
   const displayFragranceCard = useMemo(() => fragranceCard || defaultFragranceCard, [fragranceCard]);
+  const [posterPath, setPosterPath] = useState<string>('');
+  const [previewVisible, setPreviewVisible] = useState(false);
 
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
@@ -134,9 +136,119 @@ export default function ResultPage() {
     fetchPerfume();
   }, []);
 
+  const posterCacheKey = 'sharePosterLocalPath'
+  const posterCacheMetaKey = 'sharePosterMeta'
+
+  const buildShareParams = (): SharePosterRequest => ({
+    hero: fragranceCard.bgImageUrl?.split(',')[0] || undefined,
+    footer: fragranceCard.bgImageUrl?.split(',')[1] || undefined,
+    avatar: avatarUrl || fragranceCard.image,
+    qr: fragranceCard.qrCode,
+    title: fragranceCard.name,
+    englishTitle: fragranceCard.englishName,
+    bgColor: fragranceCard.bgColor,
+    textColor: fragranceCard.fontsColor,
+    desc: fragranceCard.personalityDesc
+  })
+
+  const ensurePosterFile = async (): Promise<string> => {
+    const fs = Taro.getFileSystemManager()
+    const meta = JSON.stringify(buildShareParams())
+    const cachedPath = Taro.getStorageSync(posterCacheKey)
+    const cachedMeta = Taro.getStorageSync(posterCacheMetaKey)
+
+    if (cachedPath && cachedMeta === meta) {
+      try {
+        fs.accessSync(cachedPath)
+        return cachedPath
+      } catch {
+        Taro.removeStorageSync(posterCacheKey)
+      }
+    }
+
+    const res = await shareImage(buildShareParams())
+    if (!res?.url && !res?.base64) {
+      throw new Error('未获取到分享海报')
+    }
+
+    let tempFilePath = ''
+    if (res.url) {
+      const downloadRes = await Taro.downloadFile({ url: res.url })
+      if (downloadRes.statusCode === 200 && downloadRes.tempFilePath) {
+        tempFilePath = downloadRes.tempFilePath
+      }
+    }
+
+    if (!tempFilePath && res.base64) {
+      const base64Data = res.base64.replace(/^data:image\/\w+;base64,/, '')
+      const filePath = `${Taro.env.USER_DATA_PATH}/share-poster-${Date.now()}.png`
+      await new Promise<void>((resolve, reject) => {
+        fs.writeFile({
+          filePath,
+          data: base64Data,
+          encoding: 'base64',
+          success: () => resolve(),
+          fail: (err) => reject(err)
+        })
+      })
+      tempFilePath = filePath
+    }
+
+    if (!tempFilePath) {
+      throw new Error('生成分享海报失败')
+    }
+
+    const saved = await Taro.saveFile({ tempFilePath })
+    Taro.setStorageSync(posterCacheKey, saved.savedFilePath)
+    Taro.setStorageSync(posterCacheMetaKey, meta)
+    return saved.savedFilePath
+  }
+
+  const handleShareResult = async () => {
+    trackEvent('result_点击分享结果');
+    Taro.showLoading({ title: '准备海报中...' })
+    try {
+      const posterPath = await ensurePosterFile()
+      setPosterPath(posterPath)
+      setPreviewVisible(true)
+      Taro.hideLoading()
+    } catch (error) {
+      console.error('分享海报失败:', error)
+      Taro.hideLoading()
+      Taro.showToast({ title: '分享失败，请重试', icon: 'none' })
+    }
+  };
+
+  const handleSavePoster = async () => {
+    if (!posterPath) return
+    try {
+      await Taro.saveImageToPhotosAlbum({ filePath: posterPath })
+      Taro.showToast({ title: '已保存到相册', icon: 'success' })
+    } catch (err) {
+      console.error('保存海报失败', err)
+      Taro.showToast({ title: '保存失败', icon: 'none' })
+    }
+  }
+
+  const handleSharePoster = async () => {
+    if (!posterPath) return
+    try {
+      if (typeof (Taro as any).shareFileMessage === 'function') {
+        await (Taro as any).shareFileMessage({ filePath: posterPath })
+      } else if (typeof (Taro as any).showShareImageMenu === 'function') {
+        await (Taro as any).showShareImageMenu({ path: posterPath })
+      } else {
+        await Taro.previewImage({ urls: [posterPath] })
+      }
+    } catch (err) {
+      console.error('分享海报失败', err)
+      Taro.showToast({ title: '分享失败', icon: 'none' })
+    }
+  }
+
 
   return (
-    <View className="min-h-screen bg-gradient-to-b from-[#f6f8fb] via-[#f8fbff] to-[#f0f4ff] text-black relative overflow-hidden pb-16">
+    <View className="h-screen bg-gradient-to-b from-[#f6f8fb] via-[#f8fbff] to-[#f0f4ff] text-black relative overflow-hidden pb-16">
       <Swiper className="h-screen" vertical indicatorDots={false} >
         {/* 人格页 */}
         <SwiperItem>
@@ -205,8 +317,8 @@ export default function ResultPage() {
                 <Text className="block text-2xl font-semibold">{persona.name},</Text>
                 <Text className="block text-base  font-bold">你的气味香卡是</Text>
                 <Text className="block pt-1 text-3xl font-semibold">「{displayFragranceCard.name}」</Text>
-                <Text style={{fontFamily:"SnellRoundhand"}} className="block text-sm text-gray-600">
-                   {displayFragranceCard.englishName}
+                <Text style={{ fontFamily: "SnellRoundhand" }} className="block text-sm text-gray-600">
+                  {displayFragranceCard.englishName}
                 </Text>
                 <View className="w-full flex justify-center">
                   <Image
@@ -270,11 +382,7 @@ export default function ResultPage() {
                 <TabContain >
                   <View className="w-full gap-2 flex justify-between">
                     <Button
-                      onClick={() => {
-                        Taro.navigateTo({
-                          url: '/packageB/share-page/index'
-                        })
-                      }}
+                      onClick={handleShareResult}
                       size="lg"
                     >
                       分享结果
@@ -315,6 +423,34 @@ export default function ResultPage() {
           </View>
         </SwiperItem>
       </Swiper>
+
+      {previewVisible && (
+        <View
+          className="fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center px-6"
+          catchMove
+          onTouchMove={(e) => e.stopPropagation()}
+        >
+          <ScrollView
+            scrollY
+            enhanced
+            showScrollbar={false}
+            className="w-full max-h-[80vh] flex-1"
+          >
+            <View className="w-full flex justify-center pb-4">
+              {posterPath ? (
+                <Image src={posterPath} mode="widthFix" className="w-full rounded-lg shadow-xl" />
+              ) : null}
+            </View>
+          </ScrollView>
+          <TabContain  >
+            <View className="w-full flex flex-col gap-1 mt-4 space-y-3">
+              <Button size="sm" onClick={handleSavePoster}>保存到本地</Button>
+              <Button size="sm" variant="secondary" onClick={handleSharePoster}>分享给好友</Button>
+              <Button size="sm" variant="glass" onClick={() => setPreviewVisible(false)}>关闭预览</Button>
+            </View>
+          </TabContain >
+        </View>
+      )}
     </View>
   );
 }

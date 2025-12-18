@@ -12,6 +12,8 @@ import {
     LuckySign,
     GeneratePerfumeFormulaRequest,
     GeneratePerfumeFormulaResponse,
+    SharePosterRequest,
+    SharePosterResponse,
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 import { trackEvent } from "./api"
@@ -44,7 +46,7 @@ async function makeRequest<T>(
     let token = Taro.getStorageSync('token')
 
     // 构建完整 URL
-    const baseUrl = BASE_URL_PROD
+    const baseUrl = url.startsWith('http') ? '' : BASE_URL_PROD
     const requestUrl = baseUrl + url
 
     console.log('请求URL:', requestUrl)
@@ -479,5 +481,64 @@ export async function generatePerfumeFormula(payload: GeneratePerfumeFormulaRequ
             icon: 'none'
         })
         return Promise.reject(error)
+    }
+}
+
+
+
+
+/**
+ * 分享海报接口
+ */
+const defaultSharePosterBody: SharePosterRequest = {
+    title: '雪夜加冕者',
+    englishTitle: 'yinhe.odefonts.com',
+    desc: '自定义描述\n第二行',
+    output: 'share-api.png',
+    hero: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/1.png',
+    footer: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/2.png',
+    avatar: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.png',
+    qr: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/1.png',
+    bgColor: '#69383A',
+    textColor: '#FFFFFF',
+}
+
+export async function shareImage(payload: SharePosterRequest = {}): Promise<SharePosterResponse> {   
+    const requestUrl = 'https://www.ode.asia/wechatpython/generate'
+    let loadingShown = false
+
+    try {
+        Taro.showLoading({ title: '生成中...' })
+        loadingShown = true
+        const requestBody = { ...defaultSharePosterBody, ...payload }
+
+        const res = await Taro.request<SharePosterResponse>({
+            url: requestUrl,
+            method: 'POST',
+            data: requestBody,
+            header: {
+                'Content-Type': 'application/json',
+            },
+        })
+
+        const base64 = res.data?.base64
+        const url = res.data?.url
+        if (res.statusCode !== 200 || (!base64 && !url)) {
+            throw new Error('未获取到分享海报信息')
+        }
+
+        return { base64, url }
+    } catch (error: any) {
+        console.error('生成分享海报失败:', error)
+        const errorMsg = error?.message || '生成分享海报失败，请稍后重试'
+        Taro.showToast({
+            title: errorMsg,
+            icon: 'none'
+        })
+        return Promise.reject(error)
+    } finally {
+        if (loadingShown) {
+            Taro.hideLoading()
+        }
     }
 }

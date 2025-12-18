@@ -94,7 +94,29 @@ export interface GeneratePerfumeFormulaResponse {
     bgImageUrl: string
     fontsColor: string
     bgColor: string
-    productMainImage: string
+    productMainImage: string,
+    qrCode: string
+}
+
+/**
+ * 分享海报生成
+ */
+export interface SharePosterRequest {
+    hero?: string
+    footer?: string
+    avatar?: string
+    qr?: string
+    title?: string
+    englishTitle?: string
+    bgColor?: string
+    textColor?: string
+    desc?: string
+    output?: string
+}
+
+export interface SharePosterResponse {
+    base64?: string
+    url?: string
 }
 
 /**

@@ -1,8 +1,5 @@
 import { AppContainer } from "@/components/layout"
 import { Image, View, Text, Canvas } from "@tarojs/components"
-import { useCallback, useState } from "react"
-import Taro from "@tarojs/taro"
-import { Button } from "@/components"
 import maisui from "@/assets/maisui.svg"
 
 function getTodayParts() {
@@ -40,12 +37,6 @@ const shareStyles = {
 
 export default function SharePage() {
     const data: { year: string; date: string } = getTodayParts()
-    const [isSaving, setIsSaving] = useState(false)
-    const { windowWidth, pixelRatio } = Taro.getSystemInfoSync()
-    const canvasDisplayWidth = windowWidth
-    const DRAW_WIDTH = 750
-    const DEFAULT_HEIGHT = DRAW_WIDTH * (1334 / 750)
-    const [canvasDrawHeight, setCanvasDrawHeight] = useState(DEFAULT_HEIGHT)
     const desc = `
                         你的气质像一束被悄悄提亮的心意
                         带着将见未见时的
@@ -57,54 +48,6 @@ export default function SharePage() {
                         从清新的明亮
                         一路落入温暖而沉静的底调里
 `
-
-    const drawShareImage = useCallback(async () => {
-        setIsSaving(true)
-        try {
-            Taro.showLoading({ title: "生成中..." })
-
-            // 预加载所需图片，避免 draw 时资源缺失
-            const [bgInfo, footerInfo] = await Promise.all([
-                Taro.getImageInfo({ src: shareTheme.images.hero }),
-                Taro.getImageInfo({ src: shareTheme.images.footer }),
-            ])
-
-            // 将两张图片拼接成一张长图
-            const canvasId = "shareCanvas"
-            const width = DRAW_WIDTH
-            const heroHeight = (bgInfo.height / bgInfo.width) * width
-            const footerHeight = (footerInfo.height / footerInfo.width) * width
-            const height = heroHeight + footerHeight
-
-            setCanvasDrawHeight(height)
-            await new Promise<void>((resolve) => Taro.nextTick(resolve))
-
-            const ctx = Taro.createCanvasContext(canvasId)
-
-            ctx.drawImage(bgInfo.path, 0, 0, width, heroHeight)
-            ctx.drawImage(footerInfo.path, 0, heroHeight, width, footerHeight)
-
-            await new Promise<void>((resolve) => ctx.draw(false, resolve))
-
-            const { tempFilePath } = await Taro.canvasToTempFilePath({
-                canvasId,
-                width,
-                height,
-                destWidth: width * pixelRatio,
-                destHeight: height * pixelRatio,
-            })
-
-            await Taro.saveImageToPhotosAlbum({ filePath: tempFilePath })
-            Taro.showToast({ title: "已保存到相册", icon: "success" })
-        } catch (error) {
-            Taro.showToast({ title: "生成失败，请重试", icon: "none" })
-            console.error(error)
-        } finally {
-            Taro.hideLoading()
-            setIsSaving(false)
-        }
-    }, [data.date, data.year])
-
     return (
         <AppContainer
             showNavigation={true}
@@ -169,25 +112,6 @@ export default function SharePage() {
                     <Image src={shareTheme.images.qr} mode="aspectFill" className="w-16 h-16" />
                 </View>
             </View>
-            <Button
-                className="mt-4 w-full rounded-full bg-white text-black"
-                onClick={drawShareImage}
-                loading={isSaving}
-            >
-                生成并保存分享图
-            </Button>
-            <Canvas
-                canvasId="shareCanvas"
-                className="fixed opacity-0 pointer-events-none"
-                style={{
-                    width: `${canvasDisplayWidth}px`,
-                    height: `${(canvasDrawHeight / DRAW_WIDTH) * canvasDisplayWidth}px`,
-                    left: "-9999px",
-                    top: 0,
-                }}
-                width={`${DRAW_WIDTH}`}
-                height={`${canvasDrawHeight}`}
-            />
         </AppContainer>
     )
 } 

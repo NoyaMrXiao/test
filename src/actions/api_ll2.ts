@@ -14,6 +14,7 @@ import {
     GeneratePerfumeFormulaResponse,
     SharePosterRequest,
     SharePosterResponse,
+    UpdateUserProfileRequest,
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 import { trackEvent } from "./api"
@@ -540,5 +541,32 @@ export async function shareImage(payload: SharePosterRequest = {}): Promise<Shar
         if (loadingShown) {
             Taro.hideLoading()
         }
+    }
+}
+
+// 更新用户名称和头像以及偏好设置
+// updateUserProfile
+// {
+//     "userName": "string",
+//     "avatar": "string",
+//     "id": "string",
+//     "isLike": "string"
+// }
+export async function updateUserProfile(payload: UpdateUserProfileRequest): Promise<boolean> {
+    try {
+        await basicRequest<null>({
+            url: routes.ll.updateUserProfile.path,
+            isAuthRequired: true,
+            showLoading: false,
+            options: {
+                method: routes.ll.updateUserProfile.method as RequestMethod,
+                data: payload
+            }
+        })
+        return true
+    } catch (error) {
+        console.error('updateUserProfile error:', error)
+        Taro.showToast({ title: '更新失败，请稍后重试', icon: 'none' })
+        return false
     }
 }

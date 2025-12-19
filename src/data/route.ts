@@ -215,6 +215,9 @@ export const routes = {
 
         // 生成香水配方/wxApi/tags/perfumeRecommend
         generatePerfumeFormula: { path: '/tags/perfumeRecommend', method: 'POST' },
+
+        // 更新用户名称和头像以及偏好设置/wxApi/tags/edit
+        updateUserProfile: { path: '/tags/edit', method: 'PUT' },
     }
 }
 

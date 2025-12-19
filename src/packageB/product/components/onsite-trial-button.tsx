@@ -16,6 +16,7 @@ interface OnsiteTrialButtonProps {
   productName: string;
   productSubtitleOrDescription: string;
   productImage: string;
+  userResultRecordId?: string;
 }
 
 interface UseOnsiteTrialOptions {
@@ -24,6 +25,7 @@ interface UseOnsiteTrialOptions {
   productSubtitleOrDescription: string;
   productImage: string;
   qrcodeId: string;
+  userResultRecordId?: string;
 }
 
 interface UseOnsiteTrialResult {
@@ -36,6 +38,7 @@ export const OnsiteTrialButton: FC<OnsiteTrialButtonProps> = ({
   productName,
   productSubtitleOrDescription,
   productImage,
+  userResultRecordId,
 }) => {
   const { qrcodeId, loadQrcodeFromCache } = useScanQrcode();
 
@@ -45,6 +48,7 @@ export const OnsiteTrialButton: FC<OnsiteTrialButtonProps> = ({
     productSubtitleOrDescription,
     productImage,
     qrcodeId: qrcodeId || loadQrcodeFromCache() || "",
+    userResultRecordId,
   });
 
   return (
@@ -71,6 +75,7 @@ function useOnsiteTrial({
   productSubtitleOrDescription,
   productImage,
   qrcodeId,
+  userResultRecordId,
 }: UseOnsiteTrialOptions): UseOnsiteTrialResult {
   const [price, setPrice] = useState<IPrice | null>(null);
 
@@ -121,9 +126,10 @@ function useOnsiteTrial({
             const description = encodeURIComponent(
               productSubtitleOrDescription || ""
             );
+            const userResultRecordIdParam = encodeURIComponent(userResultRecordId || "");
             const imageUrl = encodeURIComponent(productImage || "");
             Taro.navigateTo({
-              url: `/packageA/onsite-trial/index?orderId=${orderId}&perfumeName=${perfumeName}&description=${description}&imageUrl=${imageUrl}&productId=${productId}`,
+              url: `/packageA/onsite-trial/index?orderId=${orderId}&perfumeName=${perfumeName}&description=${description}&imageUrl=${imageUrl}&productId=${productId}&userResultRecordId=${userResultRecordIdParam}`,
             });
           }
         }, 1000);

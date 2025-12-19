@@ -390,6 +390,7 @@ export default function ResultPage() {
                     {
                       qrcodeId ?
                         <OnsiteTrialButton
+                          userResultRecordId={fragranceCard.userResultRecordId}
                           productId={fragranceCard.productId}
                           productName={fragranceCard.name}
                           productSubtitleOrDescription={
@@ -426,7 +427,7 @@ export default function ResultPage() {
 
       {previewVisible && (
         <View
-          className="fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center px-6"
+          className="fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center px-20"
           catchMove
           onTouchMove={(e) => e.stopPropagation()}
         >

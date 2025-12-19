@@ -7,10 +7,10 @@ import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
 import { nose, trIcon } from '@/assets'
-import { paidSpray, getAddressList } from '@/actions/api_ll'
+import { paidSpray, getAddressList, } from '@/actions/api_ll'
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
 import { AddressInfo } from '@/types/index_ll'
-
+import { updateUserProfile } from '@/actions/api_ll2'
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({
@@ -126,7 +126,7 @@ export default function OnsiteTrial() {
     const [showPurchaseModal, setShowPurchaseModal] = useState(false)
     const [addressList, setAddressList] = useState<AddressInfo[]>([])
     const [showDemoModal, setShowDemoModal] = useState(false)
-    const [showToastModal, setShowToastModal] = useState(false)
+    const [showToastModal, setShowToastModal] = useState(true)
 
     const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
     const router = useRouter()
@@ -150,6 +150,8 @@ export default function OnsiteTrial() {
         router.params.description,
         '浆果在腐烂前最甜的那一秒,玫瑰裹着广藿香的土腥气,欲望比优雅更诚实。'
     )
+    // &userResultRecordId=${userResultRecordIdParam}
+    const userResultRecordId = decodeParam(router.params.userResultRecordId)
     const imageUrl = decodeParam(router.params.imageUrl || router.params.image)
     const productId = decodeParam(router.params.productId)
     const trialPrice = router.params.trialPrice ? parseFloat(router.params.trialPrice) : null
@@ -282,7 +284,7 @@ export default function OnsiteTrial() {
         }
     }
 
-    // 处理现场试闻（调试模式：直接触发礼花效果）
+    // 处理现场试闻
     const handleStartTrial = async () => {
         if (isProcessing) return
 
@@ -404,7 +406,7 @@ export default function OnsiteTrial() {
                         {/* 主图标 - 鼻子 */}
                         <View
                             onClick={handleStartTrial}
-                            className="w-40 h-40 flex items-center justify-center active:scale-95 transition-all">
+                            className="w-36 h-36 flex items-center justify-center active:scale-95 transition-all">
                             <Image src={nose} className="w-32 h-32" />
                         </View>
 
@@ -459,11 +461,23 @@ export default function OnsiteTrial() {
                     <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/prompt.svg' className='w-56 mt-2' mode="widthFix" />
                 </View>
             </Modal>
-
             <Modal
                 visible={showDemoModal}
                 onClose={() => setShowDemoModal(false)}
-                onConfirm={() => setShowDemoModal(false)}
+                onConfirm={() => {
+                    setShowDemoModal(false)
+                    updateUserProfile({
+                        id: userResultRecordId,
+                        isLike: '1'
+                    })
+                    Taro.showToast({
+                        title: '已记录你的喜好',
+                        icon: 'success',
+                        duration: 2000
+                    })
+                }
+
+                }
                 onCancel={() => setShowDemoModal(false)}
                 cancelText='好的'
                 confirmText='这个气味不错！'

@@ -85,6 +85,7 @@ export interface GeneratePerfumeFormulaResponse {
     englishName: string
     productId: string
     subtitle: string
+    userResultRecordId: string
     image: string
     description: string
     notes: PerfumeNotes
@@ -155,6 +156,14 @@ export interface UpdateUserInfoResponse {
         attachmentId: number;
         uploadTime: string;
     };
+}
+
+// 更新用户基础信息与偏好
+export interface UpdateUserProfileRequest {
+    userName?: string
+    avatar?: string
+    id?: string
+    isLike?: string
 }
 
 /**

@@ -2,7 +2,7 @@ import { memo, useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { AppContainer } from '@/components/layout'
-import { Button } from '@/components'
+import { Button, Modal } from '@/components'
 import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
@@ -11,112 +11,113 @@ import { paidSpray, getAddressList } from '@/actions/api_ll'
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
 import { AddressInfo } from '@/types/index_ll'
 
+
 // 单个礼花片组件
-const ConfettiPiece = memo(({ 
-  color, 
-  left, 
-  delay 
-}: { 
-  color: string
-  left: number
-  delay: number
+const ConfettiPiece = memo(({
+    color,
+    left,
+    delay
+}: {
+    color: string
+    left: number
+    delay: number
 }) => {
-  const [position, setPosition] = useState({ top: -20, opacity: 1, rotation: 0 })
+    const [position, setPosition] = useState({ top: -20, opacity: 1, rotation: 0 })
 
-  useEffect(() => {
-    // 获取屏幕高度
-    const { windowHeight } = Taro.getWindowInfo()
-    const screenHeight = windowHeight || 667 // 默认高度
-    
-    const timer = setTimeout(() => {
-      let frame = 0
-      const totalFrames = 60 // 2秒动画，30fps
-      
-      const animate = () => {
-        frame++
-        const progress = frame / totalFrames
-        
-        setPosition({
-          top: -20 + (screenHeight + 40) * progress,
-          opacity: 1 - progress,
-          rotation: progress * 720
-        })
+    useEffect(() => {
+        // 获取屏幕高度
+        const { windowHeight } = Taro.getWindowInfo()
+        const screenHeight = windowHeight || 667 // 默认高度
 
-        if (frame < totalFrames) {
-          setTimeout(() => animate(), 1000 / 30) // 30fps
-        }
-      }
-      
-      animate()
-    }, delay * 1000)
+        const timer = setTimeout(() => {
+            let frame = 0
+            const totalFrames = 60 // 2秒动画，30fps
 
-    return () => clearTimeout(timer)
-  }, [delay])
+            const animate = () => {
+                frame++
+                const progress = frame / totalFrames
 
-  return (
-    <View
-      className="absolute"
-      style={{
-        left: `${left}%`,
-        top: `${position.top}px`,
-        width: '8px',
-        height: '12px',
-        backgroundColor: color,
-        opacity: position.opacity,
-        transform: `rotate(${position.rotation}deg)`,
-        pointerEvents: 'none',
-        transition: 'none',
-        borderRadius: '2px',
-        boxShadow: `0 0 4px ${color}`
-      }}
-    />
-  )
+                setPosition({
+                    top: -20 + (screenHeight + 40) * progress,
+                    opacity: 1 - progress,
+                    rotation: progress * 720
+                })
+
+                if (frame < totalFrames) {
+                    setTimeout(() => animate(), 1000 / 30) // 30fps
+                }
+            }
+
+            animate()
+        }, delay * 1000)
+
+        return () => clearTimeout(timer)
+    }, [delay])
+
+    return (
+        <View
+            className="absolute"
+            style={{
+                left: `${left}%`,
+                top: `${position.top}px`,
+                width: '8px',
+                height: '12px',
+                backgroundColor: color,
+                opacity: position.opacity,
+                transform: `rotate(${position.rotation}deg)`,
+                pointerEvents: 'none',
+                transition: 'none',
+                borderRadius: '2px',
+                boxShadow: `0 0 4px ${color}`
+            }}
+        />
+    )
 })
 
 // 礼花组件
 const Confetti = memo(({ show }: { show: boolean }) => {
-  const [pieces, setPieces] = useState<Array<{
-    id: number
-    color: string
-    left: number
-    delay: number
-  }>>([])
+    const [pieces, setPieces] = useState<Array<{
+        id: number
+        color: string
+        left: number
+        delay: number
+    }>>([])
 
-  useEffect(() => {
-    if (show) {
-      // 生成随机礼花片 - 增加数量到50个，让效果更明显
-      const newPieces = Array.from({ length: 50 }, (_, i) => ({
-        id: i,
-        color: ['#FF1493', '#FF69B4', '#FFC312', '#00CED1', '#FF6347', '#9370DB', '#32CD32', '#FF4500'][i % 8],
-        left: 10 + Math.random() * 80, // 集中在中间区域
-        delay: Math.random() * 0.8
-      }))
-      setPieces(newPieces)
-    } else {
-      setPieces([])
-    }
-  }, [show])
+    useEffect(() => {
+        if (show) {
+            // 生成随机礼花片 - 增加数量到50个，让效果更明显
+            const newPieces = Array.from({ length: 50 }, (_, i) => ({
+                id: i,
+                color: ['#FF1493', '#FF69B4', '#FFC312', '#00CED1', '#FF6347', '#9370DB', '#32CD32', '#FF4500'][i % 8],
+                left: 10 + Math.random() * 80, // 集中在中间区域
+                delay: Math.random() * 0.8
+            }))
+            setPieces(newPieces)
+        } else {
+            setPieces([])
+        }
+    }, [show])
 
-  if (!show || pieces.length === 0) return null
+    if (!show || pieces.length === 0) return null
 
-  return (
-    <View 
-      className="fixed top-0 left-0 right-0 bottom-0 overflow-hidden"
-      style={{ 
-        zIndex: 9999, 
-        pointerEvents: 'none'
-      }}
-    >
-      {pieces.map((piece) => (
-        <ConfettiPiece
-          key={piece.id}
-          color={piece.color}
-          left={piece.left}
-          delay={piece.delay}
-        />
-      ))}
-    </View>
-  )
+    return (
+        <View
+            className="fixed top-0 left-0 right-0 bottom-0 overflow-hidden"
+            style={{
+                zIndex: 9999,
+                pointerEvents: 'none'
+            }}
+        >
+            {pieces.map((piece) => (
+                <ConfettiPiece
+                    key={piece.id}
+                    color={piece.color}
+                    left={piece.left}
+                    delay={piece.delay}
+                />
+            ))}
+        </View>
+    )
 })
 
 export default function OnsiteTrial() {
@@ -124,6 +125,9 @@ export default function OnsiteTrial() {
     const [showConfetti, setShowConfetti] = useState(false)
     const [showPurchaseModal, setShowPurchaseModal] = useState(false)
     const [addressList, setAddressList] = useState<AddressInfo[]>([])
+    const [showDemoModal, setShowDemoModal] = useState(false)
+    const [showToastModal, setShowToastModal] = useState(false)
+
     const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null)
     const router = useRouter()
     // const { createOrder } = useCreateOrder()
@@ -149,7 +153,7 @@ export default function OnsiteTrial() {
     const imageUrl = decodeParam(router.params.imageUrl || router.params.image)
     const productId = decodeParam(router.params.productId)
     const trialPrice = router.params.trialPrice ? parseFloat(router.params.trialPrice) : null
-    
+
     // 剩余次数状态，从路由参数初始化，默认为3次
     const initialRemainingCount = router.params.remainingCount ? parseInt(router.params.remainingCount, 10) : 3
     const [remainingCount, setRemainingCount] = useState(initialRemainingCount)
@@ -281,7 +285,7 @@ export default function OnsiteTrial() {
     // 处理现场试闻（调试模式：直接触发礼花效果）
     const handleStartTrial = async () => {
         if (isProcessing) return
-        
+
         // 检查剩余次数
         if (remainingCount <= 0) {
             Taro.showToast({
@@ -297,13 +301,13 @@ export default function OnsiteTrial() {
 
         try {
             await paidSpray(recipeId)
-            
+
             // 减少剩余次数
             setRemainingCount((prev) => Math.max(0, prev - 1))
-            
+
             // 调试模式：直接触发礼花效果，不创建订单
             setShowConfetti(true)
-            
+
             // 显示成功提示
             Taro.showToast({
                 title: '试闻成功',
@@ -313,6 +317,7 @@ export default function OnsiteTrial() {
 
             // 3秒后关闭礼花效果并重置状态
             setTimeout(() => {
+                setShowDemoModal(true)
                 setShowConfetti(false)
                 setIsProcessing(false)
             }, 3000)
@@ -341,7 +346,7 @@ export default function OnsiteTrial() {
         >
             {/* 礼花效果 */}
             <Confetti show={showConfetti} />
-            
+
             <View className="flex flex-col justify-between min-h-full">
                 {/* 主要内容区域 - 香水卡片 */}
                 <View className="px-4 relative pt-6">
@@ -352,9 +357,9 @@ export default function OnsiteTrial() {
                         <Image src={trIcon} className="w-20 h-20 object-contain" />
                     </View>
                     <View
-                        style={ {
-                                filter: 'drop-shadow(0 4px 30px rgba(0, 0, 0, 0.10))'
-                            }}
+                        style={{
+                            filter: 'drop-shadow(0 4px 30px rgba(0, 0, 0, 0.10))'
+                        }}
                         className="bg-white text-start relative rounded-2xl overflow-hidden">
                         {/* 香水瓶图片 */}
                         <View className="flex items-center justify-center px-8 py-8 bg-white">
@@ -440,6 +445,36 @@ export default function OnsiteTrial() {
                     onSelectAddress={handleSelectAddress}
                 />
             )}
+            <Modal
+                visible={showToastModal}
+                onClose={() => setShowToastModal(false)}
+                onConfirm={() => setShowToastModal(false)}
+                confirmText='好的！'
+                maskClosable
+                position='bottom'
+            >
+                <View className='space-y-2 text-center text-sm'>
+                    <Text className='block text-black font-semibold text-lg'>“正在准备你的气味体验…”</Text>
+                    <Text className='block text-center text-sm text-gray-600'>将手伸入喷香机内，点击小程序上的「现场试闻」，即可开始喷香体验。</Text>
+                    <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/prompt.svg' className='w-56 mt-2' mode="widthFix" />
+                </View>
+            </Modal>
+
+            <Modal
+                visible={showDemoModal}
+                onClose={() => setShowDemoModal(false)}
+                onConfirm={() => setShowDemoModal(false)}
+                onCancel={() => setShowDemoModal(false)}
+                cancelText='好的'
+                confirmText='这个气味不错！'
+                maskClosable
+            >
+                <View className='space-y-2 text-center text-sm'>
+                    <Image src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/spray.png' className='w-56' mode="widthFix" />
+                    <Text className='block text-black font-semibold text-lg'>喜欢这个气味吗？</Text>
+                    <Text className='block text-sm text-gray-600'>如果你愿意，可以拿走机器旁边的一张香气卡。</Text>
+                </View>
+            </Modal>
         </AppContainer>
     )
 }

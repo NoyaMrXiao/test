@@ -1,7 +1,7 @@
 import { memo, useState, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
-import { Button } from '@/components'
+import { Button, Modal } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 
@@ -24,9 +24,10 @@ const Index = () => {
       showTabBar={true}
       className='h-screen bg-white relative flex flex-col'
     >
+
       <Image
         lazyLoad
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/%E9%A6%96%E9%A1%B5.webp'
+        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.webp'
         className='w-full absolute z-10 top-0 left-0'
         mode="widthFix"
       />
@@ -53,4 +54,3 @@ const Index = () => {
 }
 
 export default memo(Index)
-

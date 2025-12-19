@@ -17,7 +17,7 @@ export function Card({
   const baseClasses = 'rounded-3xl relative overflow-hidden transition-all duration-300'
   
   const variantClasses = {
-    default: 'bg-bg-secondary border border-glass-border',
+    default: 'bg-bg-secondary border border-border-secondary',
     glass: 'bg-glass-bg backdrop-blur-glass-strong border border-glass-border',
     premium: 'bg-gradient-premium backdrop-blur-glass-heavy border border-accent-pink/20 shadow-glass-premium',
     neon: 'bg-glass-bg backdrop-blur-glass-strong border border-accent-neon/20 shadow-glass'

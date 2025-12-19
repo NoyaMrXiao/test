@@ -15,6 +15,7 @@ interface ModalProps extends ViewProps {
   cancelText?: string
   variant?: 'default' | 'glass' | 'premium'
   size?: 'sm' | 'md' | 'lg'
+  position?: 'center' | 'bottom'
   showCloseButton?: boolean
   maskClosable?: boolean
   children?: ReactNode
@@ -28,9 +29,10 @@ export function Modal({
   onCancel,
   confirmText = '确认',
   cancelText = '取消',
-  variant = 'glass',
+  variant = 'default',
   size = 'md',
-  showCloseButton = true,
+  position = 'center',
+  showCloseButton = false,
   maskClosable = true,
   children,
   className = '',
@@ -42,6 +44,10 @@ export function Modal({
     sm: 'max-w-xs',
     md: 'max-w-sm',
     lg: 'max-w-md'
+  }
+  const positionClasses = {
+    center: 'items-center justify-center',
+    bottom: 'items-end justify-center pb-4'
   }
 
   const handleMaskClick = () => {
@@ -67,14 +73,15 @@ export function Modal({
   return (
     <View 
       className={cn(
-        "fixed inset-0 z-highest flex items-center justify-center p-5 bg-black/80 backdrop-blur-sm"
+        "fixed inset-0 z-highest flex p-4 bg-white/20 backdrop-blur-md",
+        positionClasses[position]
       )}
       onClick={handleMaskClick}
       {...props}
     >
       <View 
         className={cn(
-          "w-full transform transition-all duration-300",
+          "w-full transform transition-all duration-300 relative",
           sizeClasses[size],
           className
         )}
@@ -114,12 +121,12 @@ export function Modal({
 
           {/* 操作按钮 */}
           {(onConfirm || onCancel) && (
-            <View className={cn("flex gap-3")}>
+            <View className={"flex items-center gap-2"}>
               {onCancel && (
                 <Button
                   variant="outline"
                   size="md"
-                  fullWidth
+                  className="whitespace-nowrap mx-auto w-full max-w-48"
                   onClick={handleCancel}
                 >
                   {cancelText}
@@ -129,7 +136,7 @@ export function Modal({
                 <Button
                   variant="primary"
                   size="md"
-                  fullWidth
+                  className="whitespace-nowrap mx-auto w-full max-w-48"
                   onClick={handleConfirm}
                 >
                   {confirmText}

@@ -83,20 +83,26 @@ export default function CustomName() {
             <View className="relative min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-[#f7f5f1]">
                 <View className="absolute inset-0" style={{ background: 'radial-gradient(circle at 20% 20%, #ffffff 0%, #f7f7f7 50%, #f1f1f1 100%)' }} />
                 <View className="relative flex flex-col items-center gap-6">
-                    <View className="relative w-28 h-28">
-                        <View
-                            className="absolute inset-0 rounded-full bg-yellow-50/80"
-                            style={{ animation: 'ping 2.6s cubic-bezier(0,0,0.2,1) infinite' }}
-                        />
-                        <View
-                            className="absolute inset-2 rounded-full bg-yellow-100/70"
-                            style={{ animation: 'ping 2.2s cubic-bezier(0,0,0.2,1) infinite', animationDelay: '0.35s' }}
-                        />
-                        <View
-                            className="absolute inset-4 rounded-full bg-yellow-200/60"
-                            style={{ animation: 'ping 1.9s cubic-bezier(0,0,0.2,1) infinite', animationDelay: '0.7s' }}
-                        />
-                        <Image src={avatarUrl} className="w-full h-full rounded-full object-cover border border-black/10" />
+                    <View className="relative w-32 h-32 flex items-center justify-center">
+                        {[0, 1, 2, 3, 4].map((i) => {
+                            const shrink = i * 8
+                            return (
+                                <View
+                                    key={i}
+                                    className="absolute rounded-full border border-gray-300/70"
+                                    style={{
+                                        width: `${100 - shrink}%`,
+                                        height: `${100 - shrink}%`,
+                                        left: `${shrink / 2}%`,
+                                        top: `${shrink / 2}%`,
+                                        opacity: 0.7 - i * 0.1,
+                                        animation: 'ping 2.8s ease-out infinite',
+                                        animationDelay: `${i * 0.25}s`
+                                    }}
+                                />
+                            )
+                        })}
+                        <Image src={avatarUrl} className="w-24 h-24 rounded-full object-cover border border-black/10" />
                     </View>
                     <Text className="text-2xl font-semibold text-gray-900">{name}</Text>
                     <Text className="text-sm text-gray-600">香水卡片制作中...</Text>

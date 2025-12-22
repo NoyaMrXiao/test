@@ -3,10 +3,11 @@
   overflow: hidden;
   border-radius: 24px;
   background: #fff;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 150 / 225;
   width: 70%;
   max-width: 420px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12), 0 -10px 30px rgba(0, 0, 0, 0.06), 12px 0 28px rgba(0, 0, 0, 0.08), -12px 0 28px rgba(0, 0, 0, 0.08);
+  border-color: #272424;
+  // box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12), 0 -10px 30px rgba(0, 0, 0, 0.06), 12px 0 28px rgba(0, 0, 0, 0.08), -12px 0 28px rgba(0, 0, 0, 0.08);
   transform: scale(0.92);
   transition: transform 550ms ease, box-shadow 550ms ease;
   perspective: 1200px;

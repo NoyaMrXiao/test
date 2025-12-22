@@ -9,13 +9,14 @@ import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
-import { GenerateAromaPersonaResponse, shareImage, generatePerfumeFormula } from "@/actions/api_ll2";
+import { GenerateAromaPersonaResponse, shareImage } from "@/actions/api_ll2";
 import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
 
 type AromaQuery = {
   name: string;
   avatarUrl: string;
   aroma: GenerateAromaPersonaResponse;
+  perfume?: GeneratePerfumeFormulaResponse | null;
 };
 
 type FragranceCard = GeneratePerfumeFormulaResponse & {
@@ -77,6 +78,18 @@ export default function ResultPage() {
   const [posterPath, setPosterPath] = useState<string>('');
   const [previewVisible, setPreviewVisible] = useState(false);
 
+  const normalizeFragranceCard = (res?: GeneratePerfumeFormulaResponse | null): FragranceCard => {
+    if (!res) return defaultFragranceCard;
+    return {
+      ...defaultFragranceCard,
+      ...res,
+      pyramid: res.pyramid || res.notes || defaultFragranceCard.pyramid,
+      tags: (res as any)?.tags || defaultFragranceCard.tags,
+      story: res.description ? res.description.split("\n").filter(Boolean) : defaultFragranceCard.story,
+      tagline: (res as any)?.tagline || defaultFragranceCard.tagline,
+    };
+  };
+
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
     trackEvent('进入result_page');
@@ -98,42 +111,13 @@ export default function ResultPage() {
           const localAvatar = Taro.getStorageSync('customAvatar');
           if (localAvatar) setAvatarUrl(localAvatar);
         }
+        if (parsed.perfume) {
+          setFragranceCard(normalizeFragranceCard(parsed.perfume));
+        }
       }
     } catch (error) {
       console.error('解析 aroma 参数失败:', error);
     }
-  }, []);
-
-  // 调用香水配方生成
-  useEffect(() => {
-    const fetchPerfume = async () => {
-      try {
-        const steps = Taro.getStorageSync('stepsRecord') || {};
-        const payload = {
-          input1: steps.step1Input || '',
-          input2: steps.step2Prompt || '',
-          input3: JSON.stringify(steps.step2LuckySigns) || '',
-          input4: Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
-        }
-        console.log('Generating perfume formula with payload:', payload);
-        const res = await generatePerfumeFormula(payload);
-        console.log('Generated perfume formula response:', res);
-        if (res) {
-          const normalized: FragranceCard = {
-            ...defaultFragranceCard,
-            ...res,
-            pyramid: res.pyramid || res.notes || defaultFragranceCard.pyramid,
-            tags: (res as any)?.tags || defaultFragranceCard.tags,
-            story: res.description ? res.description.split("\n").filter(Boolean) : defaultFragranceCard.story,
-            tagline: (res as any)?.tagline || defaultFragranceCard.tagline,
-          };
-          setFragranceCard(normalized);
-        }
-      } catch (error) {
-        console.error('generatePerfumeFormula error:', error);
-      }
-    };
-    fetchPerfume();
   }, []);
 
   const posterCacheKey = 'sharePosterLocalPath'
@@ -328,7 +312,7 @@ export default function ResultPage() {
                   />
                 </View>
 
-                <Text className="block text-2xl text-black mt-1">{displayFragranceCard.tagline}</Text>
+                <Text className="block text-2xl text-center text-black mt-1">{displayFragranceCard.subtitle}</Text>
 
                 <View className="w-full max-w-lg my-4">
                   <View className="grid grid-cols-3 text-center gap-3">

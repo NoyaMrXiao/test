@@ -5,7 +5,7 @@ import { getRandomName } from '@/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
 import { trackEvent } from "@/actions/api";
-import { generateAromaPersona, GenerateAromaPersonaResponse } from "@/actions/api_ll2";
+import { generateAromaPersona, GenerateAromaPersonaResponse, generatePerfumeFormula } from "@/actions/api_ll2";
 import { routes, BASE_URL_PROD } from "@/data/route";
 
 
@@ -57,11 +57,13 @@ export default function CustomName() {
                 input4:  Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
             }
             const res = await generateAromaPersona(payload)
+            const perfume = await generatePerfumeFormula(payload)
             setAromaPersona(res)
             const query = encodeURIComponent(JSON.stringify({
                 name: trimmedName,
                 avatarUrl: finalAvatar,
-                aroma: res
+                aroma: res,
+                perfume
             }))
             Taro.navigateTo({
                 url: `/packageB/result/index?aroma=${query}`
@@ -188,7 +190,7 @@ export default function CustomName() {
                                 key={index}
                                 onClick={() => handleSelectName(defaultName)}
                                 className={`px-3 py-2 rounded-2xl border transition-all duration-300 active:scale-95 ${name === defaultName
-                                    ? 'bg-black text-white border-black'
+                                    ? 'bg-gray-400 text-white border-gray-500'
                                     : 'bg-white text-gray-700 border-gray-200'
                                     }`}
                                 style={{

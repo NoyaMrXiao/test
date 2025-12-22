@@ -29,7 +29,7 @@ function CardFront({ data }: { data: FrontFace }) {
 
     return (
         <View
-            className="relative flex flex-col gap-1 h-full w-full items-center justify-center overflow-hidden"
+            className="relative pb-5 flex flex-col gap-1 h-full w-full items-center justify-center overflow-hidden"
             style={{
                 backgroundImage: "url('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg/card-front-bg.svg')",
                 backgroundSize: "cover",
@@ -44,12 +44,12 @@ function CardFront({ data }: { data: FrontFace }) {
                 className="w-32"
                 mode="widthFix"
             />
-            <Text className="text-xs max-w-44 text-center">
+            <Text className="text-xs mb-5 max-w-44 text-center">
                 {data.desc}
             </Text>
             <View className="absolute text-right bottom-2 right-2 text-sm">
-                <Text className="block text-xs" style={numericStyle}>{data.year}</Text>
-                <Text className="text-3xl font-bold" style={numericStyle}>{data.date}</Text>
+                <Text className="block text-xs leading-none" style={numericStyle}>{data.year}</Text>
+                <Text className="text-3xl font-bold leading-none" style={numericStyle}>{data.date}</Text>
             </View>
         </View>
     )
@@ -62,7 +62,6 @@ function CardBack({ src }: { src: string }) {
                 src={src}
                 mode="aspectFill"
                 className="h-full w-full"
-                showMenuByLongpress
             />
         </View>
     )
@@ -280,3 +279,4 @@ export default function Section2() {
         </SectionContainer>
     );
 }
+

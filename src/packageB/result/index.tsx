@@ -11,6 +11,7 @@ import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
 import { GenerateAromaPersonaResponse, shareImage } from "@/actions/api_ll2";
 import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
+import { downloadIcon, wechat2 } from "@/assets";
 
 type AromaQuery = {
   name: string;
@@ -415,6 +416,7 @@ export default function ResultPage() {
           catchMove
           onTouchMove={(e) => e.stopPropagation()}
         >
+          <View style={{ height: `${statusBarHeight}px` }}></View>
           <ScrollView
             scrollY
             enhanced
@@ -428,10 +430,25 @@ export default function ResultPage() {
             </View>
           </ScrollView>
           <TabContain  >
-            <View className="w-full flex flex-col gap-1 mt-4 space-y-3">
-              <Button size="sm" onClick={handleSavePoster}>保存到本地</Button>
-              <Button size="sm" variant="secondary" onClick={handleSharePoster}>分享给好友</Button>
-              <Button size="sm" variant="glass" onClick={() => setPreviewVisible(false)}>关闭预览</Button>
+            <View className="w-full flex justify-around gap-1 mt-4">
+              <View className="flex flex-col items-center gap-2" onClick={handleSavePoster}>
+                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
+                  <Image src={downloadIcon} className="w-4 h-4" />
+                </View>
+                <Text className="text-sm text-white font-semibold">存到手机</Text>
+              </View>
+              <View className="flex flex-col items-center gap-2" onClick={handleSharePoster}>
+                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
+                  <Image src={wechat2} className="w-4 h-4" />
+                </View>
+                <Text className="text-sm text-white font-semibold">微信好友</Text>
+              </View>
+              <View className="flex flex-col items-center gap-2" onClick={() => setPreviewVisible(false)}>
+                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
+                  <Text style={{ fontFamily: "monospace" }} className="text-lg text-black font-semibold">X</Text>
+                </View>
+                <Text className="text-sm text-white font-semibold">关闭预览</Text>
+              </View>
             </View>
           </TabContain >
         </View>

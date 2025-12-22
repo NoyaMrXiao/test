@@ -8,6 +8,7 @@ import { getCardLuckySign } from "@/actions/api_ll2";
 import { tarotCardBack } from "@/assets";
 import "./index.scss";
 
+
 type FrontFace = {
     title: string
     image: string

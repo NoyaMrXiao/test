@@ -404,16 +404,22 @@ export default function OnsiteTrial() {
                     <View className="flex flex-col items-center mb-6">
                         {/* 图标容器 */}
                         {/* 主图标 - 鼻子 */}
-                        <View
-                            onClick={handleStartTrial}
+                        {/* <View
+                            onClick={}
                             className="w-36 h-36 flex items-center justify-center active:scale-95 transition-all">
                             <Image src={nose} className="w-32 h-32" />
+                        </View> */}
+                        <View className="flex flex-col items-center gap-2" onClick={handleStartTrial}>
+                            <View className="w-24 h-24 rounded-full bg-white border border-gray-600 flex justify-center items-center">
+                                <Image src={nose} className="w-6 h-6" />
+                            </View>
+                            <Text className="text-base font-semibold">现场试闻</Text>
                         </View>
 
                         {/* 试闻文字 */}
-                        <Text className="text-base  font-medium text-black mb-1 block">
+                        {/* <Text className="text-base  font-medium text-black mb-1 block">
                             现场试闻
-                        </Text>
+                        </Text> */}
                         <Text className="text-sm text-gray-400 block">
                             (剩余{remainingCount}次)
                         </Text>

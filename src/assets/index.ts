@@ -20,9 +20,6 @@ export { default as checkRight } from './icons/check-right.svg'
 export { default as re } from './icons/re.svg'
 export { default as serviceItem } from './icons/service-item.svg'
 export { default as navHome } from './icons/icon-home.svg'
-export { default as star } from './star.svg'
-export { default as starFilled } from './icons/StarFilled.svg'
-
 
 // 功能性icon
 export { default as cart } from './icons/cart.svg'
@@ -44,6 +41,9 @@ export { default as arrowRightGray } from './icons/arrow-right-gray.svg'
 export { default as check } from './icons/check.svg'
 export { default as nose } from './icons/nose.svg'
 export { default as trIcon } from './icons/tr.svg'
+export { default as downloadIcon } from './icons/download.svg'
+export { default as wechat2 } from './icons/wechat.svg'
+
 // 发货
 export { default as fullIcon } from './icons/full.svg'
 export { default as onboardIcon } from './icons/onboard.svg'

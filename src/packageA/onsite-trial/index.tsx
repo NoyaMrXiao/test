@@ -319,7 +319,11 @@ export default function OnsiteTrial() {
 
             // 3秒后关闭礼花效果并重置状态
             setTimeout(() => {
-                setShowDemoModal(true)
+                if (
+                    remainingCount - 1 <= 0
+                ) {
+                    setShowDemoModal(true)
+                }
                 setShowConfetti(false)
                 setIsProcessing(false)
             }, 3000)
@@ -364,7 +368,7 @@ export default function OnsiteTrial() {
                         }}
                         className="bg-white text-start relative rounded-2xl overflow-hidden">
                         {/* 香水瓶图片 */}
-                        <View className="flex items-center justify-center px-8 py-8 bg-white">
+                        <View className="flex items-center justify-center mt-8 px-8 py-8 bg-white">
                             {imageUrl ? (
                                 <Image
                                     src={imageUrl}
@@ -402,13 +406,6 @@ export default function OnsiteTrial() {
                 <View className="px-4 pb-6">
                     {/* 试闻图标和文字 */}
                     <View className="flex flex-col items-center mb-6">
-                        {/* 图标容器 */}
-                        {/* 主图标 - 鼻子 */}
-                        {/* <View
-                            onClick={}
-                            className="w-36 h-36 flex items-center justify-center active:scale-95 transition-all">
-                            <Image src={nose} className="w-32 h-32" />
-                        </View> */}
                         <View className="flex flex-col items-center gap-2" onClick={handleStartTrial}>
                             <View className="w-24 h-24 rounded-full bg-white border border-gray-600 flex justify-center items-center">
                                 <Image src={nose} className="w-6 h-6" />
@@ -416,10 +413,7 @@ export default function OnsiteTrial() {
                             <Text className="text-base font-semibold">现场试闻</Text>
                         </View>
 
-                        {/* 试闻文字 */}
-                        {/* <Text className="text-base  font-medium text-black mb-1 block">
-                            现场试闻
-                        </Text> */}
+
                         <Text className="text-sm text-gray-400 block">
                             (剩余{remainingCount}次)
                         </Text>
@@ -472,10 +466,19 @@ export default function OnsiteTrial() {
                 onClose={() => setShowDemoModal(false)}
                 onConfirm={() => {
                     setShowDemoModal(false)
-                    updateUserProfile({
-                        id: userResultRecordId,
-                        isLike: '1'
+                    trackEvent('现场试闻页_喜欢这个气味吗_点击确认', {
+                        pagePath: '/packageA/onsite-trial/index',
+                        eventProperties: {
+                            recipeId,
+                            perfumeName,
+                            userResultRecordId
+                        }
                     })
+                    if (userResultRecordId)
+                        updateUserProfile({
+                            id: userResultRecordId,
+                            isLike: '1'
+                        })
                     Taro.showToast({
                         title: '已记录你的喜好',
                         icon: 'success',

@@ -5,17 +5,17 @@ import { getRandomName } from '@/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
 import { trackEvent } from "@/actions/api";
-import { generateAromaPersona, GenerateAromaPersonaResponse, generatePerfumeFormula } from "@/actions/api_ll2";
+import { generatePerfumeFormula } from "@/actions/api_ll2";
 import { routes, BASE_URL_PROD } from "@/data/route";
+import { arrowRightWhite } from '@/assets'
 
 
 export default function CustomName() {
     const [name, setName] = useState<string>('')
     const [isVisible, setIsVisible] = useState(false)
     const [randomNames, setRandomNames] = useState<string[]>([])
-    const [avatarUrl, setAvatarUrl] = useState<string>('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp')
+    const [avatarUrl, setAvatarUrl] = useState<string>('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/4a32f56498747f97d11b570eef35d4ff17179a3d.png')
     const [isLoading, setIsLoading] = useState(false)
-    const [aromaPersona, setAromaPersona] = useState<GenerateAromaPersonaResponse | null>(null)
 
     // 组件挂载后触发动画
     useEffect(() => {
@@ -54,22 +54,19 @@ export default function CustomName() {
                 input1: steps.step1Input || '',
                 input2: steps.step2Prompt || '',
                 input3: JSON.stringify(steps.step2LuckySigns) || '',
-                input4:  Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
+                input4: Array.isArray(steps.step3Choices) ? steps.step3Choices.join(',') : ''
             }
-            const res = await generateAromaPersona(payload)
             const perfume = await generatePerfumeFormula(payload)
-            setAromaPersona(res)
             const query = encodeURIComponent(JSON.stringify({
                 name: trimmedName,
                 avatarUrl: finalAvatar,
-                aroma: res,
                 perfume
             }))
             Taro.navigateTo({
                 url: `/packageB/result/index?aroma=${query}`
             })
         } catch (error) {
-            console.error('generateAromaPersona error:', error)
+            console.error('generatePerfumeFormula error:', error)
             Taro.showToast({ title: '生成失败，请稍后再试', icon: 'none' })
         } finally {
             setIsLoading(false)
@@ -83,13 +80,21 @@ export default function CustomName() {
             <View className="relative min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-[#f7f5f1]">
                 <View className="absolute inset-0" style={{ background: 'radial-gradient(circle at 20% 20%, #ffffff 0%, #f7f7f7 50%, #f1f1f1 100%)' }} />
                 <View className="relative flex flex-col items-center gap-6">
-                    <View className="relative w-32 h-32 flex items-center justify-center">
+                    <View className="px-5 flex flex-col text-black gap-2 my-12 text-center">
+                        <Text className="text-2xl font-bold">
+                            “正在生成你的气味人格…”
+                        </Text>
+                        <Text className="block text-sm  text-gray-700">
+                            小偶正在解析你的习惯、偏好与节日信号。
+                        </Text>
+                    </View>
+                    <View className="relative w-48 h-48 flex items-center justify-center">
                         {[0, 1, 2, 3, 4].map((i) => {
                             const shrink = i * 8
                             return (
                                 <View
                                     key={i}
-                                    className="absolute rounded-full border border-gray-300/70"
+                                    className="absolute rounded-full border border-gray-500/70"
                                     style={{
                                         width: `${100 - shrink}%`,
                                         height: `${100 - shrink}%`,
@@ -102,7 +107,7 @@ export default function CustomName() {
                                 />
                             )
                         })}
-                        <Image src={avatarUrl} className="w-24 h-24 rounded-full object-cover border border-black/10" />
+                        <Image src={avatarUrl} mode="aspectFill" className="w-44 h-44 rounded-full object-cover border border-black/10" />
                     </View>
                     <Text className="text-2xl font-semibold text-gray-900">{name}</Text>
                     <Text className="text-sm text-gray-600">香水卡片制作中...</Text>
@@ -113,6 +118,15 @@ export default function CustomName() {
 
     return (
         <SectionContainer subtitle='创建你的个人档案:' className="relative flex flex-col items-center px-6 py-12 min-h-screen " tag={4}>
+
+            <View className="px-5 flex flex-col gap-2 my-12 text-center">
+                <Text className="text-2xl font-bold">
+                    “告诉我你的名字。”
+                </Text>
+                <Text className="block text-sm  text-gray-700">
+                    定制气味即将生成…
+                </Text>
+            </View>
 
             <View className="flex-1 flex flex-col items-center justify-center w-full gap-6">
                 {/* 内容区无卡片，保持轻量 */}
@@ -159,7 +173,7 @@ export default function CustomName() {
                         }}
                     >
                         {avatarUrl ? (
-                            <Image src={avatarUrl} className="w-full h-full rounded-full object-cover" />
+                            <Image src={avatarUrl} mode="aspectFill" className="w-full h-full rounded-full object-cover" />
                         ) : (
                             <Text className="text-xs text-gray-600">上传头像</Text>
                         )}
@@ -173,7 +187,7 @@ export default function CustomName() {
                     <View className="relative">
                         <View className="absolute inset-0 rounded-3xl" style={{ background: 'linear-gradient(120deg, rgba(0,0,0,0.08), rgba(0,0,0,0.06))', filter: 'blur(8px)' }} />
                         <Input
-                            className="relative w-full h-12 px-4 py-2 text-sm rounded-3xl text-gray-900 placeholder:text-gray-400 focus:outline-none z-10 font-sans"
+                            className="relative text-center w-full h-12 px-4 py-2 text-sm rounded-3xl text-gray-900 placeholder:text-gray-400 focus:outline-none z-10 font-sans"
                             style={{
                                 background: 'rgba(255,255,255,0.95)',
                                 border: '1px solid rgba(0,0,0,0.1)',
@@ -195,9 +209,9 @@ export default function CustomName() {
                             <View
                                 key={index}
                                 onClick={() => handleSelectName(defaultName)}
-                                className={`px-3 py-2 rounded-2xl border transition-all duration-300 active:scale-95 ${name === defaultName
-                                    ? 'bg-gray-400 text-white border-gray-500'
-                                    : 'bg-white text-gray-700 border-gray-200'
+                                className={`px-3 py-1 rounded-md border transition-all duration-300 active:scale-95 ${name === defaultName
+                                    ? 'bg-gray-100 text-black border-gray-500'
+                                    : 'bg-[#EFEFEF] text-black border-gray-200'
                                     }`}
                                 style={{
                                     animationDelay: `${0.6 + index * 0.05}s`
@@ -224,7 +238,10 @@ export default function CustomName() {
                     onClick={handleSubmit}
                     disabled={!isNameValid}
                 >
-                    ➜
+                    <Image
+                        src={arrowRightWhite}
+                        className="w-8 h-8"
+                    />
                 </Button>
             </View>
         </SectionContainer>

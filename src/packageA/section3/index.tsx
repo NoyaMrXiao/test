@@ -116,11 +116,11 @@ export default function Section3() {
 
     return (
         <SectionContainer subtitle="调整你的气味特质:" tag={3} className="">
-            <View className="px-5 my-12 text-center">
+            <View className="px-5 flex flex-col gap-2 my-12 text-center">
                 <Text className="text-2xl font-bold">
                     “微调你的气味。”
                 </Text>
-                <Text className="block text-sm mt-2 text-gray-700">
+                <Text className="block text-sm  text-gray-700">
                     不需要懂香水，跟着感觉选就好。
                 </Text>
             </View>
@@ -142,10 +142,10 @@ export default function Section3() {
                                 <View className={`overflow-hidden flex justify-center flex-col items-center relative rounded-2xl border-2 ${isSelected ? "shadow-2xl shadow-black/40 border-black/25" : "shadow-xl shadow-black/20 border-gray-300"} transition-all duration-200`}>
                                     <Image
                                         src={isSelected ? item.selectedImage : item.defaultImage}
-                                        className="w-36 h-36"
+                                        className="w-36 h-32"
                                         mode="aspectFill"
                                     />
-                                    <Text className="block text-center -translate-y-2 text-sm text-gray-700">
+                                    <Text className="block font-bold text-center -translate-y-2 text-sm text-black">
                                         {item.text}
                                     </Text>
                                 </View>

@@ -28,15 +28,19 @@ const SectionContainer = ({
                         style={{ height: `${navBarHeight}px` }}
                     >
                         {/* 左侧返回按钮 */}
-                        <View 
-                        style={{
-                            fontFamily:'FZXIANGSU12'
-                        }}
-                        className="absolute left-4 z-10">
+                        <View
+                            style={{
+                                fontFamily: 'FZXIANGSU12'
+                            }}
+                            className="absolute left-4 z-10">
                             <View
-                                className=" text-left text-sm  rounded-full active:bg-white/10 transition-colors"
+                                className=" text-left text-sm rounded-full active:bg-white/10 transition-colors"
                             >
-                                <Text className='block'>Step{tag}/4</Text>
+                                <Text className='block '>Step
+                                    <Text className='text-lg italic font-bold text-black'>
+                                        {tag}/4
+                                    </Text>
+                                </Text>
                                 <Text>{subtitle}</Text>
                             </View>
                         </View>
@@ -46,7 +50,9 @@ const SectionContainer = ({
                     style={{ height: `${totalHeight}px` }}
                     className=""></View>
             </>
-            {children}
+            <View style={{ fontFamily: 'Songti' }} className=''>
+                {children}
+            </View>
         </View>
     )
 }

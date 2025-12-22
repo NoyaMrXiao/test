@@ -73,7 +73,7 @@ export function Modal({
   return (
     <View 
       className={cn(
-        "fixed inset-0 z-highest flex p-4 bg-white/20 backdrop-blur-sm",
+        "fixed inset-0 z-highest flex p-4 bg-black/70 backdrop-blur-sm",
         positionClasses[position]
       )}
       onClick={handleMaskClick}

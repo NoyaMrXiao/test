@@ -9,15 +9,14 @@ import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
-import { GenerateAromaPersonaResponse, shareImage } from "@/actions/api_ll2";
+import { shareImage } from "@/actions/api_ll2";
 import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
 import { downloadIcon, wechat2 } from "@/assets";
 
 type AromaQuery = {
   name: string;
   avatarUrl: string;
-  aroma: GenerateAromaPersonaResponse;
-  perfume?: GeneratePerfumeFormulaResponse | null;
+  perfume: GeneratePerfumeFormulaResponse | null;
 };
 
 type FragranceCard = GeneratePerfumeFormulaResponse & {
@@ -44,50 +43,30 @@ export default function ResultPage() {
   });
 
   const [avatarUrl, setAvatarUrl] = useState<string>("https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp");
-  const defaultFragranceCard: FragranceCard = {
-    id: "19",
-    name: "柔光纪",
-    englishName: "Tender Light",
-    productId: "8",
-    subtitle: "每一朵花都在以自己的方式等待春天",
-    image: "",
-    description: "",
-    notes: {
-      top: ["佛手柑 柠檬叶"],
-      middle: ["千叶玫瑰 白茶"],
-      base: ["香根草"]
-    },
-    personalityDesc: "",
-    features: [],
-    review: { author: "", date: "", title: "", content: "" },
-    bgImageUrl: "",
-    fontsColor: "",
-    bgColor: "",
-    tagline: "竹下忘言对紫茶,\n全胜羽客醉流霞",
-    tags: ["澄澈", "留白", "雨后山径", "清晨茶室"],
-    story: [
-      "竹影疏疏，风从檐下穿过。案上一盏白瓷茶，氤氲的热气携着淡淡柑香，在阳光与尘埃之间慢慢升起。",
-      "没有惊艳的甜，也没有轰烈的花，只是一种介于清醒与梦境之间的气味，像尘世中轻轻漂浮的一息。",
-      "白茶的气息最先醒来，如清晨的露，带着微微的苦涩。那不是拒人千里的冷，而是一种“只可意会”的距离感，让人愿意靠近，又不敢打扰。",
-      "柚子的香气随后来入，轻盈而透亮，如竹影摇曳间的一道光，把清冷化成温柔的流动；银针白毫的柔香与茉莉的幽香相融，仿佛思绪在阳光下渐渐舒展，连呼吸都变得从容。",
-      "尾调的岩兰草（亚麻、琥珀）静静托住全局，如尘埃落定后的大地气息。它让人想到“心若止水”的境界：风仍在吹，世事仍纷扰，但你已不再被它裹挟。",
-      "这支香像是一场内在的冥想——不为惊人，只为让心静下来，暂时不做任何决定。"
-    ]
-  };
-  const [fragranceCard, setFragranceCard] = useState<FragranceCard>(defaultFragranceCard);
-  const displayFragranceCard = useMemo(() => fragranceCard || defaultFragranceCard, [fragranceCard]);
+  const [fragranceCard, setFragranceCard] = useState<FragranceCard | null>(null);
+  const displayFragranceCard = useMemo(() => fragranceCard, [fragranceCard]);
   const [posterPath, setPosterPath] = useState<string>('');
   const [previewVisible, setPreviewVisible] = useState(false);
+  const [preloadingPoster, setPreloadingPoster] = useState(false);
 
-  const normalizeFragranceCard = (res?: GeneratePerfumeFormulaResponse | null): FragranceCard => {
-    if (!res) return defaultFragranceCard;
+  const extractPersonaFromPerfume = (perfume?: GeneratePerfumeFormulaResponse | null) => {
+    const personaData = perfume?.scentPersonalityData;
     return {
-      ...defaultFragranceCard,
+      tagline: personaData?.personalityTitle || personaData?.personalityTitleEn || "",
+      tags: (personaData?.aromaTraits as string[]) || [],
+      story: personaData?.personalityDesc ? personaData.personalityDesc.split("\n").filter(Boolean) : [],
+    };
+  };
+
+  const normalizeFragranceCard = (res?: GeneratePerfumeFormulaResponse | null): FragranceCard | null => {
+    if (!res) return null;
+    const personaData = extractPersonaFromPerfume(res);
+    return {
       ...res,
-      pyramid: res.pyramid || res.notes || defaultFragranceCard.pyramid,
-      tags: (res as any)?.tags || defaultFragranceCard.tags,
-      story: res.description ? res.description.split("\n").filter(Boolean) : defaultFragranceCard.story,
-      tagline: (res as any)?.tagline || defaultFragranceCard.tagline,
+      pyramid: res.pyramid || res.notes || { top: [], middle: [], base: [] },
+      tags: personaData.tags.length ? personaData.tags : ((res as any)?.tags || []),
+      story: res.description ? res.description.split("\n").filter(Boolean) : (personaData.story.length ? personaData.story : []),
+      tagline: personaData.tagline || (res as any)?.tagline || "",
     };
   };
 
@@ -99,12 +78,13 @@ export default function ResultPage() {
       if (params.aroma) {
         const decoded = decodeURIComponent(params.aroma);
         const parsed: AromaQuery = JSON.parse(decoded);
+        const personaFromPerfume = extractPersonaFromPerfume(parsed.perfume);
         setPersona((prev) => ({
           ...prev,
           name: parsed.name || prev.name,
-          tagline: parsed.aroma?.persona_line || prev.tagline,
-          tags: parsed.aroma?.tags || [],
-          story: parsed.aroma?.description ? parsed.aroma.description.split("\n").filter(Boolean) : [],
+          tagline: personaFromPerfume.tagline || prev.tagline,
+          tags: personaFromPerfume.tags || [],
+          story: personaFromPerfume.story.length ? personaFromPerfume.story : [],
         }));
         if (parsed.avatarUrl) {
           setAvatarUrl(parsed.avatarUrl);
@@ -112,31 +92,53 @@ export default function ResultPage() {
           const localAvatar = Taro.getStorageSync('customAvatar');
           if (localAvatar) setAvatarUrl(localAvatar);
         }
-        if (parsed.perfume) {
-          setFragranceCard(normalizeFragranceCard(parsed.perfume));
-        }
+        setFragranceCard(normalizeFragranceCard(parsed.perfume));
       }
     } catch (error) {
       console.error('解析 aroma 参数失败:', error);
     }
   }, []);
 
+  useEffect(() => {
+    const preloadPoster = async () => {
+      try {
+        if (!fragranceCard?.qrCode) return;
+        if (posterPath) return;
+        if (preloadingPoster) return;
+        setPreloadingPoster(true);
+        const path = await ensurePosterFile({ showLoading: false });
+        setPosterPath(path);
+      } catch (error) {
+        console.error('预加载海报失败:', error);
+      } finally {
+        setPreloadingPoster(false);
+      }
+    };
+    if (fragranceCard && avatarUrl) {
+      preloadPoster();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fragranceCard, avatarUrl]);
+
   const posterCacheKey = 'sharePosterLocalPath'
   const posterCacheMetaKey = 'sharePosterMeta'
 
   const buildShareParams = (): SharePosterRequest => ({
-    hero: fragranceCard.bgImageUrl?.split(',')[0] || undefined,
-    footer: fragranceCard.bgImageUrl?.split(',')[1] || undefined,
-    avatar: avatarUrl || fragranceCard.image,
-    qr: fragranceCard.qrCode,
-    title: fragranceCard.name,
-    englishTitle: fragranceCard.englishName,
-    bgColor: fragranceCard.bgColor,
-    textColor: fragranceCard.fontsColor,
-    desc: fragranceCard.personalityDesc
+    hero: fragranceCard?.bgImageUrl?.split(',')[0] || undefined,
+    footer: fragranceCard?.bgImageUrl?.split(',')[1] || undefined,
+    avatar: avatarUrl || fragranceCard?.image,
+    qr: fragranceCard?.qrCode,
+    title: fragranceCard?.name,
+    englishTitle: fragranceCard?.englishName,
+    bgColor: fragranceCard?.bgColor,
+    textColor: fragranceCard?.fontsColor,
+    desc: fragranceCard?.personalityDesc
   })
 
-  const ensurePosterFile = async (): Promise<string> => {
+  const ensurePosterFile = async ({ showLoading = true }: { showLoading?: boolean } = {}): Promise<string> => {
+    if (!fragranceCard) {
+      throw new Error('暂无香水数据');
+    }
     const fs = Taro.getFileSystemManager()
     const meta = JSON.stringify(buildShareParams())
     const cachedPath = Taro.getStorageSync(posterCacheKey)
@@ -151,8 +153,8 @@ export default function ResultPage() {
       }
     }
 
-    const res = await shareImage(buildShareParams())
-    if (!res?.url && !res?.base64) {
+    const res = await shareImage(buildShareParams(), { showLoading })
+    if (!res?.url) {
       throw new Error('未获取到分享海报')
     }
 
@@ -164,33 +166,30 @@ export default function ResultPage() {
       }
     }
 
-    if (!tempFilePath && res.base64) {
-      const base64Data = res.base64.replace(/^data:image\/\w+;base64,/, '')
-      const filePath = `${Taro.env.USER_DATA_PATH}/share-poster-${Date.now()}.png`
-      await new Promise<void>((resolve, reject) => {
-        fs.writeFile({
-          filePath,
-          data: base64Data,
-          encoding: 'base64',
-          success: () => resolve(),
-          fail: (err) => reject(err)
-        })
-      })
-      tempFilePath = filePath
-    }
-
     if (!tempFilePath) {
       throw new Error('生成分享海报失败')
     }
 
     const saved = await Taro.saveFile({ tempFilePath })
-    Taro.setStorageSync(posterCacheKey, saved.savedFilePath)
+    const savedPath = (saved as any)?.savedFilePath
+    if (!savedPath) {
+      throw new Error('保存海报失败')
+    }
+    Taro.setStorageSync(posterCacheKey, savedPath)
     Taro.setStorageSync(posterCacheMetaKey, meta)
-    return saved.savedFilePath
+    return savedPath
   }
 
   const handleShareResult = async () => {
     trackEvent('result_点击分享结果');
+    if (!fragranceCard) {
+      Taro.showToast({ title: '香水数据未就绪', icon: 'none' });
+      return;
+    }
+    if (posterPath) {
+      setPreviewVisible(true);
+      return;
+    }
     Taro.showLoading({ title: '准备海报中...' })
     try {
       const posterPath = await ensurePosterFile()
@@ -258,8 +257,8 @@ export default function ResultPage() {
             <View className="text-center mt-7 space-y-2">
               <Text className="block text-2xl font-bold">{persona.title}</Text>
               <Image src={avatarUrl || persona.image} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
-              <Text className="block text-2xl font-semibold mt-2">{persona.name}</Text>
-              <Text className="block text-lg mt-1" style={{ color: "#333" }}>
+              <Text className="block text-xl font-semibold mt-2">{persona.name}</Text>
+              <Text className="block font-bold text-xl mt-1 text-black">
                 “{persona.tagline}”
               </Text>
             </View>
@@ -272,9 +271,9 @@ export default function ResultPage() {
               ))}
             </View>
 
-            <View className="w-full text-center px-6 space-y-3 leading-relaxed mt-2">
+            <View className="w-full text-center px-6 space-y-2 leading-relaxed mt-2">
               {persona.story.map((line, idx) => (
-                <Text key={idx} className="block text-sm text-gray-800">
+                <Text key={idx} className="block text-sm text-black font-bold">
                   {line}
                 </Text>
               ))}
@@ -299,43 +298,43 @@ export default function ResultPage() {
             <ScrollView scrollY className="flex-1 relative h-screen">
               <View style={{ height: `${totalHeight}px` }}></View>
               <View className="px-5 py-8 flex flex-col items-center gap-2">
-                <Text className="block text-2xl font-semibold">{persona.name},</Text>
-                <Text className="block text-base  font-bold">你的气味香卡是</Text>
-                <Text className="block pt-1 text-3xl font-semibold">「{displayFragranceCard.name}」</Text>
-                <Text style={{ fontFamily: "SnellRoundhand" }} className="block text-sm text-gray-600">
-                  {displayFragranceCard.englishName}
+                <Text className="block text-base font-bold">{persona.name},</Text>
+                <Text className="block text-base font-bold">你的气味香卡是</Text>
+                <Text className="block pt-1 text-2xl font-bold">「{displayFragranceCard?.name || ''}」</Text>
+                <Text style={{ fontFamily: "SnellRoundhand" }} className="block text-sm text-black">
+                  {displayFragranceCard?.englishName || ''}
                 </Text>
                 <View className="w-full flex justify-center">
                   <Image
-                    src={displayFragranceCard.image}
+                    src={displayFragranceCard?.image || ''}
                     mode="widthFix"
                     className="w-2/3 "
                   />
                 </View>
 
-                <Text className="block text-2xl text-center text-black mt-1">{displayFragranceCard.subtitle}</Text>
+                <Text className="block text-2xl text-center text-black mt-1">{displayFragranceCard?.subtitle || ''}</Text>
 
                 <View className="w-full max-w-lg my-4">
                   <View className="grid grid-cols-3 text-center gap-3">
-                    <View className="space-y-2">
-                      <Text className="text-xs text-gray-500">Top</Text>
-                      {displayFragranceCard.pyramid?.top?.map((item) => (
+                    <View className="space-y-1">
+                      <Text className="text-xs pb-1 text-gray-500">Top</Text>
+                      {displayFragranceCard?.pyramid?.top?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
                       ))}
                     </View>
-                    <View className="space-y-2 border-l border-r border-gray-200">
+                    <View className="space-y-1 pb-1 border-l border-r border-gray-200">
                       <Text className="text-xs text-gray-500">Middle</Text>
-                      {displayFragranceCard.pyramid?.middle?.map((item) => (
+                      {displayFragranceCard?.pyramid?.middle?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
                       ))}
                     </View>
-                    <View className="space-y-2">
-                      <Text className="text-xs text-gray-500">Base</Text>
-                      {displayFragranceCard.pyramid?.base?.map((item) => (
+                    <View className="space-y-1">
+                      <Text className="text-xs pb-1 text-gray-500">Base</Text>
+                      {displayFragranceCard?.pyramid?.base?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -345,7 +344,7 @@ export default function ResultPage() {
                 </View>
 
                 <View className="flex flex-wrap justify-center gap-2 mt-2">
-                  {displayFragranceCard.tags?.map((tag) => (
+                  {displayFragranceCard?.tags?.map((tag) => (
                     <View key={tag} className="px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
                       <Text className="text-xs text-gray-700">{tag}</Text>
                     </View>
@@ -355,7 +354,7 @@ export default function ResultPage() {
                 <View
                   style={{ lineHeight: '32px' }}
                   className="w-full  text-center space-y-2 leading-relaxed text-sm text-gray-800 mt-4">
-                  {displayFragranceCard.story?.map((line, idx) => (
+                  {displayFragranceCard?.story?.map((line, idx) => (
                     <Text key={idx} className="block">
                       {line}
                     </Text>
@@ -369,38 +368,43 @@ export default function ResultPage() {
                     <Button
                       onClick={handleShareResult}
                       size="lg"
+                      disabled={!fragranceCard}
                     >
                       分享结果
                     </Button>
                     {
-                      qrcodeId ?
+                      qrcodeId && fragranceCard ?
                         <OnsiteTrialButton
-                          userResultRecordId={fragranceCard.userResultRecordId}
-                          productId={fragranceCard.productId}
-                          productName={fragranceCard.name}
+                          userResultRecordId={fragranceCard?.userResultRecordId}
+                          productId={fragranceCard?.productId}
+                          productName={fragranceCard?.name}
                           productSubtitleOrDescription={
-                            fragranceCard.subtitle
+                            fragranceCard?.subtitle
                           }
-                          productImage={fragranceCard.productMainImage}
+                          productImage={fragranceCard?.productMainImage}
                         />
                         :
-                        <Button
-                          size="lg"
-                          className="flex-1 flex items-center justify-center"
-                          onClick={() => {
-                            trackEvent('result_点击扫码绑定');
-                            scanQrcode({
-                              pagePath: "/packageB/product/index",
-                              elementId: "click_scan_qrcode",
-                              eventProperties: {
-                                // productName: product?.name || "",
-                              },
-                            });
-                          }}
-                          variant="outline"
-                        >
-                          扫码绑定设备
-                        </Button>
+                        (
+                          qrcodeId
+                            ? <Button size="lg" disabled className="flex-1 flex items-center justify-center">香水生成中</Button>
+                            : <Button
+                              size="lg"
+                              className="flex-1 flex items-center justify-center"
+                              onClick={() => {
+                                trackEvent('result_点击扫码绑定');
+                                scanQrcode({
+                                  pagePath: "/packageB/product/index",
+                                  elementId: "click_scan_qrcode",
+                                  eventProperties: {
+                                    // productName: product?.name || "",
+                                  },
+                                });
+                              }}
+                              variant="outline"
+                            >
+                              扫码绑定设备
+                            </Button>
+                        )
                     }
                   </View>
                 </TabContain>

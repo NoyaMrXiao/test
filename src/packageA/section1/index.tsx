@@ -5,6 +5,7 @@ import { Input } from "@/components";
 import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
 import { getStepOne } from "@/actions/api_ll2";
+import { arrowRightWhite } from '@/assets'
 
 function CardItem({ img }: { img: string }) {
   return (
@@ -107,8 +108,8 @@ export default function Section1() {
 
   const transitioningView = (
     <View className="min-h-screen flex flex-col pt-40 px-10 text-center space-y-4">
-      <Text className="text-base text-gray-900">
-        {stepOneMessage}
+      <Text className="text-2xl  text-black font-semibold">
+        "{stepOneMessage}"
       </Text>
       <Text className="text-sm text-gray-600">
         小偶正在根据你的感觉调整香气…
@@ -119,12 +120,12 @@ export default function Section1() {
   const contentView = (
     <>
       {/* 标题 */}
-      <View className="text-center text-black my-8 px-6">
+      <View className="text-center flex flex-col gap-3 text-black my-8 px-6">
         <Text className="block text-2xl font-semibold leading-8">
           “说一句感觉，
           <Text className="block">我替你调香。”</Text>
         </Text>
-        <Text className="mt-3 text-xs text-[#7B7B7B]">
+        <Text className="text-xs text-[#7B7B7B]">
           告诉我一点现在的你，我来写下你的节日香气。
         </Text>
       </View>
@@ -182,7 +183,10 @@ export default function Section1() {
             <View
               onClick={() => goToSection2(inputValue)}
               className="w-12 h-12 text-xl rounded-full bg-black text-white flex items-center justify-center shadow-md active:scale-95 transition-all">
-              ➜
+              <Image 
+                src={arrowRightWhite}
+                className="w-6 h-6"
+              />
             </View>
           )}
         </View>

@@ -182,7 +182,7 @@ export default function Section2() {
                     {selectedCard === null ? (
                         <>
                             {introText ? (
-                                <Text className="block text-center max-w-64 mx-auto text-2xl leading-8 text-gray-900">
+                                <Text className="block font-bold text-center max-w-64 mx-auto text-2xl leading-8 text-gray-900">
                                     “{introText}”
                                 </Text>
                             ) : (
@@ -201,13 +201,19 @@ export default function Section2() {
                         </>
                     ) : (
                         <>
-                            <Text className="block text-center text-base text-gray-900">
-                                此刻属于你
-                                <Text className="block">
+                            <Text className="block text-center text-base text-black">
+                                <Text className="text-base font-bold">
+                                    此刻属于你
+                                </Text>
+                                <Text
+                                    style={{
+                                        fontFamily: "Silver Garden"
+                                    }}
+                                    className="block text-xs">
                                     This moment is yours
                                 </Text>
                             </Text>
-                            <Text className="mt-3 block text-center text-bold text-2xl">
+                            <Text className="mt-9 block text-center font-bold text-2xl">
                                 和你的今日幸运签是——
                             </Text>
                         </>

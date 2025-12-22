@@ -96,7 +96,14 @@ export interface GeneratePerfumeFormulaResponse {
     fontsColor: string
     bgColor: string
     productMainImage: string,
-    qrCode: string
+    qrCode: string,
+    scentPersonalityData: {
+            id: number,
+            personalityTitle: string,
+            personalityTitleEn: string,
+            personalityDesc: string,
+            aromaTraits: []
+        },
 }
 
 /**
@@ -116,7 +123,6 @@ export interface SharePosterRequest {
 }
 
 export interface SharePosterResponse {
-    base64?: string
     url?: string
 }
 

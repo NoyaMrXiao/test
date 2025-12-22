@@ -31,11 +31,11 @@ const Index = () => {
         className='w-full absolute z-10 top-0 left-0'
         mode="widthFix"
       />
-      <View className='absolute px-0 text-base w-full flex flex-col bottom-32 text-center'>
-        <Text className='block'>
+      <View className='absolute px-16 text-base w-full flex flex-col bottom-32 text-center'>
+        <Text className='block font-bold'>
           回答几道小小的问题，
         </Text>
-        <Text className='block'>
+        <Text className='block font-bold'>
           我们会为你点亮属于你自己的香。
         </Text>
         <Button
@@ -45,7 +45,7 @@ const Index = () => {
               url: '/packageA/section1/index',
             })
           }}
-          size='lg' className='my-2 max-w-72 mx-auto'>
+          size='lg' className='my-2 text-lg font-bold w-full mx-auto'>
           开始定制你的香氛
         </Button>
       </View>

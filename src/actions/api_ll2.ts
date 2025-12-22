@@ -404,53 +404,6 @@ export async function getFreePerfumeCount(
 }
 
 
-// 生成气味人格 generateAromaPersona
-export interface GenerateAromaPersonaRequest {
-    input1: string;
-    input2: string;
-    input3: string;
-    input4: string;
-}
-
-export interface GenerateAromaPersonaResponse {
-    description: string;
-    persona_line: string;
-    tags: string[];
-}
-
-export async function generateAromaPersona(payload: GenerateAromaPersonaRequest): Promise<GenerateAromaPersonaResponse> {
-    try {
-        const result = await basicRequest<GenerateAromaPersonaResponse>({
-            url: routes.ll.generateAromaPersona.path,
-            isAuthRequired: true,
-            showLoading: false,
-            options: {
-                method: routes.ll.generateAromaPersona.method as RequestMethod,
-                data: {
-                    input1: payload.input1,
-                    input2: payload.input2,
-                    input3: payload.input3,
-                    input4: payload.input4,
-                }
-            }
-        })
-
-        if (!result) {
-            throw new Error('未获取到气味人格信息')
-        }
-
-        return result
-    } catch (error: any) {
-        console.error('生成气味人格失败:', error)
-        const errorMsg = error?.message || '生成气味人格失败，请稍后重试'
-        Taro.showToast({
-            title: errorMsg,
-            icon: 'none'
-        })
-        return Promise.reject(error)
-    }
-}
-
 /**
  * 香水配方生成接口
  */
@@ -504,13 +457,19 @@ const defaultSharePosterBody: SharePosterRequest = {
     textColor: '#FFFFFF',
 }
 
-export async function shareImage(payload: SharePosterRequest = {}): Promise<SharePosterResponse> {   
+export async function shareImage(
+    payload: SharePosterRequest = {},
+    options: { showLoading?: boolean } = {}
+): Promise<SharePosterResponse> {   
     const requestUrl = 'https://www.ode.asia/wechatpython/generate'
     let loadingShown = false
+    const shouldShowLoading = options.showLoading ?? true
 
     try {
-        Taro.showLoading({ title: '生成中...' })
-        loadingShown = true
+        if (shouldShowLoading) {
+            Taro.showLoading({ title: '生成中...' })
+            loadingShown = true
+        }
         const requestBody = { ...defaultSharePosterBody, ...payload }
 
         const res = await Taro.request<SharePosterResponse>({
@@ -524,7 +483,7 @@ export async function shareImage(payload: SharePosterRequest = {}): Promise<Shar
 
         const base64 = res.data?.base64
         const url = res.data?.url
-        if (res.statusCode !== 200 || (!base64 && !url)) {
+        if (res.statusCode !== 200 || !url) {
             throw new Error('未获取到分享海报信息')
         }
 

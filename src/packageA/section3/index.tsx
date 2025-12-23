@@ -5,6 +5,7 @@ import { Button } from "@/components";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/actions/api";
 import { TabContain } from "@/components/layout";
+import { changeLightEffect } from "@/actions/api_ll";
 
 export default function Section3() {
 
@@ -165,6 +166,7 @@ export default function Section3() {
                                 return;
                             }
                             trackEvent("section3_点击下一步");
+                            changeLightEffect(4);
                             Taro.navigateTo({
                                 url: `/packageB/custom-name/index`,
                             });

@@ -6,6 +6,7 @@ import Taro from "@tarojs/taro";
 import { trackEvent } from "@/actions/api";
 import { getStepOne } from "@/actions/api_ll2";
 import { arrowRightWhite } from '@/assets'
+import { changeLightEffect } from "@/actions/api_ll";
 
 function CardItem({ img }: { img: string }) {
   return (
@@ -50,6 +51,7 @@ export default function Section1() {
 
   const goToSection2 = async (prompt: string) => {
     if (isTransitioning) return;
+    changeLightEffect(2);
     setPendingPrompt(prompt);
     setNextPrompt(prompt);
     updateLocalSteps({ step1Input: prompt });
@@ -183,7 +185,7 @@ export default function Section1() {
             <View
               onClick={() => goToSection2(inputValue)}
               className="w-12 h-12 text-xl rounded-full bg-black text-white flex items-center justify-center shadow-md active:scale-95 transition-all">
-              <Image 
+              <Image
                 src={arrowRightWhite}
                 className="w-6 h-6"
               />

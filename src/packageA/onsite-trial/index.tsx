@@ -7,7 +7,7 @@ import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
 import { nose, trIcon } from '@/assets'
-import { paidSpray, getAddressList, } from '@/actions/api_ll'
+import { paidSpray, getAddressList, changeLightEffect, } from '@/actions/api_ll'
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
 import { AddressInfo } from '@/types/index_ll'
 import { updateUserProfile } from '@/actions/api_ll2'
@@ -302,6 +302,7 @@ export default function OnsiteTrial() {
         Taro.vibrateShort()
 
         try {
+            // changeLightEffect(7);
             await paidSpray(recipeId)
 
             // 减少剩余次数

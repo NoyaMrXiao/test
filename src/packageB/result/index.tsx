@@ -46,7 +46,7 @@ export default function ResultPage() {
   const [fragranceCard, setFragranceCard] = useState<FragranceCard | null>(null);
   const displayFragranceCard = useMemo(() => fragranceCard, [fragranceCard]);
   const [posterPath, setPosterPath] = useState<string>('');
-  const [previewVisible, setPreviewVisible] = useState(false);
+  // const [previewVisible, setPreviewVisible] = useState(false);
   const [preloadingPoster, setPreloadingPoster] = useState(false);
 
   const extractPersonaFromPerfume = (perfume?: GeneratePerfumeFormulaResponse | null) => {
@@ -171,9 +171,28 @@ export default function ResultPage() {
     }
 
     const saved = await Taro.saveFile({ tempFilePath })
-    Taro.setStorageSync(posterCacheKey, saved.savedFilePath)
+    const savedPath = (saved as any)?.savedFilePath
+    if (!savedPath) {
+      throw new Error('保存海报失败')
+    }
+    Taro.setStorageSync(posterCacheKey, savedPath)
     Taro.setStorageSync(posterCacheMetaKey, meta)
-    return saved.savedFilePath
+    return savedPath
+  }
+
+  const handleSharePoster = async (path?: string) => {
+    const targetPath = path || posterPath
+    if (!targetPath) return
+    try {
+      if (typeof (Taro as any).showShareImageMenu === 'function') {
+        await (Taro as any).showShareImageMenu({ path: targetPath })
+      } else {
+        await Taro.previewImage({ urls: [targetPath] })
+      }
+    } catch (err) {
+      console.error('分享海报失败', err)
+      Taro.showToast({ title: '分享失败', icon: 'none' })
+    }
   }
 
   const handleShareResult = async () => {
@@ -183,48 +202,21 @@ export default function ResultPage() {
       return;
     }
     if (posterPath) {
-      setPreviewVisible(true);
+      await handleSharePoster(posterPath)
       return;
     }
     Taro.showLoading({ title: '准备海报中...' })
     try {
-      const posterPath = await ensurePosterFile()
-      setPosterPath(posterPath)
-      setPreviewVisible(true)
+      const path = await ensurePosterFile()
+      setPosterPath(path)
       Taro.hideLoading()
+      await handleSharePoster(path)
     } catch (error) {
       console.error('分享海报失败:', error)
       Taro.hideLoading()
       Taro.showToast({ title: '分享失败，请重试', icon: 'none' })
     }
   };
-
-  const handleSavePoster = async () => {
-    if (!posterPath) return
-    try {
-      await Taro.saveImageToPhotosAlbum({ filePath: posterPath })
-      Taro.showToast({ title: '已保存到相册', icon: 'success' })
-    } catch (err) {
-      console.error('保存海报失败', err)
-      Taro.showToast({ title: '保存失败', icon: 'none' })
-    }
-  }
-
-  const handleSharePoster = async () => {
-    if (!posterPath) return
-    try {
-      if (typeof (Taro as any).shareFileMessage === 'function') {
-        await (Taro as any).shareFileMessage({ filePath: posterPath })
-      } else if (typeof (Taro as any).showShareImageMenu === 'function') {
-        await (Taro as any).showShareImageMenu({ path: posterPath })
-      } else {
-        await Taro.previewImage({ urls: [posterPath] })
-      }
-    } catch (err) {
-      console.error('分享海报失败', err)
-      Taro.showToast({ title: '分享失败', icon: 'none' })
-    }
-  }
 
 
   return (
@@ -410,7 +402,7 @@ export default function ResultPage() {
         </SwiperItem>
       </Swiper>
 
-      {previewVisible && (
+      {/* {previewVisible && (
         <View
           className="fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center px-20"
           catchMove
@@ -452,7 +444,7 @@ export default function ResultPage() {
             </View>
           </TabContain >
         </View>
-      )}
+      )} */}
     </View>
   );
 }

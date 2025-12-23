@@ -6,6 +6,7 @@ import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { SwiperItem, Swiper } from '@tarojs/components'
 import { useTabHeight } from '@/usehooks'
+import { changeLightEffect } from '@/actions/api_ll'
 
 const Index = () => {
   const tabHeight = useTabHeight()
@@ -56,6 +57,7 @@ const Index = () => {
               <Button
                 onClick={() => {
                   trackEvent('点击首页开始定制按钮')
+                  changeLightEffect(1)
                   Taro.navigateTo({
                     url: '/packageA/section1/index',
                   })

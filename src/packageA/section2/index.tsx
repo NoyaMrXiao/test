@@ -7,6 +7,7 @@ import { trackEvent } from "@/actions/api";
 import { getCardLuckySign } from "@/actions/api_ll2";
 import { tarotCardBack } from "@/assets";
 import "./index.scss";
+import { changeLightEffect } from "@/actions/api_ll";
 
 
 type FrontFace = {
@@ -268,6 +269,8 @@ export default function Section2() {
                             size="lg"
                             className="w-32 text-xl rounded-full bg-black text-white"
                             onClick={() => {
+                                changeLightEffect(3);
+                                
                                 Taro.navigateTo({
                                     url: `/packageA/section3/index`,
                                 });

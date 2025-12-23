@@ -3,6 +3,7 @@ import Taro from "@tarojs/taro";
 import { View, Text } from "@tarojs/components";
 import { Button } from "@/components";
 import {
+  changeLightEffect,
   experienceOrderCreate,
   getMachinePrice,
   getWechatPayParams,
@@ -128,6 +129,7 @@ function useOnsiteTrial({
             );
             const userResultRecordIdParam = encodeURIComponent(userResultRecordId || "");
             const imageUrl = encodeURIComponent(productImage || "");
+            changeLightEffect(6);
             Taro.navigateTo({
               url: `/packageA/onsite-trial/index?orderId=${orderId}&perfumeName=${perfumeName}&description=${description}&imageUrl=${imageUrl}&productId=${productId}&userResultRecordId=${userResultRecordIdParam}`,
             });

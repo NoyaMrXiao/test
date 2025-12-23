@@ -55,7 +55,7 @@ async function makeRequest<T>(
 ): Promise<Taro.request.SuccessCallbackResult<LLApiResponse<T>>> {
     // 获取认证 token
     let token = Taro.getStorageSync('token')
-    
+
     // 构建完整 URL
     const baseUrl = BASE_URL_PROD
     const requestUrl = baseUrl + url
@@ -129,7 +129,7 @@ export async function basicRequest<T>({
             if (res.statusCode === 401) {
                 console.log('收到401未授权响应，尝试重新登录...')
                 retryCount++
-                
+
                 if (retryCount < MAX_RETRIES) {
                     // 清理旧的token
                     Taro.removeStorageSync('token')
@@ -139,10 +139,12 @@ export async function basicRequest<T>({
                     continue
                 } else {
                     // 超过最大重试次数
-                    Taro.showToast({
-                        title: '登录失败，请稍后重试',
-                        icon: 'none',
-                    })
+                    if (showLoading) {
+                        Taro.showToast({
+                            title: '登录失败，请稍后重试',
+                            icon: 'none',
+                        })
+                    }
                     return Promise.reject(new Error('登录失败，请稍后重试'))
                 }
             }
@@ -162,7 +164,7 @@ export async function basicRequest<T>({
                 if (res.data.code === 401) {
                     console.log('收到401业务错误码，尝试重新登录...')
                     retryCount++
-                    
+
                     if (retryCount < MAX_RETRIES) {
                         // 清理旧的token
                         Taro.removeStorageSync('token')
@@ -197,28 +199,30 @@ export async function basicRequest<T>({
                     Taro.hideLoading()
                 }
                 const errorMsg = res.data.msg || '网络错误，请稍后重试'
-                Taro.showToast({
-                    title: errorMsg,
-                    icon: 'none',
-                })
+                if (showLoading) {
+                    Taro.showToast({
+                        title: errorMsg,
+                        icon: 'none',
+                    })
+                }
                 return Promise.reject(new Error(errorMsg))
             }
 
         } catch (err: any) {
             // 网络错误、断网、超时等
             console.error('请求失败:', err)
-            
+
             // 检查是否是 401 错误（可能是 HTTP 错误或业务错误）
-            const is401Error = 
-                err?.statusCode === 401 || 
+            const is401Error =
+                err?.statusCode === 401 ||
                 (err?.data?.code === 401) ||
                 (err?.response?.statusCode === 401)
-            
+
             // 如果是401错误且还有重试次数，且是认证请求，可以尝试重新登录后重试
             if (isAuthRequired && is401Error) {
                 retryCount++
                 console.log('网络请求401错误，尝试重新登录后重试...')
-                
+
                 if (retryCount < MAX_RETRIES) {
                     // 清理旧的token
                     Taro.removeStorageSync('token')
@@ -759,7 +763,7 @@ export async function getProductList(
 ): Promise<ProductInfo[]> {
     try {
         const result = await basicRequest<ProductInfo[]>({
-            url: routes.ll.getProductList.path+'?productType=2&pageNum=1&pageSize=1000',
+            url: routes.ll.getProductList.path + '?productType=2&pageNum=1&pageSize=1000',
             isAuthRequired: true,
             showLoading
         })
@@ -959,7 +963,7 @@ export async function changeLightEffect(
         await basicRequest<any>({
             url: routes.ll.changeLightEffect.path,
             isAuthRequired: true,
-            showLoading,
+            showLoading: false,
             options: {
                 method: 'POST',
                 data: {
@@ -1051,7 +1055,7 @@ export async function getRandomName(
     showLoading: boolean = false
 ): Promise<string[]> {
     try {
-        const result = await basicRequest<{tagName: string}[]>({
+        const result = await basicRequest<{ tagName: string }[]>({
             url: routes.ll.getRandomName.path,
             isAuthRequired: true,
             showLoading

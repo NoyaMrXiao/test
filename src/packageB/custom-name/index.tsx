@@ -1,7 +1,7 @@
 import { View, Text, Image, Input } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components'
-import { getRandomName } from '@/actions/api_ll'
+import { changeLightEffect, getRandomName } from '@/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
 import { trackEvent } from "@/actions/api";
@@ -62,6 +62,8 @@ export default function CustomName() {
                 avatarUrl: finalAvatar,
                 perfume
             }))
+            changeLightEffect(5);
+            
             Taro.navigateTo({
                 url: `/packageB/result/index?aroma=${query}`
             })

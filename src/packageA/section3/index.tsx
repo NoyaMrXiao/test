@@ -166,7 +166,7 @@ export default function Section3() {
                                 return;
                             }
                             trackEvent("section3_点击下一步");
-                            changeLightEffect(4);
+                            changeLightEffect(5);
                             Taro.navigateTo({
                                 url: `/packageB/custom-name/index`,
                             });

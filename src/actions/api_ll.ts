@@ -28,6 +28,8 @@ import {
 } from '@/types/index_ll'
 import { routes } from "@/data/route"
 import { trackEvent } from "./api"
+import { getCache } from "./qrcode"
+
 
 /**
  * 清理认证信息（预留函数，用于将来实现 token 刷新失败时的清理逻辑）
@@ -959,6 +961,13 @@ export async function changeLightEffect(
     index: number,
     showLoading: boolean = false
 ): Promise<boolean> {
+    const qrcodeId = getCache("qrcodeId")
+
+    if (!qrcodeId) {
+        console.warn('changeLightEffect skipped: no qrcodeId found')
+        return false
+    }
+
     try {
         await basicRequest<any>({
             url: routes.ll.changeLightEffect.path,
@@ -968,7 +977,8 @@ export async function changeLightEffect(
                 method: 'POST',
                 data: {
                     questionNumber: index,
-                    color: index
+                    color: index,
+                    qrcodeId
                 }
             }
         })
@@ -985,6 +995,13 @@ export async function startQuestionnaire(
     showLoading: boolean = false
 ): Promise<boolean> {
     try {
+        const qrcodeId = getCache("qrcodeId")
+
+        if (!qrcodeId) {
+            console.warn('changeLightEffect skipped: no qrcodeId found')
+            return false
+        }
+
         await basicRequest<any>({
             url: routes.ll.startQuestionnaire.path,
             isAuthRequired: true,
@@ -1029,6 +1046,12 @@ export async function releaseQuestionnaire(
     showLoading: boolean = true
 ): Promise<boolean> {
     try {
+        const qrcodeId = getCache("qrcodeId")
+
+        if (!qrcodeId) {
+            console.warn('changeLightEffect skipped: no qrcodeId found')
+            return false
+        }
         await basicRequest<any>({
             url: routes.ll.userLeave.path,
             isAuthRequired: true,

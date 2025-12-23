@@ -14,7 +14,7 @@ export default function CustomName() {
     const [name, setName] = useState<string>('')
     const [isVisible, setIsVisible] = useState(false)
     const [randomNames, setRandomNames] = useState<string[]>([])
-    const [avatarUrl, setAvatarUrl] = useState<string>('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/4a32f56498747f97d11b570eef35d4ff17179a3d.png')
+    const [avatarUrl, setAvatarUrl] = useState<string>('https://odefonts.oss-cn-shanghai.aliyuncs.com/static/20251223-143336.png')
     const [isLoading, setIsLoading] = useState(false)
 
     // 组件挂载后触发动画
@@ -44,7 +44,7 @@ export default function CustomName() {
         const trimmedName = name.trim()
         if (!trimmedName) return
         trackEvent('custom_name_提交', { eventProperties: { name: trimmedName } })
-        const finalAvatar = avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp'
+        const finalAvatar = avatarUrl || 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/20251223-143336.png'
         Taro.setStorageSync('customAvatar', finalAvatar)
         Taro.setStorageSync('customName', trimmedName)
         setIsLoading(true)
@@ -62,7 +62,7 @@ export default function CustomName() {
                 avatarUrl: finalAvatar,
                 perfume
             }))
-            changeLightEffect(5);
+            changeLightEffect(6);
             
             Taro.navigateTo({
                 url: `/packageB/result/index?aroma=${query}`

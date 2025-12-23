@@ -7,10 +7,11 @@ import { trackEvent } from '@/actions/api'
 // import { getCache, setCache } from '@/actions/qrcode'
 // import { useCreateOrder } from '@/usehooks/useCreateOrder'
 import { nose, trIcon } from '@/assets'
-import { paidSpray, getAddressList, changeLightEffect, } from '@/actions/api_ll'
+import { paidSpray, getAddressList, changeLightEffect, releaseQuestionnaire} from '@/actions/api_ll'
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
 import { AddressInfo } from '@/types/index_ll'
 import { updateUserProfile } from '@/actions/api_ll2'
+
 
 // 单个礼花片组件
 const ConfettiPiece = memo(({
@@ -290,6 +291,7 @@ export default function OnsiteTrial() {
 
         // 检查剩余次数
         if (remainingCount <= 0) {
+            releaseQuestionnaire()
             Taro.showToast({
                 title: '剩余次数已用完',
                 icon: 'none',

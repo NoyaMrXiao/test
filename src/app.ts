@@ -3,9 +3,9 @@ import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
 import { generateAppSession } from './actions/api'
 import './app.css'
 import Taro from '@tarojs/taro'
-import {  WechatLaunchOptions } from './types'
+import { WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId } from './utils/scanDetection'
-import { weChatLogin,refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
+import { weChatLogin, refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
 import { initLogManager, flushLogs } from './actions/logManager_ll'
 import { setCache } from './actions/qrcode'
 import { trackEvent } from './actions/api'
@@ -72,13 +72,13 @@ function App({ children }: PropsWithChildren<any>) {
 				// 根据二维码ID获取设备jumpPage信息
 				await refreshMachineCode(scanResult.qrCodeId || '')
 				setCache('qrCodeId', scanResult.qrCodeId || '')
-				
+
 				// 后台调用创建扫码记录API
 				createScanRecord(scanResult.qrCodeId, false).catch(err => {
 					console.error('创建扫码记录失败（后台运行）:', err)
 					// 后台运行，不显示错误提示，只记录日志
 				})
-				
+
 				// const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
 				// console.log('jumpPage', jumpPage)
 				// if (jumpPage?.jumpPage) {
@@ -106,16 +106,16 @@ function App({ children }: PropsWithChildren<any>) {
 	useDidHide(async () => {
 		// 📱 每次切换到后台时追踪
 		try {
-			await trackEvent('应用隐藏')
+			trackEvent('应用隐藏')
 			// 切换到后台时，尝试上传未上传的日志
-			await releaseQuestionnaire()
-			await flushLogs()
+			releaseQuestionnaire()
+			flushLogs()
 		} catch (error) {
 			console.error('应用隐藏处理失败:', error)
 		}
 	})
 
-	
+
 	// 检查是否真正是是扫码进入
 	function checkIsScan(options: WechatLaunchOptions) {
 		console.log('🔍 开始检查扫码进入...', options)
@@ -128,7 +128,7 @@ function App({ children }: PropsWithChildren<any>) {
 
 		// 追踪用户进入方式事件（事件名包含scene值）
 		const eventName = `用户进入方式_scene${options.scene || 0}`
-	
+
 
 		// 如果是扫码进入，保存二维码ID
 		if (scanResult.isScanEntry) {

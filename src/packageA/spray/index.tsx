@@ -21,28 +21,6 @@ export default function Spray() {
   const [qrcodeId, setQrcodeId] = useState<string | null>(getCache('qrCodeId'))
   const { statusBarHeight, navBarHeight } = useNavBarInfo()
 
-  // useLoad(() => {
-  //   console.log('喷香页面加载，配方ID:', formulaId)
-
-  //   // 追踪页面访问
-  //   trackPageView('spray', {
-  //     formulaId: formulaId || 'unknown',
-  //     sprayType: 'single_spray',
-  //     timestamp: Date.now()
-  //   })
-  // })
-
-  // // 倒计时效果
-  // useEffect(() => {
-  //   let timer: NodeJS.Timeout
-  //   if (countdown > 0) {
-  //     timer = setTimeout(() => {
-  //       setCountdown(countdown - 1)
-  //     }, 1000)
-  //   }
-  //   return () => clearTimeout(timer)
-  // }, [countdown])
-
   // 监听喷香状态变化，管理处理状态
   useEffect(() => {
     trackEvent('进入到喷香页')

@@ -11,7 +11,6 @@ import { TabContain } from "@/components/layout";
 import { trackEvent } from "@/actions/api";
 import { shareImage } from "@/actions/api_ll2";
 import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
-import { downloadIcon, wechat2 } from "@/assets";
 
 type AromaQuery = {
   name: string;
@@ -19,56 +18,16 @@ type AromaQuery = {
   perfume: GeneratePerfumeFormulaResponse | null;
 };
 
-type FragranceCard = GeneratePerfumeFormulaResponse & {
-  tagline?: string;
-  tags?: string[];
-  story?: string[];
-  pyramid?: {
-    top: string[];
-    middle: string[];
-    base: string[];
-  };
-};
 
 export default function ResultPage() {
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
   const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
-  const [persona, setPersona] = useState({
-    title: "你的气味人格是",
-    name: "",
-    tagline: "",
-    tags: [] as string[],
-    story: [] as string[],
-    image: "https://odefonts.oss-cn-shanghai.aliyuncs.com/static/bg-card.png"
-  });
-
   const [avatarUrl, setAvatarUrl] = useState<string>("https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp");
-  const [fragranceCard, setFragranceCard] = useState<FragranceCard | null>(null);
+  const [fragranceCard, setFragranceCard] = useState<GeneratePerfumeFormulaResponse | null>(null);
   const displayFragranceCard = useMemo(() => fragranceCard, [fragranceCard]);
   const [posterPath, setPosterPath] = useState<string>('');
-  // const [previewVisible, setPreviewVisible] = useState(false);
   const [preloadingPoster, setPreloadingPoster] = useState(false);
-
-  const extractPersonaFromPerfume = (perfume?: GeneratePerfumeFormulaResponse | null) => {
-    const personaData = perfume?.scentPersonalityData;
-    return {
-      tagline: personaData?.personalityTitle || personaData?.personalityTitleEn || "",
-      tags: (personaData?.aromaTraits as string[]) || [],
-      story: personaData?.personalityDesc ? personaData.personalityDesc.split("\n").filter(Boolean) : [],
-    };
-  };
-
-  const normalizeFragranceCard = (res?: GeneratePerfumeFormulaResponse | null): FragranceCard | null => {
-    if (!res) return null;
-    const personaData = extractPersonaFromPerfume(res);
-    return {
-      ...res,
-      pyramid: res.pyramid || res.notes || { top: [], middle: [], base: [] },
-      tags: personaData.tags.length ? personaData.tags : ((res as any)?.tags || []),
-      story: res.description ? res.description.split("\n").filter(Boolean) : (personaData.story.length ? personaData.story : []),
-      tagline: personaData.tagline || (res as any)?.tagline || "",
-    };
-  };
+  const [userName, setUserName] = useState('')
 
   useEffect(() => {
     Taro.setNavigationBarTitle({ title: "气味人格" });
@@ -78,21 +37,16 @@ export default function ResultPage() {
       if (params.aroma) {
         const decoded = decodeURIComponent(params.aroma);
         const parsed: AromaQuery = JSON.parse(decoded);
-        const personaFromPerfume = extractPersonaFromPerfume(parsed.perfume);
-        setPersona((prev) => ({
-          ...prev,
-          name: parsed.name || prev.name,
-          tagline: personaFromPerfume.tagline || prev.tagline,
-          tags: personaFromPerfume.tags || [],
-          story: personaFromPerfume.story.length ? personaFromPerfume.story : [],
-        }));
+        if (parsed.name) {
+          setUserName(parsed.name)
+        }
         if (parsed.avatarUrl) {
           setAvatarUrl(parsed.avatarUrl);
         } else {
           const localAvatar = Taro.getStorageSync('customAvatar');
           if (localAvatar) setAvatarUrl(localAvatar);
         }
-        setFragranceCard(normalizeFragranceCard(parsed.perfume));
+        setFragranceCard(parsed.perfume);
       }
     } catch (error) {
       console.error('解析 aroma 参数失败:', error);
@@ -220,13 +174,13 @@ export default function ResultPage() {
 
 
   return (
-    <View className="h-screen bg-gradient-to-b from-[#f6f8fb] via-[#f8fbff] to-[#f0f4ff] text-black relative overflow-hidden pb-16">
+    <View className="h-screen bg-white text-black relative overflow-hidden pb-16">
       <Swiper className="h-screen" vertical indicatorDots={false} >
         {/* 人格页 */}
         <SwiperItem>
           <View className="absolute inset-0 pointer-events-none">
             <View className="absolute -left-16 top-16 w-72 h-72 rounded-full bg-[#d4af37]/15 blur-3xl" />
-            <View className="absolute right-0 top-10 w-60 h-60 rounded-full bg-[#8fe6d3]/14 blur-3xl" />
+            <View className="absolute right-0 top-10 w-60 h-60 rounded-full bg-[#8fe6d3]/20 blur-3xl" />
           </View>
 
           <View className="relative h-screen px-5 flex flex-col items-center pb-20">
@@ -243,16 +197,16 @@ export default function ResultPage() {
             </View>
 
             <View className="text-center mt-7 space-y-2">
-              <Text className="block text-2xl font-bold">{persona.title}</Text>
-              <Image src={avatarUrl || persona.image} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
-              <Text className="block text-xl font-semibold mt-2">{persona.name}</Text>
+              <Text className="block text-2xl font-bold">你的气味人格是：</Text>
+              <Image src={avatarUrl} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
+              <Text className="block text-xl font-semibold mt-2">{userName}</Text>
               <Text className="block font-bold text-xl mt-1 text-black">
-                “{persona.tagline}”
+                “{fragranceCard?.scentPersonalityData.personalityTitle}”
               </Text>
             </View>
 
             <View className="flex my-8 flex-wrap justify-center gap-2 px-4">
-              {persona.tags.map((tag) => (
+              {fragranceCard?.scentPersonalityData.aromaTraits.map((tag) => (
                 <View key={tag} className="px-3 py-1 rounded-full bg-white shadow-sm border border-black/5">
                   <Text className="text-xs text-gray-700">{tag}</Text>
                 </View>
@@ -260,11 +214,9 @@ export default function ResultPage() {
             </View>
 
             <View className="w-full text-center px-6 space-y-2 leading-relaxed mt-2">
-              {persona.story.map((line, idx) => (
-                <Text key={idx} className="block text-sm text-black font-bold">
-                  {line}
-                </Text>
-              ))}
+              <Text className="block text-sm text-black font-bold">
+                {fragranceCard?.scentPersonalityData.personalityDesc}
+              </Text>
             </View>
 
             <View className="flex absolute bottom-8 justify-center items-center py-4 animate-fade-in-delay-8">
@@ -282,11 +234,11 @@ export default function ResultPage() {
 
         {/* 香味卡页 */}
         <SwiperItem>
-          <View className="h-full flex flex-col bg-white">
+          <View className="h-full flex flex-col">
             <ScrollView scrollY className="flex-1 relative h-screen">
               <View style={{ height: `${totalHeight}px` }}></View>
               <View className="px-5 py-8 flex flex-col items-center gap-2">
-                <Text className="block text-base font-bold">{persona.name},</Text>
+                <Text className="block text-base font-bold">{userName},</Text>
                 <Text className="block text-base font-bold">你的气味香卡是</Text>
                 <Text className="block pt-1 text-2xl font-bold">「{displayFragranceCard?.name || ''}」</Text>
                 <Text style={{ fontFamily: "SnellRoundhand" }} className="block text-sm text-black">
@@ -306,7 +258,7 @@ export default function ResultPage() {
                   <View className="grid grid-cols-3 text-center gap-3">
                     <View className="space-y-1">
                       <Text className="text-xs pb-1 text-gray-500">Top</Text>
-                      {displayFragranceCard?.pyramid?.top?.map((item) => (
+                      {fragranceCard?.notes.top?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -314,7 +266,7 @@ export default function ResultPage() {
                     </View>
                     <View className="space-y-1 pb-1 border-l border-r border-gray-200">
                       <Text className="text-xs text-gray-500">Middle</Text>
-                      {displayFragranceCard?.pyramid?.middle?.map((item) => (
+                      {fragranceCard?.notes?.middle?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -322,7 +274,7 @@ export default function ResultPage() {
                     </View>
                     <View className="space-y-1">
                       <Text className="text-xs pb-1 text-gray-500">Base</Text>
-                      {displayFragranceCard?.pyramid?.base?.map((item) => (
+                      {fragranceCard?.notes?.base?.map((item) => (
                         <Text key={item} className="block text-sm text-gray-800">
                           {item}
                         </Text>
@@ -332,8 +284,8 @@ export default function ResultPage() {
                 </View>
 
                 <View className="flex flex-wrap justify-center gap-2 mt-2">
-                  {displayFragranceCard?.tags?.map((tag) => (
-                    <View key={tag} className="px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
+                  {fragranceCard?.features?.map((tag) => (
+                    <View key={index} className="px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
                       <Text className="text-xs text-gray-700">{tag}</Text>
                     </View>
                   ))}
@@ -341,12 +293,10 @@ export default function ResultPage() {
 
                 <View
                   style={{ lineHeight: '32px' }}
-                  className="w-full  text-center space-y-2 leading-relaxed text-sm text-gray-800 mt-4">
-                  {displayFragranceCard?.story?.map((line, idx) => (
-                    <Text key={idx} className="block">
-                      {line}
-                    </Text>
-                  ))}
+                  className="w-full  text-center space-y-2 leading-normal text-sm text-gray-800 mt-4">
+                  <Text className="block">
+                    {fragranceCard?.description}
+                  </Text>
                 </View>
               </View>
               <View className="h-32" />
@@ -401,50 +351,6 @@ export default function ResultPage() {
           </View>
         </SwiperItem>
       </Swiper>
-
-      {/* {previewVisible && (
-        <View
-          className="fixed inset-0 bg-black/70 z-50 flex flex-col items-center justify-center px-20"
-          catchMove
-          onTouchMove={(e) => e.stopPropagation()}
-        >
-          <View style={{ height: `${statusBarHeight}px` }}></View>
-          <ScrollView
-            scrollY
-            enhanced
-            showScrollbar={false}
-            className="w-full max-h-[80vh] flex-1"
-          >
-            <View className="w-full flex justify-center pb-4">
-              {posterPath ? (
-                <Image src={posterPath} mode="widthFix" className="w-full rounded-lg shadow-xl" />
-              ) : null}
-            </View>
-          </ScrollView>
-          <TabContain  >
-            <View className="w-full flex justify-around gap-1 mt-4">
-              <View className="flex flex-col items-center gap-2" onClick={handleSavePoster}>
-                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
-                  <Image src={downloadIcon} className="w-4 h-4" />
-                </View>
-                <Text className="text-sm text-white font-semibold">存到手机</Text>
-              </View>
-              <View className="flex flex-col items-center gap-2" onClick={handleSharePoster}>
-                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
-                  <Image src={wechat2} className="w-4 h-4" />
-                </View>
-                <Text className="text-sm text-white font-semibold">微信好友</Text>
-              </View>
-              <View className="flex flex-col items-center gap-2" onClick={() => setPreviewVisible(false)}>
-                <View className="w-12 h-12 rounded-full bg-white border border-border-secondary flex justify-center items-center">
-                  <Text style={{ fontFamily: "monospace" }} className="text-lg text-black font-semibold">X</Text>
-                </View>
-                <Text className="text-sm text-white font-semibold">关闭预览</Text>
-              </View>
-            </View>
-          </TabContain >
-        </View>
-      )} */}
     </View>
   );
 }

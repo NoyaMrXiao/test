@@ -269,7 +269,7 @@ export default function Section2() {
                             size="lg"
                             className="w-32 text-xl rounded-full bg-black text-white"
                             onClick={() => {
-                                changeLightEffect(3);
+                                changeLightEffect(4);
                                 
                                 Taro.navigateTo({
                                     url: `/packageA/section3/index`,

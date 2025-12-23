@@ -78,10 +78,11 @@ export default function Section1() {
       Taro.showToast({ title: '网络异常，请稍后再试', icon: 'none' });
     } finally {
       transitionTimer.current = setTimeout(() => {
+        changeLightEffect(3);
         Taro.navigateTo({
           url: '/packageA/section2/index?prompt=' + encodeURIComponent(targetPrompt)
         });
-      }, 3000);
+      }, 1000);
     }
   };
 

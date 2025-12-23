@@ -4,8 +4,11 @@ import { AppContainer } from '../../components/layout'
 import { Button, Modal } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
+import { SwiperItem, Swiper } from '@tarojs/components'
+import { useTabHeight } from '@/usehooks'
 
 const Index = () => {
+  const tabHeight = useTabHeight()
 
   useShareAppMessage(() => {
     return {
@@ -19,36 +22,101 @@ const Index = () => {
     trackEvent('进入到首页')
   }, [])
 
+  const [swiperIndex, setSwiperIndex] = useState(0)
+  const indicators = [0, 1]
+
   return (
     <AppContainer
       showTabBar={true}
-      className='h-screen bg-white relative flex flex-col'
+      className=''
     >
+      <Swiper
+        className="h-screen"
+        circular
+        onChange={(e) => {
+          Taro.vibrateShort();
+          setSwiperIndex(e.detail?.current || 0);
+        }}
+      >
+        <SwiperItem>
+          <View className='h-screen bg-white relative flex flex-col'>
+            <Image
+              lazyLoad
+              src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.webp'
+              className='w-full absolute z-10 top-0 left-0'
+              mode="widthFix"
+            />
+            <View className='absolute px-16 text-base w-full flex flex-col bottom-32 text-center'>
+              <Text className='block font-bold'>
+                回答几道小小的问题，
+              </Text>
+              <Text className='block font-bold'>
+                我们会为你点亮属于你自己的香。
+              </Text>
+              <Button
+                onClick={() => {
+                  trackEvent('点击首页开始定制按钮')
+                  Taro.navigateTo({
+                    url: '/packageA/section1/index',
+                  })
+                }}
+                size='lg' className='mb-2 mt-5  text-lg font-bold w-full mx-auto'>
+                开始定制你的香氛
+              </Button>
+            </View>
+          </View>
+        </SwiperItem>
+        <SwiperItem>
+          <View className='h-screen bg-white relative flex flex-col'>
+             <View className='text-center text-2xl mt-24'>
+              <Text className='block font-bold'>
+                一秒钟
+              </Text>
+              <Text className='block font-bold'>
+                试试我们为你准备的香
+              </Text>
+            </View>
+            <Image
+              lazyLoad
+              src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index2.webp'
+              className='w-full'
+              mode="widthFix"
+            />
+            <View className='absolute px-16 text-base w-full flex flex-col bottom-32 text-center'>
+              <Text className='block font-bold'>
+                上下滑动浏览香水，
+              </Text>
+              <Text className='block font-bold'>
+                你会找到属于你自己的香。
+              </Text>
+              <Button
+                onClick={() => {
+                  trackEvent('点击首页开始定制按钮')
+                  Taro.navigateTo({
+                    url: '/packageA/free-trial/index',
+                  })
+                }}
+                size='lg' className='mb-2 mt-5 text-lg font-bold w-full mx-auto'>
+                开始体验你的气味
+              </Button>
+            </View>
+          </View>
+        </SwiperItem>
+      </Swiper>
 
-      <Image
-        lazyLoad
-        src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.webp'
-        className='w-full absolute z-10 top-0 left-0'
-        mode="widthFix"
-      />
-      <View className='absolute px-16 text-base w-full flex flex-col bottom-32 text-center'>
-        <Text className='block font-bold'>
-          回答几道小小的问题，
-        </Text>
-        <Text className='block font-bold'>
-          我们会为你点亮属于你自己的香。
-        </Text>
-        <Button
-          onClick={() => {
-            trackEvent('点击首页开始定制按钮')
-            Taro.navigateTo({
-              url: '/packageA/section1/index',
-            })
-          }}
-          size='lg' className='my-2 text-lg font-bold w-full mx-auto'>
-          开始定制你的香氛
-        </Button>
+      <View
+      style={{
+        bottom:`${tabHeight}px`
+      }}
+      className="pointer-events-none pb-16 fixed left-0 right-0 flex justify-center gap-2 z-30">
+        {indicators.map((_, index) => (
+          <View
+            key={index}
+            className={`h-2 rounded-full transition-all ${swiperIndex === index ? "bg-gray-800 w-6" : "bg-gray-300/60 w-2"}`}
+          />
+        ))}
       </View>
+
     </AppContainer >
   )
 }

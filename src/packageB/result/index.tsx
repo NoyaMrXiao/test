@@ -171,13 +171,9 @@ export default function ResultPage() {
     }
 
     const saved = await Taro.saveFile({ tempFilePath })
-    const savedPath = (saved as any)?.savedFilePath
-    if (!savedPath) {
-      throw new Error('保存海报失败')
-    }
-    Taro.setStorageSync(posterCacheKey, savedPath)
+    Taro.setStorageSync(posterCacheKey, saved.savedFilePath)
     Taro.setStorageSync(posterCacheMetaKey, meta)
-    return savedPath
+    return saved.savedFilePath
   }
 
   const handleShareResult = async () => {

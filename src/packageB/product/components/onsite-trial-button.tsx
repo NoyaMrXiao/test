@@ -18,6 +18,7 @@ interface OnsiteTrialButtonProps {
   productSubtitleOrDescription: string;
   productImage: string;
   userResultRecordId?: string;
+  qrcodeId:string
 }
 
 interface UseOnsiteTrialOptions {
@@ -40,15 +41,15 @@ export const OnsiteTrialButton: FC<OnsiteTrialButtonProps> = ({
   productSubtitleOrDescription,
   productImage,
   userResultRecordId,
+  qrcodeId
 }) => {
-  const { qrcodeId, loadQrcodeFromCache } = useScanQrcode();
 
   const { price, handleTrial } = useOnsiteTrial({
     productId,
     productName,
     productSubtitleOrDescription,
     productImage,
-    qrcodeId: qrcodeId || loadQrcodeFromCache() || "",
+    qrcodeId: qrcodeId,
     userResultRecordId,
   });
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { setCache, getCache } from '@/actions/qrcode'
@@ -62,7 +62,7 @@ export function useScanQrcode() {
             // 1. https://app.leeloong.cn/wx/?id=72
             // 2. https://app.leeloong.cn/wx?id=72
             // 3. id=72
-            
+
             // 方法1：使用split
             if (url.includes(`${paramName}=`)) {
                 const parts = url.split(`${paramName}=`)
@@ -126,20 +126,20 @@ export function useScanQrcode() {
             scanType,
             success: (res) => {
                 console.log('扫码结果:', res)
-                
+
                 // 提取ID
                 const id = extractIdFromUrl(res.result, urlParamName)
-                
+
                 if (!id) {
                     const errorMsg = '无法从二维码中提取ID，请扫描正确的二维码'
                     setError(errorMsg)
                     setScanning(false)
-                    
+
                     Taro.showToast({
                         title: '扫码失败，请重新扫码',
                         icon: 'none'
                     })
-                    
+
                     onError?.(errorMsg)
                     return
                 }
@@ -214,6 +214,9 @@ export function useScanQrcode() {
         setCache(cacheKey, null)
     }
 
+    useEffect(() => {
+        loadQrcodeFromCache('qrCodeId')
+    }, [])
     return {
         scanning,
         qrcodeId,

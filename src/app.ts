@@ -68,26 +68,7 @@ function App({ children }: PropsWithChildren<any>) {
 			const scanResult = checkIsScan(options as WechatLaunchOptions)
 
 			console.log('扫码检测结果:', scanResult)
-			if (scanResult.qrCodeId) {
-				// 根据二维码ID获取设备jumpPage信息
-				await refreshMachineCode(scanResult.qrCodeId || '')
-				setCache('qrCodeId', scanResult.qrCodeId || '')
 
-				// 后台调用创建扫码记录API
-				createScanRecord(scanResult.qrCodeId, false).catch(err => {
-					console.error('创建扫码记录失败（后台运行）:', err)
-					// 后台运行，不显示错误提示，只记录日志
-				})
-
-				// const jumpPage = await getQrcodeJumppage(scanResult.qrCodeId || '')
-				// console.log('jumpPage', jumpPage)
-				// if (jumpPage?.jumpPage) {
-				// 	Taro.reLaunch({
-				// 		url: jumpPage.jumpPage
-				// 	})
-				// 	console.log('jumpPage', jumpPage)
-				// }
-			}
 
 		}
 
@@ -138,13 +119,22 @@ function App({ children }: PropsWithChildren<any>) {
 
 			if (scanResult.qrCodeId) {
 				console.log('💾 保存二维码ID到缓存:', scanResult.qrCodeId)
-				saveQrCodeId(scanResult.qrCodeId)
+				// saveQrCodeId(scanResult.qrCodeId)
+				refreshMachineCode(scanResult.qrCodeId || '')
+				setCache('qrCodeId', scanResult.qrCodeId || '')
+
+				// 后台调用创建扫码记录API
+				createScanRecord(scanResult.qrCodeId, false).catch(err => {
+					console.error('创建扫码记录失败（后台运行）:', err)
+					// 后台运行，不显示错误提示，只记录日志
+				})
 			} else {
 				console.log('⚠️ 扫码进入但未获取到二维码ID')
 			}
 		} else {
 			console.log('❌ 非扫码进入，不保存二维码ID')
 		}
+
 
 		return scanResult
 	}

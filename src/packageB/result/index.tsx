@@ -197,7 +197,7 @@ export default function ResultPage() {
             </View>
 
             <View className="text-center mt-7 space-y-2">
-              <Text className="block text-2xl font-bold">你的气味人格是：</Text>
+              <Text className="block text-2xl font-bold">你的气味人格是</Text>
               <Image src={avatarUrl} mode="aspectFill" className="w-40 mt-8 h-40 mx-auto rounded-full border border-black/10 " />
               <Text className="block text-xl font-semibold mt-2">{userName}</Text>
               <Text className="block font-bold text-xl mt-1 text-black">

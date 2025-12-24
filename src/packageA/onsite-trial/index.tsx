@@ -333,7 +333,7 @@ export default function OnsiteTrial() {
         } catch (error) {
             setIsProcessing(false)
             Taro.showToast({
-                title: error instanceof Error ? error.message : '试闻失败，请稍后重试',
+                title: '操作频繁，请稍后再试',
                 icon: 'none',
                 duration: 2000
             })
@@ -413,7 +413,7 @@ export default function OnsiteTrial() {
                             <View className="w-24 h-24 rounded-full bg-white border border-gray-600 flex justify-center items-center">
                                 <Image src={nose} className="w-6 h-6" />
                             </View>
-                            <Text className="text-base font-semibold">现场试闻</Text>
+                            <Text className="text-base font-semibold">点击喷香</Text>
                         </View>
 
 

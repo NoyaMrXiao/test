@@ -995,13 +995,6 @@ export async function startQuestionnaire(
     showLoading: boolean = false
 ): Promise<boolean> {
     try {
-        const qrcodeId = getCache("qrcodeId")
-
-        if (!qrcodeId) {
-            console.warn('changeLightEffect skipped: no qrcodeId found')
-            return false
-        }
-
         await basicRequest<any>({
             url: routes.ll.startQuestionnaire.path,
             isAuthRequired: true,

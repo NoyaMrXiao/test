@@ -6,10 +6,12 @@ import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { trackEvent } from '@/actions/api'
 import { SwiperItem, Swiper } from '@tarojs/components'
 import { useTabHeight } from '@/usehooks'
-import { changeLightEffect } from '@/actions/api_ll'
+import { changeLightEffect, startQuestionnaire } from '@/actions/api_ll'
+import { useScanQrcode } from '@/usehooks'
 
 const Index = () => {
   const tabHeight = useTabHeight()
+  const { qrcodeId } = useScanQrcode()
 
   useShareAppMessage(() => {
     return {
@@ -57,10 +59,31 @@ const Index = () => {
               <Button
                 onClick={() => {
                   trackEvent('点击首页开始定制按钮')
+                  if (!qrcodeId) {
+                    Taro.navigateTo({
+                      url: '/packageA/section1/index',
+                    })
+                  }
                   changeLightEffect(1)
-                  Taro.navigateTo({
-                    url: '/packageA/section1/index',
-                  })
+                  startQuestionnaire()
+                    .then(res => {
+                      if (res) {
+                        Taro.navigateTo({
+                          url: '/packageA/section1/index',
+                        })
+                      } else {
+                        Taro.showToast(
+                          {
+
+                            title: '机器繁忙，请稍后再试',
+                            icon: "error",
+                            duration: 2000
+                          }
+                        )
+                      }
+                    }
+                    )
+
                 }}
                 size='lg' className='mb-2 mt-5  text-lg font-bold w-full mx-auto'>
                 开始定制你的香氛
@@ -70,7 +93,7 @@ const Index = () => {
         </SwiperItem>
         <SwiperItem>
           <View className='h-screen bg-white relative flex flex-col'>
-             <View className='text-center text-2xl mt-24'>
+            <View className='text-center text-2xl mt-24'>
               <Text className='block font-bold'>
                 一秒钟
               </Text>
@@ -107,10 +130,10 @@ const Index = () => {
       </Swiper>
 
       <View
-      style={{
-        bottom:`${tabHeight}px`
-      }}
-      className="pointer-events-none pb-16 fixed left-0 right-0 flex justify-center gap-2 z-30">
+        style={{
+          bottom: `${tabHeight}px`
+        }}
+        className="pointer-events-none pb-16 fixed left-0 right-0 flex justify-center gap-2 z-30">
         {indicators.map((_, index) => (
           <View
             key={index}

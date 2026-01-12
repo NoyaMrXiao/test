@@ -21,7 +21,7 @@ type AromaQuery = {
 
 export default function ResultPage() {
   const { statusBarHeight, navBarHeight, menuButtonTop, totalHeight, menuButtonBottom } = useNavBarInfo()
-  const { qrcodeId, scanQrcode, loadQrcodeFromCache } = useScanQrcode();
+  const { qrcodeId, scanQrcode } = useScanQrcode();
   console.log('获取到的ID',qrcodeId)
   const [avatarUrl, setAvatarUrl] = useState<string>("https://odefonts.oss-cn-shanghai.aliyuncs.com/static/avatar.webp");
   const [fragranceCard, setFragranceCard] = useState<GeneratePerfumeFormulaResponse | null>(null);

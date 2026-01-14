@@ -43,12 +43,20 @@ const Index = () => {
       >
         <SwiperItem>
           <View className='h-screen bg-white relative flex flex-col'>
-            <Image
-              lazyLoad
-              src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/index.webp'
-              className='w-full absolute z-10 top-0 left-0'
-              mode="widthFix"
-            />
+            <View className='pointer-events-none blur-md absolute top-0 right-0 h-64 w-64 bg-gradient-to-bl from-sky-100/70 to-transparent' />
+            <View className='text-center max-w-40 mx-auto mt-24 '>
+              <Text className='font-bold text-2xl '>
+                你需要什么样的气味？
+              </Text>
+            </View>
+            <View className='p-4'> 
+              <Image
+                lazyLoad
+                src='https://odefonts.oss-cn-shanghai.aliyuncs.com/static/silver-bell-snow-crowned-rose-tags.webp'
+                className='w-full'
+                mode="widthFix"
+              />
+            </View>
             <View className='absolute px-16 text-base w-full flex flex-col bottom-32 text-center'>
               <Text className='block font-bold'>
                 回答几道小小的问题，
@@ -93,6 +101,7 @@ const Index = () => {
         </SwiperItem>
         <SwiperItem>
           <View className='h-screen bg-white relative flex flex-col'>
+            <View className='pointer-events-none absolute top-0 right-0 h-64 w-64 bg-gradient-to-bl from-sky-100/70 to-transparent' />
             <View className='text-center text-2xl mt-24'>
               <Text className='block font-bold'>
                 一秒钟

@@ -4,7 +4,6 @@ export default definePageConfig({
   navigationBarTextStyle: 'black',
   navigationStyle: 'custom',
   backgroundColor: '#ffffff',
-  disableScroll: true,
   enableShareTimeline: true,
   enableShareAppMessage: true,
 })

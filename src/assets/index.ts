@@ -1,11 +1,4 @@
 // tabicon
-export { default as homeIcon } from './tabs/home.svg'
-export { default as homeIconActive } from './tabs/home-active.svg'
-export { default as tabbarHomeActive } from './tabs/tabbar_home_active.svg'
-export { default as tabbarHome } from './tabs/tabbar_home_default.svg'
-export { default as tabbarProfileActive } from './tabs/tabbar_profile_active.svg'
-export { default as tabbarProfile } from './tabs/tabbar_profile_default.svg'
-
 
 export { default as chevronLeft } from './icons/chevron-left.svg'
 export { default as chevronDown } from './icons/chevron-down.svg'

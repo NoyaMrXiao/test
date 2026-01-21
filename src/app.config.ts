@@ -1,12 +1,13 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
-    'pages/draw-card/index',
     'pages/my/edit',
     'pages/my/index',
     'pages/my/history',
     'pages/my/settings',
     'pages/my/notice',
+    'pages/mall/index',
+    'pages/atlas/index',
   ],
   subPackages: [
     {
@@ -18,7 +19,6 @@ export default defineAppConfig({
         'formula-detail/index',
         'my-orders/index',
         'order-confirm/index',
-        'free-trial/index',
         'onsite-trial/index',
         'section2/index',
         'section1/index',
@@ -31,7 +31,6 @@ export default defineAppConfig({
         'products/index',
         'perfume-detail/index',
         'custom-name/index',
-        'onboarding/index',
         'buyPerfume/buyPerfume',
         'buyPerfume/paySuccess',
         'address/addressList',
@@ -47,7 +46,6 @@ export default defineAppConfig({
         'product/index',
         'result/index',
         'perfume-card/index',
-        'share-page/index',
       ]
     }
   ],
@@ -68,6 +66,14 @@ export default defineAppConfig({
       {
         pagePath: 'pages/index/index',
         text: '首页',
+      },
+      {
+        pagePath: 'pages/mall/index',
+        text: '商城',
+      },
+      {
+        pagePath: 'pages/atlas/index',
+        text: '图鉴',
       },
       {
         pagePath: 'pages/my/index',

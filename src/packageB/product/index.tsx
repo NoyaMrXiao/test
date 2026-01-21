@@ -534,6 +534,7 @@ export default function ProductDetail() {
                     product.subtitle || product.description
                   }
                   productImage={product.image}
+                  qrcodeId={qrcodeId}
                 />
                 {/* 整瓶购买按钮 */}
                 <Button className=" h-12" onClick={handlePurchase}>

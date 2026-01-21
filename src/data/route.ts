@@ -138,86 +138,58 @@ export const routes = {
         getQrcodeJumppage: { path: '/qrcode/:id/jumppage', method: 'GET' },
     },
     ll: {
+        // 用户与账号
         weChatUserLogin: { path: '/weChatUser/login', method: 'POST' },
         uploadImage: { path: '/weChatUser/avatar', method: 'POST' },
         updateUserInfo: { path: '/weChatUser/edit', method: 'PUT' },
-        createUserBehaviorEvent: { path: '/tracking/events/batch', method: 'POST' },
-        addQuestionnaireResult: { path: '/questionnaireResult/add', method: 'POST' },
-        getQuestionnaireResultDetail: { path: '/questionnaireResult/detail/:id', method: 'GET' },
-        orderCreate: { path: '/order/orderCreate', method: 'POST' },
-        getAddressList: { path: '/address/list', method: 'GET' },
-        getAddressDetail: { path: '/address/detail/:id', method: 'GET' },
-        // 删除地址/wxApi/address/detail/
-        deleteAddress: { path: '/address/remove/:id', method: 'DELETE' },
-        // 获取sku列表
-        getSkuList: { path: '/product/skus/:productId', method: 'GET' },
-        // 刷新机器码
+        updateUserProfile: { path: '/tags/edit', method: 'PUT' },
+        getFreePerfumeCount: { path: '/weChatUser/freePerfumeCount', method: 'GET' },
+        getHistoryData: { path: '/weChatUser/perfumeHistory', method: 'GET' },
         refreshMachineCode: { path: '/weChatUser/refresh/:id', method: 'GET' },
 
-        // 获取订单详情/wxApi/order/getShopOrderDetail/{id}
-        getOrderDetail: { path: '/order/getShopOrderDetail/:id', method: 'GET' }, 
-        
-        // 获取订单列表/wxApi/order/selectShopOrderList
-        getOrderList: { path: '/order/selectShopOrderList', method: 'GET' },
+        // 行为与埋点
+        createUserBehaviorEvent: { path: '/tracking/events/batch', method: 'POST' },
 
-        // 获取商品列表/product/list
-        getProductList: { path: '/product/list', method: 'GET' },
-
-        // 获取微信支付参数
-        getWechatPayParams: { path: '/order/wechat/pay', method: 'POST' },
-
-        // 免费喷香
-        freeSpray: { path: '/order/freeTrialClick', method: 'POST' },
-        // 订单体验喷香
-        spray: { path: '/order/paidClick', method: 'POST' },
-        // 付费订单喷香
-        paidSpray: { path: '/order/paidClick', method: 'POST' },
-
-        // 更改灯光效果
+        // 问卷与答题
+        addQuestionnaireResult: { path: '/questionnaireResult/add', method: 'POST' },
+        getQuestionnaireResultDetail: { path: '/questionnaireResult/detail/:id', method: 'GET' },
         changeLightEffect: { path: '/order/questionnaire/submit', method: 'POST' },
-
-        // 开始答题
         startQuestionnaire: { path: '/order/questionnaire/start', method: 'GET' },
-        // 心跳包活/wxApi/order/questionnaire/keepAlive
         heartbeat: { path: '/order/questionnaire/keepAlive', method: 'GET' },
-        // 用户离开/wxApi/order/questionnaire/immediateRelease
         userLeave: { path: '/order/questionnaire/immediateRelease', method: 'POST' },
 
-        // 随机获取姓名
-        getRandomName: { path: '/tags/random', method: 'GET' },
+        // 订单与支付
+        orderCreate: { path: '/order/orderCreate', method: 'POST' },
+        getOrderDetail: { path: '/order/getShopOrderDetail/:id', method: 'GET' },
+        getOrderList: { path: '/order/selectShopOrderList', method: 'GET' },
+        getWechatPayParams: { path: '/order/wechat/pay', method: 'POST' },
+        getCoutOrders: { path: '/order/countOrderByStatus', method: 'GET' },
+        createExperienceOrder: { path: '/order/experienceOrderCreate', method: 'POST' },
 
-        // 获取机器设备的价格
+        // 喷香与设备交互
+        freeSpray: { path: '/order/freeTrialClick', method: 'POST' },
+        spray: { path: '/order/paidClick', method: 'POST' },
+        paidSpray: { path: '/order/paidClick', method: 'POST' },
         getMachinePrice: { path: '/machine/getMachinePrice/:id', method: 'GET' },
 
-        // 创建现场体验订单/wxApi/order/experienceOrderCreate
-        createExperienceOrder:{path:'/order/experienceOrderCreate',method:'POST'},
+        // 地址管理
+        getAddressList: { path: '/address/list', method: 'GET' },
+        getAddressDetail: { path: '/address/detail/:id', method: 'GET' },
+        deleteAddress: { path: '/address/remove/:id', method: 'DELETE' },
 
-        // 扫码记录添加
-        createRecord:{ path:'/scanRecord/add', method:'POST'} ,
+        // 商品与 SKU
+        getProductList: { path: '/product/list', method: 'GET' },
+        getSkuList: { path: '/product/skus/:productId', method: 'GET' },
 
-        // 获取免费试香次数
-        getFreePerfumeCount: { path: '/weChatUser/freePerfumeCount', method: 'GET' },
-
-        // 获取历史数据/wxApi/weChatUser/perfumeHistory
-        getHistoryData: { path: '/weChatUser/perfumeHistory', method: 'GET' },
-        
-        // 统计购买订单数据 /wxApi/order/countOrderByStatus
-        getCoutOrders: { path: '/order/countOrderByStatus', method: 'GET' },
-
-        // 第一步请求接口/wxApi/tags/perfumistResponse
-        getStepOne: { path: '/tags/perfumistResponse', method: 'POST'},
-
-        // 获取卡片幸运签/wxApi/catalog/randomLuckySlips
-         getCardLuckySign: { path: '/tags/randomLuckySlips', method: 'GET'},
-
-        //  生成气味人格/wxApi/tags/aromaPersona
+        // 标签与配方能力
+        getRandomName: { path: '/tags/random', method: 'GET' },
+        getStepOne: { path: '/tags/perfumistResponse', method: 'POST' },
+        getCardLuckySign: { path: '/tags/randomLuckySlips', method: 'GET' },
         generateAromaPersona: { path: '/tags/aromaPersona', method: 'POST' },
-
-        // 生成香水配方/wxApi/tags/perfumeRecommend
         generatePerfumeFormula: { path: '/tags/perfumeRecommend', method: 'POST' },
 
-        // 更新用户名称和头像以及偏好设置/wxApi/tags/edit
-        updateUserProfile: { path: '/tags/edit', method: 'PUT' },
+        // 扫码记录
+        createRecord: { path: '/scanRecord/add', method: 'POST' },
     }
 }
 

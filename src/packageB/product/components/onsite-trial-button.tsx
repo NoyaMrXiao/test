@@ -10,7 +10,6 @@ import {
 } from "@/actions/api_ll";
 import { trackEvent } from "@/actions/api";
 import { IPrice } from "@/types/index_ll";
-import { useScanQrcode } from "@/usehooks";
 
 interface OnsiteTrialButtonProps {
   productId: string;

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components'
 import { arrowRightWhite, arrowRightGray } from '@/assets'
 import ChapterContain from './chapters/ChapterContain'
-import { getRandomName } from '@/actions/api_ll'
+import { getRandomName } from '@/business/actions/api_ll'
 
 interface CustomNameProps {
 	onComplete: (data: { name: string; testData?: any }) => void

@@ -7,7 +7,7 @@ import { map, checkRight } from '@/assets'
 import { CustomerServiceButton } from './CustomerServiceButton'
 import { TabContain } from '../layout/TabContain'
 import { SkuInfo, AddressInfo } from '@/types/index_ll'
-import { getSkuList, orderCreate, getWechatPayParams } from '@/actions/api_ll'
+import { getSkuList, orderCreate, getWechatPayParams } from '@/business/actions/api_ll'
 import { CONTACT_INFO } from '@/data/config'
 
 // 容量规格选项

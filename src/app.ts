@@ -1,14 +1,14 @@
 import { PropsWithChildren } from 'react'
 import { useLaunch, useDidShow, useDidHide } from '@tarojs/taro'
-import { generateAppSession } from './actions/api'
+import { generateAppSession } from './business/actions/api'
 import './app.css'
 import Taro from '@tarojs/taro'
 import { WechatLaunchOptions } from './types'
 import { detectScanEntry, saveQrCodeId } from './utils/scanDetection'
-import { weChatLogin, refreshMachineCode, releaseQuestionnaire, createScanRecord } from './actions/api_ll'
-import { initLogManager, flushLogs } from './actions/logManager_ll'
-import { setCache } from './actions/qrcode'
-import { trackEvent } from './actions/api'
+import { weChatLogin, refreshMachineCode, releaseQuestionnaire, createScanRecord } from './business/actions/api_ll'
+import { initLogManager, flushLogs } from './business/actions/logs/logManager_ll'
+import { setCache } from './business/actions/qrcode'
+import { trackEvent } from './business/actions/api'
 
 function App({ children }: PropsWithChildren<any>) {
 

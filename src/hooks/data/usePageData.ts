@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from 'react'
 import Taro, { useLoad as taroUseLoad } from '@tarojs/taro'
 import { routes } from '@/data/route'
-import { request } from '@/actions/api'
+import { request } from '@/business/actions/api'
 import { RequestMethod, PaginatedResponse, RecipeSummary } from '@/types'
 
 /**

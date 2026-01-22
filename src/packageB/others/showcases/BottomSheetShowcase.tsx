@@ -6,7 +6,7 @@ import { Typography } from '@/components/ui/Typography'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Switch } from '@/components/ui/Switch'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 import Taro from '@tarojs/taro'
 
 export function BottomSheetShowcase() {

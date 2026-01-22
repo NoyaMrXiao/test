@@ -12,7 +12,7 @@ Actions 模块包含了应用的核心业务逻辑，包括 API 请求、设备�
 - 会话管理
 - 设备信息获取
 
-### logManager.ts
+### logs/logManager.ts
 日志管理器模块，负责：
 - 日志收集和本地缓存
 - 批量上传日志
@@ -79,7 +79,7 @@ trackEvent('button_click', {
 
 #### 日志管理器
 
-日志管理器 (`logManager.ts`) 负责：
+日志管理器 (`logs/logManager.ts`) 负责：
 - 收集所有用户行为日志
 - 本地缓存未上传的日志
 - 自动批量上传日志

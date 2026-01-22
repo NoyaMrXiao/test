@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 import Taro from "@tarojs/taro"
 import { Button } from "@/components"
 import { UserAddressInfo, RequestMethod } from "@/types"
-import { getAddressList, deleteAddress, basicRequest, updateAddress } from "@/actions/api_ll"
+import { getAddressList, deleteAddress, basicRequest, updateAddress } from "@/business/actions/api_ll"
 import { AddressInfo, UpdateAddressRequest } from "@/types/index_ll"
-import { request } from "@/actions/api"
+import { request } from "@/business/actions/api"
 import { routes } from "@/data/route"
 
 export default function AddressList() {

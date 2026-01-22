@@ -2,13 +2,13 @@ import { Swiper, View, SwiperItem, Text, Image } from "@tarojs/components";
 import { useState } from "react";
 import Footer from "./_components/footer";
 import { TabContain } from "@/components/layout/TabContain";
-import { useNavBarInfo } from '@/hooks/useSystemInfo'
+import { useNavBarInfo } from '@/hooks'
 import { navHome } from '@/assets'
 import Taro from '@tarojs/taro'
-import { trackEvent } from '@/actions/api'
-import { request } from '@/actions/api'
+import { trackEvent } from '@/business/actions/api'
+import { request } from '@/business/actions/api'
 import { routes } from '@/data'
-import { getCache } from '@/actions/qrcode'
+import { getCache } from '@/business/actions/qrcode'
 
 const products = [
   {

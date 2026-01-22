@@ -2,7 +2,7 @@ import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components'
 import { imgUrl } from '@/data/imgUrl'
 import './TestEntry.css'
-import { startQuestionnaire } from '@/actions/api_ll'
+import { startQuestionnaire } from '@/business/actions/api_ll'
 import Taro from '@tarojs/taro'
 
 interface TestEntryProps {

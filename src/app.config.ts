@@ -1,3 +1,5 @@
+import { TAB_CONFIG } from '@/config/tabBar'
+
 export default defineAppConfig({
   pages: [
     'pages/index/index',
@@ -45,7 +47,6 @@ export default defineAppConfig({
         'others/test',
         'product/index',
         'result/index',
-        'perfume-card/index',
       ]
     }
   ],
@@ -62,24 +63,10 @@ export default defineAppConfig({
     selectedColor: '#00ffff',
     backgroundColor: '#000000',
     borderStyle: 'black',
-    list: [
-      {
-        pagePath: 'pages/index/index',
-        text: '首页',
-      },
-      {
-        pagePath: 'pages/mall/index',
-        text: '商城',
-      },
-      {
-        pagePath: 'pages/atlas/index',
-        text: '图鉴',
-      },
-      {
-        pagePath: 'pages/my/index',
-        text: '我的',
-      }
-    ]
+    list: TAB_CONFIG.filter((tab) => tab.enabled).map((tab) => ({
+      pagePath: tab.pagePath,
+      text: tab.label,
+    }))
   },
   requiredPrivateInfos: [
     'getLocation'

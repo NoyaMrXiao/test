@@ -1,6 +1,6 @@
 import { View, Text } from '@tarojs/components'
 import { Button } from '@/components/ui/Button'
-import { handleCallCustomerService, handleOpenCustomerService } from '@/actions/util'
+import { handleCallCustomerService, handleOpenCustomerService } from '@/business/actions/util'
 
 export interface CustomerServiceCardProps {
   /** 卡片标题 */

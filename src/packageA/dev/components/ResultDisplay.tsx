@@ -5,7 +5,7 @@ import React from 'react'
 import PromotionPage from './PromotionPage'
 import './ResultDisplay.css'
 import { IResultData } from '../index'
-import { trackEvent } from '@/actions/api'
+import { trackEvent } from '@/business/actions/api'
 
 interface ResultDisplayProps {
 	resultData: IResultData

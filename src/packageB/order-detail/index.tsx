@@ -4,7 +4,7 @@ import Taro, { useRouter } from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
 import { Button, OrderStatusTabs, OrderInfoDetail, CustomerServiceButton } from '@/components'
 import { PurchaseOrderInfo, PurchaseOrderStatus } from '@/types'
-import { getOrderDetail, getWechatPayParams } from '@/actions/api_ll'
+import { getOrderDetail, getWechatPayParams } from '@/business/actions/api_ll'
 import { OrderDetail } from '@/types/index_ll'
 import { formatTime } from '@/utils/dateUtils'
 

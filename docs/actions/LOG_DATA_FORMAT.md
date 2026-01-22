@@ -1,7 +1,7 @@
 # 日志管理数据格式说明
 
 ## 概述
-日志管理器 (`logManager_ll.ts`) 负责收集用户行为日志，批量上传到服务器。
+日志管理器 (`logs/logManager_ll.ts`) 负责收集用户行为日志，批量上传到服务器。
 
 ## 数据流程
 
@@ -42,7 +42,7 @@ interface UserBehaviorEvent {
 
 ### 3. 最终发送到服务器的数据格式（logEntry）
 
-在 `logManager_ll.ts` 中，会构建最终的日志对象：
+在 `logs/logManager_ll.ts` 中，会构建最终的日志对象：
 
 ```typescript
 {
@@ -199,7 +199,6 @@ interface UserBehaviorEvent {
 2. 上传失败时，日志会重新放回队列，优先上传
 3. 超过 7 天的日志会被自动清理
 4. 所有日志操作都是异步的，不会阻塞主流程
-
 
 
 

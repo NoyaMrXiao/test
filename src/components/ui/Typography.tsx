@@ -1,6 +1,6 @@
 import { Text, TextProps } from '@tarojs/components'
 import { ReactNode } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface TypographyProps extends TextProps {
   variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'body1' | 'body2' | 'caption'

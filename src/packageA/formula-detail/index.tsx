@@ -1,5 +1,5 @@
 import { AppContainer } from "@/components/layout";
-import { usePageData } from "@/usehooks";
+import { usePageData } from "@/hooks";
 import { routes } from "@/data";
 import Taro from "@tarojs/taro";
 import { ResultDisplay } from "@/packageA/dev/components";

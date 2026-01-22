@@ -1,6 +1,6 @@
 import { Input as TaroInput, InputProps, View, Text } from '@tarojs/components'
 import { ReactNode, useEffect, useState } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface UIInputProps extends Omit<InputProps, 'size'> {
   variant?: 'minimal' | 'underline' | 'filled' | 'outlined' | 'rounded'

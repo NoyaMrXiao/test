@@ -1,7 +1,7 @@
 import { View, Switch as TaroSwitch, SwitchProps as TaroSwitchProps } from '@tarojs/components'
 import { ReactNode, useState } from 'react'
 import { Typography } from './Typography'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface SwitchProps extends Omit<TaroSwitchProps, 'onChange'> {
   checked?: boolean

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Taro from '@tarojs/taro'
-import { request, trackEvent } from '@/actions/api'
+import { request, trackEvent } from '@/business/actions/api'
 import { routes } from '@/data'
 
 /**

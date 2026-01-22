@@ -3,7 +3,7 @@ import { View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import CustomNavigationBar from './CustomNavigationBar'
 import CustomTabBar from './CustomTabBar'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface NavigationConfig {
   title: string

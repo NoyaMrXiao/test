@@ -1,6 +1,6 @@
 import { View, ViewProps } from '@tarojs/components'
 import { ReactNode } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 import { Card } from './Card'
 import { Typography } from './Typography'
 import { Button } from './Button'

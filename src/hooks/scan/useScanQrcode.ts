@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { trackEvent } from '@/actions/api'
-import { setCache, getCache } from '@/actions/qrcode'
-import { refreshMachineCode, createScanRecord } from '@/actions/api_ll'
+import { trackEvent } from '@/business/actions/api'
+import { setCache, getCache } from '@/business/actions/qrcode'
+import { refreshMachineCode, createScanRecord } from '@/business/actions/api_ll'
 /**
  * 扫码成功回调参数
  */

@@ -3,9 +3,9 @@ import { View, Text, Image, ScrollView } from "@tarojs/components";
 import { checkRight } from "@/assets";
 import { doneIcon, pendingPaymentIcon, recieveIcon, sendIcon } from "@/assets";
 import Taro from "@tarojs/taro";
-import { trackEvent } from "@/actions/api";
+import { trackEvent } from "@/business/actions/api";
 import { OrderStatusCountSummary, PerfumeHistoryRecord } from "@/types/index_ll";
-import { getPerfumeHistory, getOrderStatusCount } from "@/actions/api_ll";
+import { getPerfumeHistory, getOrderStatusCount } from "@/business/actions/api_ll";
 
 export interface HomeTabContentProps {
   onOrderTypeClick: (

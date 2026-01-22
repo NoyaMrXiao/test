@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import { View, Text, Image, ScrollView } from '@tarojs/components'
 import { AppContainer } from '@/components/layout'
 
@@ -93,6 +94,12 @@ const Atlas = () => {
       img: 'https://odefonts.oss-cn-shanghai.aliyuncs.com/static/jimeng-2026-01-14-6821.png',
     },
   ]
+  const [giftTab, setGiftTab] = useState<'received' | 'sent'>('received')
+  const filteredGiftCards = useMemo(() => {
+    return giftCards.filter((card) => (
+      giftTab === 'received' ? card.status === '已收到' : card.status === '已赠送'
+    ))
+  }, [giftCards, giftTab])
 
   return (
     <AppContainer
@@ -137,16 +144,27 @@ const Atlas = () => {
       </View>
       <View className="px-5  pb-10">
         <Text className="text-base font-semibold text-stone-900">礼品卡包</Text>
-        <Text className="mt-1 block text-xs text-stone-500">
-          已赠送或收到的香水记录。
-        </Text>
+        <View className="mt-3 flex gap-3">
+          <View
+            className={`px-4 py-2 text-xs ${giftTab === 'received' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-500'}`}
+            onClick={() => setGiftTab('received')}
+          >
+            已收到
+          </View>
+          <View
+            className={`px-4 py-2 text-xs ${giftTab === 'sent' ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-500'}`}
+            onClick={() => setGiftTab('sent')}
+          >
+            已送出
+          </View>
+        </View>
         <ScrollView
           scrollX
           showScrollbar={false}
           className="mt-4 w-full"
         >
           <View className="flex gap-4">
-            {giftCards.map((card) => (
+            {filteredGiftCards.map((card) => (
               <View
                 key={card.id}
                 className="w-44 text-center shrink-0 p-4"

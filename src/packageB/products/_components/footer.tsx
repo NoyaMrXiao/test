@@ -1,5 +1,5 @@
 import { View, Text, Button } from "@tarojs/components"
-import { useProductIndicator, ProductIndex } from "../../../hooks/useProgress"
+import { useProductIndicator, ProductIndex } from "@/hooks"
 
 interface FooterProps {
     currentProductIndex?: ProductIndex

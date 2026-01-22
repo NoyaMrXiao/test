@@ -1,6 +1,6 @@
 import { View, Text } from '@tarojs/components'
-import { cn } from '@/actions/util'
-import { useNavBarInfo } from '@/hooks/useSystemInfo'
+import { cn } from '@/business/actions/util'
+import { useNavBarInfo } from '@/hooks'
 
 const SectionContainer = ({
     tag,

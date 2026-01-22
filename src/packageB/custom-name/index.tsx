@@ -1,11 +1,11 @@
 import { View, Text, Image, Input } from '@tarojs/components'
 import { useState, useEffect } from 'react'
 import { Button } from '@/components'
-import { changeLightEffect, getRandomName } from '@/actions/api_ll'
+import { changeLightEffect, getRandomName } from '@/business/actions/api_ll'
 import Taro from '@tarojs/taro'
 import { SectionContainer } from "@/components";
-import { trackEvent } from "@/actions/api";
-import { generatePerfumeFormula } from "@/actions/api_ll2";
+import { trackEvent } from "@/business/actions/api";
+import { generatePerfumeFormula } from "@/business/actions/api_ll2";
 import { routes, BASE_URL_PROD } from "@/data/route";
 import { arrowRightWhite } from '@/assets'
 

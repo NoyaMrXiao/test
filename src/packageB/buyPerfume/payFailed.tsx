@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import Taro, { useRouter } from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { Button } from "@/components";
-import { request } from "@/actions/api";
+import { request } from "@/business/actions/api";
 import { routes } from "@/data/route";
 import { RequestMethod } from "@/types";
 

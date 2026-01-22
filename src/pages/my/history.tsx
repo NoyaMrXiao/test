@@ -1,7 +1,7 @@
 import { View, Text, Image, ScrollView } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
-import { getPerfumeHistory } from "@/actions/api_ll";
+import { getPerfumeHistory } from "@/business/actions/api_ll";
 import { useEffect, useState } from "react";
 import { PerfumeHistoryRecord } from "@/types/index_ll";
 

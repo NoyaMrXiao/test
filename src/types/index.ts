@@ -1642,3 +1642,5 @@ export interface ForgotPasswordRequest {
 }
 
 // ==================== 权限管理相关类型定义结束 ====================
+
+export type { ProductData } from './product'

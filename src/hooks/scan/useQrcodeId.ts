@@ -1,7 +1,7 @@
 import Taro from "@tarojs/taro"
 import { useEffect } from "react"
 import { useState } from "react"
-import { getCache, setCache } from "@/actions/qrcode"
+import { getCache, setCache } from "@/business/actions/qrcode"
 
 export const useQrcodeId = () => {
     const [qrcodeId, setQrcodeId] = useState<string | null>(null)

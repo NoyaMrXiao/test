@@ -2,12 +2,12 @@
  * 微信小程序扫码检测工具
  * 用于检测用户是否通过扫码进入小程序
  */
-import { getCache, setCache } from '@/actions/qrcode'
+import { getCache, setCache } from '@/business/actions/qrcode'
 
 import Taro from '@tarojs/taro'
 import { RequestMethod, ScanDetectionResult, WechatLaunchOptions } from '@/types'
 import { routes } from '@/data/route'
-import { request } from '@/actions/api'
+import { request } from '@/business/actions/api'
 
 /**
  * 检测用户是否通过扫码进入小程序
@@ -47,6 +47,52 @@ export function detectScanEntry(options: WechatLaunchOptions): ScanDetectionResu
       qrCodeId = idMatch[1]
       console.log('🆔 二维码ID:', qrCodeId)
     }
+  }
+
+  return {
+    isScanEntry,
+    scanMethod,
+    qrCodeId,
+    decodedUrl,
+    options
+  }
+}
+
+/**
+ * 宽松模式扫码检测
+ * @param options 微信小程序启动参数
+ * @returns 扫码检测结果
+ */
+export function detectScanEntryLoose(options: WechatLaunchOptions): ScanDetectionResult {
+  console.log('🔍 宽松扫码检测...', options)
+
+  let isScanEntry = false
+  let scanMethod: 'qrcode_scan' | 'qrcode_url' | 'referrer_scan' | 'path_scan' | '' = ''
+  let qrCodeId: string | undefined
+  let decodedUrl: string | undefined
+
+  const scanScenes = [1011, 1012, 1013, 1047, 1048, 1049]
+
+  if (options.scene && scanScenes.includes(options.scene)) {
+    isScanEntry = true
+    scanMethod = 'qrcode_scan'
+  }
+
+  if (options.query && options.query.q) {
+    isScanEntry = true
+    scanMethod = 'qrcode_url'
+    decodedUrl = decodeURIComponent(options.query.q)
+
+    const idMatch = decodedUrl.match(/\?id=([^&]+)/)
+    if (idMatch) {
+      qrCodeId = idMatch[1]
+    }
+  }
+
+  if (!isScanEntry && options.query && options.query.id) {
+    isScanEntry = true
+    scanMethod = 'path_scan'
+    qrCodeId = String(options.query.id)
   }
 
   return {
@@ -157,4 +203,3 @@ export async function getQrcodeJumppage(qrCodeId: string) {
 
   }
 }
-

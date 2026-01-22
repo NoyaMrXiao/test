@@ -2,7 +2,7 @@ import React from 'react'
 import { View, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { chevronLeft } from '@/assets'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 /**
  * 返回按钮组件

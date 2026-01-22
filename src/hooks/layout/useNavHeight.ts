@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getNavBarInfo } from "../actions/util";
+import { getNavBarInfo } from "@/business/actions/util";
 
 export type NavBarInfo = {
   statusBarHeight: number;

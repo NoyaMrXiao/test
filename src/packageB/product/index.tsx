@@ -11,14 +11,14 @@ import { TabContain } from "@/components/layout/TabContain";
 import { chevronLeft, navHome, share } from "@/assets";
 import { Button } from "@/components";
 import { ProductDetailModal } from "@/components/business/ProductDetailModal";
-import { useNavBarInfo, useScanQrcode } from "@/usehooks";
-import { getQuestionnaireResultDetail, getAddressList } from "@/actions/api_ll";
+import { useNavBarInfo, useScanQrcode } from "@/hooks";
+import { getQuestionnaireResultDetail, getAddressList } from "@/business/actions/api_ll";
 import { QuestionnaireResultDetail, AddressInfo } from "@/types/index_ll";
-import { getCache } from "@/actions/qrcode";
-import { trackEvent } from "@/actions/api";
+import { getCache } from "@/business/actions/qrcode";
+import { trackEvent } from "@/business/actions/api";
 import { ExperienceType } from "@/packageA/dev";
 import { OnsiteTrialButton } from "./components/onsite-trial-button";
-import { ProductData } from "./types";
+import { ProductData } from "@/types/product";
 
 export default function ProductDetail() {
   const router = useRouter();

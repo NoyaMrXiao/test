@@ -3,10 +3,10 @@ import { AppContainer } from "@/components/layout"
 import { useEffect, useMemo, useState } from "react"
 import Taro, { useRouter } from "@tarojs/taro"
 import { Button, Input } from "@/components"
-import { usePageData } from "@/usehooks"
+import { usePageData } from "@/hooks"
 import { routes } from "@/data/route"
 import { PriceConfigInfo, RequestMethod, RecipeDetail } from "@/types"
-import { trackEvent } from "@/actions/api"
+import { trackEvent } from "@/business/actions/api"
 import { TabContain } from "@/components/layout"
 
 export default function BuyPerfume() {

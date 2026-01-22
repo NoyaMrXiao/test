@@ -3,7 +3,7 @@ import { View, Text, Image } from '@tarojs/components'
 import Taro, { useRouter, useShareAppMessage } from '@tarojs/taro'
 import { AppContainer } from '@/components/layout'
 import { Button } from '@/components'
-import { trackEvent } from '@/actions/api'
+import { trackEvent } from '@/business/actions/api'
 
 type PerfumeDetail = {
   id: string

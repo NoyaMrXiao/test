@@ -1,6 +1,6 @@
 import { Button as TaroButton, ButtonProps, Text, View } from '@tarojs/components'
 import { ReactNode } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface UIButtonProps extends Omit<ButtonProps, 'size'> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'premium' | 'success' | 'warning' | 'fragrance' | 'glass'

@@ -3,9 +3,9 @@ import Taro from "@tarojs/taro";
 import { SectionContainer } from "@/components";
 import { Button } from "@/components";
 import { useEffect, useState } from "react";
-import { trackEvent } from "@/actions/api";
+import { trackEvent } from "@/business/actions/api";
 import { TabContain } from "@/components/layout";
-import { changeLightEffect } from "@/actions/api_ll";
+import { changeLightEffect } from "@/business/actions/api_ll";
 
 export default function Section3() {
 

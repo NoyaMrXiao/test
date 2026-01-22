@@ -1,8 +1,8 @@
 import { View, Text } from '@tarojs/components'
 import { useState, useEffect, useRef } from 'react'
 import { Chapter1, Chapter2, Chapter3, Chapter4 /* , Chapter5 */ } from './chapters'
-import { trackEvent } from '@/actions/api'
-import { changeLightEffect } from '@/actions/api_ll'
+import { trackEvent } from '@/business/actions/api'
+import { changeLightEffect } from '@/business/actions/api_ll'
 import { ExperienceType } from '../index'
 
 interface TestChaptersProps {

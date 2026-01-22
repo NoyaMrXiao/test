@@ -3,11 +3,10 @@ import { View, Text, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { SectionContainer } from "@/components";
 import { Button } from "@/components";
-import { trackEvent } from "@/actions/api";
-import { getCardLuckySign } from "@/actions/api_ll2";
-import { tarotCardBack } from "@/assets";
+import { trackEvent } from "@/business/actions/api";
+import { getCardLuckySign } from "@/business/actions/api_ll2";
 import "./index.scss";
-import { changeLightEffect } from "@/actions/api_ll";
+import { changeLightEffect } from "@/business/actions/api_ll";
 
 
 type FrontFace = {
@@ -248,8 +247,8 @@ export default function Section2() {
                         <View className={`card-wrapper ${isZoomed ? "zoomed" : ""}`}>
                             <View className={`card-inner ${showFront ? "is-flipped" : ""}`}>
                                 <View className="card-face card-back">
-                                    <CardBack src={cardSources[selectedCard].back || tarotCardBack} />
-                                </View>
+                                    <CardBack src={cardSources[selectedCard].back || ''} />
+                                </View> 
                                 <View className="card-face card-front">
                                     <CardFront
                                         data={{

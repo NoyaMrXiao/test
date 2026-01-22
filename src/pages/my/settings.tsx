@@ -3,7 +3,7 @@ import { useState } from "react";
 import Taro from "@tarojs/taro";
 import { AppContainer } from "@/components/layout";
 import { checkRight } from "@/assets";
-import { trackEvent } from "@/actions/api";
+import { trackEvent } from "@/business/actions/api";
 import { CONTACT_INFO } from "@/data/config";
 import { Button } from "@/components/ui";
 import { OfficialAccount } from "@tarojs/components";

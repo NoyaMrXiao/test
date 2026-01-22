@@ -7,11 +7,11 @@ import {
   CustomName,
 } from "./components";
 import Taro from "@tarojs/taro";
-import { trackEvent } from "@/actions/api";
-import { keepQuestionnaireAlive, startQuestionnaire } from "@/actions/api_ll";
+import { trackEvent } from "@/business/actions/api";
+import { keepQuestionnaireAlive, startQuestionnaire } from "@/business/actions/api_ll";
 import { ExperienceChoice } from "./components";
-import { getCache } from "@/actions/qrcode";
-import { useScanQrcode } from "@/usehooks";
+import { getCache } from "@/business/actions/qrcode";
+import { useScanQrcode } from "@/hooks";
 
 export type StepType =
   | "scan-loading"

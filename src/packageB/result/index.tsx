@@ -3,13 +3,12 @@ import {
 } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useMemo, useState } from "react";
-import { useNavBarInfo } from '@/hooks/useSystemInfo'
+import { useNavBarInfo, useScanQrcode } from '@/hooks'
 import { OnsiteTrialButton } from "../product/components/onsite-trial-button";
-import { useScanQrcode } from "@/usehooks";
 import { Button } from "@/components";
 import { TabContain } from "@/components/layout";
-import { trackEvent } from "@/actions/api";
-import { shareImage } from "@/actions/api_ll2";
+import { trackEvent } from "@/business/actions/api";
+import { shareImage } from "@/business/actions/api_ll2";
 import { GeneratePerfumeFormulaResponse, SharePosterRequest } from "@/types/index_ll";
 
 type AromaQuery = {

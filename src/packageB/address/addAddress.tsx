@@ -2,7 +2,7 @@ import { View, Text, ScrollView, Picker, Image } from "@tarojs/components"
 import { Switch, Input, Textarea } from "@/components"
 import { AppContainer } from "@/components/layout"
 import { useState, useEffect } from "react"
-import { request } from "@/actions/api"
+import { request } from "@/business/actions/api"
 import { routes } from "@/data/route"
 import Taro, { useRouter } from "@tarojs/taro"
 import {
@@ -14,7 +14,7 @@ import { RequestMethod, UserAddressInfo } from "@/types"
 import { TabContain } from "@/components/layout"
 import { AddressPickerModal } from "@/components/business/AddressPickerModal"
 import { AddAddressRequest } from "@/types/index_ll"
-import { addAddress } from "@/actions/api_ll"
+import { addAddress } from "@/business/actions/api_ll"
 
 export default function AddAddress() {
     const router = useRouter()

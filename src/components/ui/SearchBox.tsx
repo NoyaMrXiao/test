@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, Text, Input, InputProps, Image } from '@tarojs/components'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 import { search } from '@/assets'
 
 export interface SearchBoxProps extends Omit<InputProps, 'className'> {

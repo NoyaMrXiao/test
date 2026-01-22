@@ -1,6 +1,6 @@
-import { useTabHeight } from "@/usehooks"
+import { useTabHeight } from "@/hooks"
 import { View } from "@tarojs/components"
-import { cn } from "@/actions/util"
+import { cn } from "@/business/actions/util"
 
 export function TabContain({ children, className }: { children: React.ReactNode, className?: string }) {
     const tabHeight = useTabHeight()

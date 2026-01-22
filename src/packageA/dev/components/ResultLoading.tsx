@@ -1,7 +1,7 @@
 import { View } from "@tarojs/components";
 import { useEffect, useState } from "react";
 import Taro from "@tarojs/taro";
-import { addQuestionnaireResult } from "@/actions/api_ll";
+import { addQuestionnaireResult } from "@/business/actions/api_ll";
 import { Video } from "@tarojs/components";
 
 interface ResultLoadingProps {

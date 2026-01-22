@@ -1,10 +1,10 @@
 import { useLoad } from "@tarojs/taro"
-import { setCache } from '@/actions/qrcode'
+import { setCache } from '@/business/actions/qrcode'
 import { useState } from "react"
-import { bindMachine } from "@/actions/api"
+import { bindMachine } from "@/business/actions/api"
 import { detectScanEntry } from '@/utils/scanDetection'
 import { WechatLaunchOptions } from '@/types'
-import { createScanRecord } from '@/actions/api_ll'
+import { createScanRecord } from '@/business/actions/api_ll'
 
 export const useScan = () => {
 	const [isScan, setIsScan] = useState(false)

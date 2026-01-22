@@ -1,6 +1,6 @@
 import { View, Text } from '@tarojs/components'
 import { useState } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 export interface DropdownOption {
     id: string

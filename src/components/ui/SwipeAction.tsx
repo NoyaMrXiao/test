@@ -1,6 +1,6 @@
 import { View, ViewProps, Text } from '@tarojs/components'
 import { ReactNode, useState, useRef } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 export interface SwipeActionButton {
   text: string

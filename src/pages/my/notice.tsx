@@ -1,7 +1,7 @@
 import { View, Text, ScrollView } from "@tarojs/components";
 import { useEffect } from "react";
 import { AppContainer } from "@/components/layout";
-import { trackEvent } from "@/actions/api";
+import { trackEvent } from "@/business/actions/api";
 import { CONTACT_INFO } from "@/data/config";
 
 export default function Notice() {

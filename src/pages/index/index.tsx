@@ -3,11 +3,9 @@ import { View, Text, Image } from '@tarojs/components'
 import { AppContainer } from '../../components/layout'
 import { Button, Modal } from '@/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
-import { trackEvent } from '@/actions/api'
-import { SwiperItem, Swiper } from '@tarojs/components'
-import { useTabHeight } from '@/usehooks'
-import { changeLightEffect, startQuestionnaire } from '@/actions/api_ll'
-import { useScanQrcode } from '@/usehooks'
+import { trackEvent } from '@/business/actions/api'
+import { useScanQrcode, useTabHeight } from '@/hooks'
+import { changeLightEffect, startQuestionnaire } from '@/business/actions/api_ll'
 
 const Index = () => {
   const tabHeight = useTabHeight()

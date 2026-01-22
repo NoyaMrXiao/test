@@ -1,6 +1,6 @@
 import { View, Text, Picker } from '@tarojs/components'
 import { ReactNode } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 // ===== Types =====
 export interface SelectOption {

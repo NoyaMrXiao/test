@@ -1,6 +1,6 @@
 import { Textarea as TaroTextarea, TextareaProps, View, Text } from '@tarojs/components'
 import { useState } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface UITextareaProps extends Omit<TextareaProps, 'size'> {
   variant?: 'minimal' | 'underline' | 'filled' | 'outlined' | 'rounded'

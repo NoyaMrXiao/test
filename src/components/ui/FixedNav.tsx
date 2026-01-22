@@ -1,5 +1,5 @@
 import { chevronLeft, navHome } from "@/assets"
-import { useNavBarInfo } from "@/usehooks"
+import { useNavBarInfo } from "@/hooks"
 import { Image, View } from "@tarojs/components"
 import Taro from "@tarojs/taro"
 

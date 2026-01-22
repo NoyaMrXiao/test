@@ -1,9 +1,9 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useNavBarInfo } from '@/hooks/useSystemInfo'
+import { useNavBarInfo } from '@/hooks'
 import { chevronLeft, navHome } from '../../assets'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 
 interface CustomNavigationBarProps {
   title: string

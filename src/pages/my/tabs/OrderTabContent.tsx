@@ -8,7 +8,7 @@ import {
   type Order,
   type TabOption,
 } from "@/data/orderData";
-import { trackEvent } from "@/actions/api";
+import { trackEvent } from "@/business/actions/api";
 
 interface OrderSummary {
   total: number;

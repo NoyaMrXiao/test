@@ -1,6 +1,6 @@
 import { View, Text, Image, ViewProps } from '@tarojs/components'
 import { ReactNode, createContext, useContext, useState } from 'react'
-import { cn } from '@/actions/util'
+import { cn } from '@/business/actions/util'
 import ChevronDownIcon from '@/assets/icons/chevron-down.svg'
 
 // ===== Context =====

@@ -3,9 +3,9 @@ import { Button } from '@/components'
 import { useState, useEffect } from 'react'
 import { IResultData } from '../index'
 import { routes } from '@/data'
-import { request, trackEvent } from '@/actions/api'
+import { request, trackEvent } from '@/business/actions/api'
 import Taro from '@tarojs/taro'
-import { useCreateOrder, useScanQrcode } from '@/usehooks'
+import { useCreateOrder, useScanQrcode } from '@/hooks'
 
 interface PromotionPageProps {
 	resultData: IResultData

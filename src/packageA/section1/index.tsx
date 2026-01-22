@@ -3,10 +3,10 @@ import { View, Text, Image, Swiper, SwiperItem } from "@tarojs/components";
 import { SectionContainer } from "@/components";
 import { Input } from "@/components";
 import Taro from "@tarojs/taro";
-import { trackEvent } from "@/actions/api";
-import { getStepOne } from "@/actions/api_ll2";
+import { trackEvent } from "@/business/actions/api";
+import { getStepOne } from "@/business/actions/api_ll2";
 import { arrowRightWhite } from '@/assets'
-import { changeLightEffect } from "@/actions/api_ll";
+import { changeLightEffect } from "@/business/actions/api_ll";
 
 function CardItem({ img }: { img: string }) {
   return (

@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { View, Text, Image, ScrollView, Input } from "@tarojs/components";
 import Taro, { useDidShow } from "@tarojs/taro";
-import { trackEvent } from "@/actions/api";
-import { useUserInfo } from "@/usehooks/useUser";
+import { trackEvent } from "@/business/actions/api";
+import { useNavBarInfo, useUserInfo } from "@/hooks";
 import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
 import { Badge } from "@/components/ui";
-import { useNavBarInfo } from "@/hooks/useSystemInfo";
 import { Button } from "@/components/ui/Button";
 
 export default function My() {

@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react'
 import { AppContainer } from '@/components/layout'
 import { Button } from '@/components'
 import wechat from '@/assets/wechat.svg'
-import { request } from '@/actions/api'
+import { request } from '@/business/actions/api'
 import { routes } from '@/data/route'
 import { ExperienceOrderInfo, RequestMethod, WechatPayParams } from '@/types'
-import { usePageData } from '@/usehooks/usePageData'
+import { usePageData } from '@/hooks'
 
 
 export default function OrderConfirm() {

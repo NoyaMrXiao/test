@@ -1,7 +1,7 @@
 import { View, Text, Image } from '@tarojs/components'
 import { Button } from '@/components/ui/Button'
 import { contact } from '@/assets'
-import { handleOpenCustomerService } from '@/actions/util'
+import { handleOpenCustomerService } from '@/business/actions/util'
 
 export interface CustomerServiceButtonProps {
   /** 按钮样式类型 */

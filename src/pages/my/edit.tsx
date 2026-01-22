@@ -4,7 +4,7 @@ import Taro, { showToast, navigateBack } from "@tarojs/taro";
 import { Button } from "../../components";
 import { AppContainer } from "../../components/layout";
 import { routes, BASE_URL_PROD } from "../../data/route";
-import { basicRequest } from "@/actions/api_ll";
+import { basicRequest } from "@/business/actions/api_ll";
 import { UpdateUserInfoRequest, UpdateUserInfoResponse } from "@/types/index_ll";
 
 interface UserEditInfo {

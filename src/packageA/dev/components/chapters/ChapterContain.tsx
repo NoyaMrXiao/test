@@ -1,6 +1,6 @@
 import { View } from "@tarojs/components";
 import { forwardRef } from "react";
-import { cn } from "@/actions/util";
+import { cn } from "@/business/actions/util";
 
 interface ChapterContainProps {
 	children: React.ReactNode

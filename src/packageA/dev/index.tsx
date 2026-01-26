@@ -443,7 +443,7 @@ export default function Dev() {
           if (statusCode === 500 || message.includes("500")) {
             Taro.showToast({ title: "系统繁忙，请重新开始", icon: "none" });
             setTimeout(() => {
-              Taro.redirectTo({ url: "/pages/index/index" });
+              Taro.switchTab({ url: "/pages/index/index" });
             }, 500);
           }
         }

@@ -59,9 +59,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      lucide-taro-react:
-        specifier: ^1.0.2
-        version: 1.0.2(@tarojs/components@3.6.37(@tarojs/helper@3.6.37)(@tarojs/runtime@3.6.37(@tarojs/shared@3.6.37))(@tarojs/shared@3.6.37)(@types/react@18.3.23)(postcss@8.5.6)(react@18.3.1))(@tarojs/runtime@3.6.37(@tarojs/shared@3.6.37))(react@18.3.1)
       react:
         specifier: ^18.0.0
         version: 18.3.1
@@ -2821,8 +2818,8 @@ packages:
   caniuse-api@3.0.0:
     resolution: {integrity: sha512-bsTwuIg/BZZK/vreVTYYbSWoe2F+71P7K5QGEX+pT250DZbfU1MQ5prOKpPR+LL6uWKK3KMwMCAS74QB3Um1uw==}
 
-  caniuse-lite@1.0.30001726:
-    resolution: {integrity: sha512-VQAUIUzBiZ/UnlM28fSp2CRF3ivUn1BWEvxMcVTNwpw91Py1pGbPIyIKtd+tzct9C3ouceCVdGAXxZOpZAsgdw==}
+  caniuse-lite@1.0.30001765:
+    resolution: {integrity: sha512-LWcNtSyZrakjECqmpP4qdg0MMGdN368D7X8XvvAqOcqMv0RxnlqVKZl2V6/mBR68oYMxOZPLw/gO7DuisMHUvQ==}
 
   capital-case@1.0.4:
     resolution: {integrity: sha512-ds37W8CytHgwnhGGTi88pcPyR15qoNkOpYwmMMfnWqqWgESapLqvDx6huFjQ5vqWSn2Z06173XNA7LtMOeUh1A==}
@@ -5569,13 +5566,6 @@ packages:
   lru-cache@6.0.0:
     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
     engines: {node: '>=10'}
-
-  lucide-taro-react@1.0.2:
-    resolution: {integrity: sha512-tilTB2Iv1eSsT5FxfagF9EtqxqQ8pxUSF4IP2E5KQOG9l5yep8uv8ZqSe2KRWl+5ZoiRYJnwo4VuArkYRQ2FjQ==}
-    peerDependencies:
-      '@tarojs/components': ^3.0.0
-      '@tarojs/runtime': ^3.0.0
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0
 
   magic-string@0.30.17:
     resolution: {integrity: sha512-sNPKHvyjVf7gyjwS4xGTaW/mCnF8wnjtifKBEhxfZ7E/S8tQ0rssrwGNn6q8JH/ohItJfSQp9mBtQYuTlH5QnA==}
@@ -11380,7 +11370,7 @@ snapshots:
   autoprefixer@10.4.21(postcss@8.5.6):
     dependencies:
       browserslist: 4.25.1
-      caniuse-lite: 1.0.30001726
+      caniuse-lite: 1.0.30001765
       fraction.js: 4.3.7
       normalize-range: 0.1.2
       picocolors: 1.1.1
@@ -11390,7 +11380,7 @@ snapshots:
   autoprefixer@9.8.8:
     dependencies:
       browserslist: 4.25.1
-      caniuse-lite: 1.0.30001726
+      caniuse-lite: 1.0.30001765
       normalize-range: 0.1.2
       num2fraction: 1.2.2
       picocolors: 0.2.1
@@ -11630,7 +11620,7 @@ snapshots:
 
   browserslist@4.25.1:
     dependencies:
-      caniuse-lite: 1.0.30001726
+      caniuse-lite: 1.0.30001765
       electron-to-chromium: 1.5.179
       node-releases: 2.0.19
       update-browserslist-db: 1.1.3(browserslist@4.25.1)
@@ -11767,11 +11757,11 @@ snapshots:
   caniuse-api@3.0.0:
     dependencies:
       browserslist: 4.25.1
-      caniuse-lite: 1.0.30001726
+      caniuse-lite: 1.0.30001765
       lodash.memoize: 4.1.2
       lodash.uniq: 4.5.0
 
-  caniuse-lite@1.0.30001726: {}
+  caniuse-lite@1.0.30001765: {}
 
   capital-case@1.0.4:
     dependencies:
@@ -14878,12 +14868,6 @@ snapshots:
   lru-cache@6.0.0:
     dependencies:
       yallist: 4.0.0
-
-  lucide-taro-react@1.0.2(@tarojs/components@3.6.37(@tarojs/helper@3.6.37)(@tarojs/runtime@3.6.37(@tarojs/shared@3.6.37))(@tarojs/shared@3.6.37)(@types/react@18.3.23)(postcss@8.5.6)(react@18.3.1))(@tarojs/runtime@3.6.37(@tarojs/shared@3.6.37))(react@18.3.1):
-    dependencies:
-      '@tarojs/components': 3.6.37(@tarojs/helper@3.6.37)(@tarojs/runtime@3.6.37(@tarojs/shared@3.6.37))(@tarojs/shared@3.6.37)(@types/react@18.3.23)(postcss@8.5.6)(react@18.3.1)
-      '@tarojs/runtime': 3.6.37(@tarojs/shared@3.6.37)
-      react: 18.3.1
 
   magic-string@0.30.17:
     dependencies:

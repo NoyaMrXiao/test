@@ -68,6 +68,40 @@ export default defineConfig(async (merge, { command, mode }) => {
             }
           }
         })
+
+        chain.optimization.splitChunks({
+          chunks: 'all',
+          minSize: 20000,
+          maxSize: 200000,
+          maxAsyncRequests: 10,
+          maxInitialRequests: 10,
+          automaticNameDelimiter: '-',
+          cacheGroups: {
+            taro: {
+              test: /[\\/]node_modules[\\/]@tarojs[\\/]/,
+              name: 'taro',
+              priority: 30,
+              enforce: true
+            },
+            react: {
+              test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
+              name: 'react',
+              priority: 25,
+              enforce: true
+            },
+            vendors: {
+              test: /[\\/]node_modules[\\/]/,
+              priority: 10,
+              enforce: true
+            },
+            commons: {
+              minChunks: 2,
+              name: 'commons',
+              priority: 5,
+              reuseExistingChunk: true
+            }
+          }
+        })
       }
     },
     h5: {

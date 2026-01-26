@@ -6,11 +6,11 @@ import { useNavBarInfo, useUserInfo } from "@/hooks";
 import { CustomTabBar } from "@/components/layout";
 import { HomeTabContent } from "./tabs/HomeTabContent";
 import { Badge } from "@/components/ui";
-import { Button } from "@/components/ui/Button";
 
 export default function My() {
   const { user, refreshUser } = useUserInfo();
-  const [userInfo, setUserInfo] = useState<string>("");
+  const [activeTab] = useState<(typeof tabs)[number]["label"]>("主页");
+
   // 页面显示时刷新用户信息（从编辑页面返回时会触发）
   useDidShow(() => {
     refreshUser();
@@ -51,7 +51,6 @@ export default function My() {
     }
   ] as const;
 
-  const [activeTab] = useState<(typeof tabs)[number]["label"]>("主页");
 
   return (
     <>
@@ -99,12 +98,8 @@ export default function My() {
               <HomeTabContent onOrderTypeClick={handleOrderTypeClick} />
             )}
 
-            {/* {activeTab === "订单" && <OrderTabContent />}
-
-              {activeTab === "历史" && <HistoryTabContent />} */}
           </View>
         </View>
-      <Text>{userInfo}</Text>
 
       </ScrollView>
       <CustomTabBar />

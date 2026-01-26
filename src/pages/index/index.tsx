@@ -23,8 +23,6 @@ const Index = () => {
     trackEvent('进入到首页')
   }, [])
 
-  const [swiperIndex, setSwiperIndex] = useState(0)
-  const indicators = [0, 1]
 
   return (
     <AppContainer

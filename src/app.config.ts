@@ -1,6 +1,7 @@
 import { TAB_CONFIG } from '@/config/tabBar'
 
 export default defineAppConfig({
+  entryPagePath: 'pages/index/index',
   pages: [
     'pages/index/index',
     'pages/my/edit',

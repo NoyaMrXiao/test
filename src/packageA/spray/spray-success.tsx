@@ -97,7 +97,7 @@ export default function SpraySuccess() {
       console.error('关闭按钮追踪失败:', error)
     }
 
-    navigateTo({ url: '/pages/index/index' })
+    Taro.switchTab({ url: '/pages/index/index' })
   }
 
   const handlePurchase = async () => {
